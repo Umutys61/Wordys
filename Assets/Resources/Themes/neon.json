@@ -1,0 +1,31 @@
+{
+  "id": "neon",
+  "names": { "tr": "Neon", "en": "Neon" },
+  "unlock": { "type": "premium", "coins": 6000, "productId": "theme_neon" },
+  "colors": {
+    "background": "#0B0420",
+    "surface": "#1C1233",
+    "surfaceAlt": "#2A1B4A",
+    "textPrimary": "#F5E9FF",
+    "textSecondary": "#A898C8",
+    "accent": "#FF4FD8",
+    "accentText": "#0B0420",
+    "coin": "#FFD23F",
+    "danger": "#FF4F6D",
+    "tileEmpty": "#140A2A",
+    "tileBorder": "#5A2FA0",
+    "tileFilledBorder": "#8A5CE0",
+    "tileText": "#F5E9FF",
+    "tileCorrect": "#12B76A",
+    "tileWrongPlace": "#E0A800",
+    "tileAbsent": "#2A1F45",
+    "keyDefault": "#2A1B4A",
+    "keyText": "#D7C4FF",
+    "keyDisabled": "#120B22"
+  },
+  "tile": { "shape": "rounded", "radius": 0.2, "glow": true },
+  "background": { "type": "gradient", "top": "#3B0F63", "bottom": "#0B0420" },
+  "decor": "stars",
+  "winEffect": "sparks",
+  "sounds": "synth"
+}
