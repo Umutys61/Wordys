@@ -34,11 +34,9 @@ public class WordManager : MonoBehaviour
 
         string folder = $"Words/{LanguageInfo.Code(lang)}";
 
-        var answerSet = new HashSet<string>();
-        ReadList($"{folder}/answers_{wordLength}", answerSet);
-        answers.AddRange(answerSet);
-        validGuesses.UnionWith(answerSet);
-        ReadList($"{folder}/allowed_{wordLength}", validGuesses);
+        answers.AddRange(ReadList($"{folder}/answers_{wordLength}"));
+        validGuesses.UnionWith(answers);
+        validGuesses.UnionWith(ReadList($"{folder}/allowed_{wordLength}"));
 
         if (answers.Count == 0)
             Debug.LogError($"No answer words found at Resources/{folder}/answers_{wordLength}.txt");
@@ -46,39 +44,17 @@ public class WordManager : MonoBehaviour
             Debug.Log($"[{lang}] {wordLength} letters: {answers.Count} answers, {validGuesses.Count} valid guesses");
     }
 
-    private void ReadList(string resourcePath, HashSet<string> target)
+    /// <summary>Words in file order (= most common first). Missing file gives an empty list.</summary>
+    private List<string> ReadList(string resourcePath)
     {
         var file = Resources.Load<TextAsset>(resourcePath);
         if (file == null)
-            return;
+            return new List<string>();
 
-                int skipped = 0;
-
-        foreach (var raw in file.text.Split('\n'))
-        {
-            string word = LanguageInfo.ToUpper(raw.Trim(), language);
-            if (word.Length == 0)
-                continue;
-
-            if (word.Length != length || !IsInAlphabet(word, language))
-            {
-                skipped++;
-                continue;
-            }
-
-            target.Add(word);
-        }
-
-        if (skipped > 0)
-            Debug.LogWarning($"{resourcePath}: skipped {skipped} words with wrong length or letters");
-    }
-
-    private static bool IsInAlphabet(string word, GameLanguage lang)
-    {
-        foreach (char c in word)
-            if (!LanguageInfo.IsInAlphabet(c, lang))
-                return false;
-        return true;
+        var result = WordListParser.Parse(file.text, language, length);
+        if (result.Skipped > 0)
+            Debug.LogWarning($"{resourcePath}: skipped {result.Skipped} words with wrong length or letters");
+        return result.Words;
     }
 
     public void SelectRandomWord()
