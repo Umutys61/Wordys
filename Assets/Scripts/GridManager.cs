@@ -30,7 +30,7 @@ public class GridManager : MonoBehaviour
     /// <summary>Scored rows of this round, in order (for the share text).</summary>
     public IReadOnlyList<LetterState[]> RowStates => rowStates;
 
-    public void SetupGrid(int cols, int rowCount)
+    public void SetupGrid(int cols, int rowCount, GameLanguage language)
     {
         columns = cols;
         rows = rowCount;
@@ -41,55 +41,7 @@ public class GridManager : MonoBehaviour
         }
         cells.Clear();
 
-        var gridLayout = gridContainer.GetComponent<UnityEngine.UI.GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.constraintCount = columns;
-            
-            RectTransform rt = gridContainer.GetComponent<RectTransform>();
-            float width = rt.rect.width;
-
-            var layoutElement = gridContainer.GetComponent<UnityEngine.UI.LayoutElement>();
-            if (layoutElement != null && layoutElement.preferredWidth > 0)
-            {
-                width = layoutElement.preferredWidth;
-            }
-            
-            if (width <= 1)
-            {
-                Canvas.ForceUpdateCanvases();
-                width = rt.rect.width;
-                if (width <= 1) width = 840f;
-            }
-
-            if (columns > 5)
-            {
-                gridLayout.spacing = new Vector2(8, 8);
-            }
-            else
-            {
-                gridLayout.spacing = new Vector2(15, 15);
-            }
-
-            float spacing = gridLayout.spacing.x;
-            float totalSpacing = (columns - 1) * spacing;
-            float availableWidth = width - totalSpacing - gridLayout.padding.left - gridLayout.padding.right;
-            float cellSize = availableWidth / columns;
-            
-            float maxCellSize = (columns <= 5) ? 145f : 150f; 
-            cellSize = Mathf.Min(cellSize, maxCellSize); 
-            
-            gridLayout.cellSize = new Vector2(cellSize, cellSize);
-            
-            if (columns > 5)
-            {
-                gridLayout.childAlignment = TextAnchor.MiddleCenter;
-            }
-            else
-            {
-                gridLayout.childAlignment = TextAnchor.LowerCenter;
-            }
-        }
+        ApplyLayout();
 
         for (int i = 0; i < rows * columns; i++)
         {
@@ -98,9 +50,12 @@ public class GridManager : MonoBehaviour
         }
         
         ClearGrid();
-        
+
         if (keyboardManager != null)
+        {
+            keyboardManager.SetLanguage(language);
             keyboardManager.ResetKeyboard();
+        }
     }
 
     #region Input
@@ -220,6 +175,45 @@ public class GridManager : MonoBehaviour
 
     #region Helpers
 
+    /// <summary>Square cells sized to fit both the width (columns) and, if known, the height (rows).</summary>
+    private void ApplyLayout()
+    {
+        var gridLayout = gridContainer.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+        if (gridLayout == null)
+            return;
+
+        gridLayout.constraintCount = columns;
+        gridLayout.spacing = columns > 5 ? new Vector2(8, 8) : new Vector2(15, 15);
+        gridLayout.childAlignment = columns > 5 ? TextAnchor.MiddleCenter : TextAnchor.LowerCenter;
+
+        RectTransform rt = gridContainer.GetComponent<RectTransform>();
+        float width = rt.rect.width;
+        float height = rt.rect.height;
+
+        var layoutElement = gridContainer.GetComponent<UnityEngine.UI.LayoutElement>();
+        if (layoutElement != null && layoutElement.preferredWidth > 0)
+            width = layoutElement.preferredWidth;
+
+        if (width <= 1)
+        {
+            Canvas.ForceUpdateCanvases();
+            width = rt.rect.width;
+            height = rt.rect.height;
+            if (width <= 1) width = 840f;
+        }
+
+        float availableWidth = width - (columns - 1) * gridLayout.spacing.x - gridLayout.padding.left - gridLayout.padding.right;
+        float cellSize = Mathf.Min(availableWidth / columns, columns <= 5 ? 145f : 150f);
+
+        if (height > 1)
+        {
+            float availableHeight = height - (rows - 1) * gridLayout.spacing.y - gridLayout.padding.top - gridLayout.padding.bottom;
+            cellSize = Mathf.Min(cellSize, availableHeight / rows);
+        }
+
+        gridLayout.cellSize = new Vector2(cellSize, cellSize);
+    }
+
     private void ShakeCurrentRow()
     {
         for (int i = 0; i < columns; i++)
@@ -280,6 +274,7 @@ public class GridManager : MonoBehaviour
         for (int i = 0; i < columns; i++)
             cells.Add(Instantiate(cellPrefab, gridContainer));
         rows++;
+        ApplyLayout(); // shrink cells so the extra row still fits above the keyboard
         currentColumn = 0;
         gameEnded = false;
     }

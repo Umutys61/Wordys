@@ -54,6 +54,13 @@ public class WordManager : MonoBehaviour
 
     public void LoadWords(GameLanguage lang, int wordLength)
     {
+        // Same lists already loaded: keep them, and keep the recent-word memory so free play does not repeat.
+        if (answers.Count > 0 && lang == language && wordLength == length)
+        {
+            targetWord = null;
+            return;
+        }
+
         language = lang;
         length = wordLength;
         answers.Clear();

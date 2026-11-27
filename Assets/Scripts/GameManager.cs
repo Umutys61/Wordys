@@ -201,7 +201,7 @@ public class GameManager : MonoBehaviour
     private void BeginRound(int maxGuesses)
     {
         extraGuessUsed = false;
-        gridManager.SetupGrid(wordLength, maxGuesses);
+        gridManager.SetupGrid(wordLength, maxGuesses, language);
         UpdateLevelUI();
     }
 
@@ -319,7 +319,8 @@ public class GameManager : MonoBehaviour
         };
 
         mainMenuController.ShowGame();
-        gridManager.SetupGrid(wordLength, LevelRules.NormalGuesses);
+        gridManager.SetupGrid(wordLength, LevelRules.NormalGuesses, language);
+        gridManager.ReplayGuesses(daily.LastGuesses); // show today's board behind the result
         gridManager.gameEnded = true;
         UpdateLevelUI();
         ShowResult(result);
@@ -383,7 +384,7 @@ public class GameManager : MonoBehaviour
         switch (Mode)
         {
             case PlayMode.Journey:
-                int level = Data.Journey(GameSettings.Language).Level;
+                int level = Data.Journey(language).Level;
                 levelText.text = L.Get("level", level);
                 break;
             case PlayMode.FreePlay:

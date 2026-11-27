@@ -95,7 +95,52 @@ namespace Wordys.Core
             if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
                 Themes.Selected = "klasik";
             Settings ??= new SettingsState();
+
+            foreach (var key in new List<string>(Journeys.Keys))
+            {
+                var j = Journeys[key] ??= new JourneyState();
+                RepairStats(j);
+                j.UsedWords ??= new Dictionary<int, List<string>>();
+                foreach (var len in new List<int>(j.UsedWords.Keys))
+                    j.UsedWords[len] ??= new List<string>();
+                j.CurrentGuesses ??= new List<string>();
+                if (j.Level < 1) j.Level = 1;
+                if (j.HighestLevel < j.Level) j.HighestLevel = j.Level;
+            }
+
+            foreach (var key in new List<string>(FreePlay.Keys))
+            {
+                var byLength = FreePlay[key] ??= new Dictionary<int, ModeStats>();
+                foreach (var len in new List<int>(byLength.Keys))
+                    RepairStats(byLength[len] ??= new ModeStats());
+            }
+
+            foreach (var key in new List<string>(Daily.Keys))
+            {
+                var d = Daily[key] ??= new DailyState();
+                RepairStats(d);
+                d.LastGuesses ??= new List<string>();
+                d.InProgressGuesses ??= new List<string>();
+            }
+
             return this;
+        }
+
+        private static void RepairStats(ModeStats s)
+        {
+            const int slots = 6;
+            if (s.GuessDistribution == null)
+            {
+                s.GuessDistribution = new int[slots];
+            }
+            else if (s.GuessDistribution.Length != slots)
+            {
+                var fixedArray = new int[slots];
+                System.Array.Copy(s.GuessDistribution, fixedArray, System.Math.Min(slots, s.GuessDistribution.Length));
+                s.GuessDistribution = fixedArray;
+            }
+            if (s.Streak < 0) s.Streak = 0;
+            if (s.BestStreak < s.Streak) s.BestStreak = s.Streak;
         }
 
         public JourneyState Journey(GameLanguage lang)

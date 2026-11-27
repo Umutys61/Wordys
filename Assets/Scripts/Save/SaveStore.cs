@@ -83,21 +83,26 @@ public class SaveStore : MonoBehaviour
             return migrated;
         }
 
+        // A read error (file locked, storage hiccup) is not corruption: try again before giving up.
         string text = null;
-        try
+        for (int attempt = 0; attempt < 3 && text == null; attempt++)
         {
-            text = File.ReadAllText(FilePath);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Could not read save: {e.Message}");
+            try
+            {
+                text = File.ReadAllText(FilePath);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Could not read save (attempt {attempt + 1}): {e.Message}");
+                System.Threading.Thread.Sleep(50);
+            }
         }
 
         var data = SaveSerializer.Deserialize(text);
         if (data != null)
             return data;
 
-        // Keep the broken file for inspection and start over rather than crash.
+        // Keep the broken file for inspection; recover what the old PlayerPrefs still hold rather than crash.
         try
         {
             File.Copy(FilePath, FilePath + ".bak", true);
@@ -106,7 +111,7 @@ public class SaveStore : MonoBehaviour
         {
             Debug.LogError($"Could not back up broken save: {e.Message}");
         }
-        Debug.LogWarning("Save file was unreadable; backed up to save.json.bak and started a new save.");
-        return new SaveData();
+        Debug.LogWarning("Save file was unreadable; backed up to save.json.bak and rebuilt from old PlayerPrefs data.");
+        return LegacyMigration.FromPlayerPrefs();
     }
 }

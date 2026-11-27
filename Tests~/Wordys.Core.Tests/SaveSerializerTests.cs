@@ -84,6 +84,39 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void Deserialize_DeepDamage_IsRepaired()
+        {
+            var d = SaveSerializer.Deserialize(@"{
+              ""Journeys"": { ""tr"": { ""Level"": 0, ""HighestLevel"": -3, ""UsedWords"": null, ""CurrentGuesses"": null, ""GuessDistribution"": [1,2] },
+                              ""en"": null },
+              ""FreePlay"": { ""tr"": { ""4"": null }, ""en"": null },
+              ""Daily"": { ""tr"": { ""LastGuesses"": null, ""InProgressGuesses"": null, ""GuessDistribution"": null } }
+            }");
+
+            var tr = d.Journey(GameLanguage.Turkish);
+            Assert.That(tr.Level, Is.EqualTo(1));
+            Assert.That(tr.HighestLevel, Is.EqualTo(1));
+            Assert.That(tr.Used(4), Is.Empty);
+            Assert.That(tr.CurrentGuesses, Is.Empty);
+            Assert.That(tr.GuessDistribution.Length, Is.EqualTo(6));
+            Assert.That(tr.GuessDistribution[1], Is.EqualTo(2), "known values are kept");
+            Assert.That(d.Journey(GameLanguage.English).Level, Is.EqualTo(1));
+            Assert.That(d.FreePlayStats(GameLanguage.Turkish, 4).GuessDistribution.Length, Is.EqualTo(6));
+            Assert.That(d.FreePlayStats(GameLanguage.English, 5), Is.Not.Null);
+            var daily = d.DailyFor(GameLanguage.Turkish);
+            Assert.That(daily.LastGuesses, Is.Empty);
+            Assert.That(daily.InProgressGuesses, Is.Empty);
+            Assert.That(daily.GuessDistribution.Length, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void Repair_HighestLevelNeverBelowLevel()
+        {
+            var d = SaveSerializer.Deserialize(@"{ ""Journeys"": { ""tr"": { ""Level"": 40, ""HighestLevel"": 12 } } }");
+            Assert.That(d.Journey(GameLanguage.Turkish).HighestLevel, Is.EqualTo(40));
+        }
+
+        [Test]
         public void Defaults_NewSave()
         {
             var d = new SaveData();

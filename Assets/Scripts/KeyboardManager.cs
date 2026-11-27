@@ -12,6 +12,12 @@ public class KeyboardManager : MonoBehaviour
     [SerializeField] private GridManager gridManager;
     [SerializeField] private KeyboardKey[] letterKeys;
 
+    // Language of the round being played; falls back to the menu setting.
+    private GameLanguage? roundLanguage;
+    private GameLanguage Language => roundLanguage ?? GameSettings.Language;
+
+    public void SetLanguage(GameLanguage language) => roundLanguage = language;
+
     private void OnEnable()
     {
         if (Keyboard.current != null)
@@ -31,7 +37,11 @@ public class KeyboardManager : MonoBehaviour
         ResetKeyboard();
     }
 
-    private void HandleLanguageChanged(GameLanguage _) => ResetKeyboard();
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        roundLanguage = null;
+        ResetKeyboard();
+    }
 
     #region Physical keyboard
 
@@ -52,7 +62,7 @@ public class KeyboardManager : MonoBehaviour
         if (!isActiveAndEnabled || char.IsControl(c))
             return;
 
-        var lang = GameSettings.Language;
+        var lang = Language;
         char upper = LanguageInfo.ToUpper(c, lang);
 
         if (LanguageInfo.IsInAlphabet(upper, lang))
@@ -108,7 +118,7 @@ public class KeyboardManager : MonoBehaviour
         if (letterKeys == null)
             return;
 
-        var lang = GameSettings.Language;
+        var lang = Language;
 
         foreach (var key in letterKeys)
         {
