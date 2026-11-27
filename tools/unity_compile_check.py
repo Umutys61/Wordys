@@ -26,7 +26,13 @@ def find_newtonsoft():
     pattern = os.path.join(ROOT, "Library", "PackageCache", "com.unity.nuget.newtonsoft-json*",
                            "Runtime", "**", "Newtonsoft.Json.dll")
     hits = glob.glob(pattern, recursive=True)
-    return hits[0] if hits else None
+    if hits:
+        return hits[0]
+    # Unity has not downloaded the package yet: use the NuGet copy restored by `dotnet test`.
+    nuget = os.path.join(os.path.expanduser("~"), ".nuget", "packages", "newtonsoft.json", "*",
+                         "lib", "netstandard2.0", "Newtonsoft.Json.dll")
+    hits = sorted(glob.glob(nuget))
+    return hits[-1] if hits else None
 
 
 def main():
