@@ -24,3 +24,6 @@ IndexingPerformanceReport/
 # dotnet test build output
 Tests~/**/bin/
 Tests~/**/obj/
+
+# The dotnet test project for Wordys.Core is ours, not Unity-generated
+!Tests~/**/*.csproj
