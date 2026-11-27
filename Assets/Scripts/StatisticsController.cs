@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Simple per-length summary list (level and games played).
+/// Simple per-length free-play summary list.
 /// </summary>
 public class StatisticsController : MonoBehaviour
 {
@@ -30,12 +30,12 @@ public class StatisticsController : MonoBehaviour
 
         foreach (int len in GameSettings.WordLengths)
         {
-            var (level, played) = gameManager.GetStats(len);
-            CreateStatRow(len, level, played);
+            var stats = SaveStore.Instance.Data.FreePlayStats(GameSettings.Language, len);
+            CreateStatRow(len, stats.Played, stats.Wins);
         }
     }
 
-    private void CreateStatRow(int length, int level, int played)
+    private void CreateStatRow(int length, int played, int wins)
     {
         var row = new GameObject($"Row_{length}");
         row.transform.SetParent(statsContent, false);
@@ -52,7 +52,7 @@ public class StatisticsController : MonoBehaviour
 
         var tmp = new GameObject("Text").AddComponent<TextMeshProUGUI>();
         tmp.transform.SetParent(row.transform, false);
-        tmp.text = L.Get("stat_row", length, level, played);
+        tmp.text = L.Get("stat_row", length, played, wins);
         tmp.fontSize = 28;
         tmp.color = Color.white;
         tmp.alignment = TextAlignmentOptions.Left;

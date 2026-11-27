@@ -22,6 +22,35 @@ public class WordManager : MonoBehaviour
 
     public string TargetWord => targetWord;
     public bool HasWords => answers.Count > 0;
+    /// <summary>Answers for the loaded length, most common first.</summary>
+    public IReadOnlyList<string> Answers => answers;
+
+    /// <summary>Use a word chosen elsewhere (journey picker, daily word).</summary>
+    public void SetTarget(string word)
+    {
+        targetWord = LanguageInfo.ToUpper(word, language);
+#if UNITY_EDITOR
+        Debug.Log("TARGET WORD: " + targetWord);
+#endif
+    }
+
+    /// <summary>
+    /// Daily word list (Resources/Words/{lang}/daily_5.txt), fixed order.
+    /// Falls back to the 5-letter answers if the file is missing.
+    /// </summary>
+    public List<string> LoadDailyList(GameLanguage lang)
+    {
+        var file = Resources.Load<TextAsset>($"Words/{LanguageInfo.Code(lang)}/daily_5");
+        if (file != null)
+        {
+            var words = WordListParser.Parse(file.text, lang, 5).Words;
+            if (words.Count > 0)
+                return words;
+        }
+        Debug.LogWarning("daily_5.txt missing or empty; using answers_5 for the daily word");
+        var fallback = Resources.Load<TextAsset>($"Words/{LanguageInfo.Code(lang)}/answers_5");
+        return fallback != null ? WordListParser.Parse(fallback.text, lang, 5).Words : new List<string>();
+    }
 
     public void LoadWords(GameLanguage lang, int wordLength)
     {

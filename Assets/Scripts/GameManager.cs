@@ -1,9 +1,38 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using Wordys.Core;
 
+public enum PlayMode
+{
+    Journey,
+    FreePlay,
+    Daily
+}
+
+/// <summary>Everything the end-of-round screen needs to show.</summary>
+public class RoundResult
+{
+    public PlayMode Mode;
+    public bool Won;
+    public string Word;
+    public int GuessesUsed;
+    public int MaxGuesses;
+    public int CoinsEarned;
+    public int Streak;
+    public bool ChapterCompleted;
+    public ChestContent Chest;
+    /// <summary>Daily mode only: emoji result for sharing.</summary>
+    public string ShareText;
+    /// <summary>Daily mode only: today's word was already played; this is the stored result.</summary>
+    public bool AlreadyPlayed;
+}
+
 /// <summary>
-/// Round flow: menu -> StartGame -> guesses -> OnWin / OnLose -> popup -> next round.
+/// Round flow for the three modes (spec §5, §6):
+/// Start* → guesses (GridManager) → OnWin / OnLastRowFailed → popup → ContinueAfterPopup.
+/// Rules live in Wordys.Core; this class applies them and drives the scene.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -13,19 +42,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PopupController popupController;
     [SerializeField] private MainMenuController mainMenuController;
 
-    [Header("Rewards")]
-    [SerializeField] private int baseWinCoins = 10;
-    [Tooltip("Extra coins for each unused row (solving in fewer guesses pays more).")]
-    [SerializeField] private int bonusPerUnusedRow = 5;
+    private readonly EconomyConfig economy = EconomyConfig.Default;
 
-    private int currentWordLength = 5;
-    private GameLanguage currentLanguage;
+    private GameLanguage language;
+    private int wordLength = 5;
+    private bool extraGuessUsed;
+    private int dailyDay;
 
-    public int CurrentWordLength => currentWordLength;
-    public GameLanguage CurrentLanguage => currentLanguage;
-    public int Level => Stats.Get(currentLanguage, currentWordLength).level;
+    public PlayMode Mode { get; private set; }
+    /// <summary>Journey mode only.</summary>
+    public LevelSpec CurrentLevel { get; private set; }
+    public int CurrentWordLength => wordLength;
+    public EconomyConfig Economy => economy;
 
-    private StatsManager Stats => StatsManager.Instance;
+    public event Action<RoundResult> OnRoundEnded;
+
+    private SaveData Data => SaveStore.Instance.Data;
 
     private void Start()
     {
@@ -41,69 +73,298 @@ public class GameManager : MonoBehaviour
 
     private void HandleLanguageChanged(GameLanguage _) => UpdateLevelUI();
 
-    /// <summary>Kept for StatisticsController.</summary>
-    public (int level, int played) GetStats(int length)
+    #region Starting rounds
+
+    public void StartJourney()
     {
-        var s = Stats.Get(GameSettings.Language, length);
-        return (s.level, s.totalGames);
+        Mode = PlayMode.Journey;
+        language = GameSettings.Language;
+
+        var journey = Data.Journey(language);
+        CurrentLevel = LevelRules.Get(journey.Level);
+        wordLength = CurrentLevel.WordLength;
+
+        if (!LoadWordsOrReturn(wordLength))
+            return;
+
+        // The level keeps its word until it is won or lost (coming back shows the same word).
+        if (journey.CurrentWord == null || journey.CurrentWord.Length != wordLength || !wordManager.IsValidWord(journey.CurrentWord))
+        {
+            journey.CurrentWord = new JourneyWordPicker(wordManager.Answers).Pick(journey.Used(wordLength), new System.Random());
+            SaveStore.Instance.MarkDirty();
+        }
+
+        wordManager.SetTarget(journey.CurrentWord);
+        BeginRound(CurrentLevel.MaxGuesses);
     }
 
-    public void StartGame(int length)
+    public void StartFreePlay(int length)
     {
-        currentWordLength = length;
-        currentLanguage = GameSettings.Language;
+        Mode = PlayMode.FreePlay;
+        language = GameSettings.Language;
+        CurrentLevel = null;
 
-        wordManager.LoadWords(currentLanguage, length);
-        if (!wordManager.HasWords)
+        var unlocked = LevelRules.UnlockedLengths(Data.Journey(language).HighestLevel);
+        wordLength = Contains(unlocked, length) ? length : unlocked[unlocked.Count - 1];
+
+        if (!LoadWordsOrReturn(wordLength))
+            return;
+
+        wordManager.SelectRandomWord();
+        BeginRound(LevelRules.NormalGuesses);
+    }
+
+    public void StartDaily()
+    {
+        Mode = PlayMode.Daily;
+        language = GameSettings.Language;
+        CurrentLevel = null;
+        wordLength = 5;
+
+        if (!LoadWordsOrReturn(wordLength))
+            return;
+
+        var dailyList = wordManager.LoadDailyList(language);
+        if (dailyList.Count == 0)
         {
+            Debug.LogError("Daily word list is empty.");
             mainMenuController.ShowMenu();
             return;
         }
 
-        gridManager.SetupGrid(length);
-        StartNewRound();
+        dailyDay = DailyWord.DayNumber(DateTime.Now);
+        string word = DailyWord.WordFor(dailyDay, dailyList);
+        wordManager.SetTarget(word);
+
+        var daily = Data.DailyFor(language);
+        if (daily.LastPlayedDay == dailyDay)
+        {
+            ShowStoredDailyResult(daily, word);
+            return;
+        }
+
+        BeginRound(LevelRules.NormalGuesses);
     }
+
+    private bool LoadWordsOrReturn(int length)
+    {
+        wordManager.LoadWords(language, length);
+        if (wordManager.HasWords)
+            return true;
+
+        mainMenuController.ShowMenu();
+        return false;
+    }
+
+    private void BeginRound(int maxGuesses)
+    {
+        extraGuessUsed = false;
+        gridManager.SetupGrid(wordLength, maxGuesses);
+        UpdateLevelUI();
+    }
+
+    #endregion
+
+    #region Round end
+
+    /// <summary>Called by GridManager when the row matches the word.</summary>
+    public void OnWin()
+    {
+        int guesses = gridManager.CurrentRow + 1;
+        var result = NewResult(true, guesses);
+
+        switch (Mode)
+        {
+            case PlayMode.Journey:
+                var outcome = JourneyProgress.ApplyWin(Data, language, CurrentLevel, wordManager.TargetWord, guesses, economy);
+                AdPolicy.OnLevelCompleted(Data.Ads);
+                result.CoinsEarned = outcome.Coins;
+                result.ChapterCompleted = outcome.ChapterCompleted;
+                result.Chest = outcome.Chest;
+                result.Streak = Data.Journey(language).Streak;
+                break;
+
+            case PlayMode.FreePlay:
+                var free = Data.FreePlayStats(language, wordLength);
+                JourneyProgress.RecordWin(free, guesses);
+                Data.Coins += economy.FreePlayWin;
+                result.CoinsEarned = economy.FreePlayWin;
+                result.Streak = free.Streak;
+                break;
+
+            case PlayMode.Daily:
+                var daily = Data.DailyFor(language);
+                JourneyProgress.RecordWin(daily, guesses);
+                StoreDaily(daily, true);
+                Data.Coins += economy.DailyWordWin;
+                result.CoinsEarned = economy.DailyWordWin;
+                result.Streak = daily.Streak;
+                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, true, LevelRules.NormalGuesses);
+                break;
+        }
+
+        EndRound(result);
+    }
+
+    /// <summary>Called by GridManager when the last row was wrong.</summary>
+    public void OnLastRowFailed()
+    {
+        // Spec §5.3: one extra-guess offer per journey level.
+        if (Mode == PlayMode.Journey && !extraGuessUsed)
+        {
+            popupController.ShowExtraGuessOffer(economy.ExtraGuessCost, CoinManager.Instance.GetCoins() >= economy.ExtraGuessCost);
+            return;
+        }
+
+        OnLose();
+    }
+
+    public bool TryBuyExtraGuess()
+    {
+        if (extraGuessUsed || !CoinManager.Instance.SpendCoins(economy.ExtraGuessCost))
+            return false;
+
+        extraGuessUsed = true;
+        gridManager.AddRow();
+        return true;
+    }
+
+    /// <summary>Player declined the extra-guess offer.</summary>
+    public void DeclineExtraGuess() => OnLose();
+
+    private void OnLose()
+    {
+        var result = NewResult(false, gridManager.CurrentRow);
+
+        switch (Mode)
+        {
+            case PlayMode.Journey:
+                JourneyProgress.ApplyLoss(Data, language, CurrentLevel, wordManager.TargetWord);
+                AdPolicy.OnLevelCompleted(Data.Ads);
+                break;
+
+            case PlayMode.FreePlay:
+                JourneyProgress.RecordLoss(Data.FreePlayStats(language, wordLength));
+                break;
+
+            case PlayMode.Daily:
+                var daily = Data.DailyFor(language);
+                JourneyProgress.RecordLoss(daily);
+                StoreDaily(daily, false);
+                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, false, LevelRules.NormalGuesses);
+                break;
+        }
+
+        EndRound(result);
+    }
+
+    private void StoreDaily(DailyState daily, bool won)
+    {
+        daily.LastPlayedDay = dailyDay;
+        daily.LastWon = won;
+        daily.LastGuesses = new List<string>(gridManager.Guesses);
+    }
+
+    private void ShowStoredDailyResult(DailyState daily, string word)
+    {
+        var rows = new List<LetterState[]>();
+        foreach (var guess in daily.LastGuesses)
+            rows.Add(GuessScorer.Score(guess, word));
+
+        var result = new RoundResult
+        {
+            Mode = PlayMode.Daily,
+            Won = daily.LastWon,
+            Word = word,
+            GuessesUsed = rows.Count,
+            MaxGuesses = LevelRules.NormalGuesses,
+            Streak = daily.Streak,
+            AlreadyPlayed = true,
+            ShareText = ShareText.Build(language, dailyDay, rows, daily.LastWon, LevelRules.NormalGuesses)
+        };
+
+        mainMenuController.ShowGame();
+        gridManager.SetupGrid(wordLength, LevelRules.NormalGuesses);
+        gridManager.gameEnded = true;
+        UpdateLevelUI();
+        ShowResult(result);
+    }
+
+    private RoundResult NewResult(bool won, int guesses) => new RoundResult
+    {
+        Mode = Mode,
+        Won = won,
+        Word = wordManager.TargetWord,
+        GuessesUsed = guesses,
+        MaxGuesses = gridManager.MaxRows
+    };
+
+    private void EndRound(RoundResult result)
+    {
+        SaveStore.Instance.MarkDirty();
+        UpdateLevelUI();
+        ShowResult(result);
+        OnRoundEnded?.Invoke(result);
+    }
+
+    private void ShowResult(RoundResult result)
+    {
+        if (result.ShareText != null)
+            GUIUtility.systemCopyBuffer = result.ShareText; // share button comes with the new UI (Plan 2)
+
+        if (result.Won)
+            popupController.ShowWin(result);
+        else
+            popupController.ShowLose(result);
+    }
+
+    #endregion
+
+    #region Navigation
 
     public void ReturnToMenu()
     {
         mainMenuController.ShowMenu();
     }
 
-    private void StartNewRound()
-    {
-        wordManager.SelectRandomWord();
-        gridManager.ResetGrid();
-        UpdateLevelUI();
-    }
-
-    public void OnWin()
-    {
-        int attempts = gridManager.CurrentRow + 1;
-        Stats.RecordWin(currentLanguage, currentWordLength, attempts);
-
-        int coins = baseWinCoins + bonusPerUnusedRow * (gridManager.MaxRows - attempts);
-        if (CoinManager.Instance != null)
-            CoinManager.Instance.AddCoins(coins);
-
-        // The grid is left as-is so the player sees the solved row behind the popup.
-        popupController.ShowWin(wordManager.TargetWord, coins);
-    }
-
-    public void OnLose()
-    {
-        Stats.RecordLoss(currentLanguage, currentWordLength);
-        popupController.ShowLose(wordManager.TargetWord);
-    }
-
-    /// <summary>Called by the popup's continue button (both after a win and a loss).</summary>
+    /// <summary>Popup "continue": next level / next free word / back to menu after the daily word.</summary>
     public void ContinueAfterPopup()
     {
-        StartNewRound();
+        switch (Mode)
+        {
+            case PlayMode.Journey: StartJourney(); break;
+            case PlayMode.FreePlay: StartFreePlay(wordLength); break;
+            default: ReturnToMenu(); break;
+        }
     }
+
+    #endregion
 
     private void UpdateLevelUI()
     {
-        if (levelText != null)
-            levelText.text = L.Get("level", Level);
+        if (levelText == null)
+            return;
+
+        switch (Mode)
+        {
+            case PlayMode.Journey:
+                int level = Data.Journey(GameSettings.Language).Level;
+                levelText.text = L.Get("level", level);
+                break;
+            case PlayMode.FreePlay:
+                levelText.text = L.Get("free_play_n", wordLength);
+                break;
+            default:
+                levelText.text = L.Get("daily_word");
+                break;
+        }
+    }
+
+    private static bool Contains(IReadOnlyList<int> list, int value)
+    {
+        foreach (int v in list)
+            if (v == value)
+                return true;
+        return false;
     }
 }

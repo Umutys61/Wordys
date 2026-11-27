@@ -20,12 +20,20 @@ public class GridManager : MonoBehaviour
     private int currentColumn;
     public bool gameEnded;
 
+    private readonly List<string> guesses = new List<string>();
+    private readonly List<LetterState[]> rowStates = new List<LetterState[]>();
+
     public int CurrentRow => currentRow;
     public int MaxRows => rows;
+    /// <summary>Submitted guesses of this round, in order.</summary>
+    public IReadOnlyList<string> Guesses => guesses;
+    /// <summary>Scored rows of this round, in order (for the share text).</summary>
+    public IReadOnlyList<LetterState[]> RowStates => rowStates;
 
-    public void SetupGrid(int cols)
+    public void SetupGrid(int cols, int rowCount)
     {
         columns = cols;
+        rows = rowCount;
         
         foreach(Transform child in gridContainer)
         {
@@ -184,6 +192,8 @@ public class GridManager : MonoBehaviour
         }
 
         keyboardManager.UpdateKeyStates(guess, states);
+        guesses.Add(guess);
+        rowStates.Add(states);
 
        if (isCorrect)
         {
@@ -196,10 +206,11 @@ public class GridManager : MonoBehaviour
         currentRow++;
         currentColumn = 0;
 
-            if (currentRow >= rows)
+        if (currentRow >= rows)
         {
+            // GameManager decides: offer an extra row (AddRow) or end the round.
             gameEnded = true;
-            gameManager.OnLose();
+            gameManager.OnLastRowFailed();
         }
 
     }
@@ -235,11 +246,23 @@ public class GridManager : MonoBehaviour
         return new string(letters);
     }
 
+    /// <summary>Adds one more guess row (bought extra guess) and lets the player continue.</summary>
+    public void AddRow()
+    {
+        for (int i = 0; i < columns; i++)
+            cells.Add(Instantiate(cellPrefab, gridContainer));
+        rows++;
+        currentColumn = 0;
+        gameEnded = false;
+    }
+
     private void ClearGrid()
     {
         currentRow = 0;
         currentColumn = 0;
         gameEnded = false;
+        guesses.Clear();
+        rowStates.Clear();
 
         foreach (var cell in cells)
         {

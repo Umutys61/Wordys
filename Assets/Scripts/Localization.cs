@@ -32,7 +32,21 @@ public static class L
         { "hint",             new[] { "İpucu",                 "Hint" } },
         { "ad_area",          new[] { "REKLAM ALANI",          "AD AREA" } },
         { "language",         new[] { "TÜRKÇE",                "ENGLISH" } },
-        { "stat_row",         new[] { "{0} Harf:  Seviye {1}  |  Oynanan {2}", "{0} Letters:  Level {1}  |  Played {2}" } },
+        { "stat_row",         new[] { "{0} Harf:  Serbest  |  Oynanan {1}  |  Kazanılan {2}", "{0} Letters:  Free play  |  Played {1}  |  Won {2}" } },
+        { "play_level",       new[] { "OYNA · Seviye {0}",     "PLAY · Level {0}" } },
+        { "daily_word",       new[] { "GÜNÜN KELİMESİ",        "DAILY WORD" } },
+        { "free_play_n",      new[] { "SERBEST · {0} Harf",    "FREE PLAY · {0} Letters" } },
+        { "extra_guess_title", new[] { "SON ŞANS!",            "LAST CHANCE!" } },
+        { "extra_guess_offer", new[] { "{0} altın ver, bir tahmin hakkı daha kazan.", "Pay {0} coins for one more guess." } },
+        { "extra_guess_no_coins", new[] { "Bir tahmin hakkı daha {0} altın. Yeterli altının yok.", "One more guess costs {0} coins. Not enough coins." } },
+        { "extra_guess_buy",  new[] { "+1 HAK ({0})",          "+1 GUESS ({0})" } },
+        { "give_up",          new[] { "VAZGEÇ",                "GIVE UP" } },
+        { "streak_n",         new[] { "Seri: {0}",          "Streak: {0}" } },
+        { "chest_opened",     new[] { "Bölüm sandığı: +{0} altın, +{1} ipucu", "Chapter chest: +{0} coins, +{1} hints" } },
+        { "theme_unlocked",   new[] { "Yeni tema açıldı: {0}", "New theme unlocked: {0}" } },
+        { "copied",           new[] { "Sonuç panoya kopyalandı", "Result copied to clipboard" } },
+        { "already_played_today", new[] { "Bugünün kelimesini oynadın!", "You already played today's word!" } },
+        { "word_is",          new[] { "Kelime: {0}",           "Word: {0}" } },
     };
 
     public static string Get(string key)
