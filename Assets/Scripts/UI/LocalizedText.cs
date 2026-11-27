@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Wordys.Core;
 
 /// <summary>
 /// Put on any TMP text and set a key from Localization.cs (e.g. "main_menu").

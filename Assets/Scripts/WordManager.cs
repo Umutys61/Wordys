@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Wordys.Core;
 
 /// <summary>
 /// Loads word lists from Resources/Words/{lang}/ and scores guesses.
@@ -51,8 +52,7 @@ public class WordManager : MonoBehaviour
         if (file == null)
             return;
 
-        var alphabet = LanguageInfo.Alphabet(language);
-        int skipped = 0;
+                int skipped = 0;
 
         foreach (var raw in file.text.Split('\n'))
         {
@@ -60,7 +60,7 @@ public class WordManager : MonoBehaviour
             if (word.Length == 0)
                 continue;
 
-            if (word.Length != length || !IsInAlphabet(word, alphabet))
+            if (word.Length != length || !IsInAlphabet(word, language))
             {
                 skipped++;
                 continue;
@@ -73,10 +73,10 @@ public class WordManager : MonoBehaviour
             Debug.LogWarning($"{resourcePath}: skipped {skipped} words with wrong length or letters");
     }
 
-    private static bool IsInAlphabet(string word, HashSet<char> alphabet)
+    private static bool IsInAlphabet(string word, GameLanguage lang)
     {
         foreach (char c in word)
-            if (!alphabet.Contains(c))
+            if (!LanguageInfo.IsInAlphabet(c, lang))
                 return false;
         return true;
     }
@@ -111,45 +111,8 @@ public class WordManager : MonoBehaviour
         return validGuesses.Contains(LanguageInfo.ToUpper(guess, language));
     }
 
-    /// <summary>
-    /// Wordle scoring: exact matches first, then misplaced letters,
-    /// each target letter can only be used once.
-    /// </summary>
     public LetterState[] CheckGuess(string guess)
     {
-        guess = LanguageInfo.ToUpper(guess, language);
-
-        int len = targetWord.Length;
-        var result = new LetterState[len];
-        var used = new bool[len];
-
-        for (int i = 0; i < len; i++)
-        {
-            if (guess[i] == targetWord[i])
-            {
-                result[i] = LetterState.Correct;
-                used[i] = true;
-            }
-        }
-
-        for (int i = 0; i < len; i++)
-        {
-            if (result[i] == LetterState.Correct)
-                continue;
-
-            result[i] = LetterState.NotInWord;
-
-            for (int j = 0; j < len; j++)
-            {
-                if (!used[j] && guess[i] == targetWord[j])
-                {
-                    result[i] = LetterState.WrongPlace;
-                    used[j] = true;
-                    break;
-                }
-            }
-        }
-
-        return result;
+        return GuessScorer.Score(LanguageInfo.ToUpper(guess, language), targetWord);
     }
 }

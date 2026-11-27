@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Wordys.Core;
 
 [Serializable]
 public class GameStats

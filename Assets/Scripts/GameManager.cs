@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Wordys.Core;
 
 /// <summary>
 /// Round flow: menu -> StartGame -> guesses -> OnWin / OnLose -> popup -> next round.

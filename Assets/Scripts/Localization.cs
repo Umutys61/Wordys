@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Wordys.Core;
 
 /// <summary>
 /// UI strings for every supported language. Use L.Get("key") in code,

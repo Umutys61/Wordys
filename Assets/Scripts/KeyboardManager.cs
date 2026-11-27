@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Wordys.Core;
 
 /// <summary>
 /// Forwards on-screen and physical keyboard input to the grid,
@@ -54,7 +55,7 @@ public class KeyboardManager : MonoBehaviour
         var lang = GameSettings.Language;
         char upper = LanguageInfo.ToUpper(c, lang);
 
-        if (LanguageInfo.Alphabet(lang).Contains(upper))
+        if (LanguageInfo.IsInAlphabet(upper, lang))
             PressLetter(upper);
     }
 
@@ -107,14 +108,14 @@ public class KeyboardManager : MonoBehaviour
         if (letterKeys == null)
             return;
 
-        var alphabet = LanguageInfo.Alphabet(GameSettings.Language);
+        var lang = GameSettings.Language;
 
         foreach (var key in letterKeys)
         {
             if (key == null)
                 continue;
 
-            if (alphabet.Contains(key.KeyChar))
+            if (LanguageInfo.IsInAlphabet(key.KeyChar, lang))
                 key.ResetState();
             else
                 key.DisableKey();

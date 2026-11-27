@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Wordys.Core;
 
 public class LetterCell : MonoBehaviour
 {
@@ -128,12 +129,4 @@ public class LetterCell : MonoBehaviour
 
         rectTransform.anchoredPosition = startPos;
     }
-}
-
-public enum LetterState
-{
-    None = 0,
-    NotInWord = 1,
-    WrongPlace = 2,
-    Correct = 3
 }

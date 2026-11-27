@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Linq;
 using System.Collections;
+using Wordys.Core;
 
 public class StatsPanelUI : MonoBehaviour
 {

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Wordys.Core;
 
 /// <summary>
 /// Simple per-length summary list (level and games played).

@@ -20,3 +20,7 @@ IndexingPerformanceReport/
 *.svd
 # Brainstorm mockups
 .superpowers/
+
+# dotnet test build output
+Tests~/**/bin/
+Tests~/**/obj/
