@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Sprites drawn in code (no image files): tile shapes, gradients and small decor/particle shapes.
+/// Everything is cached, so asking twice returns the same sprite.
+/// </summary>
+public static class SpriteFactory
+{
+    private const int Size = 128;
+    private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
+
+    /// <summary>White rounded rectangle, 9-sliced so it stretches without blurring the corners.</summary>
+    public static Sprite RoundedRect(float radius01)
+    {
+        float r = Mathf.Clamp(radius01, 0f, 0.5f) * Size;
+        return Cached($"rr{Mathf.RoundToInt(r)}", () =>
+        {
+            var tex = Draw((x, y) => RoundedRectAlpha(x, y, Size, Size, r));
+            float border = Mathf.Max(1f, Mathf.Ceil(r));
+            return Sprite.Create(tex, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(border, border, border, border));
+        });
+    }
+
+    /// <summary>White square (sharp corners).</summary>
+    public static Sprite Square() => RoundedRect(0f);
+
+    public static Sprite Circle() =>
+        Cached("circle", () => Make(Draw((x, y) => Disc(x, y, Size / 2f - 1f))));
+
+    /// <summary>Two-colour vertical gradient for screen backgrounds.</summary>
+    public static Sprite VerticalGradient(Color top, Color bottom)
+    {
+        string key = $"grad{ColorUtility.ToHtmlStringRGBA(top)}{ColorUtility.ToHtmlStringRGBA(bottom)}";
+        return Cached(key, () =>
+        {
+            const int h = 64;
+            var tex = new Texture2D(4, h, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            for (int y = 0; y < h; y++)
+            {
+                var c = Color.Lerp(bottom, top, y / (h - 1f));
+                for (int x = 0; x < 4; x++)
+                    tex.SetPixel(x, y, c);
+            }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, 4, h), new Vector2(0.5f, 0.5f), 100f);
+        });
+    }
+
+    /// <summary>Leaf: the lens where two circles overlap.</summary>
+    public static Sprite Leaf() => Cached("leaf", () => Make(Draw((x, y) =>
+    {
+        float c = Size / 2f, off = Size * 0.28f, rad = Size * 0.46f;
+        return Mathf.Min(Disc(x - off, y, rad, c), Disc(x + off, y, rad, c));
+    })));
+
+    public static Sprite Star() => Cached("star", () => Make(Draw((x, y) => StarAlpha(x, y))));
+
+    /// <summary>Bubble: a ring with a soft inside.</summary>
+    public static Sprite Bubble() => Cached("bubble", () => Make(Draw((x, y) =>
+    {
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(Size / 2f, Size / 2f));
+        float outer = Mathf.Clamp01(Size / 2f - 1f - d);
+        float ring = Mathf.Clamp01(1f - Mathf.Abs(d - (Size / 2f - 8f)) / 6f);
+        return Mathf.Max(ring, outer * 0.25f);
+    })));
+
+    /// <summary>Confetti piece: a small rectangle.</summary>
+    public static Sprite Confetti() => Cached("confetti", () => Make(Draw((x, y) =>
+        RoundedRectAlpha(x - Size * 0.3f, y - Size * 0.4f, Size * 0.4f, Size * 0.2f, 2f))));
+
+    // ---- drawing helpers -------------------------------------------------
+
+    private static Sprite Cached(string key, Func<Sprite> create)
+    {
+        if (!Cache.TryGetValue(key, out var sprite) || sprite == null)
+            Cache[key] = sprite = create();
+        return sprite;
+    }
+
+    private static Sprite Make(Texture2D tex) =>
+        Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+
+    private static Texture2D Draw(Func<float, float, float> alphaAt)
+    {
+        var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
+        {
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+        var pixels = new Color32[Size * Size];
+        for (int y = 0; y < Size; y++)
+            for (int x = 0; x < Size; x++)
+            {
+                byte a = (byte)Mathf.RoundToInt(Mathf.Clamp01(alphaAt(x + 0.5f, y + 0.5f)) * 255f);
+                pixels[y * Size + x] = new Color32(255, 255, 255, a);
+            }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        return tex;
+    }
+
+    /// <summary>Anti-aliased coverage of a rounded rect at the origin of size w×h.</summary>
+    private static float RoundedRectAlpha(float x, float y, float w, float h, float r)
+    {
+        if (x < 0 || y < 0 || x > w || y > h)
+            return 0f;
+        float cx = Mathf.Clamp(x, r, w - r), cy = Mathf.Clamp(y, r, h - r);
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(cx, cy));
+        float edge = Mathf.Min(Mathf.Min(x, w - x), Mathf.Min(y, h - y));
+        return r > 0.5f ? Mathf.Clamp01(r - d + 0.5f) * Mathf.Clamp01(edge) : Mathf.Clamp01(edge);
+    }
+
+    private static float Disc(float x, float y, float radius, float centre = Size / 2f)
+    {
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(centre, centre));
+        return Mathf.Clamp01(radius - d + 0.5f);
+    }
+
+    private static float StarAlpha(float x, float y)
+    {
+        var p = new Vector2(x - Size / 2f, y - Size / 2f);
+        float angle = Mathf.Atan2(p.y, p.x) + Mathf.PI / 2f;
+        float sector = Mathf.PI * 2f / 5f;
+        float a = Mathf.Repeat(angle, sector) - sector / 2f;
+        float outer = Size * 0.48f, inner = Size * 0.2f;
+        // Radius of the star edge at this angle: blend between outer tip and inner notch.
+        float t = Mathf.Abs(a) / (sector / 2f);
+        float edgeRadius = Mathf.Lerp(outer, inner, t);
+        return Mathf.Clamp01(edgeRadius - p.magnitude + 0.5f);
+    }
+}
