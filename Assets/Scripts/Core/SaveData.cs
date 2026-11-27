@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+
+namespace Wordys.Core
+{
+    /// <summary>Win/loss record for one mode.</summary>
+    public class ModeStats
+    {
+        public int Played;
+        public int Wins;
+        public int Streak;
+        public int BestStreak;
+        /// <summary>Wins by number of guesses used (index 0 = solved in 1).</summary>
+        public int[] GuessDistribution = new int[6];
+    }
+
+    public class JourneyState : ModeStats
+    {
+        public int Level = 1;
+        public int HighestLevel = 1;
+        /// <summary>Words already played per word length, oldest first.</summary>
+        public Dictionary<int, List<string>> UsedWords = new Dictionary<int, List<string>>();
+        /// <summary>Word assigned to the current level; null until picked.</summary>
+        public string CurrentWord;
+        /// <summary>Guesses already submitted on the current level (restored when the player comes back).</summary>
+        public List<string> CurrentGuesses = new List<string>();
+        /// <summary>The one extra guess of the current level was bought.</summary>
+        public bool ExtraGuessUsed;
+
+        public List<string> Used(int length)
+        {
+            if (!UsedWords.TryGetValue(length, out var list))
+                UsedWords[length] = list = new List<string>();
+            return list;
+        }
+    }
+
+    public class DailyState : ModeStats
+    {
+        /// <summary>Day number of the last finished daily word; int.MinValue = never.</summary>
+        public int LastPlayedDay = int.MinValue;
+        public bool LastWon;
+        public List<string> LastGuesses = new List<string>();
+        /// <summary>Day of the unfinished attempt in InProgressGuesses.</summary>
+        public int InProgressDay = int.MinValue;
+        public List<string> InProgressGuesses = new List<string>();
+    }
+
+    public class ThemeState
+    {
+        public List<string> Owned = new List<string> { "klasik" };
+        public string Selected = "klasik";
+    }
+
+    public class SettingsState
+    {
+        /// <summary>null until chosen (first launch picks from the device language).</summary>
+        public GameLanguage? Language;
+        public bool Sound = true;
+        public bool Music = true;
+        public bool Haptics = true;
+    }
+
+    /// <summary>Everything the game remembers, in one versioned file (spec §13).</summary>
+    public class SaveData
+    {
+        public const int CurrentVersion = 1;
+
+        public int Version = CurrentVersion;
+        public int Coins;
+        public int HintTokens;
+        public bool AdsRemoved;
+
+        /// <summary>Keyed by language code ("tr", "en").</summary>
+        public Dictionary<string, JourneyState> Journeys = new Dictionary<string, JourneyState>();
+        public Dictionary<string, Dictionary<int, ModeStats>> FreePlay = new Dictionary<string, Dictionary<int, ModeStats>>();
+        public Dictionary<string, DailyState> Daily = new Dictionary<string, DailyState>();
+
+        public LoginState Login = new LoginState();
+        public AdState Ads = new AdState();
+        public ThemeState Themes = new ThemeState();
+        public SettingsState Settings = new SettingsState();
+
+        /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
+        public SaveData Repair()
+        {
+            Journeys ??= new Dictionary<string, JourneyState>();
+            FreePlay ??= new Dictionary<string, Dictionary<int, ModeStats>>();
+            Daily ??= new Dictionary<string, DailyState>();
+            Login ??= new LoginState();
+            Ads ??= new AdState();
+            Themes ??= new ThemeState();
+            Themes.Owned ??= new List<string>();
+            if (!Themes.Owned.Contains("klasik"))
+                Themes.Owned.Insert(0, "klasik");
+            if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
+                Themes.Selected = "klasik";
+            Settings ??= new SettingsState();
+            return this;
+        }
+
+        public JourneyState Journey(GameLanguage lang)
+        {
+            string key = LanguageInfo.Code(lang);
+            if (!Journeys.TryGetValue(key, out var j))
+                Journeys[key] = j = new JourneyState();
+            return j;
+        }
+
+        public ModeStats FreePlayStats(GameLanguage lang, int length)
+        {
+            string key = LanguageInfo.Code(lang);
+            if (!FreePlay.TryGetValue(key, out var byLength))
+                FreePlay[key] = byLength = new Dictionary<int, ModeStats>();
+            if (!byLength.TryGetValue(length, out var stats))
+                byLength[length] = stats = new ModeStats();
+            return stats;
+        }
+
+        public DailyState DailyFor(GameLanguage lang)
+        {
+            string key = LanguageInfo.Code(lang);
+            if (!Daily.TryGetValue(key, out var d))
+                Daily[key] = d = new DailyState();
+            return d;
+        }
+    }
+}

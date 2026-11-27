@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Reveal-a-letter hint: uses a hint token if the player has one, otherwise coins.</summary>
 public class HintManager : MonoBehaviour
 {
     [SerializeField] private GridManager gridManager;
-    [SerializeField] private int hintCost = 50;
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private Button hintButton;
 
     private void Awake()
@@ -14,24 +15,36 @@ public class HintManager : MonoBehaviour
             hintButton.onClick.RemoveAllListeners();
             hintButton.onClick.AddListener(UseHint);
         }
+        if (gameManager == null)
+            gameManager = FindFirstObjectByType<GameManager>();
     }
 
     public void UseHint()
     {
-        if (CoinManager.Instance.GetCoins() >= hintCost)
+        var data = SaveStore.Instance.Data;
+        int cost = gameManager.Economy.HintRevealCost;
+        bool hasToken = data.HintTokens > 0;
+
+        if (!hasToken && CoinManager.Instance.GetCoins() < cost)
         {
-            if (gridManager.RevealRandomCorrectLetter())
-            {
-                CoinManager.Instance.SpendCoins(hintCost);
-            }
-            else
-            {
-                Debug.Log("Cannot use hint right now (e.g. row full or game ended).");
-            }
+            Debug.Log("Not enough coins!");
+            return;
+        }
+
+        if (!gridManager.RevealRandomCorrectLetter())
+        {
+            Debug.Log("Cannot use hint right now (row full or round ended).");
+            return;
+        }
+
+        if (hasToken)
+        {
+            data.HintTokens--;
+            SaveStore.Instance.MarkDirty();
         }
         else
         {
-            Debug.Log("Not enough coins!");
+            CoinManager.Instance.SpendCoins(cost);
         }
     }
 }

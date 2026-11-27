@@ -3,9 +3,12 @@ using UnityEngine.UI;
 using TMPro;
 using System.Linq;
 using System.Collections;
+using Wordys.Core;
 
 public class StatsPanelUI : MonoBehaviour
 {
+    [SerializeField] private GameManager gameManager;
+
     [Header("Text References")]
     [SerializeField] private TextMeshProUGUI totalGamesText;
     [SerializeField] private TextMeshProUGUI totalWinsText;
@@ -45,23 +48,24 @@ public class StatsPanelUI : MonoBehaviour
 
     public void RefreshUI()
     {
-        if (StatsManager.Instance == null) return;
+        if (SaveStore.Instance == null) return;
 
-        GameStats stats = StatsManager.Instance.CurrentStats;
+        // Journey stats for the current language (per-mode panels come with the new UI).
+        ModeStats stats = SaveStore.Instance.Data.Journey(GameSettings.Language);
 
-        if (totalGamesText) totalGamesText.text = stats.totalGames.ToString();
-        if (totalWinsText) totalWinsText.text = stats.totalWins.ToString();
-        
+        if (totalGamesText) totalGamesText.text = stats.Played.ToString();
+        if (totalWinsText) totalWinsText.text = stats.Wins.ToString();
+
         if (winPercentageText)
         {
-            float winRate = stats.GetWinPercentage();
+            float winRate = stats.Played == 0 ? 0f : 100f * stats.Wins / stats.Played;
             winPercentageText.text = $"{winRate:F0}%";
         }
 
-        if (currentStreakText) currentStreakText.text = stats.currentStreak.ToString();
-        if (bestStreakText) bestStreakText.text = stats.bestStreak.ToString();
+        if (currentStreakText) currentStreakText.text = stats.Streak.ToString();
+        if (bestStreakText) bestStreakText.text = stats.BestStreak.ToString();
 
-        StartCoroutine(AnimateGraph(stats.guessDistribution));
+        StartCoroutine(AnimateGraph(stats.GuessDistribution));
     }
 
     private IEnumerator AnimateGraph(int[] distribution)

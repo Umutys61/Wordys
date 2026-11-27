@@ -1,0 +1,4 @@
+<!-- Keep save-data types for Newtonsoft.Json reflection in IL2CPP builds. -->
+<linker>
+  <assembly fullname="Wordys.Core" preserve="all"/>
+</linker>

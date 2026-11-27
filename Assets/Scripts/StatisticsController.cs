@@ -1,13 +1,16 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
+using Wordys.Core;
 
+/// <summary>
+/// Simple per-length free-play summary list.
+/// </summary>
 public class StatisticsController : MonoBehaviour
 {
     [SerializeField] private GameObject statsPanel;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Transform statsContent;
-    [SerializeField] private GameObject statRowPrefab;
 
     public void ShowStats()
     {
@@ -23,36 +26,33 @@ public class StatisticsController : MonoBehaviour
     private void UpdateStatsUI()
     {
         foreach (Transform child in statsContent)
-        {
             Destroy(child.gameObject);
-        }
 
-        int[] lengths = { 4, 5, 6, 7 };
-        foreach (int len in lengths)
+        foreach (int len in GameSettings.WordLengths)
         {
-            var (level, played) = gameManager.GetStats(len);
-            CreateStatRow(len, level, played);
+            var stats = SaveStore.Instance.Data.FreePlayStats(GameSettings.Language, len);
+            CreateStatRow(len, stats.Played, stats.Wins);
         }
     }
 
-    private void CreateStatRow(int length, int level, int played)
+    private void CreateStatRow(int length, int played, int wins)
     {
-        GameObject row = new GameObject($"Row_{length}");
+        var row = new GameObject($"Row_{length}");
         row.transform.SetParent(statsContent, false);
-        
-        HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
+
+        var hlg = row.AddComponent<HorizontalLayoutGroup>();
         hlg.childAlignment = TextAnchor.MiddleLeft;
         hlg.childControlWidth = true;
         hlg.childControlHeight = true;
         hlg.padding = new RectOffset(20, 20, 0, 0);
-        
-        LayoutElement le = row.AddComponent<LayoutElement>();
+
+        var le = row.AddComponent<LayoutElement>();
         le.minHeight = 60;
         le.preferredHeight = 60;
 
-        TextMeshProUGUI tmp = new GameObject("Text").AddComponent<TextMeshProUGUI>();
+        var tmp = new GameObject("Text").AddComponent<TextMeshProUGUI>();
         tmp.transform.SetParent(row.transform, false);
-        tmp.text = $"{length} Harf:  Seviye {level}  |  Oynanan {played}";
+        tmp.text = L.Get("stat_row", length, played, wins);
         tmp.fontSize = 28;
         tmp.color = Color.white;
         tmp.alignment = TextAlignmentOptions.Left;

@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Wordys.Core;
 
 public class LetterCell : MonoBehaviour
 {
@@ -46,8 +47,7 @@ public class LetterCell : MonoBehaviour
     {
         if (locked) return;
 
-        Letter = letter.ToString()
-            .ToUpper(new System.Globalization.CultureInfo("tr-TR"))[0];
+        Letter = LanguageInfo.ToUpper(letter, GameSettings.Language);
 
         letterText.text = Letter.ToString();
 
@@ -59,8 +59,7 @@ public class LetterCell : MonoBehaviour
 
     public void SetLetterForced(char letter)
     {
-        Letter = letter.ToString()
-            .ToUpper(new System.Globalization.CultureInfo("tr-TR"))[0];
+        Letter = LanguageInfo.ToUpper(letter, GameSettings.Language);
 
         letterText.text = Letter.ToString();
     }
@@ -130,12 +129,4 @@ public class LetterCell : MonoBehaviour
 
         rectTransform.anchoredPosition = startPos;
     }
-}
-
-public enum LetterState
-{
-    None = 0,
-    NotInWord = 1,
-    WrongPlace = 2,
-    Correct = 3
 }

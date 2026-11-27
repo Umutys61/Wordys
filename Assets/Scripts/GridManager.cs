@@ -1,12 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Wordys.Core;
 
 public class GridManager : MonoBehaviour
 {
     [Header("Grid Settings")]
     [SerializeField] private int rows = 6;
     [SerializeField] private int columns = 5;
-    [SerializeField] private int maxRows = 6;
 
     [Header("References")]
     [SerializeField] private LetterCell cellPrefab;
@@ -20,11 +20,20 @@ public class GridManager : MonoBehaviour
     private int currentColumn;
     public bool gameEnded;
 
-    public int CurrentRow => currentRow;
+    private readonly List<string> guesses = new List<string>();
+    private readonly List<LetterState[]> rowStates = new List<LetterState[]>();
 
-    public void SetupGrid(int cols)
+    public int CurrentRow => currentRow;
+    public int MaxRows => rows;
+    /// <summary>Submitted guesses of this round, in order.</summary>
+    public IReadOnlyList<string> Guesses => guesses;
+    /// <summary>Scored rows of this round, in order (for the share text).</summary>
+    public IReadOnlyList<LetterState[]> RowStates => rowStates;
+
+    public void SetupGrid(int cols, int rowCount)
     {
         columns = cols;
+        rows = rowCount;
         
         foreach(Transform child in gridContainer)
         {
@@ -89,6 +98,9 @@ public class GridManager : MonoBehaviour
         }
         
         ClearGrid();
+        
+        if (keyboardManager != null)
+            keyboardManager.ResetKeyboard();
     }
 
     #region Input
@@ -180,6 +192,9 @@ public class GridManager : MonoBehaviour
         }
 
         keyboardManager.UpdateKeyStates(guess, states);
+        guesses.Add(guess);
+        rowStates.Add(states);
+        gameManager.OnGuessSubmitted(guess);
 
        if (isCorrect)
         {
@@ -192,10 +207,11 @@ public class GridManager : MonoBehaviour
         currentRow++;
         currentColumn = 0;
 
-            if (currentRow >= maxRows)
+        if (currentRow >= rows)
         {
+            // GameManager decides: offer an extra row (AddRow) or end the round.
             gameEnded = true;
-            gameManager.OnLose();
+            gameManager.OnLastRowFailed();
         }
 
     }
@@ -231,11 +247,50 @@ public class GridManager : MonoBehaviour
         return new string(letters);
     }
 
+    /// <summary>
+    /// Re-enters guesses saved from an unfinished round (no win/lose checks).
+    /// Returns true if every row is now used.
+    /// </summary>
+    public bool ReplayGuesses(IReadOnlyList<string> saved)
+    {
+        foreach (var guess in saved)
+        {
+            if (currentRow >= rows || guess.Length != columns)
+                break;
+
+            LetterState[] states = wordManager.CheckGuess(guess);
+            for (int i = 0; i < columns; i++)
+            {
+                var cell = cells[GetIndex(currentRow, i)];
+                cell.SetLetter(guess[i]);
+                cell.SetState(states[i]);
+            }
+            keyboardManager.UpdateKeyStates(guess, states);
+            guesses.Add(guess);
+            rowStates.Add(states);
+            currentRow++;
+        }
+        currentColumn = 0;
+        return currentRow >= rows;
+    }
+
+    /// <summary>Adds one more guess row (bought extra guess) and lets the player continue.</summary>
+    public void AddRow()
+    {
+        for (int i = 0; i < columns; i++)
+            cells.Add(Instantiate(cellPrefab, gridContainer));
+        rows++;
+        currentColumn = 0;
+        gameEnded = false;
+    }
+
     private void ClearGrid()
     {
         currentRow = 0;
         currentColumn = 0;
         gameEnded = false;
+        guesses.Clear();
+        rowStates.Clear();
 
         foreach (var cell in cells)
         {
@@ -305,23 +360,5 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
-private void RecalculateCurrentColumn()
-{
-    int filled = 0;
-
-    for (int i = 0; i < columns; i++)
-    {
-        int index = GetIndex(currentRow, i);
-
-        if (!cells[index].IsEmpty())
-            filled++;
-    }
-
-    currentColumn = filled;
-}
-
-
-
-
-    #endregion
+#endregion
 }

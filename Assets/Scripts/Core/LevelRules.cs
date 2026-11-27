@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+
+namespace Wordys.Core
+{
+    public class LevelSpec
+    {
+        public int Level;
+        public int WordLength;
+        public bool IsHard;
+        public int MaxGuesses;
+        public int Chapter;
+        public int LevelInChapter;
+    }
+
+    /// <summary>
+    /// Journey structure (spec §5): which word length a level uses,
+    /// hard levels and chapters.
+    /// </summary>
+    public static class LevelRules
+    {
+        public const int LevelsPerChapter = 25;
+        public const int NormalGuesses = 6;
+        public const int HardGuesses = 5;
+
+        public const int FiveLetterUnlock = 31;
+        public const int SixLetterUnlock = 101;
+        public const int SevenLetterUnlock = 251;
+
+        // (length, weight %) for the mixed bands
+        private static readonly (int length, int weight)[] MidBand = { (4, 20), (5, 30), (6, 50) };
+        private static readonly (int length, int weight)[] LateBand = { (4, 10), (5, 30), (6, 30), (7, 30) };
+
+        public static LevelSpec Get(int level)
+        {
+            if (level < 1)
+                throw new ArgumentOutOfRangeException(nameof(level), level, "Levels start at 1.");
+
+            bool hard = level % 10 == 0;
+
+            return new LevelSpec
+            {
+                Level = level,
+                WordLength = LengthFor(level),
+                IsHard = hard,
+                MaxGuesses = hard ? HardGuesses : NormalGuesses,
+                Chapter = (level - 1) / LevelsPerChapter + 1,
+                LevelInChapter = (level - 1) % LevelsPerChapter + 1
+            };
+        }
+
+        public static IReadOnlyList<int> UnlockedLengths(int highestLevelReached)
+        {
+            var lengths = new List<int> { 4 };
+            if (highestLevelReached >= FiveLetterUnlock) lengths.Add(5);
+            if (highestLevelReached >= SixLetterUnlock) lengths.Add(6);
+            if (highestLevelReached >= SevenLetterUnlock) lengths.Add(7);
+            return lengths;
+        }
+
+        private static int LengthFor(int level)
+        {
+            if (level < FiveLetterUnlock) return 4;
+            if (level < SixLetterUnlock) return 5;
+            return PickWeighted(level, level < SevenLetterUnlock ? MidBand : LateBand);
+        }
+
+        /// <summary>Deterministic pick: the same level always gets the same length.</summary>
+        private static int PickWeighted(int level, (int length, int weight)[] band)
+        {
+            uint roll = unchecked((uint)level * 2654435761u) % 100;
+            uint cumulative = 0;
+            foreach (var (length, weight) in band)
+            {
+                cumulative += (uint)weight;
+                if (roll < cumulative)
+                    return length;
+            }
+            return band[band.Length - 1].length;
+        }
+    }
+}

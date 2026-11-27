@@ -1,44 +1,41 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// Coin wallet. The balance lives in SaveStore.Data.Coins; this class keeps the
+/// old API and raises OnCoinChange whenever the save changes.
+/// </summary>
 public class CoinManager : MonoBehaviour
 {
     public static CoinManager Instance { get; private set; }
 
     public event Action<int> OnCoinChange;
 
-    private int _currentCoins;
-    private const string CoinKey = "PlayerCoins";
+    private int lastBroadcast = -1;
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            LoadCoins();
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+        Instance = this;
     }
 
-    private void LoadCoins()
+    private void Start()
     {
-        _currentCoins = PlayerPrefs.GetInt(CoinKey, 0);
+        SaveStore.Instance.OnChanged += Broadcast;
+        Broadcast();
     }
 
-    private void SaveCoins()
+    private void OnDestroy()
     {
-        PlayerPrefs.SetInt(CoinKey, _currentCoins);
-        PlayerPrefs.Save();
+        if (SaveStore.Instance != null)
+            SaveStore.Instance.OnChanged -= Broadcast;
     }
 
-    public int GetCoins()
-    {
-        return _currentCoins;
-    }
+    public int GetCoins() => SaveStore.Instance.Data.Coins;
 
     public void AddCoins(int amount)
     {
@@ -48,9 +45,8 @@ public class CoinManager : MonoBehaviour
             return;
         }
 
-        _currentCoins += amount;
-        SaveCoins();
-        OnCoinChange?.Invoke(_currentCoins);
+        SaveStore.Instance.Data.Coins += amount;
+        SaveStore.Instance.MarkDirty();
     }
 
     public bool SpendCoins(int amount)
@@ -61,24 +57,25 @@ public class CoinManager : MonoBehaviour
             return false;
         }
 
-        if (_currentCoins >= amount)
-        {
-            _currentCoins -= amount;
-            SaveCoins();
-            OnCoinChange?.Invoke(_currentCoins);
-            return true;
-        }
+        var data = SaveStore.Instance.Data;
+        if (data.Coins < amount)
+            return false;
 
-        return false;
+        data.Coins -= amount;
+        SaveStore.Instance.MarkDirty();
+        return true;
     }
-    public void AddTestCoins()
-{
-    CoinManager.Instance.AddCoins(1000);
-}
 
-public void SpendTestCoins()
-{
-    CoinManager.Instance.SpendCoins(5);
-}
+    private void Broadcast()
+    {
+        int coins = GetCoins();
+        if (coins == lastBroadcast)
+            return;
+        lastBroadcast = coins;
+        OnCoinChange?.Invoke(coins);
+    }
 
+    // Debug buttons in the scene
+    public void AddTestCoins() => AddCoins(1000);
+    public void SpendTestCoins() => SpendCoins(5);
 }
