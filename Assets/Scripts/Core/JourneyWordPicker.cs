@@ -51,7 +51,9 @@ namespace Wordys.Core
         /// </summary>
         private List<string> ExhaustedCandidates(IReadOnlyList<string> used)
         {
-            int memory = Math.Min(RecentMemory, ranked.Count / 2);
+            int hardHalfCount = ranked.Count - ranked.Count / 2;
+            // Remember fewer words than the hard half holds, so at least one word is always fresh.
+            int memory = Math.Max(0, Math.Min(RecentMemory, hardHalfCount - 1));
             var recent = new HashSet<string>();
             for (int i = Math.Max(0, used.Count - memory); i < used.Count; i++)
                 recent.Add(used[i]);

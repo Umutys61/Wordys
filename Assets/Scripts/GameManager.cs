@@ -91,11 +91,15 @@ public class GameManager : MonoBehaviour
         if (journey.CurrentWord == null || journey.CurrentWord.Length != wordLength || !wordManager.IsValidWord(journey.CurrentWord))
         {
             journey.CurrentWord = new JourneyWordPicker(wordManager.Answers).Pick(journey.Used(wordLength), new System.Random());
+            journey.CurrentGuesses.Clear(); // guesses belonged to the old word
+            journey.ExtraGuessUsed = false;
             SaveStore.Instance.MarkDirty();
         }
 
         wordManager.SetTarget(journey.CurrentWord);
-        BeginRound(CurrentLevel.MaxGuesses);
+        BeginRound(CurrentLevel.MaxGuesses + (journey.ExtraGuessUsed ? 1 : 0));
+        extraGuessUsed = journey.ExtraGuessUsed;
+        ResumeRound(journey.CurrentGuesses);
     }
 
     public void StartFreePlay(int length)
@@ -137,13 +141,51 @@ public class GameManager : MonoBehaviour
         wordManager.SetTarget(word);
 
         var daily = Data.DailyFor(language);
-        if (daily.LastPlayedDay == dailyDay)
+        if (DailyProgress.HasPlayed(daily, dailyDay))
         {
             ShowStoredDailyResult(daily, word);
             return;
         }
 
+        if (daily.InProgressDay != dailyDay)
+        {
+            daily.InProgressDay = dailyDay;
+            daily.InProgressGuesses.Clear(); // an unfinished attempt from another day no longer counts
+            SaveStore.Instance.MarkDirty();
+        }
+
         BeginRound(LevelRules.NormalGuesses);
+        ResumeRound(daily.InProgressGuesses);
+    }
+
+    /// <summary>
+    /// Puts back the guesses of an unfinished round, so leaving and coming back
+    /// never gives a fresh board. If every row was already used, the round ends now.
+    /// </summary>
+    private void ResumeRound(List<string> saved)
+    {
+        if (saved.Count == 0)
+            return;
+
+        // Copy: replaying must not append to the list it reads.
+        if (gridManager.ReplayGuesses(new List<string>(saved)))
+        {
+            gridManager.gameEnded = true;
+            OnLastRowFailed();
+        }
+    }
+
+    /// <summary>Called by GridManager after each valid guess, before win/lose is decided.</summary>
+    public void OnGuessSubmitted(string guess)
+    {
+        if (Mode == PlayMode.Journey)
+            Data.Journey(language).CurrentGuesses.Add(guess);
+        else if (Mode == PlayMode.Daily)
+            Data.DailyFor(language).InProgressGuesses.Add(guess);
+        else
+            return;
+
+        SaveStore.Instance.MarkDirty();
     }
 
     private bool LoadWordsOrReturn(int length)
@@ -194,8 +236,7 @@ public class GameManager : MonoBehaviour
 
             case PlayMode.Daily:
                 var daily = Data.DailyFor(language);
-                JourneyProgress.RecordWin(daily, guesses);
-                StoreDaily(daily, true);
+                DailyProgress.ApplyResult(daily, dailyDay, true, guesses, gridManager.Guesses);
                 Data.Coins += economy.DailyWordWin;
                 result.CoinsEarned = economy.DailyWordWin;
                 result.Streak = daily.Streak;
@@ -225,6 +266,8 @@ public class GameManager : MonoBehaviour
             return false;
 
         extraGuessUsed = true;
+        Data.Journey(language).ExtraGuessUsed = true;
+        SaveStore.Instance.MarkDirty();
         gridManager.AddRow();
         return true;
     }
@@ -249,20 +292,12 @@ public class GameManager : MonoBehaviour
 
             case PlayMode.Daily:
                 var daily = Data.DailyFor(language);
-                JourneyProgress.RecordLoss(daily);
-                StoreDaily(daily, false);
+                DailyProgress.ApplyResult(daily, dailyDay, false, gridManager.CurrentRow, gridManager.Guesses);
                 result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, false, LevelRules.NormalGuesses);
                 break;
         }
 
         EndRound(result);
-    }
-
-    private void StoreDaily(DailyState daily, bool won)
-    {
-        daily.LastPlayedDay = dailyDay;
-        daily.LastWon = won;
-        daily.LastGuesses = new List<string>(gridManager.Guesses);
     }
 
     private void ShowStoredDailyResult(DailyState daily, string word)

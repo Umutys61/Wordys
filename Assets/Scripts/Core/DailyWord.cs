@@ -13,13 +13,14 @@ namespace Wordys.Core
 
         public static int DayNumber(DateTime localDate)
         {
-            int days = (localDate.Date - Epoch).Days + 1;
-            return Math.Max(1, days);
+            // Days before the epoch get 0 or negative numbers so each date stays distinct (testing before launch).
+            return (localDate.Date - Epoch).Days + 1;
         }
 
         public static string WordFor(int dayNumber, IReadOnlyList<string> dailyList)
         {
-            return dailyList[(dayNumber - 1) % dailyList.Count];
+            int n = dailyList.Count;
+            return dailyList[((dayNumber - 1) % n + n) % n];
         }
     }
 }

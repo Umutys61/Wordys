@@ -23,7 +23,7 @@ namespace Wordys.Core
 
             j.Level = spec.Level + 1;
             j.HighestLevel = Math.Max(j.HighestLevel, j.Level);
-            j.CurrentWord = null;
+            ClearRound(j);
 
             var outcome = new RoundOutcome
             {
@@ -46,7 +46,14 @@ namespace Wordys.Core
             var j = d.Journey(lang);
             MarkUsed(j, spec.WordLength, word); // the answer was revealed, so never ask it again
             RecordLoss(j);
+            ClearRound(j);
+        }
+
+        private static void ClearRound(JourneyState j)
+        {
             j.CurrentWord = null;
+            j.CurrentGuesses.Clear();
+            j.ExtraGuessUsed = false;
         }
 
         public static void ApplyChest(SaveData d, ChestContent chest)
@@ -75,9 +82,10 @@ namespace Wordys.Core
 
         private static void MarkUsed(JourneyState j, int length, string word)
         {
+            // Keep the list in play order: a replayed word moves to the end (most recent).
             var used = j.Used(length);
-            if (!used.Contains(word))
-                used.Add(word);
+            used.Remove(word);
+            used.Add(word);
         }
     }
 }

@@ -84,6 +84,44 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void ExhaustedPool_NeverRepeatsBackToBack_AndKeepsRecencyOrder()
+        {
+            var words = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < 12; i++) words.Add($"W{i:D3}");
+            var picker = new JourneyWordPicker(words);
+            var d = new SaveData();
+            var rng = new System.Random(7);
+            string previous = null;
+
+            for (int round = 0; round < 200; round++)
+            {
+                var j = d.Journey(Tr);
+                string word = picker.Pick(j.Used(4), rng);
+                Assert.That(word, Is.Not.EqualTo(previous), $"round {round}");
+                if (round % 3 == 0) JourneyProgress.ApplyLoss(d, Tr, LevelRules.Get(1), word);
+                else JourneyProgress.ApplyWin(d, Tr, LevelRules.Get(1), word, 3, C);
+                Assert.That(j.Used(4)[j.Used(4).Count - 1], Is.EqualTo(word), "last played must be last in the list");
+                previous = word;
+            }
+        }
+
+        [Test]
+        public void ApplyWinAndLoss_ClearRoundInProgress()
+        {
+            var d = AtLevel(2);
+            var j = d.Journey(Tr);
+            j.CurrentGuesses.Add("MASA"); j.ExtraGuessUsed = true;
+            JourneyProgress.ApplyWin(d, Tr, LevelRules.Get(2), "KEDİ", 2, C);
+            Assert.That(j.CurrentGuesses, Is.Empty);
+            Assert.That(j.ExtraGuessUsed, Is.False);
+
+            j.CurrentGuesses.Add("OKUL"); j.ExtraGuessUsed = true;
+            JourneyProgress.ApplyLoss(d, Tr, LevelRules.Get(3), "KAPI");
+            Assert.That(j.CurrentGuesses, Is.Empty);
+            Assert.That(j.ExtraGuessUsed, Is.False);
+        }
+
+        [Test]
         public void ApplyWin_ExtraGuessRow_CountsAsLastSlot()
         {
             // A bought extra row means 7 guesses on a 6-row level: no crash, counts in the last slot, base reward.

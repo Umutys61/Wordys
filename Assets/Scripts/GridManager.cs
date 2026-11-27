@@ -194,6 +194,7 @@ public class GridManager : MonoBehaviour
         keyboardManager.UpdateKeyStates(guess, states);
         guesses.Add(guess);
         rowStates.Add(states);
+        gameManager.OnGuessSubmitted(guess);
 
        if (isCorrect)
         {
@@ -244,6 +245,33 @@ public class GridManager : MonoBehaviour
         }
 
         return new string(letters);
+    }
+
+    /// <summary>
+    /// Re-enters guesses saved from an unfinished round (no win/lose checks).
+    /// Returns true if every row is now used.
+    /// </summary>
+    public bool ReplayGuesses(IReadOnlyList<string> saved)
+    {
+        foreach (var guess in saved)
+        {
+            if (currentRow >= rows || guess.Length != columns)
+                break;
+
+            LetterState[] states = wordManager.CheckGuess(guess);
+            for (int i = 0; i < columns; i++)
+            {
+                var cell = cells[GetIndex(currentRow, i)];
+                cell.SetLetter(guess[i]);
+                cell.SetState(states[i]);
+            }
+            keyboardManager.UpdateKeyStates(guess, states);
+            guesses.Add(guess);
+            rowStates.Add(states);
+            currentRow++;
+        }
+        currentColumn = 0;
+        return currentRow >= rows;
     }
 
     /// <summary>Adds one more guess row (bought extra guess) and lets the player continue.</summary>

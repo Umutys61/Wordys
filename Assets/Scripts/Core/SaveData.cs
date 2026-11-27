@@ -21,6 +21,10 @@ namespace Wordys.Core
         public Dictionary<int, List<string>> UsedWords = new Dictionary<int, List<string>>();
         /// <summary>Word assigned to the current level; null until picked.</summary>
         public string CurrentWord;
+        /// <summary>Guesses already submitted on the current level (restored when the player comes back).</summary>
+        public List<string> CurrentGuesses = new List<string>();
+        /// <summary>The one extra guess of the current level was bought.</summary>
+        public bool ExtraGuessUsed;
 
         public List<string> Used(int length)
         {
@@ -32,9 +36,13 @@ namespace Wordys.Core
 
     public class DailyState : ModeStats
     {
-        public int LastPlayedDay;
+        /// <summary>Day number of the last finished daily word; int.MinValue = never.</summary>
+        public int LastPlayedDay = int.MinValue;
         public bool LastWon;
         public List<string> LastGuesses = new List<string>();
+        /// <summary>Day of the unfinished attempt in InProgressGuesses.</summary>
+        public int InProgressDay = int.MinValue;
+        public List<string> InProgressGuesses = new List<string>();
     }
 
     public class ThemeState

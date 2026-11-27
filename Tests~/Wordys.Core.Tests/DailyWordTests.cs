@@ -12,7 +12,8 @@ namespace Wordys.Core.Tests
         {
             Assert.That(DailyWord.DayNumber(new DateTime(2026, 12, 1)), Is.EqualTo(1));
             Assert.That(DailyWord.DayNumber(new DateTime(2026, 12, 2, 23, 59, 0)), Is.EqualTo(2));
-            Assert.That(DailyWord.DayNumber(new DateTime(2026, 11, 15)), Is.EqualTo(1));
+            Assert.That(DailyWord.DayNumber(new DateTime(2026, 11, 30)), Is.EqualTo(0));
+            Assert.That(DailyWord.DayNumber(new DateTime(2026, 11, 27)), Is.EqualTo(-3));
         }
 
         [Test]
@@ -21,6 +22,8 @@ namespace Wordys.Core.Tests
             var list = new List<string> { "KALEM", "ARMUT", "KÖPEK" };
             Assert.That(DailyWord.WordFor(1, list), Is.EqualTo("KALEM"));
             Assert.That(DailyWord.WordFor(4, list), Is.EqualTo("KALEM"));
+            Assert.That(DailyWord.WordFor(0, list), Is.EqualTo("KÖPEK"));
+            Assert.That(DailyWord.WordFor(-3, list), Is.EqualTo("KÖPEK"));
         }
     }
 
