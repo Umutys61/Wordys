@@ -43,6 +43,13 @@ namespace Wordys.Core
         public static string Code(GameLanguage lang) =>
             lang == GameLanguage.Turkish ? "tr" : "en";
 
+        /// <summary>
+        /// First-launch language from the device (Unity's SystemLanguage name):
+        /// Turkish devices get Turkish, everything else English.
+        /// </summary>
+        public static GameLanguage FromSystemLanguage(string unitySystemLanguageName) =>
+            unitySystemLanguageName == "Turkish" ? GameLanguage.Turkish : GameLanguage.English;
+
         public static string ToUpper(string text, GameLanguage lang) =>
             text.ToUpper(Culture(lang));
 

@@ -3,40 +3,67 @@ using UnityEngine;
 using Wordys.Core;
 
 /// <summary>
-/// Global settings that persist between sessions (currently: the selected language).
+/// Player settings, stored in the save file (SaveData.Settings).
+/// On first launch the language follows the device language.
 /// </summary>
 public static class GameSettings
 {
-    private const string LanguageKey = "Language";
-
     public static event Action<GameLanguage> OnLanguageChanged;
+    /// <summary>Raised when any setting changes (language, sound, haptics).</summary>
+    public static event Action OnSettingsChanged;
 
-    private static bool loaded;
-    private static GameLanguage language;
+    public static readonly int[] WordLengths = { 4, 5, 6, 7 };
+
+    private static SettingsState Settings => SaveStore.Instance != null ? SaveStore.Instance.Data.Settings : null;
+
+    private static GameLanguage DeviceLanguage =>
+        LanguageInfo.FromSystemLanguage(Application.systemLanguage.ToString());
 
     public static GameLanguage Language
     {
         get
         {
-            if (!loaded)
+            var s = Settings;
+            if (s == null)
+                return DeviceLanguage;
+            if (s.Language == null)
             {
-                language = (GameLanguage)PlayerPrefs.GetInt(LanguageKey, (int)GameLanguage.Turkish);
-                loaded = true;
+                s.Language = DeviceLanguage;
+                SaveStore.Instance.MarkDirty();
             }
-            return language;
+            return s.Language.Value;
         }
         set
         {
-            if (loaded && language == value)
+            var s = Settings;
+            if (s == null || s.Language == value)
                 return;
-
-            language = value;
-            loaded = true;
-            PlayerPrefs.SetInt(LanguageKey, (int)value);
-            PlayerPrefs.Save();
+            s.Language = value;
+            SaveStore.Instance.MarkDirty();
             OnLanguageChanged?.Invoke(value);
+            OnSettingsChanged?.Invoke();
         }
     }
 
-    public static readonly int[] WordLengths = { 4, 5, 6, 7 };
+    public static bool Sound
+    {
+        get => Settings?.Sound ?? true;
+        set => Set(s => s.Sound = value);
+    }
+
+    public static bool Haptics
+    {
+        get => Settings?.Haptics ?? true;
+        set => Set(s => s.Haptics = value);
+    }
+
+    private static void Set(Action<SettingsState> change)
+    {
+        var s = Settings;
+        if (s == null)
+            return;
+        change(s);
+        SaveStore.Instance.MarkDirty();
+        OnSettingsChanged?.Invoke();
+    }
 }
