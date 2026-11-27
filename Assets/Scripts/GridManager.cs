@@ -6,7 +6,6 @@ public class GridManager : MonoBehaviour
     [Header("Grid Settings")]
     [SerializeField] private int rows = 6;
     [SerializeField] private int columns = 5;
-    [SerializeField] private int maxRows = 6;
 
     [Header("References")]
     [SerializeField] private LetterCell cellPrefab;
@@ -21,6 +20,7 @@ public class GridManager : MonoBehaviour
     public bool gameEnded;
 
     public int CurrentRow => currentRow;
+    public int MaxRows => rows;
 
     public void SetupGrid(int cols)
     {
@@ -89,6 +89,9 @@ public class GridManager : MonoBehaviour
         }
         
         ClearGrid();
+        
+        if (keyboardManager != null)
+            keyboardManager.ResetKeyboard();
     }
 
     #region Input
@@ -192,7 +195,7 @@ public class GridManager : MonoBehaviour
         currentRow++;
         currentColumn = 0;
 
-            if (currentRow >= maxRows)
+            if (currentRow >= rows)
         {
             gameEnded = true;
             gameManager.OnLose();
@@ -305,23 +308,5 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
-private void RecalculateCurrentColumn()
-{
-    int filled = 0;
-
-    for (int i = 0; i < columns; i++)
-    {
-        int index = GetIndex(currentRow, i);
-
-        if (!cells[index].IsEmpty())
-            filled++;
-    }
-
-    currentColumn = filled;
-}
-
-
-
-
-    #endregion
+#endregion
 }

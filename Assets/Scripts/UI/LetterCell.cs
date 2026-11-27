@@ -46,8 +46,7 @@ public class LetterCell : MonoBehaviour
     {
         if (locked) return;
 
-        Letter = letter.ToString()
-            .ToUpper(new System.Globalization.CultureInfo("tr-TR"))[0];
+        Letter = LanguageInfo.ToUpper(letter, GameSettings.Language);
 
         letterText.text = Letter.ToString();
 
@@ -59,8 +58,7 @@ public class LetterCell : MonoBehaviour
 
     public void SetLetterForced(char letter)
     {
-        Letter = letter.ToString()
-            .ToUpper(new System.Globalization.CultureInfo("tr-TR"))[0];
+        Letter = LanguageInfo.ToUpper(letter, GameSettings.Language);
 
         letterText.text = Letter.ToString();
     }

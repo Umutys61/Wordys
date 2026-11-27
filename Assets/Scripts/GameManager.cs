@@ -1,7 +1,9 @@
-using UnityEngine;
 using TMPro;
-using System.Collections.Generic;
+using UnityEngine;
 
+/// <summary>
+/// Round flow: menu -> StartGame -> guesses -> OnWin / OnLose -> popup -> next round.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GridManager gridManager;
@@ -10,67 +12,55 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PopupController popupController;
     [SerializeField] private MainMenuController mainMenuController;
 
-    [SerializeField] private int maxLevel = 5000;
+    [Header("Rewards")]
+    [SerializeField] private int baseWinCoins = 10;
+    [Tooltip("Extra coins for each unused row (solving in fewer guesses pays more).")]
+    [SerializeField] private int bonusPerUnusedRow = 5;
 
-    private Dictionary<int, int> levels = new Dictionary<int, int>();
-    private Dictionary<int, int> gamesPlayed = new Dictionary<int, int>();
     private int currentWordLength = 5;
+    private GameLanguage currentLanguage;
 
-    public int Level => levels.ContainsKey(currentWordLength) ? levels[currentWordLength] : 1;
+    public int CurrentWordLength => currentWordLength;
+    public GameLanguage CurrentLanguage => currentLanguage;
+    public int Level => Stats.Get(currentLanguage, currentWordLength).level;
 
-    private void Awake()
-    {
-        LoadData();
-    }
+    private StatsManager Stats => StatsManager.Instance;
 
     private void Start()
     {
         popupController.Init(this);
+        GameSettings.OnLanguageChanged += HandleLanguageChanged;
         mainMenuController.ShowMenu();
     }
 
-    private void LoadData()
+    private void OnDestroy()
     {
-        int[] lengths = { 4, 5, 6, 7 };
-        foreach (int len in lengths)
-        {
-            levels[len] = PlayerPrefs.GetInt($"Level_{len}", 1);
-            gamesPlayed[len] = PlayerPrefs.GetInt($"Games_{len}", 0);
-        }
+        GameSettings.OnLanguageChanged -= HandleLanguageChanged;
     }
 
-    private void SaveData()
-    {
-        foreach (var kvp in levels)
-        {
-            PlayerPrefs.SetInt($"Level_{kvp.Key}", kvp.Value);
-        }
-        foreach (var kvp in gamesPlayed)
-        {
-            PlayerPrefs.SetInt($"Games_{kvp.Key}", kvp.Value);
-        }
-        PlayerPrefs.Save();
-    }
+    private void HandleLanguageChanged(GameLanguage _) => UpdateLevelUI();
 
+    /// <summary>Kept for StatisticsController.</summary>
     public (int level, int played) GetStats(int length)
     {
-        int l = levels.ContainsKey(length) ? levels[length] : 1;
-        int p = gamesPlayed.ContainsKey(length) ? gamesPlayed[length] : 0;
-        return (l, p);
+        var s = Stats.Get(GameSettings.Language, length);
+        return (s.level, s.totalGames);
     }
 
     public void StartGame(int length)
     {
         currentWordLength = length;
-        
-        if (!levels.ContainsKey(length))
-            levels[length] = 1;
+        currentLanguage = GameSettings.Language;
 
-        Debug.Log($"Starting Game: Length={length}, Level={levels[length]}");
+        wordManager.LoadWords(currentLanguage, length);
+        if (!wordManager.HasWords)
+        {
+            mainMenuController.ShowMenu();
+            return;
+        }
 
-        wordManager.LoadWords(length);
         gridManager.SetupGrid(length);
-        StartFirstGame();
+        StartNewRound();
     }
 
     public void ReturnToMenu()
@@ -78,73 +68,41 @@ public class GameManager : MonoBehaviour
         mainMenuController.ShowMenu();
     }
 
-    private void StartFirstGame()
+    private void StartNewRound()
     {
-        wordManager.SelectRandomWord();
-        UpdateLevelUI(); 
-    }
-
-
-   
-    public void OnWin()
-    {
-        if (!gamesPlayed.ContainsKey(currentWordLength)) gamesPlayed[currentWordLength] = 0;
-        gamesPlayed[currentWordLength]++;
-
-        int currentLevel = levels[currentWordLength];
-        if (currentLevel < maxLevel)
-        {
-            levels[currentWordLength]++;
-        }
-        
-        SaveData();
-
-        if (StatsManager.Instance != null)
-        {
-   
-            int attempts = gridManager.CurrentRow + 1;
-            StatsManager.Instance.RecordWin(attempts);
-        }
-
-        Debug.Log($"LEVEL UP ({currentWordLength} letters) → " + levels[currentWordLength]);
-
         wordManager.SelectRandomWord();
         gridManager.ResetGrid();
         UpdateLevelUI();
-        popupController.ShowWin(levels[currentWordLength]);
+    }
+
+    public void OnWin()
+    {
+        int attempts = gridManager.CurrentRow + 1;
+        Stats.RecordWin(currentLanguage, currentWordLength, attempts);
+
+        int coins = baseWinCoins + bonusPerUnusedRow * (gridManager.MaxRows - attempts);
+        if (CoinManager.Instance != null)
+            CoinManager.Instance.AddCoins(coins);
+
+        // The grid is left as-is so the player sees the solved row behind the popup.
+        popupController.ShowWin(wordManager.TargetWord, coins);
     }
 
     public void OnLose()
     {
-        if (!gamesPlayed.ContainsKey(currentWordLength)) gamesPlayed[currentWordLength] = 0;
-        gamesPlayed[currentWordLength]++;
-        SaveData();
+        Stats.RecordLoss(currentLanguage, currentWordLength);
+        popupController.ShowLose(wordManager.TargetWord);
+    }
 
-        if (StatsManager.Instance != null)
-        {
-            StatsManager.Instance.RecordLoss();
-        }
-
-        Debug.Log("KAYBETTİN → AYNI KELİMEYLE DEVAM");
-        popupController.ShowLose(wordManager.TargetWord);  
-        gridManager.ResetGrid(); 
-         
+    /// <summary>Called by the popup's continue button (both after a win and a loss).</summary>
+    public void ContinueAfterPopup()
+    {
+        StartNewRound();
     }
 
     private void UpdateLevelUI()
     {
         if (levelText != null)
-            levelText.text = $"Seviye: {Level}";
+            levelText.text = L.Get("level", Level);
     }
-public void ContinueAfterPopup(bool wasWin)
-{
-    if (wasWin)
-    {
-        wordManager.SelectRandomWord();
-    }
-
-    gridManager.ResetGrid();
-}
-
-
 }

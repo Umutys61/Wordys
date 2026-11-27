@@ -1,83 +1,99 @@
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
+/// <summary>
+/// Forwards on-screen and physical keyboard input to the grid,
+/// and enables only the keys that belong to the current language.
+/// </summary>
 public class KeyboardManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GridManager gridManager;
     [SerializeField] private KeyboardKey[] letterKeys;
 
-    private static readonly HashSet<char> TurkishLetters = new HashSet<char>
+    private void OnEnable()
     {
-        'A','B','C','Ç','D','E','F','G','Ğ','H','I','İ',
-        'J','K','L','M','N','O','Ö','P','R','S','Ş',
-        'T','U','Ü','V','Y','Z'
-    };
+        if (Keyboard.current != null)
+            Keyboard.current.onTextInput += HandleTextInput;
+        GameSettings.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (Keyboard.current != null)
+            Keyboard.current.onTextInput -= HandleTextInput;
+        GameSettings.OnLanguageChanged -= HandleLanguageChanged;
+    }
 
     private void Start()
     {
-        DisableNonTurkishKeys();
+        ResetKeyboard();
     }
+
+    private void HandleLanguageChanged(GameLanguage _) => ResetKeyboard();
+
+    #region Physical keyboard
+
+    private void Update()
+    {
+        var kb = Keyboard.current;
+        if (kb == null)
+            return;
+
+        if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+            PressEnter();
+        else if (kb.backspaceKey.wasPressedThisFrame)
+            PressBackspace();
+    }
+
+    private void HandleTextInput(char c)
+    {
+        if (!isActiveAndEnabled || char.IsControl(c))
+            return;
+
+        var lang = GameSettings.Language;
+        char upper = LanguageInfo.ToUpper(c, lang);
+
+        if (LanguageInfo.Alphabet(lang).Contains(upper))
+            PressLetter(upper);
+    }
+
+    #endregion
 
     #region Input Forwarding
 
     public void PressLetter(char letter)
     {
-        if (gridManager == null)
-            return;
-
-        gridManager.AddLetter(letter);
+        if (gridManager != null)
+            gridManager.AddLetter(letter);
     }
 
     public void PressEnter()
     {
-        if (gridManager == null)
-            return;
-
-        gridManager.SubmitRow();
+        if (gridManager != null)
+            gridManager.SubmitRow();
     }
 
     public void PressBackspace()
     {
-        if (gridManager == null)
-            return;
-
-        gridManager.RemoveLetter();
+        if (gridManager != null)
+            gridManager.RemoveLetter();
     }
 
     #endregion
 
     #region Keyboard State
 
-    private void DisableNonTurkishKeys()
-    {
-        if (letterKeys == null || letterKeys.Length == 0)
-            return;
-
-        foreach (var key in letterKeys)
-        {
-            if (key == null)
-                continue;
-
-            if (!TurkishLetters.Contains(key.KeyChar))
-            {
-                key.DisableKey();
-            }
-        }
-    }
-
     public void UpdateKeyStates(string guess, LetterState[] states)
     {
-        if (letterKeys == null || letterKeys.Length == 0)
+        if (letterKeys == null)
             return;
 
         for (int i = 0; i < guess.Length; i++)
         {
-            char c = guess[i];
-
             foreach (var key in letterKeys)
             {
-                if (key != null && key.KeyChar == c)
+                if (key != null && key.KeyChar == guess[i])
                 {
                     key.SetState(states[i]);
                     break;
@@ -85,24 +101,25 @@ public class KeyboardManager : MonoBehaviour
             }
         }
     }
+
     public void ResetKeyboard()
     {
+        if (letterKeys == null)
+            return;
+
+        var alphabet = LanguageInfo.Alphabet(GameSettings.Language);
+
         foreach (var key in letterKeys)
         {
-            if (key == null) continue;
+            if (key == null)
+                continue;
 
-            char c = key.KeyChar;
-            if (c == 'Q' || c == 'W' || c == 'X' || !TurkishLetters.Contains(c))
-            {
-                key.DisableKey();
-            }
-            else
-            {
+            if (alphabet.Contains(key.KeyChar))
                 key.ResetState();
-            }
+            else
+                key.DisableKey();
         }
     }
-
 
     #endregion
 }

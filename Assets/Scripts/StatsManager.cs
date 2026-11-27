@@ -1,9 +1,11 @@
-using UnityEngine;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public class GameStats
 {
+    public int level = 1;
     public int totalGames;
     public int totalWins;
     public int currentStreak;
@@ -17,70 +19,88 @@ public class GameStats
     }
 }
 
+/// <summary>
+/// Single source of truth for progress: one GameStats per (language, word length).
+/// </summary>
 public class StatsManager : MonoBehaviour
 {
     public static StatsManager Instance { get; private set; }
 
-    private GameStats currentStats;
-    private const string STATS_KEY = "WordleGameStats";
+    public event Action OnStatsChanged;
 
-    public GameStats CurrentStats => currentStats;
+    [SerializeField] private int maxLevel = 5000;
+
+    private readonly Dictionary<string, GameStats> cache = new Dictionary<string, GameStats>();
 
     private void Awake()
     {
-        if (Instance == null)
+        if (Instance != null && Instance != this)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            LoadStats();
+            Destroy(this);
+            return;
+        }
+        Instance = this;
+    }
+
+    private static string Key(GameLanguage lang, int length) =>
+        $"Stats_{LanguageInfo.Code(lang)}_{length}";
+
+    public GameStats Get(GameLanguage lang, int length)
+    {
+        string key = Key(lang, length);
+        if (cache.TryGetValue(key, out var stats))
+            return stats;
+
+        if (PlayerPrefs.HasKey(key))
+        {
+            stats = JsonUtility.FromJson<GameStats>(PlayerPrefs.GetString(key));
         }
         else
         {
-            Destroy(gameObject);
+            stats = new GameStats();
+
+            // Carry over progress saved by the old single-language version.
+            if (lang == GameLanguage.Turkish && PlayerPrefs.HasKey($"Level_{length}"))
+            {
+                stats.level = PlayerPrefs.GetInt($"Level_{length}", 1);
+                stats.totalGames = PlayerPrefs.GetInt($"Games_{length}", 0);
+            }
         }
+
+        if (stats.guessDistribution == null || stats.guessDistribution.Length != 6)
+            stats.guessDistribution = new int[6];
+
+        cache[key] = stats;
+        return stats;
     }
 
-    private void LoadStats()
+    public void RecordWin(GameLanguage lang, int length, int attempts)
     {
-        if (PlayerPrefs.HasKey(STATS_KEY))
-        {
-            string json = PlayerPrefs.GetString(STATS_KEY);
-            currentStats = JsonUtility.FromJson<GameStats>(json);
-        }
-        else
-        {
-            currentStats = new GameStats();
-        }
+        var stats = Get(lang, length);
+        stats.totalGames++;
+        stats.totalWins++;
+        stats.currentStreak++;
+        stats.bestStreak = Mathf.Max(stats.bestStreak, stats.currentStreak);
+        stats.level = Mathf.Min(stats.level + 1, maxLevel);
+
+        int index = Mathf.Clamp(attempts - 1, 0, stats.guessDistribution.Length - 1);
+        stats.guessDistribution[index]++;
+
+        Save(lang, length, stats);
     }
 
-    private void SaveStats()
+    public void RecordLoss(GameLanguage lang, int length)
     {
-        string json = JsonUtility.ToJson(currentStats);
-        PlayerPrefs.SetString(STATS_KEY, json);
+        var stats = Get(lang, length);
+        stats.totalGames++;
+        stats.currentStreak = 0;
+        Save(lang, length, stats);
+    }
+
+    private void Save(GameLanguage lang, int length, GameStats stats)
+    {
+        PlayerPrefs.SetString(Key(lang, length), JsonUtility.ToJson(stats));
         PlayerPrefs.Save();
-    }
-
-    public void RecordWin(int attemptNumber)
-    {
-        currentStats.totalGames++;
-        currentStats.totalWins++;
-        currentStats.currentStreak++;
-
-        if (currentStats.currentStreak > currentStats.bestStreak)
-        {
-            currentStats.bestStreak = currentStats.currentStreak;
-        }
-
-        int index = Mathf.Clamp(attemptNumber - 1, 0, currentStats.guessDistribution.Length - 1);
-        currentStats.guessDistribution[index]++;
-
-        SaveStats();
-    }
-
-    public void RecordLoss()
-    {
-        currentStats.totalGames++;
-        currentStats.currentStreak = 0;
-        SaveStats();
+        OnStatsChanged?.Invoke();
     }
 }

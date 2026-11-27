@@ -6,6 +6,8 @@ using System.Collections;
 
 public class StatsPanelUI : MonoBehaviour
 {
+    [SerializeField] private GameManager gameManager;
+
     [Header("Text References")]
     [SerializeField] private TextMeshProUGUI totalGamesText;
     [SerializeField] private TextMeshProUGUI totalWinsText;
@@ -47,7 +49,12 @@ public class StatsPanelUI : MonoBehaviour
     {
         if (StatsManager.Instance == null) return;
 
-        GameStats stats = StatsManager.Instance.CurrentStats;
+        if (gameManager == null)
+            gameManager = FindFirstObjectByType<GameManager>();
+
+        // Show the stats of the mode the player is currently in (or last played).
+        int length = gameManager != null ? gameManager.CurrentWordLength : 5;
+        GameStats stats = StatsManager.Instance.Get(GameSettings.Language, length);
 
         if (totalGamesText) totalGamesText.text = stats.totalGames.ToString();
         if (totalWinsText) totalWinsText.text = stats.totalWins.ToString();

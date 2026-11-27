@@ -18,3 +18,5 @@ IndexingPerformanceReport/
 *.pidb
 *.booproj
 *.svd
+# Brainstorm mockups
+.superpowers/

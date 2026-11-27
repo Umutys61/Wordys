@@ -1,133 +1,153 @@
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 
+/// <summary>
+/// Loads word lists from Resources/Words/{lang}/ and scores guesses.
+///   answers_{len}.txt : words that can be chosen as the target (common words)
+///   allowed_{len}.txt : optional extra words accepted as guesses
+/// One word per line. Case does not matter.
+/// </summary>
 public class WordManager : MonoBehaviour
 {
-    [System.Serializable]
-    public struct WordListEntry
-    {
-        public int length;
-        public TextAsset file;
-    }
+    private const int RecentWordMemory = 20;
 
-    [Header("Word Sources")]
-    [SerializeField] private WordListEntry[] wordLists;
+    private readonly List<string> answers = new List<string>();
+    private readonly HashSet<string> validGuesses = new HashSet<string>();
+    private readonly Queue<string> recentWords = new Queue<string>();
 
-    private HashSet<string> dictionary;
+    private GameLanguage language;
+    private int length;
     private string targetWord;
-    private int currentLength;
-
-    private readonly CultureInfo turkishCulture = new CultureInfo("tr-TR");
 
     public string TargetWord => targetWord;
+    public bool HasWords => answers.Count > 0;
 
-    public void LoadWords(int length)
+    public void LoadWords(GameLanguage lang, int wordLength)
     {
-        currentLength = length;
-        dictionary = new HashSet<string>();
+        language = lang;
+        length = wordLength;
+        answers.Clear();
+        validGuesses.Clear();
+        recentWords.Clear();
+        targetWord = null;
 
-        TextAsset file = null;
+        string folder = $"Words/{LanguageInfo.Code(lang)}";
 
-        foreach (var entry in wordLists)
-        {
-            if (entry.length == length)
-            {
-                file = entry.file;
-                break;
-            }
-        }
+        var answerSet = new HashSet<string>();
+        ReadList($"{folder}/answers_{wordLength}", answerSet);
+        answers.AddRange(answerSet);
+        validGuesses.UnionWith(answerSet);
+        ReadList($"{folder}/allowed_{wordLength}", validGuesses);
 
+        if (answers.Count == 0)
+            Debug.LogError($"No answer words found at Resources/{folder}/answers_{wordLength}.txt");
+        else
+            Debug.Log($"[{lang}] {wordLength} letters: {answers.Count} answers, {validGuesses.Count} valid guesses");
+    }
+
+    private void ReadList(string resourcePath, HashSet<string> target)
+    {
+        var file = Resources.Load<TextAsset>(resourcePath);
         if (file == null)
-        {
-            Debug.LogError($"No word list found for length {length}");
             return;
-        }
 
-        var lines = file.text.Split('\n', System.StringSplitOptions.RemoveEmptyEntries);
+        var alphabet = LanguageInfo.Alphabet(language);
+        int skipped = 0;
 
-        foreach (var line in lines)
+        foreach (var raw in file.text.Split('\n'))
         {
-            string word = line.Trim().ToUpper(turkishCulture);
-            word = word.Replace("\r", "").Trim();
+            string word = LanguageInfo.ToUpper(raw.Trim(), language);
+            if (word.Length == 0)
+                continue;
 
-            if (word.Length == length)
-                dictionary.Add(word);
+            if (word.Length != length || !IsInAlphabet(word, alphabet))
+            {
+                skipped++;
+                continue;
+            }
+
+            target.Add(word);
         }
 
-        Debug.Log($"Loaded {dictionary.Count} words for length {length}");
+        if (skipped > 0)
+            Debug.LogWarning($"{resourcePath}: skipped {skipped} words with wrong length or letters");
+    }
+
+    private static bool IsInAlphabet(string word, HashSet<char> alphabet)
+    {
+        foreach (char c in word)
+            if (!alphabet.Contains(c))
+                return false;
+        return true;
     }
 
     public void SelectRandomWord()
     {
-        if (dictionary == null || dictionary.Count == 0)
+        if (answers.Count == 0)
             return;
 
-        int index = Random.Range(0, dictionary.Count);
-        int i = 0;
-
-        foreach (var word in dictionary)
+        // Avoid repeating a recently played word when the list is big enough.
+        string pick;
+        int tries = 0;
+        do
         {
-            if (i == index)
-            {
-                targetWord = word;
-                break;
-            }
-            i++;
+            pick = answers[Random.Range(0, answers.Count)];
+            tries++;
         }
+        while (recentWords.Contains(pick) && tries < 10 && answers.Count > RecentWordMemory);
 
+        targetWord = pick;
+        recentWords.Enqueue(pick);
+        while (recentWords.Count > RecentWordMemory)
+            recentWords.Dequeue();
+
+#if UNITY_EDITOR
         Debug.Log("TARGET WORD: " + targetWord);
+#endif
     }
 
     public bool IsValidWord(string guess)
     {
-        return dictionary.Contains(guess.ToUpper(turkishCulture));
+        return validGuesses.Contains(LanguageInfo.ToUpper(guess, language));
     }
 
+    /// <summary>
+    /// Wordle scoring: exact matches first, then misplaced letters,
+    /// each target letter can only be used once.
+    /// </summary>
     public LetterState[] CheckGuess(string guess)
     {
-        guess = guess.ToUpper(turkishCulture);
+        guess = LanguageInfo.ToUpper(guess, language);
 
-        int length = targetWord.Length;
-        LetterState[] result = new LetterState[length];
-        bool[] used = new bool[length];
+        int len = targetWord.Length;
+        var result = new LetterState[len];
+        var used = new bool[len];
 
-        for (int i = 0; i < length; i++)
+        for (int i = 0; i < len; i++)
         {
             if (guess[i] == targetWord[i])
             {
                 result[i] = LetterState.Correct;
                 used[i] = true;
             }
-            else
-            {
-                result[i] = LetterState.None;
-            }
         }
 
-        for (int i = 0; i < length; i++)
+        for (int i = 0; i < len; i++)
         {
-            if (result[i] != LetterState.None)
+            if (result[i] == LetterState.Correct)
                 continue;
 
-            for (int j = 0; j < length; j++)
-            {
-                if (used[j])
-                    continue;
+            result[i] = LetterState.NotInWord;
 
-                if (guess[i] == targetWord[j])
+            for (int j = 0; j < len; j++)
+            {
+                if (!used[j] && guess[i] == targetWord[j])
                 {
                     result[i] = LetterState.WrongPlace;
                     used[j] = true;
                     break;
                 }
             }
-        }
-
-        for (int i = 0; i < length; i++)
-        {
-            if (result[i] == LetterState.None)
-                result[i] = LetterState.NotInWord;
         }
 
         return result;

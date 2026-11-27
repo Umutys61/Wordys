@@ -1,5 +1,5 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class PopupController : MonoBehaviour
 {
@@ -9,9 +9,9 @@ public class PopupController : MonoBehaviour
     [SerializeField] private TMP_Text winInfoText;
     [SerializeField] private TMP_Text loseInfoText;
 
-
-    private bool lastWasWin;
     private GameManager gameManager;
+
+    public bool IsOpen => darkOverlay != null && darkOverlay.activeSelf;
 
     public void Init(GameManager manager)
     {
@@ -26,24 +26,29 @@ public class PopupController : MonoBehaviour
         losePopup.SetActive(false);
     }
 
-    public void ShowWin(int level)
+    public void ShowWin(string word, int coins)
     {
-        lastWasWin = true;
+        if (winInfoText != null)
+            winInfoText.text = L.Get("win_info", word, coins);
+
         darkOverlay.SetActive(true);
         winPopup.SetActive(true);
     }
 
     public void ShowLose(string word)
     {
-        lastWasWin = false;
+        if (loseInfoText != null)
+            loseInfoText.text = L.Get("lose_info", word);
+
         darkOverlay.SetActive(true);
         losePopup.SetActive(true);
     }
 
+    // Wired to the popup buttons in the scene.
     public void OnContinue()
     {
         HideAll();
-        gameManager.ContinueAfterPopup(lastWasWin);
+        gameManager.ContinueAfterPopup();
     }
 
     public void OnMainMenu()
