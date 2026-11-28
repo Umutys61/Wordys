@@ -11,6 +11,14 @@ namespace Wordys.Core
             if (string.IsNullOrEmpty(productId))
                 return false;
 
+            // Coin packs are consumable: every delivered purchase adds its coins (the store consumes it after).
+            var pack = CoinPacks.Get(productId);
+            if (pack != null)
+            {
+                d.Coins += pack.Coins;
+                return true;
+            }
+
             if (productId == RemoveAds)
             {
                 if (d.AdsRemoved)

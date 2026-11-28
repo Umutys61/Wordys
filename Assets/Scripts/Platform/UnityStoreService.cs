@@ -6,7 +6,8 @@ using UnityEngine.Purchasing;
 using Store = UnityEngine.Purchasing.StoreController;
 
 /// <summary>
-/// Unity IAP 5 behind IStoreService (spec §7.5). Three non-consumables: remove_ads, theme_neon and theme_cini.
+/// Unity IAP 5 behind IStoreService (spec §7.5). Non-consumables: remove_ads, theme_neon, theme_cini;
+/// consumables: the coin packs (CoinPacks), which are never re-granted by a restore.
 /// Connect → fetch products → fetch purchases (old purchases become entitlements again).
 /// A pending order is granted first and then confirmed, so a crash in between re-delivers it.
 /// </summary>
@@ -49,8 +50,9 @@ public class UnityStoreService : IStoreService
         });
         controller.OnPurchasesFetched += orders => MainThread.Post(() =>
         {
+            // Old purchases come back as entitlements; coin packs were already paid out (and consumed).
             foreach (var order in orders.ConfirmedOrders)
-                Grant(order);
+                Grant(order, includeCoinPacks: false);
             FinishRestore(true);
         });
         controller.OnPurchasesFetchFailed += failure => MainThread.Post(() =>
@@ -105,6 +107,8 @@ public class UnityStoreService : IStoreService
         var definitions = new List<ProductDefinition>();
         foreach (var id in ProductIds)
             definitions.Add(new ProductDefinition(id, ProductType.NonConsumable));
+        foreach (var pack in Wordys.Core.CoinPacks.All)
+            definitions.Add(new ProductDefinition(pack.ProductId, ProductType.Consumable));
         controller.FetchProducts(definitions);
     }
 
@@ -139,10 +143,15 @@ public class UnityStoreService : IStoreService
         controller.FetchPurchases();
     }
 
-    private void Grant(Order order)
+    private void Grant(Order order, bool includeCoinPacks = true)
     {
         foreach (var item in order.CartOrdered.Items())
-            OnEntitlement?.Invoke(item.Product.definition.id);
+        {
+            string id = item.Product.definition.id;
+            if (!includeCoinPacks && Wordys.Core.CoinPacks.IsPack(id))
+                continue;
+            OnEntitlement?.Invoke(id);
+        }
     }
 
     private void FinishBuys(Order order, bool ok)

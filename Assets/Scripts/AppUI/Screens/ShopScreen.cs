@@ -48,6 +48,7 @@ public class ShopScreen : ScreenBase
         var catalog = ThemeManager.Instance.Catalog;
 
         Title(stack, L.Get("shop"));
+        CoinPackRow();
 
         var ads = Product(Icon.Video, "danger", L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved, crossed: true);
         foreach (var key in new[] { "no_banner", "no_interstitial", "rewarded_optional" })
@@ -122,6 +123,51 @@ public class ShopScreen : ScreenBase
         buy.interactable = !owned && price != null && !busy;
     }
 
+    /// <summary>Three coin packs side by side: coin pile, amount, ribbon, store price.</summary>
+    private void CoinPackRow()
+    {
+        UIKit.Label(stack, L.Get("coin_packs"), UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var row = UIKit.HStack(stack, 18, null, "CoinPacks");
+        row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = true;
+        for (int i = 0; i < CoinPacks.All.Count; i++)
+        {
+            var pack = CoinPacks.All[i];
+            var card = UIKit.Card(row, pack.ProductId, spacing: 10, padding: 18);
+            UIKit.EqualWidth(card);
+
+            // Ribbon (or an empty line of the same height, so the three cards line up).
+            var ribbonRow = UIKit.HStack(card, 0, null, "Ribbon", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(ribbonRow, height: 40);
+            if (pack.Ribbon != null)
+            {
+                var ribbon = UIKit.Pill(ribbonRow, i == CoinPacks.All.Count - 1 ? "danger" : "accent", "Pill", 4);
+                ribbon.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 14, 0, 4);
+                var rt = UIKit.Label(ribbon, L.Get(pack.Ribbon), 22, "accentText", style: FontStyles.Bold);
+                rt.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+
+            // A pile of 1, 2 or 3 coins, bigger packs bigger piles.
+            var pile = UIKit.Rect(card, "Pile");
+            UIKit.Size(pile, height: 110);
+            for (int c = 0; c <= i; c++)
+            {
+                var coin = UIKit.Coin(pile, 78).rectTransform;
+                coin.GetComponent<LayoutElement>().ignoreLayout = true;
+                coin.anchorMin = coin.anchorMax = new Vector2(0.5f, 0.5f);
+                coin.sizeDelta = new Vector2(78, 78);
+                coin.anchoredPosition = new Vector2((c - i * 0.5f) * 30f, (c % 2) * 14f - 6f);
+            }
+
+            var amount = UIKit.FitLabel(card, pack.Coins.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("tr-TR")), 44, "coin");
+            UIKit.Size(amount, height: 56);
+
+            string price = PriceText.Display(Services.Store.PriceOf(pack.ProductId));
+            var buy = UIKit.Button(card, price ?? "—", () => Buy(pack.ProductId), price != null ? "accent" : "surfaceAlt",
+                price != null ? "accentText" : "textSecondary", BtnSize.Small);
+            buy.interactable = price != null && !busy;
+        }
+    }
+
     private void Buy(string productId)
     {
         busy = true;
@@ -131,7 +177,13 @@ public class ShopScreen : ScreenBase
             busy = false;
             Effects.Toast(L.Get(ok ? "purchase_done" : "purchase_failed"));
             if (ok)
+            {
                 SfxPlayer.Instance?.Play(Sfx.Chest);
+                // Coins: fly from the pack's place in the list to the counter.
+                var source = stack != null ? stack.Find("CoinPacks/" + productId) as RectTransform : null;
+                if (CoinPacks.IsPack(productId) && source != null && AppUI.Instance.TopBar != null)
+                    Effects.CoinFly(source, AppUI.Instance.TopBar.CoinIcon, 10);
+            }
             Rebuild();
         });
     }
