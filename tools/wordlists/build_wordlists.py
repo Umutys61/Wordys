@@ -89,6 +89,21 @@ ZÜPPE AYYAŞ SERSEM GERZEK DANDİK MANKAFA KANCIK KUSMUK ŞEHVET KATLİAM KOKA�
 DUBLE AMİGO MİSTİK SAHİ DİMİ HART KAKA GİDİ SİNİ MAZUR TEFEK MORUK ÖDLEK HATUN ŞEKLİ GELİN
 HALİM HALİN ZORUNDA NEREYE NEREDEN HEPSİ HEPİMİZ HEPİNİZ ÇÜNKÜ FAKAT AMMA ANCAK LAKİN
 """.split())
+# Developer review of the answer lists (2026-11-28). Answers only: these stay valid guesses.
+# Inflected / misspelled / proper nouns (spec: base dictionary forms only), insults and crude words,
+# and three groups the developer chose to keep out of answers: drink & gambling, dark topics, religious phrases.
+TR_ANSWER_REVIEW_BLOCK = set("""
+ÇOĞU EDİP ELDE BARA ÇEKİ BAĞI GAZA BARI KALA AYNİ TRAŞ FİKRİ BAŞTA ELDEN KAÇTA YOKUM NAKLİ
+DERKEN AYAKTA GÖNDER DOLUSU DAHASI GÖRMEZ KARAYA BİRGÜN HERGÜN GİBİSİ ELİYLE İLERDE BEDENİ
+ÖLÜMÜNE ÖNÜNDEN YOLUYLA BENZERİ TAKLİDİ ORJİNAL BAŞBAŞA BEYSBOL SONDA TONLA ÜZERİ ALEYKÜM
+HERKÜL GESTAPO İSVEÇLİ EURO
+KARI EZİK ŞİŞKO AZGIN MORON BUNAK ENAYİ ÖZÜRLÜ UCUBE SİDİK İDRAR CİNSEL BAKİRE ORAL
+İÇKİ BİRA ŞARAP VİSKİ VOTKA ALKOL KADEH SARHOŞ TEKİLA KONYAK MARTİNİ ALKOLİK SİGARA KUMAR POKER BAHİS PİYANGO
+İNTİHAR İŞKENCE TACİZ İDAM CESET CİNAYET SUİKAST TERÖR TETİKÇİ KANSER TÜMÖR
+AMİN VALLAHİ MÜBAREK HACI ŞEHİT
+KONDOM OSURUK SÜTYEN SADİST EMBESİL ŞILLIK YÜZYÜZE ÖLMEZ SARPA RUPİ
+""".split())
+
 TR_SUFFIXES = ["lar", "ler", "ları", "leri", "dan", "den", "tan", "ten", "ında", "inde", "ından", "inden",
                "yla", "yle", "ıyla", "iyle", "ecek", "acak", "arak", "erek", "ıyor", "iyor", "uyor", "üyor",
                "dır", "dir", "dur", "dür", "tır", "tir", "mış", "miş", "muş", "müş", "ımız", "imiz", "ınız",
@@ -185,6 +200,18 @@ SUNK SPUN STUCK STRUCK STRUNG SWUNG SHOOK SHAKEN FORGAVE FORGIVEN UNDERSTOOD
 # Words that look inflected to the heuristic but are fine as answers.
 EN_INFLECTION_OK = set("NEWS SHED SEED NEED FEED WEED REED DEED BEEN SPEED BREED GREED TREED AGED "
                        "BLESS CHESS DRESS GRASS GLASS CROSS CLASS BRASS PRESS TRESS ".split())
+
+
+# Developer review of the English answers (2026-11-28), same rules as the Turkish review:
+# inflected/plural forms, names, slurs, drink & gambling, dark topics, British spellings (US form stays).
+EN_ANSWER_REVIEW_BLOCK = set("""
+TOLD SOLD GREW HUNG TIED BURNT WOMEN TEETH FEET WOLVES BLEW HARDEST JOEY SHIVA GAMBLE
+LOUIE BURKE MARGE STELLA PHOEBE MORRIS BRAZIL SWISS NICK
+GYPSY VIRGIN AMEN
+BEER WINE VODKA WHISKEY BRANDY SCOTCH LIQUOR ALCOHOL CIGAR POKER CASINO DRUG
+CANCER TUMOR TERROR ASSAULT AUTOPSY GUNSHOT
+HONOUR COLOUR FAVOUR CENTRE THEATRE DEFENCE REALISE AUNTY
+""".split())
 
 
 def en_is_inflected(w, lemmas):
@@ -306,7 +333,7 @@ def build_turkish():
             continue
         allowed[n].append(w)
         # answer eligibility
-        if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS:
+        if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS or w in TR_ANSWER_REVIEW_BLOCK:
             continue
         if any(st in entries and entries[st] - {"_ext"} - {"Verb"} for st in tr_stems(w)) or            tr_verb_form(w, entries) or            any((st + "MAK" in entries or st + "MEK" in entries) for st in tr_stems(w)):
             continue
@@ -348,7 +375,7 @@ def build_english():
         if n not in LENGTHS or w in block:
             continue
         allowed[n].append(w)
-        if w in EN_STOPWORDS or w in EN_ANSWER_BLOCK or freq.get(w, 0) < 200:
+        if w in EN_STOPWORDS or w in EN_ANSWER_BLOCK or w in EN_ANSWER_REVIEW_BLOCK or freq.get(w, 0) < 200:
             continue
         if en_is_inflected(w, enable):
             continue
