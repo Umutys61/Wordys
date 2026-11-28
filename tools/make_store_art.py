@@ -1,128 +1,100 @@
-"""Draw the app icon and the Play Store feature graphic from the Klasik theme colours.
-
-Outputs:
-  Assets/Textures/AppIcon.png      1024x1024 (Unity app icon)
-  docs/store/icon-512.png          512x512   (Play listing icon)
-  docs/store/feature-graphic.png   1024x500  (Play feature graphic)
-
-Fonts: Baloo 2 ExtraBold for the icon and LiberationSans for the feature graphic.
-Usage:  python tools/make_store_art.py  (needs Pillow)
-"""
+"""Render the Wordys app icons and Play feature graphic with Pillow."""
 import json
-import os
-from PIL import Image, ImageColor, ImageDraw, ImageFont
+import math
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ROOT, "Assets", "TextMesh Pro", "Fonts", "LiberationSans.ttf")
+from PIL import Image, ImageColor, ImageDraw, ImageFilter, ImageFont
 
-# Feature graphic palette.
-BG = (20, 24, 36)
-BG_TOP = (30, 36, 56)
-GREEN = (31, 181, 127)
-YELLOW = (245, 165, 36)
-GREY = (75, 85, 112)
-WHITE = (255, 255, 255)
-SS = 4  # supersampling for smooth edges
-
-
-def shade(color, k):
-    return tuple(max(0, min(255, int(c * k))) for c in color)
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "Assets/Resources"
+THEME = json.loads((RES / "Themes/klasik.json").read_text(encoding="utf-8"))
+GREEN = ImageColor.getrgb(THEME["colors"]["tileCorrect"])
+GOLD = ImageColor.getrgb(THEME["colors"]["tileWrongPlace"])
+INK = ImageColor.getrgb(THEME["background"]["bottom"])
+PAPER = (255, 250, 226)
+FONT = RES / "Fonts/Baloo2-ExtraBold.ttf"
 
 
-def tile(draw, box, color, radius):
-    """Kabarık 3D tile: darker bottom edge, face on top with a lighter upper half."""
-    x0, y0, x1, y1 = box
-    edge = int((y1 - y0) * 0.09)
-    draw.rounded_rectangle((x0, y0 + edge, x1, y1), radius=radius, fill=shade(color, 0.62))
-    draw.rounded_rectangle((x0, y0, x1, y1 - edge), radius=radius, fill=color)
-    hi = int((y1 - y0 - edge) * 0.45)
-    draw.rounded_rectangle((x0 + 2, y0 + 2, x1 - 2, y0 + hi), radius=radius, fill=shade(color, 1.08))
-    draw.rectangle((x0 + radius, y0 + hi - radius, x1 - radius, y0 + hi), fill=shade(color, 1.08))
+def blend(a, b, t):
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def background(w, h):
-    img = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(img)
-    for y in range(h):
-        t = y / max(1, h - 1)
-        d.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG)))
-    return img
+def backdrop(w, h, center):
+    # A soft pool of light behind the tile, falling off into the Classic background.
+    miniature = Image.new("RGB", (256, round(256 * h / w)))
+    mw, mh = miniature.size
+    miniature.putdata([
+        blend(INK, (25, 75, 61), math.exp(-5 * (((x / mw - center) * w / h) ** 2 + (y / mh - .43) ** 2)))
+        for y in range(mh) for x in range(mw)
+    ])
+    return miniature.resize((w, h), Image.Resampling.BICUBIC)
 
 
-def letter(draw, center, text, size, color=WHITE):
-    font = ImageFont.truetype(FONT, size)
-    # A stroke in the same colour makes the regular face bold.
-    draw.text(center, text, font=font, fill=color, anchor="mm", stroke_width=max(1, size // 22), stroke_fill=color)
+def stone():
+    art = Image.new("RGBA", (800, 800))
+    d = ImageDraw.Draw(art)
+    d.rounded_rectangle((94, 99, 706, 725), 135, fill=(7, 78, 59))
+    d.rounded_rectangle((94, 82, 706, 701), 135, fill=blend(GREEN, PAPER, .63))
+    mask = Image.new("L", art.size)
+    ImageDraw.Draw(mask).rounded_rectangle((99, 88, 701, 690), 130, fill=255)
+    face = Image.new("RGB", (1, 800))
+    face.putdata([blend(blend(GREEN, PAPER, .48), blend(GREEN, INK, .20), y / 799) for y in range(800)])
+    art.paste(face.resize(art.size), (0, 0), mask)
+    font = ImageFont.truetype(str(FONT), 545)
+    l, t, r, b = d.textbbox((0, 0), "W", font=font)
+    xy = (400 - (l + r) / 2, 392 - (t + b) / 2)
+    d.text((xy[0], xy[1] + 10), "W", font=font, fill=(20, 106, 77))
+    d.text(xy, "W", font=font, fill=PAPER)
+    return art.rotate(10, Image.Resampling.BICUBIC, expand=True)
 
 
-def icon(size):
-    with open(os.path.join(ROOT, "Assets", "Resources", "Themes", "klasik.json"), encoding="utf-8") as source:
-        theme = json.load(source)
-    side = size * SS
-    top = ImageColor.getrgb(theme["background"]["top"])
-    bottom = ImageColor.getrgb(theme["background"]["bottom"])
-    img = Image.new("RGB", (side, side))
-    draw = ImageDraw.Draw(img)
-    for y in range(side):
-        t = y / (side - 1)
-        draw.line((0, y, side, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
-
-    # A lifted amber tile breaks the grid while keeping the silhouette compact.
-    positions = [(0.16, 0.17, "tileCorrect"), (0.51, 0.12, "tileWrongPlace"),
-                 (0.16, 0.52, "tileCorrect"), (0.51, 0.52, "tileAbsent")]
-    width = round(side * 0.33)
-    radius = round(width * 0.22)
-    rim = max(1, round(side * 0.003))
-    for x, y, role in positions:
-        left, top_y = round(x * side), round(y * side)
-        right, base = left + width, top_y + width
-        face = ImageColor.getrgb(theme["colors"][role])
-        draw.rounded_rectangle((left, top_y, right, base), radius, fill=shade(face, 0.51),
-                               outline=bottom, width=rim)
-        draw.rounded_rectangle((left + rim, top_y + rim, right - rim, base - width // 9),
-                               radius - rim, fill=face)
-        draw.line((left + radius, top_y + rim, right - radius, top_y + rim),
-                  fill=tuple(round(v + (255 - v) * 0.30) for v in face), width=rim)
-
-    font_path = os.path.join(ROOT, "Assets", "Resources", "Fonts", "Baloo2-ExtraBold.ttf")
-    font = ImageFont.truetype(font_path, round(side * 0.64))
-    l, t, r, b = draw.textbbox((0, 0), "W", font=font)
-    x = (side - l - r) / 2
-    y = side * 0.49 - (t + b) / 2
-    draw.text((x, y + side * 0.012), "W", font=font, fill=bottom,
-              stroke_width=round(side * 0.010), stroke_fill=bottom)
-    draw.text((x, y), "W", font=font, fill=theme["colors"]["tileText"],
-              stroke_width=round(side * 0.006), stroke_fill=bottom)
-    return img.resize((size, size), Image.Resampling.LANCZOS)
+def place_stone(canvas, center, side):
+    tile = stone().resize((side, side), Image.Resampling.LANCZOS)
+    x, y = (round(c - side / 2) for c in center)
+    shade = Image.new("L", canvas.size)
+    shade.paste(tile.getchannel("A"), (x, y + side // 32))
+    canvas.paste(INK, mask=shade.filter(ImageFilter.GaussianBlur(side / 38)))
+    canvas.paste(tile, (x, y), tile)
 
 
-def feature_graphic():
-    w, h = 1024 * SS, 500 * SS
-    img = background(w, h)
-    d = ImageDraw.Draw(img)
-
-    word = "WORDYS"
-    colors = [GREEN, YELLOW, GREY, GREEN, GREEN, YELLOW]
-    size = int(h * 0.26)
-    gap = int(size * 0.12)
-    total = len(word) * size + (len(word) - 1) * gap
-    x = (w - total) // 2
-    y = (h - size) // 2
-    for ch, color in zip(word, colors):
-        tile(d, (x, y, x + size, y + size), color, int(size * 0.14))
-        letter(d, (x + size // 2, y + size // 2 - int(size * 0.03)), ch, int(size * 0.62))
-        x += size + gap
-    return img.resize((1024, 500), Image.LANCZOS)
+def sparkle(draw, x, y, radius):
+    points = []
+    for i in range(8):
+        angle = i * math.pi / 4
+        length = radius if i % 2 == 0 else radius * .28
+        points.append((x + length * math.cos(angle), y + length * math.sin(angle)))
+    draw.polygon(points, fill=GOLD)
 
 
-def main():
-    os.makedirs(os.path.join(ROOT, "Assets", "Textures"), exist_ok=True)
-    os.makedirs(os.path.join(ROOT, "docs", "store"), exist_ok=True)
-    icon(1024).save(os.path.join(ROOT, "Assets", "Textures", "AppIcon.png"))
-    icon(512).save(os.path.join(ROOT, "docs", "store", "icon-512.png"))
-    feature_graphic().save(os.path.join(ROOT, "docs", "store", "feature-graphic.png"))
-    print("ok")
+def icon():
+    image = backdrop(1024, 1024, .5)
+    place_stone(image, (500, 530), 1060)
+    sparkle(ImageDraw.Draw(image), 809, 170, 57)
+    return image
+
+
+def feature():
+    # Work at double size to keep the diagonal lines and type smooth.
+    image = backdrop(2048, 1000, .75)
+    d = ImageDraw.Draw(image)
+    for radius in (390, 455, 520, 585, 650):
+        d.ellipse((1530-radius, 492-radius, 1530+radius, 492+radius),
+                  outline=(31, 57, 50), width=2)
+    font = ImageFont.truetype(str(FONT), 276)
+    d.text((140, 478), "Wordys", anchor="lm", font=font, fill=PAPER)
+    for i, color in enumerate((GREEN, GOLD, ImageColor.getrgb(THEME["colors"]["tileAbsent"]))):
+        x = 158 + i * 43
+        d.rounded_rectangle((x, 652, x + 28, 680), 8, fill=color)
+    place_stone(image, (1510, 498), 860)
+    sparkle(d, 1814, 186, 45)
+    sparkle(d, 1174, 778, 21)
+    return image.resize((1024, 500), Image.Resampling.LANCZOS)
 
 
 if __name__ == "__main__":
-    main()
+    app_icon = icon()
+    app_icon.save(ROOT / "Assets/Textures/AppIcon.png")
+    store = ROOT / "docs/store"
+    app_icon.resize((512, 512), Image.Resampling.LANCZOS).save(store / "icon-512.png")
+    feature().save(store / "feature-graphic.png")
+
