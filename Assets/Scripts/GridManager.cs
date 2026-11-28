@@ -23,6 +23,11 @@ public class GridManager : MonoBehaviour
     private readonly List<string> guesses = new List<string>();
     private readonly List<LetterState[]> rowStates = new List<LetterState[]>();
 
+    /// <summary>Tiles are still animating; input and hints wait.</summary>
+    private bool inputLocked;
+    public bool IsBusy => inputLocked;
+    public RectTransform GridRect => (RectTransform)gridContainer;
+
     public int CurrentRow => currentRow;
     public int MaxRows => rows;
     /// <summary>Submitted guesses of this round, in order.</summary>

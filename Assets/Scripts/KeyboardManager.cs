@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Wordys.Core;
@@ -111,6 +112,34 @@ public class KeyboardManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    /// <summary>Letters the player already knows are not in the word (grey keys).</summary>
+    public ICollection<char> KnownAbsent
+    {
+        get
+        {
+            var set = new HashSet<char>();
+            if (letterKeys != null)
+                foreach (var key in letterKeys)
+                    if (key != null && !key.IsDisabled && key.State == LetterState.NotInWord)
+                        set.Add(key.KeyChar);
+            return set;
+        }
+    }
+
+    /// <summary>"Harf Ele" hint: greys out these keys.</summary>
+    public void MarkAbsent(IEnumerable<char> letters)
+    {
+        if (letterKeys == null)
+            return;
+        foreach (char c in letters)
+            foreach (var key in letterKeys)
+                if (key != null && key.KeyChar == c)
+                {
+                    key.SetState(LetterState.NotInWord);
+                    break;
+                }
     }
 
     public void ResetKeyboard()

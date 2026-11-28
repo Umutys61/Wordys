@@ -213,6 +213,10 @@ public class AppUI : MonoBehaviour
 
     #region Navigation
 
+    /// <summary>Coin counter on screen right now (game HUD in a round, top bar elsewhere).</summary>
+    public RectTransform CoinTarget =>
+        Current == AppScreen.Game && Get(AppScreen.Game) is GameHud hud ? hud.CoinIcon : TopBar.CoinIcon;
+
     public ScreenBase Get(AppScreen id) => screens.TryGetValue(id, out var s) ? s : null;
 
     public void Show(AppScreen id)

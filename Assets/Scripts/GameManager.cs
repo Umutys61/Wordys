@@ -56,6 +56,13 @@ public class GameManager : MonoBehaviour
     public EconomyConfig Economy => economy;
 
     public event Action<RoundResult> OnRoundEnded;
+    /// <summary>Mode, level or word length changed (game HUD title).</summary>
+    public event Action OnRoundInfoChanged;
+
+    /// <summary>Language of the round being played.</summary>
+    public GameLanguage RoundLanguage => language;
+    public WordManager Words => wordManager;
+    public GridManager Grid => gridManager;
 
     private SaveData Data => SaveStore.Instance.Data;
 
@@ -345,9 +352,6 @@ public class GameManager : MonoBehaviour
 
     private void ShowResult(RoundResult result)
     {
-        if (result.ShareText != null)
-            GUIUtility.systemCopyBuffer = result.ShareText; // share button comes with the new UI (Plan 2)
-
         if (result.Won)
             popupController.ShowWin(result);
         else
@@ -378,6 +382,7 @@ public class GameManager : MonoBehaviour
 
     private void UpdateLevelUI()
     {
+        OnRoundInfoChanged?.Invoke();
         if (levelText == null)
             return;
 

@@ -14,6 +14,8 @@ public class KeyboardKey : MonoBehaviour
     private bool disabled;
 
     public char KeyChar => keyChar;
+    public LetterState State => currentState;
+    public bool IsDisabled => disabled;
 
     private void Awake()
     {
