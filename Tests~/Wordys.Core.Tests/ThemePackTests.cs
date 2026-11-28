@@ -1,0 +1,77 @@
+using System;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using Wordys.Core;
+
+namespace Wordys.Core.Tests
+{
+    /// <summary>Every theme file shipped in Resources/Themes: valid, consistent with chests, readable.</summary>
+    public class ThemePackTests
+    {
+        private static ThemeDefinition[] All() =>
+            Directory.GetFiles(Path.Combine(TestContext.CurrentContext.TestDirectory, "Themes"), "*.json")
+                .Select(f => ThemeParser.Parse(File.ReadAllText(f))).ToArray();
+
+        private static ThemeDefinition Theme(string id) => All().Single(t => t.Id == id);
+
+        [Test]
+        public void EightThemesShip() =>
+            Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[] { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini" }));
+
+        [Test]
+        public void NewThemes_UnlockAsAgreed()
+        {
+            Assert.That((Theme("defter").UnlockType, Theme("defter").CoinPrice), Is.EqualTo(("coins", 1500)));
+            Assert.That((Theme("okyanus").UnlockType, Theme("okyanus").UnlockChapter), Is.EqualTo(("chapter", 8)));
+            Assert.That((Theme("uzay").UnlockType, Theme("uzay").CoinPrice), Is.EqualTo(("coins", 3500)));
+            var cini = Theme("cini");
+            Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 6000, "theme_cini")));
+        }
+
+        [Test]
+        public void ChapterThemes_MatchChests()
+        {
+            var chapterThemes = All().Where(t => t.UnlockType == "chapter").ToDictionary(t => t.UnlockChapter, t => t.Id);
+            Assert.That(chapterThemes, Is.EquivalentTo(Chests.ChapterThemes));
+            foreach (var kv in Chests.ChapterThemes)
+                Assert.That(Chests.ForChapter(kv.Key).ThemeId, Is.EqualTo(kv.Value));
+        }
+
+        [Test]
+        public void OceanChest_IsTheCoralCoastChapter() =>
+            Assert.That(Chapters.Get(Chests.OkyanusChapter).NameTr, Is.EqualTo("Mercan Kıyısı"));
+
+        // Letters and keys must stay readable on every theme (WCAG-style contrast ratio).
+        [TestCase("tileText", "tileCorrect", 2.3)]
+        [TestCase("tileText", "tileWrongPlace", 2.0)]
+        [TestCase("tileText", "tileAbsent", 2.3)]
+        [TestCase("keyText", "keyDefault", 3.0)]
+        [TestCase("accentText", "accent", 2.3)]
+        [TestCase("textPrimary", "surface", 4.5)]
+        public void Contrast_IsReadable(string fg, string bg, double min)
+        {
+            foreach (var t in All())
+            {
+                double ratio = Contrast(t.Color(fg), t.Color(bg));
+                Assert.That(ratio, Is.GreaterThanOrEqualTo(min), $"{t.Id}: {fg} on {bg} = {ratio:0.00}");
+            }
+        }
+
+        private static double Luminance(Rgba c)
+        {
+            double Ch(byte v)
+            {
+                double s = v / 255.0;
+                return s <= 0.03928 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+            }
+            return 0.2126 * Ch(c.R) + 0.7152 * Ch(c.G) + 0.0722 * Ch(c.B);
+        }
+
+        private static double Contrast(Rgba a, Rgba b)
+        {
+            double la = Luminance(a), lb = Luminance(b);
+            return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+        }
+    }
+}

@@ -6,13 +6,13 @@ using UnityEngine.Purchasing;
 using Store = UnityEngine.Purchasing.StoreController;
 
 /// <summary>
-/// Unity IAP 5 behind IStoreService (spec §7.5). Two non-consumables: remove_ads and theme_neon.
+/// Unity IAP 5 behind IStoreService (spec §7.5). Three non-consumables: remove_ads, theme_neon and theme_cini.
 /// Connect → fetch products → fetch purchases (old purchases become entitlements again).
 /// A pending order is granted first and then confirmed, so a crash in between re-delivers it.
 /// </summary>
 public class UnityStoreService : IStoreService
 {
-    private static readonly string[] ProductIds = { Wordys.Core.Entitlements.RemoveAds, "theme_neon" };
+    private static readonly string[] ProductIds = { Wordys.Core.Entitlements.RemoveAds, "theme_neon", "theme_cini" };
     private const float ReconnectSeconds = 30f;
 
     private Store controller;

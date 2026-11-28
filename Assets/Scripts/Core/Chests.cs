@@ -13,6 +13,12 @@ namespace Wordys.Core
     {
         public const string OrmanThemeId = "orman";
         public const int OrmanChapter = 4;
+        public const string OkyanusThemeId = "okyanus";
+        public const int OkyanusChapter = 8;
+
+        /// <summary>Themes won from chapter chests (must match the themes' "unlock": { "type": "chapter" }).</summary>
+        public static readonly System.Collections.Generic.IReadOnlyDictionary<int, string> ChapterThemes =
+            new System.Collections.Generic.Dictionary<int, string> { { OrmanChapter, OrmanThemeId }, { OkyanusChapter, OkyanusThemeId } };
 
         public static ChestContent ForChapter(int chapter)
         {
@@ -20,7 +26,7 @@ namespace Wordys.Core
             {
                 Coins = 100 + (chapter * 37) % 101,
                 HintTokens = chapter % 3 == 0 ? 2 : 1,
-                ThemeId = chapter == OrmanChapter ? OrmanThemeId : null
+                ThemeId = ChapterThemes.TryGetValue(chapter, out var theme) ? theme : null
             };
         }
 

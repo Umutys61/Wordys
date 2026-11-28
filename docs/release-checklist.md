@@ -21,6 +21,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ☐ Play Console › Para kazanma › Uygulama içi ürünler (ilk AAB yüklendikten sonra açılır):
   - `remove_ads` — Reklamları Kaldır / Remove Ads — temel fiyat ≈ 2,99 USD
   - `theme_neon` — Neon Teması / Neon Theme — temel fiyat ≈ 1,99 USD
+  - `theme_cini` — Çini Teması / Iznik Tile Theme — temel fiyat ≈ 1,99 USD
   - Ülke fiyatlarını **elle** düşür (Türkiye ve düşük alım gücü olan ülkeler); otomatik kura bırakma.
 - ☐ Lisans testi: Play Console › Ayarlar › Lisans testi'ne kendi Gmail'ini ekle (test satın almaları ücretsiz olur).
 

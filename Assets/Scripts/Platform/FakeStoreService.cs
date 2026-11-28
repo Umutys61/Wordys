@@ -11,6 +11,7 @@ public class FakeStoreService : IStoreService
     {
         { Wordys.Core.Entitlements.RemoveAds, "₺79,99 (test)" },
         { "theme_neon", "₺49,99 (test)" },
+        { "theme_cini", "₺49,99 (test)" },
     };
 
     private readonly bool unavailable;

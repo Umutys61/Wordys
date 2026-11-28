@@ -133,7 +133,7 @@ public class ScreenshotTour : MonoBehaviour
         // Themes: preview Orman and Neon on the home screen.
         ui.Popups.CloseAll();
         ui.Show(AppScreen.Home);
-        foreach (var theme in new[] { "orman", "gece", "neon" })
+        foreach (var theme in new[] { "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini" })
         {
             ThemeManager.Instance.Preview(theme);
             yield return Wait(1f);

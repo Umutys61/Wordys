@@ -109,6 +109,33 @@ public static class SpriteFactory
         return Mathf.Max(Mathf.Clamp01((1f - ray) * 6f), core);
     })));
 
+    /// <summary>Planet body: a plain disc (shading is a second, offset disc drawn over it).</summary>
+    public static Sprite Planet() => Cached("planet", () => Make(Draw((x, y) => Disc(x, y, Size * 0.46f))));
+
+    /// <summary>Thin ring; stretch the image wide and tilt it for a planet's ring.</summary>
+    public static Sprite PlanetRing() => Cached("planetring", () => Make(Draw((x, y) =>
+    {
+        float dx = (x - Size / 2f) / (Size * 0.48f), dy = (y - Size / 2f) / (Size * 0.48f);
+        float d = Mathf.Sqrt(dx * dx + dy * dy);
+        return Mathf.Clamp01(1f - Mathf.Abs(d - 0.85f) / 0.07f);
+    })));
+
+    /// <summary>Iznik-style eight-point star with a ring and a dot inside (Çini pattern).</summary>
+    public static Sprite CiniStar() => Cached("cinistar", () => Make(Draw((x, y) =>
+    {
+        var p = new Vector2(x - Size / 2f, y - Size / 2f);
+        float h = Size * 0.34f;
+        // Two squares, one turned 45 degrees, make the star.
+        float sq1 = Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.y));
+        var q = new Vector2((p.x + p.y) * 0.70710678f, (p.y - p.x) * 0.70710678f);
+        float sq2 = Mathf.Max(Mathf.Abs(q.x), Mathf.Abs(q.y));
+        float star = Mathf.Clamp01(h - Mathf.Min(sq1, sq2) + 0.5f);
+        float d = p.magnitude;
+        float ring = Mathf.Clamp01(h * 0.62f - d + 0.5f) * (1f - Mathf.Clamp01(h * 0.42f - d + 0.5f));
+        float dot = Mathf.Clamp01(h * 0.22f - d + 0.5f);
+        return Mathf.Max(star * (1f - ring), dot);
+    })));
+
     /// <summary>Sunburst: 12 soft rays fading outward (behind an opening chest).</summary>
     public static Sprite Rays() => Cached("rays", () => Make(Draw((x, y) =>
     {

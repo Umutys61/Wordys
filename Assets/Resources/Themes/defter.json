@@ -1,0 +1,31 @@
+{
+  "id": "defter",
+  "names": { "tr": "Defter", "en": "Notebook" },
+  "unlock": { "type": "coins", "coins": 1500 },
+  "colors": {
+    "background": "#F7F3E8",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#E9E4D6",
+    "textPrimary": "#24365C",
+    "textSecondary": "#66728F",
+    "accent": "#2F6FD6",
+    "accentText": "#FFFFFF",
+    "coin": "#D9981A",
+    "danger": "#D6453A",
+    "tileEmpty": "#FFFFFF",
+    "tileBorder": "#B8C4DC",
+    "tileFilledBorder": "#56688F",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#36A15A",
+    "tileWrongPlace": "#E2951B",
+    "tileAbsent": "#8A93A8",
+    "keyDefault": "#E3E9F4",
+    "keyText": "#24365C",
+    "keyDisabled": "#C7CEDB"
+  },
+  "tile": { "shape": "square", "radius": 0.1, "glow": false },
+  "background": { "type": "solid" },
+  "decor": "paper",
+  "winEffect": "confetti",
+  "sounds": "wood"
+}

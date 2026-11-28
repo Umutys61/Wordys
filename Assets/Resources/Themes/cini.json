@@ -1,0 +1,31 @@
+{
+  "id": "cini",
+  "names": { "tr": "Çini", "en": "Iznik Tile" },
+  "unlock": { "type": "premium", "coins": 6000, "productId": "theme_cini" },
+  "colors": {
+    "background": "#F4EFE3",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#E3ECF6",
+    "textPrimary": "#1D3557",
+    "textSecondary": "#5C6F8A",
+    "accent": "#1E5AA8",
+    "accentText": "#FFFFFF",
+    "coin": "#C9971C",
+    "danger": "#C0392B",
+    "tileEmpty": "#FFFFFF",
+    "tileBorder": "#9DB4D3",
+    "tileFilledBorder": "#1E5AA8",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#1F8A7C",
+    "tileWrongPlace": "#D9961F",
+    "tileAbsent": "#8D99AE",
+    "keyDefault": "#DCE6F2",
+    "keyText": "#1D3557",
+    "keyDisabled": "#B9C3D1"
+  },
+  "tile": { "shape": "square", "radius": 0.14, "glow": false },
+  "background": { "type": "solid" },
+  "decor": "cini",
+  "winEffect": "petals",
+  "sounds": "wood"
+}

@@ -4,14 +4,12 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Shop (spec §9, §7.5): Remove Ads (with what it removes) and the Neon theme (with a preview board)
+/// Shop (spec §9, §7.5): Remove Ads (with what it removes) and every premium theme (with a preview board)
 /// at the store's localised price, a way to the coin themes, and restore.
 /// </summary>
 public class ShopScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Shop;
-
-    private const string NeonProduct = "theme_neon";
 
     private RectTransform stack;
     private bool busy;
@@ -48,7 +46,6 @@ public class ShopScreen : ScreenBase
 
         var data = SaveStore.Instance.Data;
         var catalog = ThemeManager.Instance.Catalog;
-        var neon = catalog.ThemeForProduct(NeonProduct);
 
         Title(stack, L.Get("shop"));
 
@@ -57,12 +54,20 @@ public class ShopScreen : ScreenBase
             Benefit(ads, L.Get(key));
         BuyButton(ads, Entitlements.RemoveAds, data.AdsRemoved);
 
-        bool neonOwned = neon != null && catalog.IsOwned(data, neon.Id);
-        var neonCard = Product(Icon.Palette, "tileWrongPlace", L.Get("neon_theme"), NeonProduct, neonOwned);
-        if (neon != null)
-            ThemesScreen.MiniBoard(neonCard, neon);
-        UIKit.Label(neonCard, L.Get("neon_theme_desc"), 32, "textSecondary");
-        BuyButton(neonCard, NeonProduct, neonOwned);
+        // Premium themes (sold in the store) come from the theme files: a new one needs no code here.
+        foreach (var theme in catalog.All)
+        {
+            if (theme.UnlockType != "premium" || string.IsNullOrEmpty(theme.ProductId))
+                continue;
+            bool owned = catalog.IsOwned(data, theme.Id);
+            var card = Product(Icon.Palette, "tileWrongPlace", L.Get("theme_named", theme.Name(GameSettings.Language)), theme.ProductId, owned);
+            ThemesScreen.MiniBoard(card, theme);
+            string descKey = "theme_desc_" + theme.Id;
+            string desc = L.Get(descKey);
+            if (desc != descKey)
+                UIKit.Label(card, desc, 32, "textSecondary");
+            BuyButton(card, theme.ProductId, owned);
+        }
 
         // Themes for coins live on the Themes screen; point there instead of repeating them.
         var more = Product(Icon.Palette, "coin", L.Get("coin_themes"), null, false);

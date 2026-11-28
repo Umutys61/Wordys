@@ -52,6 +52,14 @@ public static class Effects
                 sprite = SpriteFactory.Star();
                 roles = new[] { "accent", "coin", "tileCorrect" };
                 break;
+            case "bubbles":
+                sprite = SpriteFactory.Bubble();
+                roles = new[] { "accent", "textPrimary", "tileCorrect" };
+                break;
+            case "petals":
+                sprite = SpriteFactory.Leaf();
+                roles = new[] { "accent", "danger", "tileCorrect", "coin" };
+                break;
             default:
                 sprite = SpriteFactory.Confetti();
                 roles = new[] { "accent", "coin", "tileCorrect", "tileWrongPlace", "danger" };

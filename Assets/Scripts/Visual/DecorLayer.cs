@@ -4,7 +4,8 @@ using Wordys.Core;
 
 /// <summary>
 /// Slow floating shapes behind everything (theme "decor"): falling leaves, twinkling stars,
-/// rising bubbles, a night sky (moon, twinkling stars, shooting stars); "none" shows nothing.
+/// rising bubbles, a night sky (moon, twinkling stars, shooting stars), outer space (planets, stars, comets),
+/// lined notebook paper, an Iznik tile pattern; "none" shows nothing.
 /// Rebuilt when the theme changes.
 /// </summary>
 public class DecorLayer : MonoBehaviour
@@ -56,10 +57,20 @@ public class DecorLayer : MonoBehaviour
     {
         UIKit.Clear(transform);
         decor = theme.Decor ?? "none";
-        moon = shooter = null;
-        if (decor == "night")
+        moon = shooter = smallPlanet = null;
+        if (decor == "night" || decor == "space")
         {
-            BuildNight();
+            BuildNight(decor == "space");
+            return;
+        }
+        if (decor == "paper")
+        {
+            BuildPaper(theme);
+            return;
+        }
+        if (decor == "cini")
+        {
+            BuildCini(theme);
             return;
         }
 
@@ -129,7 +140,63 @@ public class DecorLayer : MonoBehaviour
         return img;
     }
 
-    private void BuildNight()
+    /// <summary>Notebook page: faint blue ruled lines and a red margin line (static).</summary>
+    private void BuildPaper(ThemeDefinition theme)
+    {
+        particles = new Particle[0];
+        var line = theme.Color("accent").ToColor();
+        line.a = 0.16f;
+        const int lines = 40;
+        for (int i = 1; i <= lines; i++)
+        {
+            var rt = UIKit.Rect(transform, "Line");
+            float y = i / (float)(lines + 1);
+            rt.anchorMin = new Vector2(0, y);
+            rt.anchorMax = new Vector2(1, y);
+            rt.sizeDelta = new Vector2(0, 3);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.color = line;
+            img.raycastTarget = false;
+        }
+        var margin = UIKit.Rect(transform, "Margin");
+        margin.anchorMin = new Vector2(0, 0);
+        margin.anchorMax = new Vector2(0, 1);
+        margin.pivot = new Vector2(0, 0.5f);
+        margin.sizeDelta = new Vector2(4, 0);
+        margin.anchoredPosition = new Vector2(70, 0);
+        var m = margin.gameObject.AddComponent<Image>();
+        var red = theme.Color("danger").ToColor();
+        m.color = new Color(red.r, red.g, red.b, 0.3f);
+        m.raycastTarget = false;
+    }
+
+    /// <summary>Iznik tiles: a faint grid of cobalt eight-point stars, alternate rows turquoise (static).</summary>
+    private void BuildCini(ThemeDefinition theme)
+    {
+        particles = new Particle[0];
+        var cobalt = theme.Color("accent").ToColor();
+        var turquoise = theme.Color("tileCorrect").ToColor();
+        const int cols = 5, rows = 10;
+        for (int r = 0; r < rows; r++)
+            for (int c = 0; c < cols; c++)
+            {
+                bool offset = r % 2 == 1;
+                float x = (c + (offset ? 1f : 0.5f)) / cols;
+                if (x > 1.05f)
+                    continue;
+                var rt = UIKit.Rect(transform, "Star");
+                rt.anchorMin = rt.anchorMax = new Vector2(x, (r + 0.5f) / rows);
+                rt.sizeDelta = new Vector2(150, 150);
+                rt.localEulerAngles = new Vector3(0, 0, offset ? 22.5f : 0f);
+                var img = rt.gameObject.AddComponent<Image>();
+                img.sprite = SpriteFactory.CiniStar();
+                var col = offset ? turquoise : cobalt;
+                img.color = new Color(col.r, col.g, col.b, 0.14f);
+                img.raycastTarget = false;
+            }
+    }
+
+    private void BuildNight(bool space = false)
     {
         var starColor = new Color(0.86f, 0.9f, 1f);
 
@@ -155,6 +222,12 @@ public class DecorLayer : MonoBehaviour
             };
         }
 
+        if (space)
+        {
+            BuildPlanets();
+            return;
+        }
+
         // Crescent moon with a warm halo, upper right.
         var moonColor = new Color(1f, 0.94f, 0.78f);
         var halo = AddImage(transform, "MoonGlow", SpriteFactory.Glow(), new Vector2(520, 520), new Color(moonColor.r, moonColor.g, moonColor.b, 0.16f));
@@ -170,9 +243,49 @@ public class DecorLayer : MonoBehaviour
         nextShot = Time.unscaledTime + Random.Range(2f, 5f);
     }
 
+    private RectTransform smallPlanet;
+
+    /// <summary>Space: a ringed planet upper right (in the moon's slot), a small blue planet lower left, comets.</summary>
+    private void BuildPlanets()
+    {
+        var glowColor = new Color(0.62f, 0.45f, 1f);
+        var halo = AddImage(transform, "PlanetGlow", SpriteFactory.Glow(), new Vector2(560, 560), new Color(glowColor.r, glowColor.g, glowColor.b, 0.14f));
+        moon = halo.rectTransform;
+        var body = AddImage(moon, "Planet", SpriteFactory.Planet(), new Vector2(160, 160), new Color(1f, 0.62f, 0.42f, 0.95f));
+        Center(body.rectTransform);
+        var shade = AddImage(body.rectTransform, "Shade", SpriteFactory.Planet(), new Vector2(160, 160), new Color(0.15f, 0.05f, 0.25f, 0.35f));
+        Center(shade.rectTransform);
+        shade.rectTransform.anchoredPosition = new Vector2(22, -18);
+        var ring = AddImage(moon, "Ring", SpriteFactory.PlanetRing(), new Vector2(280, 100), new Color(1f, 0.86f, 0.62f, 0.85f));
+        Center(ring.rectTransform);
+        ring.rectTransform.localEulerAngles = new Vector3(0, 0, -18f);
+
+        var small = AddImage(transform, "SmallPlanet", SpriteFactory.Planet(), new Vector2(84, 84), new Color(0.42f, 0.77f, 1f, 0.85f));
+        smallPlanet = small.rectTransform;
+        var smallShade = AddImage(smallPlanet, "Shade", SpriteFactory.Planet(), new Vector2(84, 84), new Color(0.1f, 0.05f, 0.25f, 0.35f));
+        Center(smallShade.rectTransform);
+        smallShade.rectTransform.anchoredPosition = new Vector2(12, -10);
+
+        shooterImg = AddImage(transform, "Comet", SpriteFactory.Streak(), new Vector2(300, 20), new Color(1, 1, 1, 0));
+        shooter = shooterImg.rectTransform;
+        shooter.pivot = new Vector2(1f, 0.5f);
+        nextShot = Time.unscaledTime + Random.Range(2f, 5f);
+    }
+
+    private static void Center(RectTransform rt)
+    {
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+    }
+
     private void UpdateNight(Vector2 size, float time)
     {
-        moon.anchoredPosition = new Vector2(size.x * 0.82f, size.y * 0.86f + Mathf.Sin(time * 0.4f) * 6f);
+        // The ringed planet sits higher and further right than the moon, clear of the logo.
+        moon.anchoredPosition = smallPlanet != null
+            ? new Vector2(size.x * 0.88f, size.y * 0.93f + Mathf.Sin(time * 0.4f) * 6f)
+            : new Vector2(size.x * 0.82f, size.y * 0.86f + Mathf.Sin(time * 0.4f) * 6f);
+        if (smallPlanet != null)
+            smallPlanet.anchoredPosition = new Vector2(size.x * 0.14f + Mathf.Sin(time * 0.25f) * 10f, size.y * 0.2f + Mathf.Cos(time * 0.3f) * 8f);
 
         if (time >= nextShot)
         {
@@ -202,7 +315,7 @@ public class DecorLayer : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         float time = Time.unscaledTime;
 
-        if (decor == "night" && moon != null)
+        if ((decor == "night" || decor == "space") && moon != null)
         {
             UpdateNight(size, time);
             for (int i = 0; i < particles.Length; i++)
