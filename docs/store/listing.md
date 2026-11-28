@@ -56,6 +56,6 @@ Plays offline. No account needed.
 ## Diğer alanlar
 - Kategori: Oyunlar › Kelime
 - Etiketler: kelime, bulmaca, kelime oyunu
-- İletişim e-postası: (Play Console'da zorunlu; sen gir)
+- İletişim e-postası: umutys.games@gmail.com (Play Console › Mağaza ayarları)
 - Gizlilik politikası: `https://umutys61.github.io/Wordys/privacy/` (GitHub Pages açıldıktan sonra)
 - Atıflar (uygulamada Ayarlar › Emeği geçenler'de de var): `docs/wordlists/SOURCES.md`

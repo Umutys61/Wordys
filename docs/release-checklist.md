@@ -5,7 +5,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 
 ## 0. Bir kez karar ver
 - ☐ **Paket adını onayla:** `com.umutys.wordys` — Play'e ilk AAB yüklenince **asla değişmez**. Farklı istiyorsan ilk yüklemeden önce söyle.
-- ☐ Gizlilik politikasındaki `[İLETİŞİM E-POSTASI]` / `[CONTACT EMAIL]` yerine yazılacak e-postayı söyle (ben güncellerim).
+- ✅ İletişim e-postası: umutys.games@gmail.com (gizlilik politikasına ve mağaza metinlerine işlendi).
 
 ## 1. İmza anahtarı
 - ✅ `tools/build_android.ps1` ilk çalıştırmada `%USERPROFILE%\.wordys\upload.keystore` ve parolasını (`keystore.txt`) üretir.
