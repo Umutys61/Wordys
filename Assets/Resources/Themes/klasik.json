@@ -24,8 +24,8 @@
     "keyDisabled": "#1F2535"
   },
   "tile": { "shape": "rounded", "radius": 0.2, "glow": false },
-  "background": { "type": "gradient", "top": "#1E2438", "bottom": "#0F121B" },
-  "decor": "none",
+  "background": { "type": "gradient", "top": "#232C55", "bottom": "#0B0E19" },
+  "decor": "night",
   "winEffect": "confetti",
   "sounds": "soft"
 }

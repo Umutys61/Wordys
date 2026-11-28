@@ -75,6 +75,49 @@ public static class SpriteFactory
     public static Sprite Confetti() => Cached("confetti", () => Make(Draw((x, y) =>
         RoundedRectAlpha(x - Size * 0.3f, y - Size * 0.4f, Size * 0.4f, Size * 0.2f, 2f))));
 
+    /// <summary>Round dot with a soft edge (small stars).</summary>
+    public static Sprite SoftDot() => Cached("softdot", () => Make(Draw((x, y) =>
+    {
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(Size / 2f, Size / 2f)) / (Size / 2f);
+        return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d) * 1.6f;
+    })));
+
+    /// <summary>Wide radial glow that fades to nothing (moon halo).</summary>
+    public static Sprite Glow() => Cached("glow", () => Make(Draw((x, y) =>
+    {
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(Size / 2f, Size / 2f)) / (Size / 2f);
+        float t = Mathf.Clamp01(1f - d);
+        return t * t * t;
+    })));
+
+    /// <summary>Crescent moon: a disc with an offset disc cut out.</summary>
+    public static Sprite Crescent() => Cached("crescent", () => Make(Draw((x, y) =>
+    {
+        float r = Size * 0.44f;
+        float outer = Disc(x, y, r);
+        float cut = Mathf.Clamp01(r * 0.92f - Vector2.Distance(new Vector2(x, y), new Vector2(Size / 2f - r * 0.48f, Size / 2f + r * 0.30f)) + 0.5f);
+        return outer * (1f - cut);
+    })));
+
+    /// <summary>Four-point sparkle (bright stars).</summary>
+    public static Sprite Sparkle() => Cached("sparkle", () => Make(Draw((x, y) =>
+    {
+        float dx = Mathf.Abs(x - Size / 2f) / (Size / 2f), dy = Mathf.Abs(y - Size / 2f) / (Size / 2f);
+        // Thin rays along both axes plus a soft core.
+        float ray = Mathf.Sqrt(dx) + Mathf.Sqrt(dy);
+        float core = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy) * 3f);
+        return Mathf.Max(Mathf.Clamp01((1f - ray) * 6f), core);
+    })));
+
+    /// <summary>Shooting-star streak: bright head on the right, tail fading to the left.</summary>
+    public static Sprite Streak() => Cached("streak", () => Make(Draw((x, y) =>
+    {
+        float t = x / Size;
+        float half = Mathf.Lerp(0.5f, 7f, t);
+        float v = Mathf.Clamp01(half - Mathf.Abs(y - Size / 2f) + 0.5f);
+        return v * t * t;
+    })));
+
     // ---- drawing helpers -------------------------------------------------
 
     private static Sprite Cached(string key, Func<Sprite> create)
