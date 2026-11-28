@@ -28,6 +28,18 @@ public abstract class ScreenBase : MonoBehaviour
 
     protected abstract void Build(RectTransform root);
 
+    /// <summary>The part of the screen between the top bar and the bottom navigation.</summary>
+    protected RectTransform ContentArea(RectTransform root)
+    {
+        var content = UIKit.Rect(root, "Content");
+        UIKit.Stretch(content, 0, TopBar.Height, 0, ShowsNav ? BottomNav.Height : 0);
+        return content;
+    }
+
+    /// <summary>Big screen title.</summary>
+    protected static void Title(Transform parent, string text) =>
+        UIKit.Label(parent, text, 64, "textPrimary", style: TMPro.FontStyles.Bold);
+
     public virtual void OnShow()
     {
     }
