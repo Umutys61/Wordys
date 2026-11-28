@@ -37,6 +37,7 @@ public class GameHud : ScreenBase
         bar.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
 
         UIKit.IconButton(bar, Icon.Back, () => game.ReturnToMenu());
+        UIKit.IconButton(bar, Icon.Help, ShowHowToPlay);
 
         var titles = UIKit.VStack(bar, 0, null, "Titles", TextAnchor.MiddleCenter);
         UIKit.Size(titles, flexibleWidth: 1);
@@ -65,6 +66,16 @@ public class GameHud : ScreenBase
         SaveStore.Instance.OnChanged += Refresh;
         Services.Ads.OnStateChanged += Refresh;
         Refresh();
+
+        // First round ever: explain the colours before the first guess.
+        if (!SaveStore.Instance.Data.Settings.TutorialSeen)
+            ShowHowToPlay();
+    }
+
+    private void ShowHowToPlay()
+    {
+        if (!AppUI.Instance.Popups.Has<HowToPlayPopup>())
+            AppUI.Instance.Popups.Show<HowToPlayPopup>();
     }
 
     public override void OnHide()

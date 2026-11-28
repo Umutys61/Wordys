@@ -44,17 +44,6 @@ public class ResultPopup : Popup
         if (r.Won && r.Streak >= 2 && !r.AlreadyPlayed)
             UIKit.Label(card, L.Get("streak_n", r.Streak), 38, "textPrimary", style: FontStyles.Bold);
 
-        if (r.ChapterCompleted && r.Chest != null)
-        {
-            UIKit.Label(card, L.Get("chest_opened", r.Chest.Coins, r.Chest.HintTokens), 36, "coin", style: FontStyles.Bold);
-            if (r.Chest.ThemeId != null)
-            {
-                var theme = ThemeManager.Instance.Catalog.Get(r.Chest.ThemeId);
-                UIKit.Label(card, L.Get("theme_unlocked", theme != null ? theme.Name(GameSettings.Language) : r.Chest.ThemeId),
-                    36, "accent", style: FontStyles.Bold);
-            }
-        }
-
         if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
         {
             doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", icon: Icon.Video);
@@ -119,8 +108,13 @@ public class ResultPopup : Popup
 
         if (!result.Won)
             SfxPlayer.Instance?.Play(Sfx.Lose);
-        if (result.ChapterCompleted)
-            SfxPlayer.Instance?.Play(Sfx.Chest);
+        // Chapter finished: the chest opens in its own window over this one.
+        if (result.ChapterCompleted && result.Chest != null)
+        {
+            var r = result;
+            Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => this != null,
+                () => Host.Show<ChestPopup>(p => p.Setup(r.Chest, LevelRules.Get(r.Level).Chapter)), delay: 0.6f);
+        }
         if (result.Won && result.Mode == PlayMode.Journey)
             Effects.Toast(L.Get("level_up", SaveStore.Instance.Data.Journey(AppUI.Instance.Game.RoundLanguage).Level));
 

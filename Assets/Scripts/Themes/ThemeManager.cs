@@ -77,6 +77,7 @@ public class ThemeManager : MonoBehaviour
         Catalog = new ThemeCatalog(themes);
         Current = SaveStore.Instance != null ? Catalog.Selected(SaveStore.Instance.Data) : Catalog.Get(ThemeCatalog.DefaultId);
         SfxPlayer.Instance?.SetPreset(Current.SoundPreset);
+        MusicPlayer.Instance?.SetPreset(Current.SoundPreset);
     }
 
     /// <summary>Select and save an owned theme.</summary>
@@ -118,6 +119,7 @@ public class ThemeManager : MonoBehaviour
             return;
         Current = theme;
         SfxPlayer.Instance?.SetPreset(theme.SoundPreset);
+        MusicPlayer.Instance?.SetPreset(theme.SoundPreset);
         OnThemeChanged?.Invoke(theme);
     }
 

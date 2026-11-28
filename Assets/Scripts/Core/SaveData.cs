@@ -58,6 +58,8 @@ namespace Wordys.Core
         public bool Sound = true;
         public bool Music = true;
         public bool Haptics = true;
+        /// <summary>"How to play" was shown once (it opens by itself until then).</summary>
+        public bool TutorialSeen;
     }
 
     /// <summary>Everything the game remembers, in one versioned file (spec §13).</summary>

@@ -11,6 +11,10 @@ public static class ThemeColors
 
     public static Color ToColor(this Rgba c) => new Color32(c.R, c.G, c.B, c.A);
 
+    /// <summary>A chapter's own accent colour (the same on every theme).</summary>
+    public static Color Chapter(int chapter) =>
+        ColorUtility.TryParseHtmlString(Chapters.Get(chapter).Color, out var c) ? c : Get("accent");
+
     public static Color ForState(LetterState state, string noneRole)
     {
         switch (state)

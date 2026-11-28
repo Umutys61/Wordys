@@ -49,7 +49,7 @@ public class KeyboardManager : MonoBehaviour
     private void Update()
     {
         var kb = Keyboard.current;
-        if (kb == null)
+        if (kb == null || PopupOpen)
             return;
 
         if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
@@ -60,7 +60,7 @@ public class KeyboardManager : MonoBehaviour
 
     private void HandleTextInput(char c)
     {
-        if (!isActiveAndEnabled || char.IsControl(c))
+        if (!isActiveAndEnabled || char.IsControl(c) || PopupOpen)
             return;
 
         var lang = Language;
@@ -69,6 +69,9 @@ public class KeyboardManager : MonoBehaviour
         if (LanguageInfo.IsInAlphabet(upper, lang))
             PressLetter(upper);
     }
+
+    /// <summary>A window (how to play, result...) is over the game: typed keys must not reach the grid.</summary>
+    private static bool PopupOpen => AppUI.Instance != null && AppUI.Instance.Popups != null && AppUI.Instance.Popups.IsOpen;
 
     #endregion
 

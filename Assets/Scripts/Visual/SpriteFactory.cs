@@ -109,6 +109,19 @@ public static class SpriteFactory
         return Mathf.Max(Mathf.Clamp01((1f - ray) * 6f), core);
     })));
 
+    /// <summary>Sunburst: 12 soft rays fading outward (behind an opening chest).</summary>
+    public static Sprite Rays() => Cached("rays", () => Make(Draw((x, y) =>
+    {
+        var p = new Vector2(x - Size / 2f, y - Size / 2f);
+        float r = p.magnitude / (Size / 2f);
+        if (r > 1f)
+            return 0f;
+        float a = Mathf.Atan2(p.y, p.x);
+        float ray = Mathf.Pow(Mathf.Abs(Mathf.Cos(a * 6f)), 6f);
+        float fade = 1f - r;
+        return ray * fade * Mathf.Clamp01(r * 6f) + Mathf.Clamp01(1f - r * 2.5f) * 0.6f;
+    })));
+
     /// <summary>Shooting-star streak: bright head on the right, tail fading to the left.</summary>
     public static Sprite Streak() => Cached("streak", () => Make(Draw((x, y) =>
     {

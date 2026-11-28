@@ -15,7 +15,8 @@ public class HomeScreen : ScreenBase
     private const float AdHeight = 150;
     private static readonly string[] LogoRoles = { "tileCorrect", "tileWrongPlace", "tileCorrect", "tileAbsent", "tileCorrect", "tileWrongPlace" };
 
-    private TMP_Text chapterTitle, chapterCount, chapterChest, hardHint;
+    private TMP_Text chapterNumber, chapterTitle, chapterCount, chapterChest, hardHint;
+    private ThemedGraphic chapterBadge, chapterBadgeIcon, chapterNumberColor, chapterFillColor;
     private RectTransform chapterFill, logo;
     private Button playButton;
     private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus;
@@ -89,17 +90,22 @@ public class HomeScreen : ScreenBase
 
         var header = UIKit.HStack(card, 20, null, "Header", TextAnchor.MiddleLeft, expandWidth: false);
         header.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        UIKit.IconBadge(header, Icon.Gift, "coin", "background", 84);
+        var badge = UIKit.IconBadge(header, Icon.Gift, "coin", "background", 84);
+        chapterBadge = badge.GetComponent<ThemedGraphic>();
+        chapterBadgeIcon = badge.GetComponentsInChildren<ThemedGraphic>()[1];
 
         var titles = UIKit.VStack(header, 2, null, "Titles", TextAnchor.MiddleLeft);
         UIKit.Size(titles, flexibleWidth: 1);
-        chapterTitle = UIKit.Label(titles, "", UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        chapterNumber = UIKit.Label(titles, "", UIKit.CaptionSize, "accent", TextAlignmentOptions.Left, FontStyles.Bold);
+        chapterNumberColor = chapterNumber.GetComponent<ThemedGraphic>();
+        chapterTitle = UIKit.FitLabel(titles, "", UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left);
         chapterChest = UIKit.Label(titles, "", UIKit.CaptionSize, "textSecondary", TextAlignmentOptions.Left);
 
         chapterCount = UIKit.Label(header, "", 40, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
         chapterCount.textWrappingMode = TextWrappingModes.NoWrap;
 
         UIKit.ProgressBar(card, out chapterFill);
+        chapterFillColor = chapterFill.GetComponent<ThemedGraphic>();
     }
 
     /// <summary>Raised, pressable card: icon badge, title, status line and a small line under it.</summary>
@@ -230,7 +236,14 @@ public class HomeScreen : ScreenBase
         var lang = GameSettings.Language;
         var journey = Data.Journey(lang);
         var chapter = HubSummary.Chapter(journey);
-        chapterTitle.text = L.Get("chapter_card", chapter.Chapter);
+        var info = Chapters.Get(chapter.Chapter);
+        var color = ThemeColors.Chapter(chapter.Chapter);
+        chapterNumber.text = L.Get("chapter_card", chapter.Chapter).ToUpperInvariant();
+        chapterTitle.text = info.Name(lang);
+        chapterNumberColor.FixedColor = color;
+        chapterBadge.FixedColor = color;
+        chapterBadgeIcon.FixedColor = Color.white;
+        chapterFillColor.FixedColor = color;
         chapterCount.text = $"{chapter.Done}/{chapter.Total}";
         UIKit.SetProgress(chapterFill, chapter.Done / (float)chapter.Total);
         chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);

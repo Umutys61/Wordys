@@ -14,7 +14,7 @@ public class SettingsScreen : ScreenBase
     public const string TermsUrl = "https://umutys61.github.io/Wordys/terms/";
     public const string ContactEmail = "umutys.games@gmail.com";
 
-    private Button turkish, english, sound, haptics;
+    private Button turkish, english, sound, music, haptics;
 
     protected override void Build(RectTransform root)
     {
@@ -35,12 +35,20 @@ public class SettingsScreen : ScreenBase
         turkish = UIKit.Button(langRow, "TÜRKÇE", () => GameSettings.Language = GameLanguage.Turkish);
         english = UIKit.Button(langRow, "ENGLISH", () => GameSettings.Language = GameLanguage.English);
 
-        sound = ToggleRow(stack, L.Get("sound"), () =>
+        // Sound, music and vibration side by side in one card (keeps the screen short).
+        var audioCard = UIKit.Card(stack, "Audio", spacing: 0, padding: 26);
+        var audioRow = UIKit.HStack(audioCard, 20, null, "Toggles");
+        sound = ToggleColumn(audioRow, L.Get("sound"), () =>
         {
             GameSettings.Sound = !GameSettings.Sound;
             Refresh();
         });
-        haptics = ToggleRow(stack, L.Get("haptics"), () =>
+        music = ToggleColumn(audioRow, L.Get("music"), () =>
+        {
+            GameSettings.Music = !GameSettings.Music;
+            Refresh();
+        });
+        haptics = ToggleColumn(audioRow, L.Get("haptics"), () =>
         {
             GameSettings.Haptics = !GameSettings.Haptics;
             if (GameSettings.Haptics)
@@ -65,23 +73,13 @@ public class SettingsScreen : ScreenBase
 #endif
     }
 
-    private static Button ToggleRow(Transform parent, string label, System.Action toggle)
+    /// <summary>Label over an on/off button; columns share the card width equally.</summary>
+    private static Button ToggleColumn(Transform parent, string label, System.Action toggle)
     {
-        var card = UIKit.Card(parent, label, padding: 26);
-        Object.DestroyImmediate(card.GetComponent<VerticalLayoutGroup>());
-        var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
-        row.padding = new RectOffset(34, 26, 18, 18);
-        row.childAlignment = TextAnchor.MiddleLeft;
-        row.childControlWidth = row.childControlHeight = true;
-        row.childForceExpandWidth = false;
-        row.childForceExpandHeight = false;
-        UIKit.Size(card, height: 130);
-
-        var text = UIKit.Label(card, label, 42, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
-        UIKit.Size(text, flexibleWidth: 1);
-        var button = UIKit.Button(card, "", toggle, size: BtnSize.Small);
-        UIKit.Size(button, height: 96, width: 220);
-        return button;
+        var column = UIKit.VStack(parent, 14, null, label, TextAnchor.MiddleCenter);
+        UIKit.EqualWidth(column);
+        UIKit.FitLabel(column, label, 38, "textPrimary");
+        return UIKit.Button(column, "", toggle, size: BtnSize.Small);
     }
 
     public override void OnShow() => Refresh();
@@ -92,6 +90,7 @@ public class SettingsScreen : ScreenBase
         UIKit.SetToggle(turkish, tr, "TÜRKÇE", "TÜRKÇE");
         UIKit.SetToggle(english, !tr, "ENGLISH", "ENGLISH");
         UIKit.SetToggle(sound, GameSettings.Sound, L.Get("on"), L.Get("off"));
+        UIKit.SetToggle(music, GameSettings.Music, L.Get("on"), L.Get("off"));
         UIKit.SetToggle(haptics, GameSettings.Haptics, L.Get("on"), L.Get("off"));
     }
 }

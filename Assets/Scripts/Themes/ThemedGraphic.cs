@@ -32,6 +32,21 @@ public class ThemedGraphic : MonoBehaviour
 
     private Graphic graphic;
     private bool pressed;
+    private Color? fixedColor;
+
+    /// <summary>
+    /// A colour that wins over the theme role (chapter colours). The look (raised, pressed) still applies.
+    /// Set null to follow the role again.
+    /// </summary>
+    public Color? FixedColor
+    {
+        get => fixedColor;
+        set
+        {
+            fixedColor = value;
+            Refresh();
+        }
+    }
 
     public string Role
     {
@@ -89,10 +104,10 @@ public class ThemedGraphic : MonoBehaviour
     {
         if (graphic == null)
             graphic = GetComponent<Graphic>();
-        if (graphic == null || string.IsNullOrEmpty(role))
+        if (graphic == null || (string.IsNullOrEmpty(role) && !fixedColor.HasValue))
             return;
 
-        var c = ThemeColors.Get(role);
+        var c = fixedColor ?? ThemeColors.Get(role);
         c.a *= alpha;
         graphic.color = c;
 

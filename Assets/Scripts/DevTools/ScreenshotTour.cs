@@ -62,8 +62,12 @@ public class ScreenshotTour : MonoBehaviour
 
         // One journey round: a wrong guess, then the answer.
         ui.Show(AppScreen.Home);
+        SaveStore.Instance.Data.Settings.TutorialSeen = false; // first round: "how to play" opens
         ui.Menu.OnPlayJourney();
-        yield return Wait(1f);
+        yield return Wait(2.2f);
+        yield return Shot("how_to_play");
+        ui.Popups.CloseAll();
+        yield return Wait(0.4f);
         yield return Shot("game_start");
 
         var game = ui.Game;
@@ -97,6 +101,28 @@ public class ScreenshotTour : MonoBehaviour
         yield return Shot("game_win_effect");
         yield return Wait(1.5f);
         yield return Shot("result_popup");
+
+        // Chapter chest: closed, mid-opening, open.
+        ui.Popups.CloseAll();
+        ui.Popups.Show<ChestPopup>(p => p.Setup(Wordys.Core.Chests.ForChapter(4), 4));
+        yield return Wait(0.8f);
+        yield return Shot("chest_closed");
+        FindFirstObjectByType<ChestPopup>().OnBack(); // same as tapping the chest
+        yield return Wait(0.95f);
+        yield return Shot("chest_opening");
+        yield return Wait(1.8f);
+        yield return Shot("chest_open");
+        ui.Popups.CloseAll();
+
+        // Home card in a later chapter (name and colour change per chapter).
+        var journey = SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish);
+        int savedLevel = journey.Level;
+        journey.Level = 88;
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.8f);
+        yield return Shot("home_chapter4");
+        journey.Level = savedLevel;
 
         // Themes: preview Orman and Neon on the home screen.
         ui.Popups.CloseAll();

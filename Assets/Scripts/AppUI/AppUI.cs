@@ -68,8 +68,11 @@ public class AppUI : MonoBehaviour
 
         if (SfxPlayer.Instance == null)
             gameObject.AddComponent<SfxPlayer>();
+        if (MusicPlayer.Instance == null)
+            gameObject.AddComponent<MusicPlayer>();
         ThemeManager.Instance.Refresh();
         SfxPlayer.Instance.SetPreset(ThemeManager.Instance.Current.SoundPreset);
+        MusicPlayer.Instance.SetPreset(ThemeManager.Instance.Current.SoundPreset);
         ThemeManager.Instance.OnThemeChanged += HandleThemeChanged;
 
         EnsureEventSystem();

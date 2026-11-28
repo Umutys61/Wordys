@@ -51,6 +51,12 @@ public static class GameSettings
         set => Set(s => s.Sound = value);
     }
 
+    public static bool Music
+    {
+        get => Settings?.Music ?? true;
+        set => Set(s => s.Music = value);
+    }
+
     public static bool Haptics
     {
         get => Settings?.Haptics ?? true;

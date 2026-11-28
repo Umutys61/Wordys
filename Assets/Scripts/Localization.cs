@@ -43,6 +43,12 @@ public static class L
         { "give_up",          new[] { "VAZGEÇ",                "GIVE UP" } },
         { "streak_n",         new[] { "Seri: {0}",          "Streak: {0}" } },
         { "chest_opened",     new[] { "Bölüm sandığı: +{0} altın, +{1} ipucu", "Chapter chest: +{0} coins, +{1} hints" } },
+        { "chapter_done",     new[] { "{0}. BÖLÜM TAMAMLANDI!", "CHAPTER {0} COMPLETE!" } },
+        { "tap_to_open",      new[] { "Açmak için sandığa dokun", "Tap the chest to open it" } },
+        { "open_chest",       new[] { "SANDIĞI AÇ",            "OPEN CHEST" } },
+        { "collect",          new[] { "TOPLA",                 "COLLECT" } },
+        { "next_chapter",     new[] { "Sıradaki bölüm: {0}",   "Next chapter: {0}" } },
+        { "plus_n",           new[] { "+{0}",                  "+{0}" } },
         { "theme_unlocked",   new[] { "Yeni tema açıldı: {0}", "New theme unlocked: {0}" } },
         { "copied",           new[] { "Sonuç panoya kopyalandı", "Result copied to clipboard" } },
         { "already_played_today", new[] { "Bugünün kelimesini oynadın!", "You already played today's word!" } },
@@ -109,6 +115,18 @@ public static class L
         { "privacy_options",  new[] { "Gizlilik seçenekleri (reklam izni)", "Privacy options (ad consent)" } },
         { "the_word",         new[] { "Kelime",                "The word" } },
 
+        // How to play
+        { "how_to_play",      new[] { "NASIL OYNANIR?",        "HOW TO PLAY" } },
+        { "htp_intro",        new[] { "Gizli kelimeyi {0} denemede bul. Her tahmin sözlükte olan bir kelime olmalı. Tahminden sonra kutuların rengi ipucu verir:",
+                                      "Find the hidden word in {0} tries. Every guess must be a real word. After each guess the tile colours give you clues:" } },
+        { "htp_correct",      new[] { "<b>{0}</b> kelimede var ve doğru yerde.", "<b>{0}</b> is in the word, in the right spot." } },
+        { "htp_wrong_place",  new[] { "<b>{0}</b> kelimede var ama başka yerde.", "<b>{0}</b> is in the word, but in another spot." } },
+        { "htp_absent",       new[] { "<b>{0}</b> kelimede yok.",  "<b>{0}</b> is not in the word." } },
+        { "htp_hard",         new[] { "Her 10. seviye <b>zor seviye</b>: {0} hak, 2× altın.", "Every 10th level is a <b>hard level</b>: {0} tries, 2× coins." } },
+        { "htp_hints",        new[] { "<b>Göster</b> bir harfi yerine koyar, <b>Ele</b> yanlış harfleri klavyeden siler.",
+                                      "<b>Reveal</b> places one letter, <b>Remove</b> clears wrong letters from the keyboard." } },
+        { "got_it",           new[] { "ANLADIM",               "GOT IT" } },
+
         // Themes and shop
         { "selected",         new[] { "SEÇİLİ",                "SELECTED" } },
         { "select",           new[] { "SEÇ",                   "SELECT" } },
@@ -137,6 +155,7 @@ public static class L
         // Settings
         { "sound",            new[] { "Ses",                   "Sound" } },
         { "haptics",          new[] { "Titreşim",              "Vibration" } },
+        { "music",            new[] { "Müzik",                 "Music" } },
         { "on",               new[] { "AÇIK",                  "ON" } },
         { "off",              new[] { "KAPALI",                "OFF" } },
         { "language_label",   new[] { "Dil",                   "Language" } },

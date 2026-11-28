@@ -22,7 +22,8 @@ public enum Icon
     Flame,
     Check,
     Play,
-    Backspace
+    Backspace,
+    Help
 }
 
 /// <summary>
@@ -134,6 +135,13 @@ public static class Icons
                     float cross = Min(Segment(x, y, 64, 50, 92, 78, 6), Segment(x, y, 64, 78, 92, 50, 6));
                     return Min(Sub(shape, hole), cross);
                 };
+            case Icon.Help:
+                // Question mark: hooked arc, stem and dot.
+                return (x, y) => Min(Min(Min(
+                    Ring(x, y, 64, 84, 26, 15, upperOnly: true),
+                    Segment(x, y, 90, 84, 64, 58, 7.5f)),
+                    Segment(x, y, 64, 58, 64, 46, 7.5f)),
+                    Circle(x, y, 64, 20, 10));
             default:
                 return (x, y) => Circle(x, y, 64, 64, 50);
         }
