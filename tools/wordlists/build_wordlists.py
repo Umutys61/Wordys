@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""Build the Wordys word lists (Assets/Resources/Words/{tr,en}) and the Turkish review file.
+
+Run:  python -I tools/wordlists/build_wordlists.py
+
+Raw sources (NOT committed, see tools/wordlists/sources/.gitignore). Each goes in its own directory.
+Download them first (public pages only; licenses in docs/wordlists/SOURCES.md):
+
+  sources/zemberek/<name>.dict   https://raw.githubusercontent.com/ahmetaa/zemberek-nlp/master/morphology/src/main/resources/tr/<name>.dict
+        names: master-dictionary, non-tdk, tdk-obsolete, abbreviations, informal, proper, person-names
+        and LICENSE from https://raw.githubusercontent.com/ahmetaa/zemberek-nlp/master/LICENSE
+  sources/freq_tr/tr_full.txt    https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/tr/tr_full.txt
+  sources/freq_en/en_full.txt    https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_full.txt
+  sources/enable/enable1.txt     https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
+  sources/blocklist/en.txt, tr.txt   https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/{en,tr}
+
+Output is deterministic (fixed seed for the daily list).
+"""
+import random
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "tools" / "wordlists" / "sources"
+OUT = ROOT / "Assets" / "Resources" / "Words"
+DOCS = ROOT / "docs" / "wordlists"
+
+LENGTHS = (4, 5, 6, 7)
+TARGETS = {4: 350, 5: 700, 6: 550, 7: 400}
+DAILY_POOL = 780         # top-N of the 5-letter ranking is shuffled into daily_5
+DAILY_SEED = 20261127
+# Turkish verb infinitives (-mek/-mak) are valid guesses but not answers (see SOURCES/notes).
+TR_VERBS_IN_ANSWERS = False
+
+TR_ALPHABET = set("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ")
+EN_ALPHABET = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def read_lines(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return [l.rstrip("\r\n") for l in f]
+
+
+# ---------------------------------------------------------------- Turkish helpers
+CIRC = str.maketrans({"â": "a", "î": "i", "û": "u", "Â": "A", "Î": "İ", "Û": "U"})
+
+
+def tr_lower(s):
+    return s.replace("I", "ı").replace("İ", "i").lower()
+
+
+def tr_upper(s):
+    return s.translate(CIRC).replace("i", "İ").replace("ı", "I").upper()
+
+
+def valid(word, alphabet, n):
+    return len(word) == n and all(c in alphabet for c in word)
+
+
+# Extra offensive / sexual / insulting terms (lemma forms) on top of the CC-BY blocklist.
+TR_EXTRA_BLOCK = """
+SEKS SEKSİ PORNO SEVİŞ ÇIPLAK FAHİŞE KAHPE OROSPU PİÇ GÖTÜ YARAK YARRAK AMCIK ŞEREF
+SİKİK SİKİŞ MEME MEMELER PENİS VAJİNA ORGAZM ORGASM SEMEN ONANİ TECAVÜZ SAPIK EŞCİNSEL
+PEZEVENK GAVAT PUŞT İBNE İBİŞ DANGALAK SALAK GERİZEKALI MANYAK APTAL AHMAK OÇ AMINA
+KÜFÜR HAYSİYET SOYSUZ ÇAPKIN KOCAKARI HOMO LEZBİYEN
+""".split()
+# Personal names / places that are also (rarely used) dictionary words but dominate by name usage.
+TR_PROPER_BLOCK = """
+ALİ AYŞE FATMA MEHMET AHMET MUSTAFA HASAN HÜSEYİN İBRAHİM YUSUF OSMAN ÖMER HALİL ZEYNEP EMİNE
+HATİCE KEMAL İSMAİL RECEP NURİ SELİM SÜLEYMAN YILMAZ DEMİR KAYA KARA TÜRK TÜRKİYE İSTANBUL ANKARA
+İZMİR TANRI ALLAH İSA MUSA RAMAZAN BAYRAM
+""".split()
+
+TR_STOPWORDS = set("""
+DAHA ÖYLE ÖNCE YANİ İŞTE BİLE PEKİ HALA ASLA YİNE BERİ BAZI NİYE KERE TANE BENCE EVET HAYIR TAMAM
+ŞİMDİ BİRAZ BÖYLE ARTIK BAŞKA BELKİ FAZLA BÜTÜN HEMEN KİMSE ZATEN FALAN NELER KADAR NEDEN ZAMAN NASIL
+SONRA SADECE LÜTFEN NEREDE PEKALA İÇİNDE TEKRAR BİRKAÇ AYRICA DIŞARI YALNIZ YERİNE BİRŞEY GALİBA
+ÜSTÜNE BİRÇOK YUKARI BİRDEN HERŞEY ASLINDA ELBETTE SONUNDA TAMAMEN OLDUKÇA YANINDA BERABER YENİDEN
+BÖYLECE ÜZERİNE YAKINDA YERİNDE ESKİDEN DÜNYADA ÖNCEDEN GENELDE ELİNDEN NİHAYET DOĞRUSU MERHABA
+TABİİ TABİ AYNI İÇERİ İÇİN KADAR SANKİ OLMAZ İSTER YETER HAYDİ HAŞA HİÇBİR HERKES NEYSE NEYİN
+GÜNÜ EDER YAPAR GELİR VERİR ALIR ÖNÜNE ARASI ARASINDA YANINA YANINI ÜSTÜ ALTI İÇİNE DIŞINDA
+BAŞINA BAŞINI KENDİ KENDİSİ BİRLİKTE BİRBİRİ BİRBİRİNİ SANA BANA ONUN BUNUN ŞUNUN BENİM SENİN
+ENAY MESUT ENGİN PORTO FLORA BASİL JOKER YUNUS RAHİM HAHAM ZENCİ HERİF HALT ADAMI EVİN GELEN SARA FRANK MARK SENT KONT DEFA ORDA HALE ONCA GÖZE KANI TİPİ YAĞI
+AYIN ÜSTE KANA ADINA GÜNDE KARIN ETMEN SAYIN BARDA AŞKIN HIZLA DEME GELİN STAR MARLEY AMAZON ANCA
+TOKYO MARTİN JERSEY MASON GELENİ ŞEREFE ATEŞİN BAYAĞI GÜCÜN KALBİ TESTİ ŞEKLİ HİSSİ SEFERİ CEVİZİ SABAHA
+ŞÜKRAN APRİL HACKER LİGHT POUND KUTLU SIKICI SIKKIN SPERM EROTİK ESKORT KÜRTAJ SÜRTÜK YAVŞAK MEMELİ HIYAR
+ZÜPPE AYYAŞ SERSEM GERZEK DANDİK MANKAFA KANCIK KUSMUK ŞEHVET KATLİAM KOKAİN EROİN ESRAR MORFİN BAHŞİŞ
+DUBLE AMİGO MİSTİK SAHİ DİMİ HART KAKA GİDİ SİNİ MAZUR TEFEK MORUK ÖDLEK HATUN ŞEKLİ GELİN
+HALİM HALİN ZORUNDA NEREYE NEREDEN HEPSİ HEPİMİZ HEPİNİZ ÇÜNKÜ FAKAT AMMA ANCAK LAKİN
+""".split())
+TR_SUFFIXES = ["lar", "ler", "ları", "leri", "dan", "den", "tan", "ten", "ında", "inde", "ından", "inden",
+               "yla", "yle", "ıyla", "iyle", "ecek", "acak", "arak", "erek", "ıyor", "iyor", "uyor", "üyor",
+               "dır", "dir", "dur", "dür", "tır", "tir", "mış", "miş", "muş", "müş", "ımız", "imiz", "ınız",
+               "iniz", "unuz", "ünüz", "larda", "lerde", "lardan", "lerden", "ının", "inin", "unun", "ünün",
+               "dı", "di", "du", "dü", "tı", "ti", "tu", "tü", "mak", "mek", "sız", "siz", "suz", "süz",
+               "lık", "lik", "luk", "lük", "ca", "ce", "ça", "çe"]
+
+
+TR_VERB_ENDINGS = ["ER", "AR", "İR", "IR", "UR", "ÜR", "EN", "AN", "ME", "MA", "IN", "İN", "UN", "ÜN",
+                   "IM", "İM", "UM", "ÜM", "DI", "Dİ", "TI", "Tİ"]
+
+
+def tr_verb_form(w, entries):
+    """True if w looks like verb stem + a common ending (aorist, participle, imperative, ...)."""
+    for end in TR_VERB_ENDINGS:
+        if w.endswith(end) and len(w) - len(end) >= 2:
+            st = w[:-len(end)]
+            cands = [st]
+            if st[-1] == "B":
+                cands.append(st[:-1] + "P")
+            if st[-1] == "C":
+                cands.append(st[:-1] + "Ç")
+            if st[-1] == "D":
+                cands.append(st[:-1] + "T")
+            if st[-1] == "Ğ":
+                cands.append(st[:-1] + "K")
+            if any(c + "MAK" in entries or c + "MEK" in entries for c in cands):
+                return True
+    return False
+
+
+def tr_stems(w):
+    """Possible stems of w for every suffix in TR_SUFFIXES (upper-case, Turkish rules)."""
+    out = []
+    for suf in TR_SUFFIXES:
+        suf_u = tr_upper(suf)
+        if w.endswith(suf_u) and len(w) - len(suf_u) >= 3:
+            st = w[:-len(suf_u)]
+            out.append(st)
+            if st[-1] == "Ğ":
+                out.append(st[:-1] + "K")
+            if st[-1] == "B":
+                out.append(st[:-1] + "P")
+            if st[-1] == "C":
+                out.append(st[:-1] + "Ç")
+            if st[-1] == "D":
+                out.append(st[:-1] + "T")
+    return out
+
+
+EN_EXTRA_BLOCK = """
+SEXY SEXUAL NAKED PENIS VAGINA RAPE RAPED RAPIST ORGASM PORNO PORN HORNY WHORE SLUT SLUTS
+BITCH BITCHY BASTARD NEGRO NIGGA NIGGER FAGGOT FAGS DYKE DYKES RETARD SPAZ SPIC KIKE CHINK
+GOOK WETBACK COON CRAP DAMN PISS PISSED SHIT SHITS FUCK FUCKS DICK DICKS COCK COCKS CUNT TWAT
+TITS TITTY BOOBS BOOB ANAL ANUS DILDO CUMS SEMEN SPERM FELLA NAZI NAZIS HITLER JIHAD
+MOLEST PEDO ERECT ARSE ARSES WANK WANKS TURD TURDS SCROTUM CLITORIS NIPPLE NIPPLES
+""".split()
+# Proper nouns / sensitive / vulgar / irregular or comparative forms that are only removed from ANSWERS.
+EN_ANSWER_BLOCK = set("""
+JOHN JACK MIKE TONY JANE JAKE ANNA MATT ALAN CARL RICK PETER HENRY HARRY PARIS JIMMY BILLY TOMMY
+BOBBY ROGER MARIA JERRY SMITH KELLY LAURA CHINA JENNY JAPAN LOUIS JONES ROBIN TERRY JESSE MOLLY
+CAROL SALLY DONNA TEDDY MASON KITTY TEXAS LEWIS HOLLY NANCY RANDY GREEK RALPH SANDY SHAWN RILEY
+LOGAN COLIN DAISY BENNY HOMER PERRY ROMEO DRAKE ERICA PEDRO CHANG PIPER WILLY FANNY DUTCH FRENCH
+GERMAN BERLIN BOSTON TURKEY JOHNNY MARTIN CARTER MORGAN VICTOR PARKER JOSEPH JORDAN MILLER COOPER
+FOSTER BATMAN MICKEY NELSON GLORIA WARREN GRAHAM CAESAR BONNIE HARPER HECTOR MURPHY BAILEY TURNER
+COLLINS SPENCER HEATHER CHARLIE SONNY ROCKY WOODY ENGLISH SOVIET JERSEY SARGE ROMAN FRANK SONIC
+MARCH GRANT JESUS SATAN SAINT BIBLE MARIE ROSIE SUSAN PAULA KEVIN DAVID JAMES BRIAN KAREN LINDA
+FUCKER GODDAMN SUICIDE HEROIN COCAINE BREAST PSYCHO SUCKER SCREW PRICK MORON JERK BOOZE WHOA GIMME
+BLEEP BLOKE NOPE FREAK LOUSY SKINNY CORPSE TORTURE KILLER MURDER RAPIST BLOODY IDIOT STUPID DUMB
+TRAITOR SCUM CHATTER MISTER MADAM MADAME MAMA PAPA MOMMY DADDY GOSH DUDE DOGGY HOOKER COKE NIGGER
+USING LYING DYING GOING DIED LIED GOES BIGGER LONGER CLOSER FASTER EASIER HARDER SOONER HIGHER
+LOUDER LARGER SMALLER HAPPIER YOUNGER GREATER BIGGEST HIGHEST LARGEST CLOSEST OLDEST FINEST OLDER
+WORSE LOWER SAFER NICER DEEPER SMARTER BETTER LIGHTER HAPPIER THREW STOOD SLEPT EATEN GOTTEN BEATEN
+BECAME BEGAN CANNOT HAVEN HERSELF MORON GEMMA TAMMY LACEY FRITZ BRENT QUEER TRUMP BOOTY FATTY PIGGY
+URINE VOMIT MOMMA SENOR TANGO PSYCH SWINE JOSH DEAN HANK WALLY MISSY HOGAN DEVON CARMEN DAPHNE SHEILA LESBIAN THOU
+""".split())
+EN_STOPWORDS = set("""
+ABOUT ABOVE AFTER AGAIN AGAINST ALONG ALSO ALTHOUGH ALWAYS AMONG ANOTHER ANYONE ANYTHING AROUND
+BEFORE BEHIND BELOW BESIDE BETWEEN BEYOND BOTH COULD DOING DOES DURING EACH EITHER ELSE ENOUGH
+EVEN EVER EVERY EXCEPT FROM HAVE HAVING HERE HERS HIMSELF INTO ITSELF LIKE MANY MIGHT MORE MOST
+MUCH MUST MYSELF NEAR NEITHER NEVER NONE ONCE ONLY ONTO OTHER OTHERS OUGHT OURS OUTSIDE OVER
+PERHAPS RATHER SAID SAME SHALL SHOULD SINCE SOME SUCH THAN THAT THEIR THEM THEN THERE THESE THEY
+THIS THOSE THOUGH THROUGH THUS UNDER UNTIL UPON VERY WERE WHAT WHEN WHERE WHICH WHILE WHOM WHOSE
+WILL WITH WITHIN WITHOUT WOULD YOUR YOURS YOURSELF BEING BEEN WAS WERE AREN ISNT DONT WONT CANT
+ANYONE ANYWAY ANYBODY EVERYONE EVERYBODY SOMEONE SOMEBODY NOBODY NOTHING SOMETHING EVERYTHING
+OKAY HELLO YEAH YEAHS GONNA GOTTA WANNA ALRIGHT ALRIGHT INSTEAD USED
+WENT CAME TOOK GAVE KNEW SAID MADE DONE GONE SEEN TAKEN GIVEN KNOWN SHOWN THROWN BLOWN GROWN
+DRAWN FLOWN WORN TORN BORN SWORN BROKE BROKEN SPOKE SPOKEN CHOSE CHOSEN WROTE WRITTEN DROVE
+DRIVEN RODE RIDDEN FELL FALLEN FORGOT FORGOTTEN HIDDEN BITTEN THOUGHT BROUGHT BOUGHT CAUGHT
+TAUGHT FOUGHT SOUGHT HELD KEPT LEFT FELT MEANT PAID LAID LOST SENT SPENT BUILT DEALT HEARD FOUND
+SWORE STOLE STOLEN WOKE WOKEN SANG SUNG RANG RUNG DRANK DRUNK SWAM SWUM BEGAN BEGUN FLEW SANK
+SUNK SPUN STUCK STRUCK STRUNG SWUNG SHOOK SHAKEN FORGAVE FORGIVEN UNDERSTOOD
+""".split())
+# Words that look inflected to the heuristic but are fine as answers.
+EN_INFLECTION_OK = set("NEWS SHED SEED NEED FEED WEED REED DEED BEEN SPEED BREED GREED TREED AGED "
+                       "BLESS CHESS DRESS GRASS GLASS CROSS CLASS BRASS PRESS TRESS ".split())
+
+
+def en_is_inflected(w, lemmas):
+    """True if w looks like an inflection (plural / -ED / -ING) of another dictionary word."""
+    if w in EN_INFLECTION_OK:
+        return False
+    n = len(w)
+    if w.endswith("S") and not w.endswith("SS") and not w.endswith("US") and not w.endswith("IS"):
+        if w[:-1] in lemmas and len(w) - 1 >= 3:
+            return True
+        if w.endswith("IES") and w[:-3] + "Y" in lemmas:
+            return True
+        if w.endswith("ES") and w[:-2] in lemmas and len(w) - 2 >= 3:
+            return True
+    if w.endswith("ED") and n >= 5:
+        stems = [w[:-2], w[:-1]]
+        if n >= 6 and w[-3] == w[-4]:
+            stems.append(w[:-3])
+        if w.endswith("IED"):
+            stems.append(w[:-3] + "Y")
+        if any(len(s) >= 3 and s in lemmas for s in stems):
+            return True
+    if w.endswith("ING") and n >= 6:
+        stems = [w[:-3], w[:-3] + "E"]
+        if n >= 7 and w[-4] == w[-5]:
+            stems.append(w[:-4])
+        if w.endswith("YING"):
+            stems.append(w[:-4] + "IE")
+        if any(len(s) >= 3 and s in lemmas for s in stems):
+            return True
+    return False
+
+
+# ---------------------------------------------------------------- Turkish build
+def build_turkish():
+    zd = SRC / "zemberek"
+    bad_pos = {"Dup", "Punc", "Abbrev"}
+    non_answer_pos = {"Pron", "Conj", "Postp", "Det", "Ques", "Interj", "Num", "Dup", "Punc"}
+
+    def head_and_attrs(line):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            return None, ""
+        m = re.match(r"^(\S+)\s*(?:\[(.*)\])?\s*$", line)
+        if not m:
+            return None, ""
+        return m.group(1), m.group(2) or ""
+
+    # entries: word(upper) -> set of POS tags ("Noun" default); verbs flagged by -mek/-mak
+    entries = {}
+    obsolete = set()
+    for line in read_lines(zd / "tdk-obsolete.dict"):
+        h, _ = head_and_attrs(line)
+        if h:
+            obsolete.add(tr_upper(tr_lower(h)))
+    abbrev = set()
+    for line in read_lines(zd / "abbreviations.dict"):
+        h, _ = head_and_attrs(line)
+        if h:
+            abbrev.add(tr_upper(tr_lower(h)))
+    informal = set()
+    for line in read_lines(zd / "informal.dict"):
+        h, _ = head_and_attrs(line)
+        if h:
+            informal.add(tr_upper(tr_lower(h)))
+    proper = set()
+    for name in ("proper.dict",):
+        for line in read_lines(zd / name):
+            h, _ = head_and_attrs(line)
+            if h and h[0].isupper():
+                proper.add(tr_upper(tr_lower(h)))
+
+    def add(path, tagged_ext):
+        for line in read_lines(path):
+            h, attrs = head_and_attrs(line)
+            if not h or h != tr_lower(h):
+                continue  # skip capitalised / odd entries
+            if "-" in h or "'" in h or "." in h:
+                continue
+            pos = "Noun"
+            m = re.search(r"P:\s*([A-Za-z]+)", attrs)
+            if m:
+                pos = m.group(1)
+            if re.search(r"(mek|mak)$", h) and not m:
+                pos = "Verb"
+            if "Prop" in attrs or "Abbrev" in attrs:
+                continue
+            w = tr_upper(h)
+            entries.setdefault(w, set()).add(pos)
+            if tagged_ext:
+                entries[w].add("_ext")
+
+    add(zd / "master-dictionary.dict", False)
+    add(zd / "non-tdk.dict", True)
+
+    # frequency (lowercase surface forms; sum over circumflex-normalised keys)
+    freq = {}
+    for line in read_lines(SRC / "freq_tr" / "tr_full.txt"):
+        parts = line.split(" ")
+        if len(parts) != 2 or not parts[1].isdigit():
+            continue
+        w = tr_upper(tr_lower(parts[0]))
+        if 4 <= len(w) <= 7:
+            freq[w] = freq.get(w, 0) + int(parts[1])
+
+    block = set(TR_EXTRA_BLOCK)
+    for l in read_lines(SRC / "blocklist" / "tr.txt"):
+        l = l.strip()
+        if l:
+            block.add(tr_upper(tr_lower(l)))
+    prop_block = set(TR_PROPER_BLOCK)
+
+    allowed, ranked = {n: [] for n in LENGTHS}, {n: [] for n in LENGTHS}
+    for w, pos in entries.items():
+        n = len(w)
+        if n not in LENGTHS or not valid(w, TR_ALPHABET, n):
+            continue
+        if w in block or w in abbrev or (pos <= bad_pos):
+            continue
+        allowed[n].append(w)
+        # answer eligibility
+        if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS:
+            continue
+        if any(st in entries and entries[st] - {"_ext"} - {"Verb"} for st in tr_stems(w)) or            tr_verb_form(w, entries) or            any((st + "MAK" in entries or st + "MEK" in entries) for st in tr_stems(w)):
+            continue
+        real = pos - {"_ext"}
+        if "Verb" in real and not TR_VERBS_IN_ANSWERS:
+            continue
+        if real and real <= non_answer_pos:
+            continue
+        if freq.get(w, 0) < 30:
+            continue
+        ranked[n].append(w)
+    for n in LENGTHS:
+        ranked[n].sort(key=lambda w: (-freq[w], w))
+        allowed[n].sort()
+    return ranked, allowed
+
+
+# ---------------------------------------------------------------- English build
+def build_english():
+    enable = {l.strip().upper() for l in read_lines(SRC / "enable" / "enable1.txt") if l.strip()}
+    enable = {w for w in enable if all(c in EN_ALPHABET for c in w)}
+    freq = {}
+    for line in read_lines(SRC / "freq_en" / "en_full.txt"):
+        parts = line.split(" ")
+        if len(parts) != 2 or not parts[1].isdigit():
+            continue
+        w = parts[0].upper()
+        if 4 <= len(w) <= 7:
+            freq[w] = freq.get(w, 0) + int(parts[1])
+    block = set(EN_EXTRA_BLOCK)
+    for l in read_lines(SRC / "blocklist" / "en.txt"):
+        l = l.strip().upper()
+        if l and " " not in l:
+            block.add(l)
+
+    allowed, ranked = {n: [] for n in LENGTHS}, {n: [] for n in LENGTHS}
+    for w in enable:
+        n = len(w)
+        if n not in LENGTHS or w in block:
+            continue
+        allowed[n].append(w)
+        if w in EN_STOPWORDS or w in EN_ANSWER_BLOCK or freq.get(w, 0) < 200:
+            continue
+        if en_is_inflected(w, enable):
+            continue
+        ranked[n].append(w)
+    for n in LENGTHS:
+        ranked[n].sort(key=lambda w: (-freq[w], w))
+        allowed[n].sort()
+    return ranked, allowed
+
+
+# ---------------------------------------------------------------- output
+def write_list(path, words, header=None):
+    text = ""
+    if header:
+        text += "".join("# %s\n" % h for h in header)
+    text += "\n".join(words) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def emit(lang, ranked, allowed):
+    d = OUT / lang
+    d.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for n in LENGTHS:
+        ans = ranked[n][:TARGETS[n]]
+        write_list(d / ("answers_%d.txt" % n), ans)
+        al = sorted(set(allowed[n]) | set(ans))
+        write_list(d / ("allowed_%d.txt" % n), al)
+        counts[n] = (len(ans), len(al))
+    pool = ranked[5][:max(DAILY_POOL, 730)]
+    daily = pool[:]
+    random.Random(DAILY_SEED).shuffle(daily)
+    write_list(d / "daily_5.txt", daily)
+    counts["daily"] = len(daily)
+    return counts
+
+
+def write_review(ranked):
+    DOCS.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Türkçe cevap listeleri - gözden geçirme",
+        "",
+        "> **Not (geliştirici için):** Aşağıdaki kelimeler oyunda *cevap* olarak çıkabilir. Her uzunlukta liste",
+        "> **en yaygından en nadire** doğru sıralıdır (dosya sırası = zorluk sırası). Şunlara bakın:",
+        "> uygunsuz/rahatsız edici kelimeler; çok nadir veya bilinmeyen kelimeler; çekimli biçimler",
+        "> (ör. kitabı, evler, geldi); özel isimler (kişi/yer adı); kısaltmalar; yanlış yazımlar.",
+        "> Çıkarılacak kelimeleri bana (veya `tools/wordlists/build_wordlists.py` içindeki engel listelerine) bildirin.",
+        "> Fiil mastarları (-mek/-mak) cevaplara alınmadı; tahmin olarak geçerlidirler.",
+        "",
+    ]
+    for n in LENGTHS:
+        ans = ranked[n][:TARGETS[n]]
+        lines.append("## %d harfli (%d kelime)" % (n, len(ans)))
+        lines.append("")
+        for i in range(0, len(ans), 15):
+            lines.append("%d. %s  " % (i + 1, " ".join(ans[i:i + 15])))
+        lines.append("")
+    (DOCS / "tr_answers_review.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
+def main():
+    tr_r, tr_a = build_turkish()
+    en_r, en_a = build_english()
+    for lang, r, a in (("tr", tr_r, tr_a), ("en", en_r, en_a)):
+        c = emit(lang, r, a)
+        print(lang, {k: v for k, v in c.items()}, "ranked pool:", {n: len(r[n]) for n in LENGTHS})
+    write_review(tr_r)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

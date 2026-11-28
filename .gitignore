@@ -27,3 +27,6 @@ Tests~/**/obj/
 
 # The dotnet test project for Wordys.Core is ours, not Unity-generated
 !Tests~/**/*.csproj
+
+# Python caches (tools)
+__pycache__/

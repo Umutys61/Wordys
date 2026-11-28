@@ -1,0 +1,4 @@
+# Raw downloads are not committed (re-download per build_wordlists.py header).
+*/*
+!*/LICENSE*
+!.gitignore
