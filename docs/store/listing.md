@@ -22,7 +22,7 @@ NELER VAR?
 • Günün Kelimesi: herkes için aynı kelime. Sonucunu arkadaşlarınla paylaş!
 • Serbest Oyun: açtığın kelime uzunluklarında sınırsız oyun.
 • İki ipucu: harf göster veya yanlış harfleri ele.
-• Temalar: Klasik Gece, Orman ve parlayan Neon.
+• Temalar: Klasik, Orman, Yıldızlı Gece ve parlayan Neon.
 • Türkçe ve İngilizce: her dilin kendi yolculuğu.
 • Günlük ödül, seriler ve ayrıntılı istatistikler.
 
@@ -47,7 +47,7 @@ WHAT'S INSIDE
 • Daily Word: the same word for everyone. Share your result with friends!
 • Free Play: unlimited games in the word lengths you have unlocked.
 • Two hints: reveal a letter or eliminate wrong letters.
-• Themes: Classic Night, Forest and glowing Neon.
+• Themes: Classic, Forest, Starry Night and glowing Neon.
 • English and Turkish: each language has its own journey.
 • Daily rewards, streaks and detailed statistics.
 

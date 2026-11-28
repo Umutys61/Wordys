@@ -1,0 +1,31 @@
+{
+  "id": "gece",
+  "names": { "tr": "Yıldızlı Gece", "en": "Starry Night" },
+  "unlock": { "type": "coins", "coins": 2500 },
+  "colors": {
+    "background": "#0E1330",
+    "surface": "#1B2247",
+    "surfaceAlt": "#2A3363",
+    "textPrimary": "#F3F1FF",
+    "textSecondary": "#A9B0D6",
+    "accent": "#7B8CFF",
+    "accentText": "#FFFFFF",
+    "coin": "#FFD66B",
+    "danger": "#FF6B7A",
+    "tileEmpty": "#121735",
+    "tileBorder": "#2E3765",
+    "tileFilledBorder": "#5B66A0",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#2BB5A0",
+    "tileWrongPlace": "#F2B84B",
+    "tileAbsent": "#343C66",
+    "keyDefault": "#3B4578",
+    "keyText": "#F3F1FF",
+    "keyDisabled": "#161B36"
+  },
+  "tile": { "shape": "rounded", "radius": 0.24, "glow": false },
+  "background": { "type": "gradient", "top": "#26306A", "bottom": "#070915" },
+  "decor": "night",
+  "winEffect": "sparks",
+  "sounds": "soft"
+}

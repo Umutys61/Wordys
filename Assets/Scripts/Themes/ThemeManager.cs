@@ -122,7 +122,7 @@ public class ThemeManager : MonoBehaviour
     }
 
     private const string FallbackKlasikJson = @"{
-      ""id"": ""klasik"", ""names"": { ""tr"": ""Klasik Gece"", ""en"": ""Classic Night"" },
+      ""id"": ""klasik"", ""names"": { ""tr"": ""Klasik"", ""en"": ""Classic"" },
       ""colors"": {
         ""background"": ""#141824"", ""surface"": ""#222A3D"", ""surfaceAlt"": ""#323C55"",
         ""textPrimary"": ""#FFFFFF"", ""textSecondary"": ""#A7B0C8"", ""accent"": ""#1FB57F"",

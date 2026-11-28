@@ -12,7 +12,7 @@ namespace Wordys.Core.Tests
             File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Themes", id + ".json"));
 
         private static ThemeCatalog Shipped() =>
-            new ThemeCatalog(new[] { "klasik", "orman", "neon" }.Select(id => ThemeParser.Parse(ThemeJson(id))));
+            new ThemeCatalog(new[] { "klasik", "orman", "gece", "neon" }.Select(id => ThemeParser.Parse(ThemeJson(id))));
 
         [Test]
         public void Rgba_Parse()
@@ -46,6 +46,23 @@ namespace Wordys.Core.Tests
             Assert.That(neon.UnlockType, Is.EqualTo("premium"));
             Assert.That(neon.CoinPrice, Is.EqualTo(6000));
             Assert.That(neon.ProductId, Is.EqualTo("theme_neon"));
+            var gece = ThemeParser.Parse(ThemeJson("gece"));
+            Assert.That(gece.UnlockType, Is.EqualTo("coins"));
+            Assert.That(gece.CoinPrice, Is.EqualTo(2500));
+            Assert.That(gece.Decor, Is.EqualTo("night"));
+        }
+
+        [Test]
+        public void Klasik_HasNoNightSky() =>
+            Assert.That(ThemeParser.Parse(ThemeJson("klasik")).Decor, Is.EqualTo("none"));
+
+        [Test]
+        public void CoinTheme_BuyWithCoins()
+        {
+            var d = new SaveData { Coins = 2500 };
+            Assert.That(Shipped().BuyWithCoins(d, "gece"), Is.True);
+            Assert.That(d.Coins, Is.EqualTo(0));
+            Assert.That(d.Themes.Owned, Does.Contain("gece"));
         }
 
         [Test]
@@ -76,7 +93,7 @@ namespace Wordys.Core.Tests
 
         [Test]
         public void Catalog_OrderIsFreeChapterCoinsPremium() =>
-            Assert.That(Shipped().All.Select(t => t.Id), Is.EqualTo(new[] { "klasik", "orman", "neon" }));
+            Assert.That(Shipped().All.Select(t => t.Id), Is.EqualTo(new[] { "klasik", "orman", "gece", "neon" }));
 
         [Test]
         public void BuyWithCoins_DeductsAndOwns()
