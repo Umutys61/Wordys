@@ -12,6 +12,7 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
     private ThemedGraphic face;
     private Selectable selectable;
     private float sunk;
+    private ButtonSkin skin;
 
     public static void Add(GameObject go, RectTransform content)
     {
@@ -19,6 +20,7 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
         sink.content = content;
         sink.face = go.GetComponent<ThemedGraphic>();
         sink.selectable = go.GetComponent<Selectable>();
+        sink.skin = go.GetComponent<ButtonSkin>();
     }
 
     public void OnPointerDown(PointerEventData e)
@@ -27,7 +29,9 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
             return;
         sunk = Mathf.Round(face.Edge * 0.7f);
         face.Pressed = true;
-        Shift(-sunk);
+        // A ButtonSkin places the content itself when the face is pressed.
+        if (skin == null)
+            Shift(-sunk);
     }
 
     public void OnPointerUp(PointerEventData e) => Release();
@@ -38,7 +42,8 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
     {
         if (sunk <= 0)
             return;
-        Shift(sunk);
+        if (skin == null)
+            Shift(sunk);
         sunk = 0;
         if (face != null)
             face.Pressed = false;

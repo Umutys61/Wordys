@@ -19,6 +19,7 @@ public class SaveStore : MonoBehaviour
     public event Action OnChanged;
 
     private bool dirty;
+    private float nextSaveAttempt;
 
     private static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
 
@@ -36,12 +37,14 @@ public class SaveStore : MonoBehaviour
     public void MarkDirty()
     {
         dirty = true;
-        OnChanged?.Invoke();
+        NotifyChanged();
     }
+
+    public void NotifyChanged() => OnChanged?.Invoke();
 
     private void LateUpdate()
     {
-        if (dirty)
+        if (dirty && Time.unscaledTime >= nextSaveAttempt)
             Save();
     }
 
@@ -53,24 +56,34 @@ public class SaveStore : MonoBehaviour
 
     private void OnApplicationQuit() => Save();
 
-    public void Save()
+    public bool Save(bool flushToDisk = false)
     {
-        dirty = false;
         if (Data == null)
-            return;
+            return false;
 
         try
         {
             string tmp = FilePath + ".tmp";
-            File.WriteAllText(tmp, SaveSerializer.Serialize(Data));
+            using (var file = File.Create(tmp))
+            {
+                using var writer = new StreamWriter(file);
+                writer.Write(SaveSerializer.Serialize(Data));
+                writer.Flush();
+                if (flushToDisk)
+                    file.Flush(true);
+            }
             if (File.Exists(FilePath))
                 File.Replace(tmp, FilePath, null);
             else
                 File.Move(tmp, FilePath);
+            dirty = false;
+            return true;
         }
         catch (Exception e)
         {
+            nextSaveAttempt = Time.unscaledTime + 1f;
             Debug.LogError($"Save failed: {e}");
+            return false;
         }
     }
 

@@ -1,7 +1,13 @@
 {
   "id": "orman",
-  "names": { "tr": "Orman", "en": "Forest" },
-  "unlock": { "type": "chapter", "chapter": 4 },
+  "names": {
+    "tr": "Orman",
+    "en": "Forest"
+  },
+  "unlock": {
+    "type": "chapter",
+    "chapter": 4
+  },
   "colors": {
     "background": "#A9D39C",
     "surface": "#F3EAD7",
@@ -23,9 +29,19 @@
     "keyText": "#4B3A22",
     "keyDisabled": "#B8B09A"
   },
-  "tile": { "shape": "circle", "glow": false },
-  "background": { "type": "gradient", "top": "#CFE8C6", "bottom": "#86B97A" },
+  "tile": {
+    "shape": "circle",
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#CFE8C6",
+    "bottom": "#86B97A"
+  },
   "decor": "leaves",
   "winEffect": "leaves",
-  "sounds": "wood"
+  "sounds": "wood",
+  "buttons": {
+    "style": "wood"
+  }
 }

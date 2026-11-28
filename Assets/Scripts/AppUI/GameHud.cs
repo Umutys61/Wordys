@@ -179,7 +179,9 @@ public class GameHud : ScreenBase
         SetHintLabel(revealButton, revealPrice, tokens, "hint_reveal_token", "hint_reveal_name", economy.HintRevealCost);
         SetHintLabel(eliminateButton, eliminatePrice, tokens, "hint_eliminate_token", "hint_eliminate_name", economy.HintEliminateCost);
         eliminateButton.interactable = hints == null || hints.CanEliminate();
-        freeHintButton.interactable = !waitingForAd && Services.Ads != null && Services.Ads.RewardedReady;
+        bool allowRewardedHint = game.Mode != PlayMode.Daily;
+        freeHintButton.gameObject.SetActive(allowRewardedHint);
+        freeHintButton.interactable = allowRewardedHint && !waitingForAd && Services.Ads != null && Services.Ads.RewardedReady;
     }
 
     private static void SetHintLabel(Button button, TMP_Text price, int tokens, string tokenKey, string nameKey, int cost)
@@ -192,6 +194,9 @@ public class GameHud : ScreenBase
     /// <summary>Rewarded ad → one hint token, at most EconomyConfig.MaxFreeHintAdsPerDay a day (spec §7.4).</summary>
     private void OnFreeHintAd()
     {
+        if (game.Mode == PlayMode.Daily || waitingForAd)
+            return;
+
         var data = SaveStore.Instance.Data;
         if (!AdPolicy.CanWatchFreeHintAd(game.Economy, data.Ads, DateTime.Now))
         {

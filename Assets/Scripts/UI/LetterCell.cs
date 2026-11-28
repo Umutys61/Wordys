@@ -120,20 +120,24 @@ public class LetterCell : MonoBehaviour
 
         if (scored)
         {
-            ThemeColors.ApplyTileShape(backgroundImage, theme, raised: true, edge: TileEdge);
-            backgroundImage.color = ThemeColors.ForState(scoredState, "tileEmpty");
-            SetLetterLift(TileEdge);
-            SetOutline(theme.Tile.Glow && scoredState != LetterState.None, backgroundImage.color, new Vector2(3, 3));
+            // Scored tile in the theme's button style (rim, candy, ceramic...).
+            var skin = ButtonSkin.Get(backgroundImage, SkinKind.Tile, theme.Tile.Radius, TileEdge, letterText);
+            skin.Apply(ThemeColors.ForState(scoredState, "tileEmpty"), false,
+                scoredState == LetterState.None || scoredState == LetterState.NotInWord);
+            SetLetterLift(skin.EffectiveEdge);
+            SetOutline(theme.Tile.Glow && theme.Buttons.Style == "raised" && scoredState != LetterState.None,
+                backgroundImage.color, new Vector2(3, 3));
         }
         else if (!IsEmpty())
         {
-            ThemeColors.ApplyTileShape(backgroundImage, theme, raised: true, edge: TileEdge);
-            backgroundImage.color = ThemeColors.Get("surfaceAlt");
-            SetLetterLift(TileEdge);
-            SetOutline(true, ThemeColors.Get("tileFilledBorder"), new Vector2(2, -2));
+            var skin = ButtonSkin.Get(backgroundImage, SkinKind.Tile, theme.Tile.Radius, TileEdge, letterText);
+            skin.Apply(ThemeColors.Get("surfaceAlt"), false, true);
+            SetLetterLift(skin.EffectiveEdge);
+            SetOutline(theme.Buttons.Style == "raised", ThemeColors.Get("tileFilledBorder"), new Vector2(2, -2));
         }
         else
         {
+            ButtonSkin.Hide(backgroundImage);
             ThemeColors.ApplyTileInset(backgroundImage, theme);
             backgroundImage.color = ThemeColors.Get("tileEmpty");
             SetLetterLift(0);

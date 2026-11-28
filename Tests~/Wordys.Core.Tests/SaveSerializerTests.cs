@@ -53,6 +53,33 @@ namespace Wordys.Core.Tests
             Assert.That(d.Journey(GameLanguage.English).Level, Is.EqualTo(1));
         }
 
+        [Test]
+        public void RoundHints_PersistAcrossReloadAndResetAtEndOfRound()
+        {
+            var data = new SaveData();
+            var journey = data.Journey(GameLanguage.Turkish);
+            journey.CurrentGuesses.Add("KALE");
+            journey.Hints.Used = true;
+            journey.Hints.RevealedColumns.Add(2);
+            var daily = data.DailyFor(GameLanguage.English);
+            daily.Hints.Used = true;
+            daily.Hints.EliminatedLetters = "QXZ";
+
+            var reloaded = SaveSerializer.Deserialize(SaveSerializer.Serialize(data));
+            journey = reloaded.Journey(GameLanguage.Turkish);
+            daily = reloaded.DailyFor(GameLanguage.English);
+            Assert.That(journey.CurrentGuesses, Is.EqualTo(new[] { "KALE" }));
+            Assert.That(journey.Hints.RevealedColumns, Is.EqualTo(new[] { 2 }));
+            Assert.That(daily.Hints.EliminatedLetters, Is.EqualTo("QXZ"));
+            Assert.That(journey.Hints.Used && daily.Hints.Used, Is.True);
+
+            JourneyProgress.ApplyLoss(reloaded, GameLanguage.Turkish, LevelRules.Get(1), "MASA");
+            DailyProgress.ApplyResult(daily, 1, true, 1, new[] { "BRICK" });
+            Assert.That(journey.Hints.Used || daily.Hints.Used, Is.False);
+            Assert.That(journey.Hints.RevealedColumns, Is.Empty);
+            Assert.That(daily.Hints.EliminatedLetters, Is.Empty);
+        }
+
         [TestCase("{not json")]
         [TestCase("")]
         [TestCase(null)]

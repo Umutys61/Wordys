@@ -41,5 +41,8 @@
   },
   "decor": "letters",
   "winEffect": "confetti",
-  "sounds": "soft"
+  "sounds": "soft",
+  "buttons": {
+    "style": "flat"
+  }
 }

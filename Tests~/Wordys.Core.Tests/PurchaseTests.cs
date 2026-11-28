@@ -20,6 +20,45 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void Deliver_FailedWriteRollsBack_ThenRetryAndReloadCreditOnce()
+        {
+            var data = new SaveData { Coins = 40 };
+            var catalog = Shipped();
+            var products = new[] { "coins_1000", "coins_1000", "theme_neon", Entitlements.RemoveAds };
+            const string transaction = "order-to-deliver";
+
+            Assert.That(Entitlements.Deliver(data, catalog, products, transaction, () => false, out _), Is.False);
+            Assert.That(data.Coins, Is.EqualTo(40));
+            Assert.That(data.AdsRemoved, Is.False);
+            Assert.That(data.Themes.Owned, Does.Not.Contain("neon"));
+            Assert.That(data.DeliveredPurchases, Is.Empty);
+
+            string saved = null;
+            Assert.That(Entitlements.Deliver(data, catalog, products, transaction, () =>
+            {
+                saved = SaveSerializer.Serialize(data);
+                return true;
+            }, out _), Is.True);
+            Assert.That(saved, Does.Not.Contain(transaction));
+            var reloaded = SaveSerializer.Deserialize(saved);
+            Assert.That(Entitlements.Deliver(reloaded, catalog, products, transaction, () => false, out bool changed), Is.True);
+            Assert.That(changed, Is.False);
+            Assert.That(reloaded.Coins, Is.EqualTo(2040));
+            Assert.That(reloaded.AdsRemoved, Is.True);
+            Assert.That(reloaded.Themes.Owned, Does.Contain("neon"));
+        }
+
+        [Test]
+        public void Deliver_RestoreDoesNotCreditConsumables()
+        {
+            var data = new SaveData();
+            var products = new[] { "coins_1000", Entitlements.RemoveAds };
+            Assert.That(Entitlements.Deliver(data, Shipped(), products, null, () => true, out _), Is.True);
+            Assert.That(data.Coins, Is.Zero);
+            Assert.That(data.AdsRemoved, Is.True);
+        }
+
+        [Test]
         public void Apply_NeonProduct_OwnsNeon()
         {
             var d = new SaveData();

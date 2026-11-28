@@ -14,7 +14,7 @@
     "surfaceAlt": "#4A2E6A",
     "textPrimary": "#FFFFFF",
     "textSecondary": "#E2C6E6",
-    "accent": "#1FB57F",
+    "accent": "#F2692E",
     "accentText": "#FFFFFF",
     "coin": "#FFC93C",
     "danger": "#FF5D73",
@@ -41,5 +41,9 @@
   },
   "decor": "bokeh",
   "winEffect": "confetti",
-  "sounds": "soft"
+  "sounds": "soft",
+  "buttons": {
+    "style": "gradient",
+    "gradientTo": "#FF4D8D"
+  }
 }

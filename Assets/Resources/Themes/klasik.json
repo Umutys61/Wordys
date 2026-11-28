@@ -1,7 +1,12 @@
 {
   "id": "klasik",
-  "names": { "tr": "Klasik", "en": "Classic" },
-  "unlock": { "type": "free" },
+  "names": {
+    "tr": "Klasik",
+    "en": "Classic"
+  },
+  "unlock": {
+    "type": "free"
+  },
   "colors": {
     "background": "#09090C",
     "surface": "#17171D",
@@ -23,9 +28,20 @@
     "keyText": "#FFFFFF",
     "keyDisabled": "#141419"
   },
-  "tile": { "shape": "rounded", "radius": 0.22, "glow": false },
-  "background": { "type": "gradient", "top": "#1A1A22", "bottom": "#040405" },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.22,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#1A1A22",
+    "bottom": "#040405"
+  },
   "decor": "glow",
   "winEffect": "confetti",
-  "sounds": "soft"
+  "sounds": "soft",
+  "buttons": {
+    "style": "rim"
+  }
 }

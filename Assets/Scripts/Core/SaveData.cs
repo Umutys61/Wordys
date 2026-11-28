@@ -13,6 +13,20 @@ namespace Wordys.Core
         public int[] GuessDistribution = new int[6];
     }
 
+    public class RoundHints
+    {
+        public bool Used;
+        public List<int> RevealedColumns = new List<int>();
+        public string EliminatedLetters = "";
+
+        public void Repair()
+        {
+            RevealedColumns ??= new List<int>();
+            EliminatedLetters ??= "";
+            Used |= RevealedColumns.Count > 0 || EliminatedLetters.Length > 0;
+        }
+    }
+
     public class JourneyState : ModeStats
     {
         public int Level = 1;
@@ -23,6 +37,7 @@ namespace Wordys.Core
         public string CurrentWord;
         /// <summary>Guesses already submitted on the current level (restored when the player comes back).</summary>
         public List<string> CurrentGuesses = new List<string>();
+        public RoundHints Hints = new RoundHints();
         /// <summary>The one extra guess of the current level was bought.</summary>
         public bool ExtraGuessUsed;
 
@@ -43,6 +58,7 @@ namespace Wordys.Core
         /// <summary>Day of the unfinished attempt in InProgressGuesses.</summary>
         public int InProgressDay = int.MinValue;
         public List<string> InProgressGuesses = new List<string>();
+        public RoundHints Hints = new RoundHints();
     }
 
     public class ThemeState
@@ -71,6 +87,7 @@ namespace Wordys.Core
         public int Coins;
         public int HintTokens;
         public bool AdsRemoved;
+        public HashSet<string> DeliveredPurchases = new HashSet<string>();
 
         /// <summary>Keyed by language code ("tr", "en").</summary>
         public Dictionary<string, JourneyState> Journeys = new Dictionary<string, JourneyState>();
@@ -86,6 +103,7 @@ namespace Wordys.Core
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
         {
+            DeliveredPurchases ??= new HashSet<string>();
             Journeys ??= new Dictionary<string, JourneyState>();
             FreePlay ??= new Dictionary<string, Dictionary<int, ModeStats>>();
             Daily ??= new Dictionary<string, DailyState>();
@@ -120,6 +138,7 @@ namespace Wordys.Core
                 foreach (var len in new List<int>(j.UsedWords.Keys))
                     j.UsedWords[len] ??= new List<string>();
                 j.CurrentGuesses ??= new List<string>();
+                (j.Hints ??= new RoundHints()).Repair();
                 if (j.Level < 1) j.Level = 1;
                 if (j.HighestLevel < j.Level) j.HighestLevel = j.Level;
             }
@@ -137,6 +156,7 @@ namespace Wordys.Core
                 RepairStats(d);
                 d.LastGuesses ??= new List<string>();
                 d.InProgressGuesses ??= new List<string>();
+                (d.Hints ??= new RoundHints()).Repair();
             }
 
             return this;

@@ -362,8 +362,9 @@ public class GridManager : MonoBehaviour
     ClearGrid();
     keyboardManager.ResetKeyboard();
 }
-    public bool RevealRandomCorrectLetter()
+    public bool TryRevealRandomCorrectLetter(out int revealedColumn)
     {
+        revealedColumn = -1;
         if (gameEnded || inputLocked)
             return false;
 
@@ -394,16 +395,29 @@ public class GridManager : MonoBehaviour
         if (availableIndexes.Count == 0)
             return false;
 
-        int randomColumn = availableIndexes[Random.Range(0, availableIndexes.Count)];
-        int revealIndex = GetIndex(currentRow, randomColumn);
+        revealedColumn = availableIndexes[Random.Range(0, availableIndexes.Count)];
+        RevealCorrectLetter(revealedColumn);
+        return true;
+    }
 
-        char correctLetter = correctWord[randomColumn];
+    public void RestoreHints(RoundHints hints)
+    {
+        keyboardManager.MarkAbsent(hints.EliminatedLetters);
+        foreach (int column in hints.RevealedColumns)
+            if (column >= 0 && column < columns)
+                RevealCorrectLetter(column);
+    }
+
+    private void RevealCorrectLetter(int column)
+    {
+        int revealIndex = GetIndex(currentRow, column);
+        char correctLetter = wordManager.TargetWord[column];
 
         cells[revealIndex].SetLetter(correctLetter);
         cells[revealIndex].SetState(LetterState.Correct);
         cells[revealIndex].LockCell();
 
-        if (randomColumn == currentColumn)
+        if (column == currentColumn)
         {
             while (currentColumn < columns)
             {
@@ -415,7 +429,6 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        return true;
     }
 
 #endregion

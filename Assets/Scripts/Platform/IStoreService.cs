@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 /// <summary>In-app purchases (spec §7.5): Unity IAP on the device, a fake in the editor.</summary>
 public interface IStoreService
@@ -18,6 +19,6 @@ public interface IStoreService
 
     event Action OnStateChanged;
 
-    /// <summary>A product the player owns: a fresh purchase, or an old one found at start-up / restore.</summary>
-    event Action<string> OnEntitlement;
+    /// <summary>Persists an order. A null transaction ID denotes a restore.</summary>
+    event Func<IReadOnlyList<string>, string, bool> DeliverOrder;
 }

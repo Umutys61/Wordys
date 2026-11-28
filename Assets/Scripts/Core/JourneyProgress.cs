@@ -53,6 +53,7 @@ namespace Wordys.Core
         {
             j.CurrentWord = null;
             j.CurrentGuesses.Clear();
+            j.Hints = new RoundHints();
             j.ExtraGuessUsed = false;
         }
 

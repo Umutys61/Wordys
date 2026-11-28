@@ -1,7 +1,13 @@
 {
   "id": "uzay",
-  "names": { "tr": "Uzay", "en": "Space" },
-  "unlock": { "type": "coins", "coins": 3500 },
+  "names": {
+    "tr": "Uzay",
+    "en": "Space"
+  },
+  "unlock": {
+    "type": "coins",
+    "coins": 3500
+  },
   "colors": {
     "background": "#0A0618",
     "surface": "#1A1238",
@@ -23,9 +29,20 @@
     "keyText": "#FFFFFF",
     "keyDisabled": "#120B26"
   },
-  "tile": { "shape": "rounded", "radius": 0.3, "glow": false },
-  "background": { "type": "gradient", "top": "#2A1050", "bottom": "#05030F" },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.3,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#2A1050",
+    "bottom": "#05030F"
+  },
   "decor": "space",
   "winEffect": "sparks",
-  "sounds": "synth"
+  "sounds": "synth",
+  "buttons": {
+    "style": "scifi"
+  }
 }

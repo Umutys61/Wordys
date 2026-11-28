@@ -324,27 +324,25 @@ public static class UIKit
         UnityEngine.Object.Destroy(content.GetComponent<LayoutElement>());
         Stretch(content, 0, 0, 0, m.edge);
 
-        // Glossy highlight on the upper half of the face; it lives in Content so it sinks with the press.
-        var gloss = Rect(content, "Gloss");
-        gloss.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-        gloss.anchorMin = new Vector2(0, 0.48f);
-        gloss.anchorMax = new Vector2(1, 1);
-        gloss.offsetMin = new Vector2(7, 0);
-        gloss.offsetMax = new Vector2(-7, -4);
-        var glossImg = gloss.gameObject.AddComponent<Image>();
-        glossImg.sprite = PuffySprites.Gloss(ButtonRadius);
-        glossImg.type = Image.Type.Sliced;
-        glossImg.color = new Color(1, 1, 1, size == BtnSize.Hero ? 0.28f : 0.15f);
-        glossImg.raycastTarget = false;
 
+        Image iconImg = null;
         if (icon.HasValue)
-            IconImage(content, icon.Value, iconRole ?? textRole, m.icon);
+            iconImg = IconImage(content, icon.Value, iconRole ?? textRole, m.icon);
         // text == null means an icon-only button; "" still gets a label to fill in later.
+        TMP_Text label = null;
         if (text != null)
         {
-            var label = FitLabel(content, text, m.font, textRole);
+            label = FitLabel(content, text, m.font, textRole);
             Size(label, flexibleWidth: icon.HasValue ? -1 : 1);
         }
+
+        // The theme's own button style (rim, candy, wood, glass...) draws the face, overlays and label effect.
+        var skin = ButtonSkin.Get(img, SkinKind.Button, ButtonRadius, m.edge, label);
+        skin.Face = content;
+        skin.Icon = iconImg;
+        skin.Big = size == BtnSize.Hero || size == BtnSize.Large;
+        skin.Hero = size == BtnSize.Hero;
+        rt.GetComponent<ThemedGraphic>().Refresh();
 
         PressSink.Add(rt.gameObject, content);
         Size(button, height: m.height);

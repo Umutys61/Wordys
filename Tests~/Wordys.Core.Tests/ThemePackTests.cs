@@ -38,6 +38,46 @@ namespace Wordys.Core.Tests
             Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 6000, "theme_cini")));
         }
 
+        [TestCase("klasik", "rim")]
+        [TestCase("aydinlik", "flat")]
+        [TestCase("defter", "sticker")]
+        [TestCase("harf", "candy")]
+        [TestCase("orman", "wood")]
+        [TestCase("okyanus", "bubble")]
+        [TestCase("gece", "glass")]
+        [TestCase("gunbatimi", "gradient")]
+        [TestCase("uzay", "scifi")]
+        [TestCase("neon", "tube")]
+        [TestCase("cini", "ceramic")]
+        public void EveryTheme_HasItsOwnButtonStyle(string id, string style) =>
+            Assert.That(Theme(id).Buttons.Style, Is.EqualTo(style));
+
+        [Test]
+        public void ButtonStyle_Overrides_AreRead()
+        {
+            Assert.That(Theme("gunbatimi").Buttons.GradientTo.HasValue, Is.True);
+            Assert.That(Theme("neon").Buttons.NeutralRim.HasValue, Is.True);
+            Assert.That(Theme("klasik").Buttons.RimWidth, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void UnknownButtonStyle_IsRejected()
+        {
+            string json = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Themes", "klasik.json"))
+                .Replace("\"style\": \"rim\"", "\"style\": \"nope\"");
+            Assert.Throws<ThemeFormatException>(() => ThemeParser.Parse(json));
+        }
+
+        [Test]
+        public void ThemeWithoutButtons_UsesRaised()
+        {
+            string json = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Themes", "klasik.json"));
+            int i = json.IndexOf("\"buttons\"", System.StringComparison.Ordinal);
+            int start = json.LastIndexOf(',', i);
+            int end = json.IndexOf('}', i) + 1;
+            Assert.That(ThemeParser.Parse(json.Remove(start, end - start)).Buttons.Style, Is.EqualTo("raised"));
+        }
+
         [Test]
         public void ChapterThemes_MatchChests()
         {

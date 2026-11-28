@@ -45,8 +45,6 @@ public class HintManager : MonoBehaviour
 
     private void Pay(int cost)
     {
-        if (gameManager != null)
-            gameManager.HintUsedThisRound = true;
         if (Data.HintTokens > 0)
         {
             Data.HintTokens--;
@@ -68,9 +66,10 @@ public class HintManager : MonoBehaviour
         if (!CanPay(cost))
             return HintResult.NotEnoughCoins;
 
-        if (!gridManager.RevealRandomCorrectLetter())
+        if (!gridManager.TryRevealRandomCorrectLetter(out int column))
             return HintResult.NotNow;
 
+        gameManager.RecordRevealedColumn(column);
         Pay(cost);
         return HintResult.Used;
     }
@@ -89,8 +88,9 @@ public class HintManager : MonoBehaviour
         if (!CanPay(cost))
             return HintResult.NotEnoughCoins;
 
-        Pay(cost);
         keyboardManager.MarkAbsent(picks);
+        gameManager.RecordEliminatedLetters(picks);
+        Pay(cost);
         return HintResult.Used;
     }
 

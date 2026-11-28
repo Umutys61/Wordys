@@ -81,6 +81,21 @@ namespace Wordys.Core
             t.Decor = (string)root["decor"] ?? "none";
             t.WinEffect = (string)root["winEffect"] ?? "confetti";
             t.SoundPreset = (string)root["sounds"] ?? "soft";
+
+            // "buttons": { "style": "rim", ...optional overrides }
+            if (root["buttons"] is JObject buttons)
+            {
+                string style = (string)buttons["style"] ?? "raised";
+                if (!new System.Collections.Generic.List<string>(ButtonLook.PresetNames).Contains(style))
+                    throw new ThemeFormatException($"Theme '{t.Id}' has unknown button style '{style}'.");
+                var b = ButtonLook.Preset(style);
+                if (buttons["gradientTo"] != null) b.GradientTo = ParseColor(t.Id, "buttons.gradientTo", (string)buttons["gradientTo"]);
+                if (buttons["neutralRim"] != null) b.NeutralRim = ParseColor(t.Id, "buttons.neutralRim", (string)buttons["neutralRim"]);
+                if (buttons["rimColor"] != null) b.RimColor = (string)buttons["rimColor"];
+                if (buttons["glow"] != null) b.Glow = (float)buttons["glow"];
+                if (buttons["radius"] != null) b.Radius = (float)buttons["radius"];
+                t.Buttons = b;
+            }
             return t;
         }
 

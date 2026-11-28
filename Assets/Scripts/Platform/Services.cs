@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Wordys.Core;
 
@@ -34,7 +35,7 @@ public static class Services
 #endif
         Analytics = new LogAnalytics();
 
-        Store.OnEntitlement += HandleEntitlement;
+        Store.DeliverOrder += HandleOrder;
 
         // Ads and the store must never take the game down.
         try
@@ -55,20 +56,25 @@ public static class Services
         }
     }
 
-    private static void HandleEntitlement(string productId)
+    private static bool HandleOrder(IReadOnlyList<string> products, string transactionId)
     {
-        if (SaveStore.Instance == null)
-            return;
+        var save = SaveStore.Instance;
+        if (save == null || !Entitlements.Deliver(save.Data, ThemeManager.Instance.Catalog,
+                products, transactionId, () => save.Save(flushToDisk: true), out bool changed))
+            return false;
 
-        var data = SaveStore.Instance.Data;
-        if (!Entitlements.Apply(data, ThemeManager.Instance.Catalog, productId))
-            return;
-
-        SaveStore.Instance.MarkDirty();
-        Analytics.Log("purchase", ("product", productId));
-        if (productId == Entitlements.RemoveAds)
-            Ads.SetBanner(false, default);
-        ThemeManager.Instance.Refresh();
+        if (changed)
+            MainThread.Post(() =>
+            {
+                save.NotifyChanged();
+                if (transactionId != null)
+                    foreach (string product in products)
+                        Analytics.Log("purchase", ("product", product));
+                if (save.Data.AdsRemoved)
+                    Ads.SetBanner(false, default);
+                ThemeManager.Instance.Refresh();
+            });
+        return true;
     }
 
     /// <summary>Unix time now, for AdPolicy.</summary>

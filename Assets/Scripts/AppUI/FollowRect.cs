@@ -29,6 +29,7 @@ public class FollowRect : MonoBehaviour
         self.sizeDelta = Target.sizeDelta + new Vector2(Grow, Grow);
         self.anchoredPosition = Target.anchoredPosition + Offset;
         self.localScale = Target.localScale;
+        self.localRotation = Target.localRotation; // tilted buttons keep their shadow under them
         // Hide only the picture: deactivating this object would also stop this update.
         if (graphic != null)
             graphic.enabled = Target.gameObject.activeInHierarchy;

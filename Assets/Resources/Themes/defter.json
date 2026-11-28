@@ -1,7 +1,13 @@
 {
   "id": "defter",
-  "names": { "tr": "Defter", "en": "Notebook" },
-  "unlock": { "type": "coins", "coins": 1500 },
+  "names": {
+    "tr": "Defter",
+    "en": "Notebook"
+  },
+  "unlock": {
+    "type": "coins",
+    "coins": 1500
+  },
   "colors": {
     "background": "#F7F3E8",
     "surface": "#FFFFFF",
@@ -23,9 +29,18 @@
     "keyText": "#24365C",
     "keyDisabled": "#C7CEDB"
   },
-  "tile": { "shape": "square", "radius": 0.1, "glow": false },
-  "background": { "type": "solid" },
+  "tile": {
+    "shape": "square",
+    "radius": 0.1,
+    "glow": false
+  },
+  "background": {
+    "type": "solid"
+  },
   "decor": "paper",
   "winEffect": "confetti",
-  "sounds": "wood"
+  "sounds": "wood",
+  "buttons": {
+    "style": "sticker"
+  }
 }

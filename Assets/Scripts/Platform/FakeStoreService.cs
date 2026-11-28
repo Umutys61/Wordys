@@ -25,7 +25,7 @@ public class FakeStoreService : IStoreService
     }
 
     public event Action OnStateChanged;
-    public event Action<string> OnEntitlement;
+    public event Func<IReadOnlyList<string>, string, bool> DeliverOrder;
 
     public bool Ready => !unavailable;
 
@@ -41,8 +41,7 @@ public class FakeStoreService : IStoreService
             onDone?.Invoke(false);
             return;
         }
-        OnEntitlement?.Invoke(productId);
-        onDone?.Invoke(true);
+        onDone?.Invoke(DeliverOrder?.Invoke(new[] { productId }, Guid.NewGuid().ToString("N")) == true);
     }
 
     public void Restore(Action<bool> onDone) => onDone?.Invoke(!unavailable);

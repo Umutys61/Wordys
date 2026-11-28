@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
     private int wordLength = 5;
     private bool extraGuessUsed;
     private int dailyDay;
+    private RoundHints roundHints;
 
     public PlayMode Mode { get; private set; }
     /// <summary>Journey mode only.</summary>
@@ -101,12 +102,13 @@ public class GameManager : MonoBehaviour
         {
             journey.CurrentWord = new JourneyWordPicker(wordManager.Answers).Pick(journey.Used(wordLength), new System.Random());
             journey.CurrentGuesses.Clear(); // guesses belonged to the old word
+            journey.Hints = new RoundHints();
             journey.ExtraGuessUsed = false;
             SaveStore.Instance.MarkDirty();
         }
 
         wordManager.SetTarget(journey.CurrentWord);
-        BeginRound(CurrentLevel.MaxGuesses + (journey.ExtraGuessUsed ? 1 : 0));
+        BeginRound(CurrentLevel.MaxGuesses + (journey.ExtraGuessUsed ? 1 : 0), journey.Hints);
         extraGuessUsed = journey.ExtraGuessUsed;
         ResumeRound(journey.CurrentGuesses);
     }
@@ -160,10 +162,11 @@ public class GameManager : MonoBehaviour
         {
             daily.InProgressDay = dailyDay;
             daily.InProgressGuesses.Clear(); // an unfinished attempt from another day no longer counts
+            daily.Hints = new RoundHints();
             SaveStore.Instance.MarkDirty();
         }
 
-        BeginRound(LevelRules.NormalGuesses);
+        BeginRound(LevelRules.NormalGuesses, daily.Hints);
         ResumeRound(daily.InProgressGuesses);
     }
 
@@ -173,9 +176,6 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void ResumeRound(List<string> saved)
     {
-        if (saved.Count == 0)
-            return;
-
         // Copy: replaying must not append to the list it reads.
         bool allRowsUsed = gridManager.ReplayGuesses(new List<string>(saved));
         if (gridManager.LastReplaySolved)
@@ -189,11 +189,17 @@ public class GameManager : MonoBehaviour
             gridManager.gameEnded = true;
             OnLastRowFailed();
         }
+        else
+        {
+            gridManager.RestoreHints(roundHints);
+            OnRoundInfoChanged?.Invoke();
+        }
     }
 
     /// <summary>Called by GridManager after each valid guess, before win/lose is decided.</summary>
     public void OnGuessSubmitted(string guess)
     {
+        roundHints.RevealedColumns.Clear();
         if (Mode == PlayMode.Journey)
             Data.Journey(language).CurrentGuesses.Add(guess);
         else if (Mode == PlayMode.Daily)
@@ -214,13 +220,22 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
-    /// <summary>A hint was used in this round (the "no hints" achievement).</summary>
-    public bool HintUsedThisRound { get; set; }
+    public void RecordRevealedColumn(int column)
+    {
+        roundHints.Used = true;
+        roundHints.RevealedColumns.Add(column);
+    }
 
-    private void BeginRound(int maxGuesses)
+    public void RecordEliminatedLetters(IReadOnlyList<char> letters)
+    {
+        roundHints.Used = true;
+        roundHints.EliminatedLetters += string.Concat(letters);
+    }
+
+    private void BeginRound(int maxGuesses, RoundHints savedHints = null)
     {
         extraGuessUsed = false;
-        HintUsedThisRound = false;
+        roundHints = savedHints ?? new RoundHints();
         gridManager.SetupGrid(wordLength, maxGuesses, language);
         UpdateLevelUI();
     }
@@ -265,7 +280,7 @@ public class GameManager : MonoBehaviour
         }
 
         Achievements.RecordWin(Data, guesses, Mode == PlayMode.Journey && CurrentLevel != null && CurrentLevel.IsHard,
-            HintUsedThisRound);
+            roundHints.Used);
         EndRound(result);
     }
 

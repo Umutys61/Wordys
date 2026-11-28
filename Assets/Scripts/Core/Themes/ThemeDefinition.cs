@@ -65,6 +65,8 @@ namespace Wordys.Core
         public Dictionary<string, Rgba> Colors = new Dictionary<string, Rgba>();
         public TileStyle Tile = new TileStyle();
         public BackgroundStyle Background = new BackgroundStyle();
+        /// <summary>How buttons, keys and tiles are drawn ("buttons" in the theme file).</summary>
+        public ButtonLook Buttons = ButtonLook.Preset("raised");
         /// <summary>none | leaves | stars | bubbles</summary>
         public string Decor = "none";
         /// <summary>confetti | leaves | sparks</summary>

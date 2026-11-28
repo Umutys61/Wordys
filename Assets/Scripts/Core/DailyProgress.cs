@@ -23,6 +23,7 @@ namespace Wordys.Core
             s.LastGuesses = new List<string>(guesses);
             s.InProgressDay = int.MinValue;
             s.InProgressGuesses.Clear();
+            s.Hints = new RoundHints();
         }
     }
 }

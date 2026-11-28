@@ -1,7 +1,13 @@
 {
   "id": "okyanus",
-  "names": { "tr": "Okyanus", "en": "Ocean" },
-  "unlock": { "type": "chapter", "chapter": 8 },
+  "names": {
+    "tr": "Okyanus",
+    "en": "Ocean"
+  },
+  "unlock": {
+    "type": "chapter",
+    "chapter": 8
+  },
   "colors": {
     "background": "#0B4470",
     "surface": "#0F4C7A",
@@ -23,9 +29,20 @@
     "keyText": "#FFFFFF",
     "keyDisabled": "#0A3354"
   },
-  "tile": { "shape": "rounded", "radius": 0.34, "glow": false },
-  "background": { "type": "gradient", "top": "#1E8FCB", "bottom": "#08325A" },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.34,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#1E8FCB",
+    "bottom": "#08325A"
+  },
   "decor": "bubbles",
   "winEffect": "bubbles",
-  "sounds": "soft"
+  "sounds": "soft",
+  "buttons": {
+    "style": "bubble"
+  }
 }

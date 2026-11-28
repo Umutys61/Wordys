@@ -31,6 +31,7 @@ public class ThemedGraphic : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float alpha = 1f;
 
     private Graphic graphic;
+    private ButtonSkin skin;
     private bool pressed;
     private Color? fixedColor;
 
@@ -113,6 +114,17 @@ public class ThemedGraphic : MonoBehaviour
 
         if (!(graphic is Image image))
             return;
+
+        // Buttons and letter tiles are drawn in the theme's own button style.
+        if (skin == null && look == Look.Tile)
+            skin = ButtonSkin.Get(image, SkinKind.Tile, 0.2f, edge);
+        if (skin == null)
+            skin = GetComponent<ButtonSkin>();
+        if (skin != null && (look == Look.Raised || look == Look.Tile))
+        {
+            skin.Apply(c, pressed, ButtonSkin.IsNeutralRole(role));
+            return;
+        }
 
         switch (look)
         {

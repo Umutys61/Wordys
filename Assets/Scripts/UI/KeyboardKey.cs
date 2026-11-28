@@ -91,24 +91,26 @@ public class KeyboardKey : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         if (button == null || button.image == null)
             return;
 
-        // Kabarık 3D key; its label sits on the face, above the bottom edge, and sinks while pressed.
-        ThemeColors.ApplyRaised(button.image, 0.24f, KeyEdge, pressed);
-        int sink = pressed ? Mathf.RoundToInt(KeyEdge * 0.7f) : 0;
-        keyText.margin = new Vector4(0, sink, 0, KeyEdge - sink);
+        // The theme's key style; the label sits on the face, above the bottom edge, and sinks while pressed.
+        var skin = ButtonSkin.Get(button.image, SkinKind.Key, 0.24f, KeyEdge, keyText);
 
         // Letters known to be absent (guessed or eliminated) sink into the dark key colour, so the
         // keys still in play stand out; eliminated ones are fainter still.
+        Color face;
         if (disabled || currentState == LetterState.NotInWord)
         {
-            button.image.color = ThemeColors.Get("keyDisabled");
+            face = ThemeColors.Get("keyDisabled");
             var text = ThemeColors.Get("keyText");
             text.a *= disabled ? 0.35f : 0.6f;
             keyText.color = text;
-            return;
         }
-
-        button.image.color = ThemeColors.ForState(currentState, "keyDefault");
-        // Scored keys sit on tile colours, so they use the tile text colour for contrast.
-        keyText.color = ThemeColors.Get(currentState == LetterState.None ? "keyText" : "tileText");
+        else
+        {
+            face = ThemeColors.ForState(currentState, "keyDefault");
+            // Scored keys sit on tile colours, so they use the tile text colour for contrast.
+            keyText.color = ThemeColors.Get(currentState == LetterState.None ? "keyText" : "tileText");
+        }
+        skin.Apply(face, pressed, disabled || currentState == LetterState.None || currentState == LetterState.NotInWord);
+        keyText.margin = new Vector4(0, skin.Sink, 0, skin.EffectiveEdge - skin.Sink);
     }
 }

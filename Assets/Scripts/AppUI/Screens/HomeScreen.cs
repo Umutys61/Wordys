@@ -184,8 +184,9 @@ public class HomeScreen : ScreenBase
         AnimateLogo();
         AchievementToast.Check(0.6f);
 
-        // First home screen of the session: offer the daily reward (spec §7.2).
-        if (AppUI.Instance.FirstHomeShow && LoginCalendar.GetStatus(Data.Login, DateTime.Now).CanClaim)
+        // New players can claim from the card while the first round introduces the rules.
+        if (AppUI.Instance.FirstHomeShow && Data.Settings.TutorialSeen &&
+            LoginCalendar.GetStatus(Data.Login, DateTime.Now).CanClaim)
             OpenDailyReward();
     }
 
