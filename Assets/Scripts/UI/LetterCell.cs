@@ -127,6 +127,62 @@ public class LetterCell : MonoBehaviour
         outline.effectDistance = distance;
     }
 
+    public const float FlipDuration = 0.3f;
+
+    /// <summary>Small grow-and-back when a letter is typed.</summary>
+    public void Pop() => Tween.Punch(transform, 0.12f, 0.1f);
+
+    /// <summary>
+    /// Flips the tile on its horizontal axis and shows the state colour at the halfway point.
+    /// Returns the time (from now) when the flip ends.
+    /// </summary>
+    public float Flip(LetterState state, float delay)
+    {
+        StartCoroutine(FlipRoutine(state, delay));
+        return delay + FlipDuration;
+    }
+
+    private IEnumerator FlipRoutine(LetterState state, float delay)
+    {
+        if (delay > 0)
+            yield return new WaitForSeconds(delay);
+
+        float half = FlipDuration / 2f;
+        for (float t = 0; t < half; t += Time.deltaTime)
+        {
+            transform.localScale = new Vector3(1, 1 - t / half, 1);
+            yield return null;
+        }
+
+        SetState(state);
+        SfxPlayer.Instance?.Play(Sfx.Flip);
+
+        for (float t = 0; t < half; t += Time.deltaTime)
+        {
+            transform.localScale = new Vector3(1, t / half, 1);
+            yield return null;
+        }
+        transform.localScale = Vector3.one;
+    }
+
+    /// <summary>Hop up and back (winning row).</summary>
+    public void Bounce(float delay) => StartCoroutine(BounceRoutine(delay));
+
+    private IEnumerator BounceRoutine(float delay)
+    {
+        if (delay > 0)
+            yield return new WaitForSeconds(delay);
+
+        Vector2 start = rectTransform.anchoredPosition;
+        const float duration = 0.32f;
+        for (float t = 0; t < duration; t += Time.deltaTime)
+        {
+            rectTransform.anchoredPosition = start + Vector2.up * (Mathf.Sin(t / duration * Mathf.PI) * 40f);
+            yield return null;
+        }
+        rectTransform.anchoredPosition = start;
+    }
+
     public void Shake(float strength = 10f, float duration = 0.15f)
     {
         if (shakeRoutine != null)

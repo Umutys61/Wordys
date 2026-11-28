@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 using Wordys.Core;
 
 public class GridManager : MonoBehaviour
@@ -67,7 +68,7 @@ public class GridManager : MonoBehaviour
 
     public void AddLetter(char letter)
     {
-        if (gameEnded)
+        if (gameEnded || inputLocked)
             return;
 
         while (currentColumn < columns)
@@ -84,6 +85,8 @@ public class GridManager : MonoBehaviour
 
         int targetIndex = GetIndex(currentRow, currentColumn);
         cells[targetIndex].SetLetter(letter);
+        cells[targetIndex].Pop();
+        SfxPlayer.Instance?.Play(Sfx.Key);
 
         currentColumn++;
 
@@ -99,7 +102,7 @@ public class GridManager : MonoBehaviour
 
     public void RemoveLetter()
     {
-        if (gameEnded)
+        if (gameEnded || inputLocked)
             return;
 
         int col = currentColumn - 1;
@@ -118,12 +121,15 @@ public class GridManager : MonoBehaviour
         int targetIndex = GetIndex(currentRow, col);
         cells[targetIndex].Clear();
         currentColumn = col;
+        SfxPlayer.Instance?.Play(Sfx.Delete);
     }
 
 
+    private const float FlipStagger = 0.25f;
+
     public void SubmitRow()
     {
-        if (gameEnded)
+        if (gameEnded || inputLocked)
             return;
 
         if (currentColumn < columns)
@@ -133,39 +139,62 @@ public class GridManager : MonoBehaviour
 
         if (!wordManager.IsValidWord(guess))
         {
-            Debug.Log("GEÇERSİZ KELİME: " + guess);
             ShakeCurrentRow();
+            SfxPlayer.Instance?.Play(Sfx.Invalid);
+            Haptics.Light();
+            Effects.Toast(L.Get("not_in_list"));
             return;
         }
 
         LetterState[] states = wordManager.CheckGuess(guess);
 
         bool isCorrect = true;
-
-        for (int i = 0; i < columns; i++)
-        {
-            int index = GetIndex(currentRow, i);
-            cells[index].SetState(states[i]);
-
-            if (states[i] != LetterState.Correct)
+        foreach (var state in states)
+            if (state != LetterState.Correct)
                 isCorrect = false;
-        }
 
-        keyboardManager.UpdateKeyStates(guess, states);
+        // Record now, so the save is right even if the player leaves mid-animation; then show it tile by tile.
         guesses.Add(guess);
         rowStates.Add(states);
         gameManager.OnGuessSubmitted(guess);
-
-       if (isCorrect)
-        {
+        if (isCorrect)
             gameEnded = true;
-            gameManager.OnWin();
-            return;
-        }
 
+        StartCoroutine(RevealRow(currentRow, guess, states, isCorrect));
+    }
+
+    /// <summary>
+    /// Flips the row's tiles one by one, then updates the keyboard and decides win / next row / last row.
+    /// Input is ignored until it finishes (no second guess mid-flip).
+    /// </summary>
+    private IEnumerator RevealRow(int row, string guess, LetterState[] states, bool isCorrect)
+    {
+        inputLocked = true;
+
+        float end = 0;
+        for (int i = 0; i < columns; i++)
+            end = cells[GetIndex(row, i)].Flip(states[i], i * FlipStagger);
+        yield return new WaitForSeconds(end);
+
+        keyboardManager.UpdateKeyStates(guess, states);
+
+        if (isCorrect)
+        {
+            for (int i = 0; i < columns; i++)
+                cells[GetIndex(row, i)].Bounce(i * 0.08f);
+            SfxPlayer.Instance?.Play(Sfx.Win);
+            Haptics.Success();
+            Effects.WinBurst(GridRect, ThemeColors.Theme);
+            yield return new WaitForSeconds(0.7f);
+
+            inputLocked = false;
+            gameManager.OnWin();
+            yield break;
+        }
 
         currentRow++;
         currentColumn = 0;
+        inputLocked = false;
 
         if (currentRow >= rows)
         {
@@ -173,7 +202,6 @@ public class GridManager : MonoBehaviour
             gameEnded = true;
             gameManager.OnLastRowFailed();
         }
-
     }
 
     #endregion
@@ -246,27 +274,40 @@ public class GridManager : MonoBehaviour
         return new string(letters);
     }
 
+    /// <summary>True if the last ReplayGuesses ended on the correct word (CurrentRow is that row).</summary>
+    public bool LastReplaySolved { get; private set; }
+
     /// <summary>
-    /// Re-enters guesses saved from an unfinished round (no win/lose checks).
-    /// Returns true if every row is now used.
+    /// Re-enters guesses saved from an unfinished round, without animation or win/lose calls.
+    /// Returns true if every row is now used. A correct guess stops the replay (LastReplaySolved).
     /// </summary>
     public bool ReplayGuesses(IReadOnlyList<string> saved)
     {
+        LastReplaySolved = false;
         foreach (var guess in saved)
         {
             if (currentRow >= rows || guess.Length != columns)
                 break;
 
             LetterState[] states = wordManager.CheckGuess(guess);
+            bool solved = true;
             for (int i = 0; i < columns; i++)
             {
                 var cell = cells[GetIndex(currentRow, i)];
                 cell.SetLetter(guess[i]);
                 cell.SetState(states[i]);
+                if (states[i] != LetterState.Correct)
+                    solved = false;
             }
             keyboardManager.UpdateKeyStates(guess, states);
             guesses.Add(guess);
             rowStates.Add(states);
+
+            if (solved)
+            {
+                LastReplaySolved = true;
+                break;
+            }
             currentRow++;
         }
         currentColumn = 0;
@@ -286,6 +327,9 @@ public class GridManager : MonoBehaviour
 
     private void ClearGrid()
     {
+        StopAllCoroutines();
+        inputLocked = false;
+        LastReplaySolved = false;
         currentRow = 0;
         currentColumn = 0;
         gameEnded = false;
@@ -306,7 +350,7 @@ public class GridManager : MonoBehaviour
 }
     public bool RevealRandomCorrectLetter()
     {
-        if (gameEnded)
+        if (gameEnded || inputLocked)
             return false;
 
         string correctWord = wordManager.TargetWord;

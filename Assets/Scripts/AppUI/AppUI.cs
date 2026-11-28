@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -124,11 +123,8 @@ public class AppUI : MonoBehaviour
         UIKit.Stretch(bg);
         bg.gameObject.AddComponent<Image>().raycastTarget = false;
         bg.gameObject.AddComponent<ThemeBackground>();
-        DecorHook?.Invoke(canvas.transform);
+        DecorLayer.Create(canvas.transform);
     }
-
-    /// <summary>Set by DecorLayer (Task 11) to add floating decor above the background.</summary>
-    public static Action<Transform> DecorHook;
 
     private void BuildCanvas()
     {
@@ -138,6 +134,13 @@ public class AppUI : MonoBehaviour
         SafeRoot = UIKit.Rect(Canvas.transform, "SafeArea");
         ApplySafeArea();
     }
+
+    // Listed by hand (not found by reflection) so Android's code stripping keeps them.
+    private static readonly Type[] ScreenTypes =
+    {
+        typeof(HomeScreen), typeof(ShopScreen), typeof(ThemesScreen), typeof(StatsScreen),
+        typeof(SettingsScreen), typeof(GameHud)
+    };
 
     /// <summary>Screens, bars and layers. Called again after a language change.</summary>
     private void BuildUI()
@@ -149,10 +152,7 @@ public class AppUI : MonoBehaviour
         UIKit.Stretch(screenLayer);
 
         screens.Clear();
-        var screenTypes = typeof(ScreenBase).Assembly.GetTypes()
-            .Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(ScreenBase)))
-            .OrderBy(t => t.Name);
-        foreach (var type in screenTypes)
+        foreach (var type in ScreenTypes)
         {
             var root = UIKit.Rect(screenLayer, type.Name);
             UIKit.Stretch(root);
@@ -169,7 +169,7 @@ public class AppUI : MonoBehaviour
         UIKit.Stretch(popupLayer);
         Popups = popupLayer.gameObject.AddComponent<PopupHost>();
 
-        // Effects and toasts cover the whole screen, safe area or not.
+        // Effects and toasts sit above everything, popups included.
         EffectsLayer = UIKit.Rect(uiRoot, "Effects");
         UIKit.Stretch(EffectsLayer);
         toastLayer = UIKit.Rect(uiRoot, "Toasts");

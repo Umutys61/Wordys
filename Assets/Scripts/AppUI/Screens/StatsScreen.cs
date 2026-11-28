@@ -70,6 +70,7 @@ public class StatsScreen : ScreenBase
         foreach (var (value, key) in cells)
         {
             var cell = UIKit.VStack(row, 2, null, key, TextAnchor.MiddleCenter);
+            UIKit.EqualWidth(cell);
             UIKit.Label(cell, value.ToString(), 56, "textPrimary", style: FontStyles.Bold);
             var label = UIKit.Label(cell, L.Get(key), 26, "textSecondary");
             label.textWrappingMode = TextWrappingModes.NoWrap;

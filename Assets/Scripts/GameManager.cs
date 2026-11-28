@@ -175,7 +175,14 @@ public class GameManager : MonoBehaviour
             return;
 
         // Copy: replaying must not append to the list it reads.
-        if (gridManager.ReplayGuesses(new List<string>(saved)))
+        bool allRowsUsed = gridManager.ReplayGuesses(new List<string>(saved));
+        if (gridManager.LastReplaySolved)
+        {
+            // The player left during the win animation: finish the win now.
+            gridManager.gameEnded = true;
+            OnWin();
+        }
+        else if (allRowsUsed)
         {
             gridManager.gameEnded = true;
             OnLastRowFailed();

@@ -98,6 +98,7 @@ public class HomeScreen : ScreenBase
         v.childForceExpandWidth = true;
         v.childForceExpandHeight = false;
 
+        UIKit.EqualWidth(rt);
         UIKit.Label(rt, title, 36, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         status = UIKit.Label(rt, "", 32, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
         sub = UIKit.Label(rt, "", 28, "textSecondary", TextAlignmentOptions.Left);

@@ -29,6 +29,7 @@ public class DailyRewardPopup : Popup
             var slot = UIKit.VStack(strip, 6, new RectOffset(4, 4, 16, 16), $"Day{day}", TextAnchor.MiddleCenter);
             slot.gameObject.AddComponent<UnityEngine.UI.Image>();
             ThemedGraphic.Attach(slot.gameObject, role, panelSprite: true);
+            UIKit.EqualWidth(slot);
 
             var dayLabel = UIKit.Label(slot, L.Get("login_day", day), 24, textRole, style: FontStyles.Bold);
             dayLabel.textWrappingMode = TextWrappingModes.NoWrap;

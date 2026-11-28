@@ -58,6 +58,9 @@ public static class UIKit
         return le;
     }
 
+    /// <summary>Makes siblings in a horizontal stack share the width equally, whatever their content.</summary>
+    public static void EqualWidth(Component c) => Size(c, width: 0, flexibleWidth: 1);
+
     /// <summary>Plain coloured rectangle (theme role).</summary>
     public static RectTransform Panel(Transform parent, string role, string name = "Panel", bool rounded = false, float alpha = 1f)
     {
