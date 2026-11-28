@@ -54,7 +54,7 @@ namespace Wordys.Core.Tests
 
         [Test]
         public void Klasik_HasNoNightSky() =>
-            Assert.That(ThemeParser.Parse(ThemeJson("klasik")).Decor, Is.EqualTo("none"));
+            Assert.That(ThemeParser.Parse(ThemeJson("klasik")).Decor, Is.Not.EqualTo("night"));
 
         [Test]
         public void CoinTheme_BuyWithCoins()

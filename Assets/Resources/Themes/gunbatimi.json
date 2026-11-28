@@ -1,0 +1,45 @@
+{
+  "id": "gunbatimi",
+  "names": {
+    "tr": "Gün Batımı",
+    "en": "Sunset"
+  },
+  "unlock": {
+    "type": "coins",
+    "coins": 3000
+  },
+  "colors": {
+    "background": "#2A1640",
+    "surface": "#35204F",
+    "surfaceAlt": "#4A2E6A",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#E2C6E6",
+    "accent": "#1FB57F",
+    "accentText": "#FFFFFF",
+    "coin": "#FFC93C",
+    "danger": "#FF5D73",
+    "tileEmpty": "#2C1844",
+    "tileBorder": "#5B3C7E",
+    "tileFilledBorder": "#9C7AC0",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#1FA874",
+    "tileWrongPlace": "#F09A23",
+    "tileAbsent": "#5E4A78",
+    "keyDefault": "#6A4C8C",
+    "keyText": "#FFFFFF",
+    "keyDisabled": "#2A1840"
+  },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.26,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#4B2470",
+    "bottom": "#B04A6A"
+  },
+  "decor": "bokeh",
+  "winEffect": "confetti",
+  "sounds": "soft"
+}

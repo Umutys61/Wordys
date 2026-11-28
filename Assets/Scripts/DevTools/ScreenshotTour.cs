@@ -133,16 +133,21 @@ public class ScreenshotTour : MonoBehaviour
         // Themes: preview Orman and Neon on the home screen.
         ui.Popups.CloseAll();
         ui.Show(AppScreen.Home);
-        foreach (var theme in new[] { "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini" })
+        foreach (var theme in new[] { "harf", "gunbatimi", "aydinlik", "cini" })
         {
             ThemeManager.Instance.Preview(theme);
             yield return Wait(1f);
             yield return Shot("home_" + theme);
         }
-        ThemeManager.Instance.Preview("neon");
-        ui.Menu.OnPlayJourney();
-        yield return Wait(1f);
-        yield return Shot("game_neon");
+        foreach (var theme in new[] { "harf", "gunbatimi", "aydinlik" })
+        {
+            ThemeManager.Instance.Preview(theme);
+            ui.Menu.OnPlayJourney();
+            yield return Wait(1f);
+            yield return Shot("game_" + theme);
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.3f);
+        }
         ThemeManager.Instance.EndPreview();
 
         // English UI.

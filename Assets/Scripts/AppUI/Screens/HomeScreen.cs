@@ -90,8 +90,14 @@ public class HomeScreen : ScreenBase
     /// <summary>"Hard · 2×" sticker on the PLAY button's top-right corner, shown on hard levels.</summary>
     private void BuildHardBadge(Transform button)
     {
-        var badge = UIKit.Pill(button, "danger", "HardBadge", 6);
-        badge.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        // The PLAY button clips its children (shine mask), so the sticker lives on a holder that
+        // follows the button from outside and can stick out over its edge.
+        var holder = UIKit.Rect(button.parent, "HardBadgeHolder");
+        holder.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        var follow = holder.gameObject.AddComponent<FollowRect>();
+        follow.Target = (RectTransform)button;
+
+        var badge = UIKit.Pill(holder, "danger", "HardBadge", 6);
         badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 22, 4, 10);
         var fitter = badge.gameObject.AddComponent<ContentSizeFitter>();
         fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;

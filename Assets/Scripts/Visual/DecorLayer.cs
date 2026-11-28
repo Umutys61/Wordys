@@ -5,7 +5,7 @@ using Wordys.Core;
 /// <summary>
 /// Slow floating shapes behind everything (theme "decor"): falling leaves, twinkling stars,
 /// rising bubbles, a night sky (moon, twinkling stars, shooting stars), outer space (planets, stars, comets),
-/// lined notebook paper, an Iznik tile pattern; "none" shows nothing.
+/// lined notebook paper, an Iznik tile pattern, drifting letter tiles, soft bokeh lights; "none" shows nothing.
 /// Rebuilt when the theme changes.
 /// </summary>
 public class DecorLayer : MonoBehaviour
@@ -73,6 +73,16 @@ public class DecorLayer : MonoBehaviour
             BuildCini(theme);
             return;
         }
+        if (decor == "letters")
+        {
+            BuildLetters(theme);
+            return;
+        }
+        if (decor == "bokeh" || decor == "glow")
+        {
+            BuildBokeh(theme, subtle: decor == "glow");
+            return;
+        }
 
         Sprite sprite;
         Color color;
@@ -138,6 +148,72 @@ public class DecorLayer : MonoBehaviour
         img.color = color;
         img.raycastTarget = false;
         return img;
+    }
+
+    /// <summary>
+    /// Wordys' own decor: translucent letter tiles in the theme's tile colours drift slowly upwards,
+    /// turning a little, like letters floating out of the game.
+    /// </summary>
+    private void BuildLetters(ThemeDefinition theme)
+    {
+        string[] roles = { "tileCorrect", "tileWrongPlace", "tileAbsent", "tileCorrect", "tileWrongPlace" };
+        const string letters = "WORDYSAKLEMTİŞĞ";
+        int count = 14;
+        particles = new Particle[count];
+        for (int i = 0; i < count; i++)
+        {
+            float size = Random.Range(70f, 135f);
+            var c = theme.Color(roles[i % roles.Length]).ToColor();
+            float alpha = Random.Range(0.10f, 0.2f);
+            var img = AddImage(transform, "Tile", PuffySprites.Raised(0.22f, 8), new Vector2(size, size), new Color(c.r, c.g, c.b, alpha));
+            img.type = Image.Type.Sliced;
+            var label = UIKit.Label(img.rectTransform, letters[i % letters.Length].ToString(), size * 0.55f, "tileText", style: TMPro.FontStyles.Bold);
+            UIKit.Stretch((RectTransform)label.transform, 0, 0, 0, 8);
+            var themed = label.GetComponent<ThemedGraphic>();
+            if (themed != null)
+                Destroy(themed);
+            var tc = theme.Color("tileText").ToColor();
+            label.color = new Color(tc.r, tc.g, tc.b, alpha * 2.2f);
+
+            particles[i] = new Particle
+            {
+                Rt = img.rectTransform,
+                Img = img,
+                Pos01 = new Vector2(Random.value, Random.value),
+                Speed01 = new Vector2(Random.Range(-0.004f, 0.004f), Random.Range(0.008f, 0.018f)),
+                Phase = Random.Range(0f, Mathf.PI * 2f),
+                Spin = Random.Range(-8f, 8f),
+                BaseAlpha = alpha
+            };
+            img.rectTransform.localEulerAngles = new Vector3(0, 0, Random.Range(-25f, 25f));
+        }
+    }
+
+    /// <summary>Big soft lights in the theme's accent colours, drifting and breathing slowly.</summary>
+    private void BuildBokeh(ThemeDefinition theme, bool subtle = false)
+    {
+        // subtle ("glow", Klasik): a few very faint, very large lights on the dark background.
+        string[] roles = subtle ? new[] { "accent", "coin", "accent", "tileWrongPlace" }
+            : new[] { "accent", "coin", "tileWrongPlace", "tileCorrect", "danger" };
+        int count = subtle ? 4 : 11;
+        particles = new Particle[count];
+        for (int i = 0; i < count; i++)
+        {
+            float size = subtle ? Random.Range(520f, 820f) : Random.Range(160f, 420f);
+            var c = theme.Color(roles[i % roles.Length]).ToColor();
+            float alpha = subtle ? Random.Range(0.07f, 0.11f) : Random.Range(0.10f, 0.2f);
+            var img = AddImage(transform, "Light", SpriteFactory.SoftDot(), new Vector2(size, size), new Color(c.r, c.g, c.b, alpha));
+            particles[i] = new Particle
+            {
+                Rt = img.rectTransform,
+                Img = img,
+                Pos01 = new Vector2(Random.value, Random.value),
+                Speed01 = new Vector2(Random.Range(-0.006f, 0.006f), Random.Range(-0.006f, 0.006f)),
+                Phase = Random.Range(0f, Mathf.PI * 2f),
+                Spin = 0f,
+                BaseAlpha = alpha
+            };
+        }
     }
 
     /// <summary>Notebook page: faint blue ruled lines and a red margin line (static).</summary>
@@ -306,8 +382,23 @@ public class DecorLayer : MonoBehaviour
             shooterImg.color = new Color(1, 1, 1, 0);
     }
 
+    private CanvasGroup fade;
+
+    /// <summary>Busy decors (floating letters, lights) step back during a round so the grid stays easy to read.</summary>
+    private void UpdateFade()
+    {
+        if (fade == null)
+            fade = gameObject.GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+        fade.blocksRaycasts = false;
+        bool inGame = AppUI.Instance != null && AppUI.Instance.Current == AppScreen.Game;
+        bool busy = decor == "letters" || decor == "bokeh";
+        float target = inGame && busy ? 0.35f : 1f;
+        fade.alpha = Mathf.MoveTowards(fade.alpha, target, Time.unscaledDeltaTime * 2f);
+    }
+
     private void Update()
     {
+        UpdateFade();
         if (particles.Length == 0)
             return;
 
@@ -355,7 +446,7 @@ public class DecorLayer : MonoBehaviour
             if (p.Spin != 0)
                 p.Rt.localEulerAngles += new Vector3(0, 0, p.Spin * dt);
 
-            if (decor == "stars")
+            if (decor == "stars" || decor == "bokeh" || decor == "glow")
             {
                 var c = p.Img.color;
                 c.a = p.BaseAlpha * (0.55f + 0.45f * Mathf.Sin(time * 1.5f + p.Phase));

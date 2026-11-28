@@ -13,7 +13,10 @@ public static class PuffySprites
     private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
 
     /// <summary>Brightness of the bottom edge relative to the face colour.</summary>
-    private const float EdgeShade = 0.62f;
+    private const float EdgeShade = 0.55f;
+    /// <summary>Brightness of the thin outline around the whole shape (gives every raised shape a crisp rim).</summary>
+    private const float OutlineShade = 0.62f;
+    private const float OutlineWidth = 2.2f;
 
     /// <summary>
     /// Raised shape. radius01 = corner radius / size (0.5 = pill/circle ends), edge = bottom edge thickness
@@ -25,7 +28,7 @@ public static class PuffySprites
         int visibleEdge = edge - sink;
         // 9-slice borders (2r + edge) must fit inside the sprite.
         float r = Mathf.Min(Mathf.Clamp(radius01, 0f, 0.5f) * Size, (Size - edge - 2) / 2f);
-        string key = $"raised{Mathf.RoundToInt(r)}_{edge}_{pressed}";
+        string key = $"raised2_{Mathf.RoundToInt(r)}_{edge}_{pressed}";
         return Cached(key, () =>
         {
             var tex = NewTexture();
@@ -37,7 +40,8 @@ public static class PuffySprites
                 for (int x = 0; x < Size; x++)
                 {
                     float fx = x + 0.5f, fy = y + 0.5f;
-                    float shape = Coverage(SdRoundBox(fx, fy, 0, 0, Size, top, r));
+                    float outer = SdRoundBox(fx, fy, 0, 0, Size, top, r);
+                    float shape = Coverage(outer);
                     if (shape <= 0)
                     {
                         px[y * Size + x] = new Color32(255, 255, 255, 0);
@@ -47,8 +51,10 @@ public static class PuffySprites
                     float face = Coverage(SdRoundBox(fx, fy, 0, faceBottom, Size, top, r));
                     // Face: glossy upper part, gently darker towards the bottom.
                     float t = Mathf.InverseLerp(faceBottom, top, fy);
-                    float faceShade = Mathf.Lerp(0.86f, 1f, Mathf.SmoothStep(0.15f, 0.75f, t));
+                    float faceShade = Mathf.Lerp(0.8f, 1f, Mathf.SmoothStep(0.05f, 0.8f, t));
                     float shade = Mathf.Lerp(EdgeShade, faceShade, face);
+                    // Darker rim just inside the outer border.
+                    shade = Mathf.Lerp(shade * OutlineShade, shade, Coverage(outer + OutlineWidth));
                     byte v = (byte)Mathf.RoundToInt(shade * 255);
                     px[y * Size + x] = new Color32(v, v, v, (byte)Mathf.RoundToInt(shape * 255));
                 }
@@ -58,6 +64,33 @@ public static class PuffySprites
             float side = Mathf.Max(1, Mathf.Ceil(r));
             return Sprite.Create(tex, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), 100f, 0,
                 SpriteMeshType.FullRect, new Vector4(side, side + visibleEdge, side, side + sink));
+        });
+    }
+
+    /// <summary>
+    /// White glossy highlight for the upper half of a raised face (tint white with low alpha):
+    /// strongest at the top, fading out towards the middle. 9-sliced.
+    /// </summary>
+    public static Sprite Gloss(float radius01)
+    {
+        float r = Mathf.Clamp(radius01, 0f, 0.5f) * Size * 0.8f;
+        return Cached($"gloss{Mathf.RoundToInt(r)}", () =>
+        {
+            var tex = NewTexture();
+            var px = new Color32[Size * Size];
+            for (int y = 0; y < Size; y++)
+                for (int x = 0; x < Size; x++)
+                {
+                    float fx = x + 0.5f, fy = y + 0.5f;
+                    float shape = Coverage(SdRoundBox(fx, fy, 0, 0, Size, Size, r));
+                    float fade = Mathf.Pow(Mathf.Clamp01(fy / Size), 1.6f);
+                    px[y * Size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(shape * fade * 255));
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            float side = Mathf.Max(1, Mathf.Ceil(r));
+            return Sprite.Create(tex, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(side, side, side, side));
         });
     }
 

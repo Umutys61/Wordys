@@ -16,8 +16,17 @@ namespace Wordys.Core.Tests
         private static ThemeDefinition Theme(string id) => All().Single(t => t.Id == id);
 
         [Test]
-        public void EightThemesShip() =>
-            Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[] { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini" }));
+        public void ElevenThemesShip() =>
+            Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[]
+                { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik" }));
+
+        [Test]
+        public void ExtraThemes_ForCoins()
+        {
+            Assert.That((Theme("aydinlik").UnlockType, Theme("aydinlik").CoinPrice), Is.EqualTo(("coins", 1000)));
+            Assert.That((Theme("harf").UnlockType, Theme("harf").CoinPrice), Is.EqualTo(("coins", 2000)));
+            Assert.That((Theme("gunbatimi").UnlockType, Theme("gunbatimi").CoinPrice), Is.EqualTo(("coins", 3000)));
+        }
 
         [Test]
         public void NewThemes_UnlockAsAgreed()

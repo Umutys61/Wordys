@@ -1,0 +1,45 @@
+{
+  "id": "harf",
+  "names": {
+    "tr": "Harf Yağmuru",
+    "en": "Letter Rain"
+  },
+  "unlock": {
+    "type": "coins",
+    "coins": 2000
+  },
+  "colors": {
+    "background": "#1A1C45",
+    "surface": "#262A5C",
+    "surfaceAlt": "#353A78",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#B4B9E0",
+    "accent": "#1FB57F",
+    "accentText": "#FFFFFF",
+    "coin": "#FFC93C",
+    "danger": "#F2555A",
+    "tileEmpty": "#1D2050",
+    "tileBorder": "#3D4385",
+    "tileFilledBorder": "#7178B8",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#1FB57F",
+    "tileWrongPlace": "#F5A524",
+    "tileAbsent": "#4D5288",
+    "keyDefault": "#5A60A0",
+    "keyText": "#FFFFFF",
+    "keyDisabled": "#20234F"
+  },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.22,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#33307A",
+    "bottom": "#0E0F26"
+  },
+  "decor": "letters",
+  "winEffect": "confetti",
+  "sounds": "soft"
+}

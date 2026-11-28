@@ -324,6 +324,19 @@ public static class UIKit
         UnityEngine.Object.Destroy(content.GetComponent<LayoutElement>());
         Stretch(content, 0, 0, 0, m.edge);
 
+        // Glossy highlight on the upper half of the face; it lives in Content so it sinks with the press.
+        var gloss = Rect(content, "Gloss");
+        gloss.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        gloss.anchorMin = new Vector2(0, 0.48f);
+        gloss.anchorMax = new Vector2(1, 1);
+        gloss.offsetMin = new Vector2(7, 0);
+        gloss.offsetMax = new Vector2(-7, -4);
+        var glossImg = gloss.gameObject.AddComponent<Image>();
+        glossImg.sprite = PuffySprites.Gloss(ButtonRadius);
+        glossImg.type = Image.Type.Sliced;
+        glossImg.color = new Color(1, 1, 1, size == BtnSize.Hero ? 0.28f : 0.15f);
+        glossImg.raycastTarget = false;
+
         if (icon.HasValue)
             IconImage(content, icon.Value, iconRole ?? textRole, m.icon);
         // text == null means an icon-only button; "" still gets a label to fill in later.
@@ -335,6 +348,8 @@ public static class UIKit
 
         PressSink.Add(rt.gameObject, content);
         Size(button, height: m.height);
+        if (size == BtnSize.Hero)
+            HeroShine.Add(rt);
         return button;
     }
 

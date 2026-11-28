@@ -1,0 +1,45 @@
+{
+  "id": "aydinlik",
+  "names": {
+    "tr": "Aydınlık",
+    "en": "Daylight"
+  },
+  "unlock": {
+    "type": "coins",
+    "coins": 1000
+  },
+  "colors": {
+    "background": "#FBF6EC",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#EFE8DA",
+    "textPrimary": "#24304A",
+    "textSecondary": "#6D7690",
+    "accent": "#1FA874",
+    "accentText": "#FFFFFF",
+    "coin": "#E0A21B",
+    "danger": "#E0524E",
+    "tileEmpty": "#FFFFFF",
+    "tileBorder": "#D6CFC0",
+    "tileFilledBorder": "#8E96A8",
+    "tileText": "#FFFFFF",
+    "tileCorrect": "#1FA874",
+    "tileWrongPlace": "#E8961C",
+    "tileAbsent": "#8A92A6",
+    "keyDefault": "#E6E0D2",
+    "keyText": "#24304A",
+    "keyDisabled": "#CDC6B6"
+  },
+  "tile": {
+    "shape": "rounded",
+    "radius": 0.22,
+    "glow": false
+  },
+  "background": {
+    "type": "gradient",
+    "top": "#FFF9EE",
+    "bottom": "#F0E4CF"
+  },
+  "decor": "letters",
+  "winEffect": "confetti",
+  "sounds": "soft"
+}
