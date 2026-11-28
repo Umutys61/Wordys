@@ -67,6 +67,7 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(2.2f);
         yield return Shot("how_to_play");
         ui.Popups.CloseAll();
+        SaveStore.Instance.Data.Settings.TutorialSeen = true; // as if "Got it" was tapped
         yield return Wait(0.4f);
         yield return Shot("game_start");
 

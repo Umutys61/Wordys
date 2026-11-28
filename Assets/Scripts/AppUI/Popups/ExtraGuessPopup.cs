@@ -31,7 +31,7 @@ public class ExtraGuessPopup : Popup
         UIKit.Label(card, L.Get("extra_guess_title"), 62, "danger", style: FontStyles.Bold);
         UIKit.Label(card, canAfford ? L.Get("extra_guess_offer", cost) : L.Get("extra_guess_no_coins", cost), 40, "textPrimary");
 
-        var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, size: BtnSize.Large, icon: Icon.Coin);
+        var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, size: BtnSize.Large, icon: Icon.Coin, iconRole: "coin");
         buy.interactable = canAfford;
 
         adButton = UIKit.Button(card, L.Get("extra_guess_ad"), WatchAd, "coin", "background", icon: Icon.Video);

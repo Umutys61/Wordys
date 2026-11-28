@@ -221,13 +221,17 @@ public static class UIKit
     {
         var rt = Rect(parent, "Label");
         var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+        GameFonts.Apply(t);
         t.text = text;
         t.fontSize = size;
         t.alignment = align;
         t.fontStyle = style;
         t.raycastTarget = false;
         t.textWrappingMode = TextWrappingModes.Normal;
-        t.overflowMode = TextOverflowModes.Ellipsis;
+        // Baloo 2 has tall line metrics: with Ellipsis a big letter in a small box would vanish.
+        // Width is handled by wrapping or FitLabel's auto-size, so let the height overflow.
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.lineSpacing = -16;
         ThemedGraphic.Attach(rt.gameObject, role);
         return t;
     }
@@ -293,7 +297,7 @@ public static class UIKit
     /// Sinks while pressed; onClick also plays the button sound.
     /// </summary>
     public static Button Button(Transform parent, string text, Action onClick, string role = "accent",
-        string textRole = "accentText", BtnSize size = BtnSize.Medium, Icon? icon = null)
+        string textRole = "accentText", BtnSize size = BtnSize.Medium, Icon? icon = null, string iconRole = null)
     {
         var m = Metrics(size);
         var rt = Rect(parent, "Button");
@@ -321,7 +325,7 @@ public static class UIKit
         Stretch(content, 0, 0, 0, m.edge);
 
         if (icon.HasValue)
-            IconImage(content, icon.Value, textRole, m.icon);
+            IconImage(content, icon.Value, iconRole ?? textRole, m.icon);
         // text == null means an icon-only button; "" still gets a label to fill in later.
         if (text != null)
         {
@@ -344,6 +348,22 @@ public static class UIKit
     }
 
     public static TMP_Text ButtonLabel(Button b) => b.GetComponentInChildren<TMP_Text>(true);
+
+    /// <summary>
+    /// Adds "[coin] price" after a button's label (hint costs). Returns the price text; hide the
+    /// whole tag with its parent (the returned label's parent) when the price does not apply.
+    /// </summary>
+    public static TMP_Text PriceTag(Button b, BtnSize size, string textRole)
+    {
+        var m = Metrics(size);
+        var content = b.transform.Find("Content");
+        var tag = HStack(content, 6, null, "Price", TextAnchor.MiddleCenter, expandWidth: false);
+        tag.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        Coin(tag, m.icon * 0.85f);
+        var price = Label(tag, "", m.font, textRole, style: FontStyles.Bold);
+        price.textWrappingMode = TextWrappingModes.NoWrap;
+        return price;
+    }
 
     /// <summary>Toggle-style button: shows on/off text and colours.</summary>
     public static void SetToggle(Button b, bool on, string onText, string offText)

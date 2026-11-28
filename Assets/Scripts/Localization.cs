@@ -92,6 +92,8 @@ public static class L
         { "level_chapter",    new[] { "Seviye {0} · Bölüm {1}", "Level {0} · Chapter {1}" } },
         { "hint_reveal",      new[] { "Göster {0}",            "Reveal {0}" } },
         { "hint_eliminate",   new[] { "Ele {0}",               "Remove {0}" } },
+        { "hint_reveal_name", new[] { "Göster",                "Reveal" } },
+        { "hint_eliminate_name", new[] { "Ele",                "Remove" } },
         { "hint_token",       new[] { "{0} jeton",             "{0} tokens" } },
         { "hint_reveal_token", new[] { "Göster · {0} jeton",   "Reveal · {0} tokens" } },
         { "hint_eliminate_token", new[] { "Ele · {0} jeton",  "Remove · {0} tokens" } },

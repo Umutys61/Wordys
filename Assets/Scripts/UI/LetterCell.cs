@@ -26,6 +26,7 @@ public class LetterCell : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
         outline = GetComponent<Outline>();
+        GameFonts.Apply(letterText);
 
         if (outline == null)
         {

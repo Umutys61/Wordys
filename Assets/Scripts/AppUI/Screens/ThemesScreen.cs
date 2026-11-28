@@ -134,7 +134,7 @@ public class ThemesScreen : ScreenBase
         }
         else if (sellsForCoins)
         {
-            text = L.Get("buy_coins", t.CoinPrice);
+            text = t.CoinPrice.ToString();
             action = () => Buy(t.Id);
         }
         else
@@ -151,14 +151,15 @@ public class ThemesScreen : ScreenBase
             return;
         }
 
-        ThemedButton(parent, t, text, action, enabled);
+        ThemedButton(parent, t, text, action, enabled, sellsForCoins && !owned && !selected);
         if (storeOption)
             StoreButton(parent, t);
     }
 
-    private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled)
+    private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled,
+        bool coinPrice = false)
     {
-        var button = UIKit.Button(parent, text, action);
+        var button = UIKit.Button(parent, text, action, icon: coinPrice ? Icon.Coin : (Icon?)null, iconRole: "coin");
         button.interactable = enabled;
         UIKit.Fixed(button.GetComponent<Image>(), t.Color(enabled ? "accent" : "surfaceAlt").ToColor());
         UIKit.Fixed(UIKit.ButtonLabel(button), t.Color(enabled ? "accentText" : "textSecondary").ToColor());

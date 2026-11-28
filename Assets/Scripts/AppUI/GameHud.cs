@@ -18,7 +18,7 @@ public class GameHud : ScreenBase
     /// <summary>Space reserved above the grid for this HUD.</summary>
     private const float ReservedTop = BarHeight + HintRowHeight + 40;
 
-    private TMP_Text title, subtitle, coinText;
+    private TMP_Text title, subtitle, coinText, revealPrice, eliminatePrice;
     private Button revealButton, eliminateButton, freeHintButton;
     private bool waitingForAd;
     private GameManager game;
@@ -54,6 +54,8 @@ public class GameHud : ScreenBase
         UIKit.Top(hintRow, HintRowHeight, BarHeight + 10);
         revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Bulb);
         eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Eraser);
+        revealPrice = UIKit.PriceTag(revealButton, BtnSize.Small, "coin");
+        eliminatePrice = UIKit.PriceTag(eliminateButton, BtnSize.Small, "coin");
         freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", BtnSize.Small, Icon.Video);
         foreach (var b in new[] { revealButton, eliminateButton, freeHintButton })
             UIKit.EqualWidth(b);
@@ -152,10 +154,18 @@ public class GameHud : ScreenBase
 
         int tokens = data.HintTokens;
         var economy = game.Economy;
-        UIKit.ButtonLabel(revealButton).text = tokens > 0 ? L.Get("hint_reveal_token", tokens) : L.Get("hint_reveal", economy.HintRevealCost);
-        UIKit.ButtonLabel(eliminateButton).text = tokens > 0 ? L.Get("hint_eliminate_token", tokens) : L.Get("hint_eliminate", economy.HintEliminateCost);
+        // With hint tokens the button says how many are left; otherwise "Reveal [coin] 50".
+        SetHintLabel(revealButton, revealPrice, tokens, "hint_reveal_token", "hint_reveal_name", economy.HintRevealCost);
+        SetHintLabel(eliminateButton, eliminatePrice, tokens, "hint_eliminate_token", "hint_eliminate_name", economy.HintEliminateCost);
         eliminateButton.interactable = hints == null || hints.CanEliminate();
         freeHintButton.interactable = !waitingForAd && Services.Ads != null && Services.Ads.RewardedReady;
+    }
+
+    private static void SetHintLabel(Button button, TMP_Text price, int tokens, string tokenKey, string nameKey, int cost)
+    {
+        UIKit.ButtonLabel(button).text = tokens > 0 ? L.Get(tokenKey, tokens) : L.Get(nameKey);
+        price.transform.parent.gameObject.SetActive(tokens <= 0);
+        price.text = cost.ToString();
     }
 
     /// <summary>Rewarded ad → one hint token, at most EconomyConfig.MaxFreeHintAdsPerDay a day (spec §7.4).</summary>

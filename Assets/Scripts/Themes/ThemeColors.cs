@@ -63,6 +63,20 @@ public static class ThemeColors
         image.type = Image.Type.Sliced;
     }
 
+    /// <summary>
+    /// Stops a Button from tinting its image (the old key prefab darkened keys to about half),
+    /// so the theme colour is what the player sees. Disabled keeps a little fade.
+    /// </summary>
+    public static void NeutralTint(Button button, float disabledAlpha = 0.5f)
+    {
+        if (button == null)
+            return;
+        var c = button.colors;
+        c.normalColor = c.highlightedColor = c.pressedColor = c.selectedColor = Color.white;
+        c.disabledColor = new Color(1f, 1f, 1f, disabledAlpha);
+        button.colors = c;
+    }
+
     /// <summary>Flat rounded rectangle.</summary>
     public static void ApplyPanelShape(Image image, float radius01 = 0.25f)
     {

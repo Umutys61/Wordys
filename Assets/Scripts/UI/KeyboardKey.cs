@@ -21,6 +21,9 @@ public class KeyboardKey : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private void Awake()
     {
+        GameFonts.Apply(keyText);
+        // Disabled (eliminated) keys are painted in Repaint, so no extra fade from the button.
+        ThemeColors.NeutralTint(button, 1f);
         keyChar = keyText.text[0];
         ResetState();
     }
@@ -93,11 +96,13 @@ public class KeyboardKey : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         int sink = pressed ? Mathf.RoundToInt(KeyEdge * 0.7f) : 0;
         keyText.margin = new Vector4(0, sink, 0, KeyEdge - sink);
 
-        if (disabled)
+        // Letters known to be absent (guessed or eliminated) sink into the dark key colour, so the
+        // keys still in play stand out; eliminated ones are fainter still.
+        if (disabled || currentState == LetterState.NotInWord)
         {
             button.image.color = ThemeColors.Get("keyDisabled");
             var text = ThemeColors.Get("keyText");
-            text.a *= 0.45f;
+            text.a *= disabled ? 0.35f : 0.6f;
             keyText.color = text;
             return;
         }

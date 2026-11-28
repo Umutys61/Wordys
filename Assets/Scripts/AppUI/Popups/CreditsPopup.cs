@@ -12,7 +12,7 @@ public class CreditsPopup : Popup
         "Word frequency data: FrequencyWords by Hermit Dave (derived from OpenSubtitles), CC BY-SA 4.0.\n\n" +
         "English dictionary: ENABLE (public domain).\n\n" +
         "Profanity filter list: LDNOOBW contributors, CC BY 4.0.\n\n" +
-        "Font: Liberation Sans, SIL Open Font License 1.1.\n\n" +
+        "Fonts: Baloo 2, (c) The Baloo 2 Project Authors, and Liberation Sans; SIL Open Font License 1.1.\n\n" +
         "Google Mobile Ads Unity Plugin and External Dependency Manager, Apache License 2.0, (c) Google LLC.\n\n" +
         "Newtonsoft Json.NET, MIT License, (c) James Newton-King.\n\n" +
         "Unity In-App Purchasing and Unity engine, Unity Companion / Unity Terms of Service, (c) Unity Technologies.";

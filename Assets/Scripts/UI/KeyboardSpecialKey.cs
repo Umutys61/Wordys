@@ -10,6 +10,8 @@ public class KeyboardSpecialKey : MonoBehaviour
     [SerializeField] private KeyboardManager keyboardManager;
     [SerializeField] private Button button;
 
+    private void Awake() => ThemeColors.NeutralTint(button);
+
     private void OnEnable()
     {
         ThemeManager.Instance.OnThemeChanged += HandleThemeChanged;

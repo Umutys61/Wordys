@@ -110,12 +110,19 @@ public static class Effects
 
         for (int i = 0; i < n; i++)
         {
-            var img = Piece(layer, SpriteFactory.Circle(), color, 56);
+            var img = Piece(layer, Icons.Get(Icon.Coin), color, 60);
             var rt = img.rectTransform;
             rt.anchoredPosition = a + Random.insideUnitCircle * 90f;
             rt.localScale = Vector3.zero;
             float delay = i * 0.07f;
             Tween.Scale(rt, Vector3.one, 0.15f, Ease.OutBack, delay);
+            // Spins like a tossed coin (squashes sideways) while it flies.
+            float flips = Random.Range(2f, 3.5f);
+            Tween.Run(0.7f, Ease.Linear, () => k =>
+            {
+                float sx = Mathf.Abs(Mathf.Cos(k * Mathf.PI * flips));
+                rt.localScale = new Vector3(Mathf.Max(0.25f, sx) * rt.localScale.y, rt.localScale.y, 1);
+            }, () => rt != null, null, delay + 0.15f);
             Tween.Move(rt, b, 0.55f, Ease.InOutSine, delay + 0.15f, () =>
             {
                 SfxPlayer.Instance?.Play(Sfx.Coin);

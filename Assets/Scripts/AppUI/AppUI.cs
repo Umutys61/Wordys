@@ -78,6 +78,7 @@ public class AppUI : MonoBehaviour
         EnsureEventSystem();
         BuildBackground();
         BuildCanvas();
+        GameFonts.ApplyAll();
         HideLegacy();
         BuildUI();
 
