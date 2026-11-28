@@ -15,6 +15,7 @@ public static class Services
     {
         if (Ads != null)
             return;
+        MainThread.Ensure();
 
 #if UNITY_EDITOR
         Ads = new FakeAdService(unavailable: false);

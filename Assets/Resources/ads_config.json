@@ -1,0 +1,7 @@
+{
+  "_note": "Google's official TEST ids. Replace with the real AdMob app id and ad unit ids before the production release.",
+  "appId": "ca-app-pub-3940256099942544~3347511713",
+  "rewarded": "ca-app-pub-3940256099942544/5224354917",
+  "interstitial": "ca-app-pub-3940256099942544/1033173712",
+  "banner": "ca-app-pub-3940256099942544/6300978111"
+}
