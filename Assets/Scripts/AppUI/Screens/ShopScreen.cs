@@ -1,31 +1,97 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Wordys.Core;
 
-/// <summary>Shop (spec §9). Purchases arrive with Plan 3; until then every button says "coming soon".</summary>
+/// <summary>
+/// Shop (spec §9, §7.5): Remove Ads and the Neon theme at the store's localised price, plus restore.
+/// </summary>
 public class ShopScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Shop;
 
+    private const string NeonProduct = "theme_neon";
+
+    private RectTransform stack;
+    private bool busy;
+
     protected override void Build(RectTransform root)
     {
         var content = ContentArea(root);
-        var stack = UIKit.VStack(content, 30, new RectOffset(40, 40, 0, 40), "Stack");
+        stack = UIKit.VStack(content, 30, new RectOffset(40, 40, 0, 40), "Stack");
         UIKit.Stretch(stack);
-
-        Title(stack, L.Get("shop"));
-        Product(stack, L.Get("remove_ads"), L.Get("remove_ads_desc"));
-        Product(stack, L.Get("neon_theme"), L.Get("neon_theme_desc"));
-
-        var restore = UIKit.Button(stack, L.Get("restore"), null, "surfaceAlt", "textSecondary", height: 110, fontSize: 38);
-        restore.interactable = false;
     }
 
-    private static void Product(Transform parent, string title, string description)
+    public override void OnShow()
     {
-        var card = UIKit.Card(parent, title, spacing: 16, padding: 34);
+        Services.Store.OnStateChanged += Rebuild;
+        SaveStore.Instance.OnChanged += Rebuild;
+        Rebuild();
+    }
+
+    public override void OnHide()
+    {
+        if (Services.Store != null)
+            Services.Store.OnStateChanged -= Rebuild;
+        if (SaveStore.Instance != null)
+            SaveStore.Instance.OnChanged -= Rebuild;
+    }
+
+    private void OnDestroy() => OnHide();
+
+    private void Rebuild()
+    {
+        if (stack == null)
+            return;
+        UIKit.Clear(stack);
+
+        var data = SaveStore.Instance.Data;
+        var catalog = ThemeManager.Instance.Catalog;
+        var neon = catalog.ThemeForProduct(NeonProduct);
+
+        Title(stack, L.Get("shop"));
+        Product(L.Get("remove_ads"), L.Get("remove_ads_desc"), Entitlements.RemoveAds, data.AdsRemoved);
+        Product(L.Get("neon_theme"), L.Get("neon_theme_desc"), NeonProduct, neon != null && catalog.IsOwned(data, neon.Id));
+
+        var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textPrimary", height: 110, fontSize: 38);
+        restore.interactable = Services.Store.Ready && !busy;
+    }
+
+    private void Product(string title, string description, string productId, bool owned)
+    {
+        var card = UIKit.Card(stack, title, spacing: 16, padding: 34);
         UIKit.Label(card, title, 48, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         UIKit.Label(card, description, 32, "textSecondary", TextAlignmentOptions.Left);
-        var buy = UIKit.Button(card, L.Get("coming_soon"), null, height: 110, fontSize: 40);
-        buy.interactable = false;
+
+        string price = PriceText.Display(Services.Store.PriceOf(productId));
+        string text = owned ? L.Get("owned") : price ?? L.Get("store_unavailable");
+        var buy = UIKit.Button(card, text, () => Buy(productId), height: 110, fontSize: 40);
+        buy.interactable = !owned && price != null && !busy;
+    }
+
+    private void Buy(string productId)
+    {
+        busy = true;
+        Rebuild();
+        Services.Store.Buy(productId, ok =>
+        {
+            busy = false;
+            Effects.Toast(L.Get(ok ? "purchase_done" : "purchase_failed"));
+            if (ok)
+                SfxPlayer.Instance?.Play(Sfx.Chest);
+            Rebuild();
+        });
+    }
+
+    private void Restore()
+    {
+        busy = true;
+        Rebuild();
+        Services.Store.Restore(ok =>
+        {
+            busy = false;
+            Effects.Toast(L.Get(ok ? "restore_done" : "restore_failed"));
+            Rebuild();
+        });
     }
 }

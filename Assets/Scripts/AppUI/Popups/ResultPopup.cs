@@ -10,6 +10,8 @@ public class ResultPopup : Popup
     private RoundResult result;
     private Action onContinue, onMainMenu;
     private RectTransform coinRow;
+    private Button doubleButton;
+    private readonly RoundRewardState rewards = new RoundRewardState();
 
     public void Setup(RoundResult r, Action continueAction, Action mainMenuAction)
     {
@@ -53,10 +55,10 @@ public class ResultPopup : Popup
             }
         }
 
-        if (r.Won && r.CoinsEarned > 0 && !r.AlreadyPlayed)
+        if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
         {
-            var ad = UIKit.Button(card, L.Get("double_coins_ad"), null, "surfaceAlt", "textSecondary", height: 100, fontSize: 34);
-            ad.interactable = false; // rewarded ads come with Plan 3
+            doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", height: 110, fontSize: 38);
+            RefreshAdButton();
         }
 
         if (r.ShareText != null)
@@ -68,6 +70,46 @@ public class ResultPopup : Popup
             UIKit.Button(card, L.Get(key), Continue, height: 130);
         }
         UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+    }
+
+    private void OnEnable()
+    {
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged += RefreshAdButton;
+    }
+
+    private void OnDisable()
+    {
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged -= RefreshAdButton;
+    }
+
+    private void RefreshAdButton()
+    {
+        if (doubleButton != null)
+            doubleButton.interactable = Services.Ads != null && Services.Ads.RewardedReady &&
+                                        RewardedRules.CanDoubleCoins(result.CoinsEarned, result.AlreadyPlayed, rewards);
+    }
+
+    private void WatchForDoubleCoins()
+    {
+        doubleButton.interactable = false; // one tap = one ad
+        Services.Ads.ShowRewarded(earned =>
+        {
+            if (this == null)
+                return;
+            if (earned)
+            {
+                var data = SaveStore.Instance.Data;
+                int added = RewardedRules.ClaimDoubleCoins(data, result.CoinsEarned, rewards);
+                AdPolicy.OnRewardedWatched(data.Ads, Services.Now);
+                SaveStore.Instance.MarkDirty();
+                Services.Analytics.Log("ad_rewarded", ("kind", "double_coins"));
+                if (added > 0 && coinRow != null)
+                    Effects.CoinFly(coinRow, AppUI.Instance.CoinTarget, 6);
+            }
+            RefreshAdButton();
+        });
     }
 
     private void Start()

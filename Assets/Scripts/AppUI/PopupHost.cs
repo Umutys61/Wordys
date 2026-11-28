@@ -29,6 +29,7 @@ public class PopupHost : MonoBehaviour
     public bool IsOpen => stack.Count > 0;
 
     public event Action OnClosed;
+    public event Action OnOpened;
 
     public T Show<T>(Action<T> setup = null) where T : Popup
     {
@@ -50,6 +51,7 @@ public class PopupHost : MonoBehaviour
         setup?.Invoke(popup);
         popup.Build(card);
         stack.Add(popup);
+        OnOpened?.Invoke();
 
         group.alpha = 0;
         Tween.Fade(group, 1, 0.15f);

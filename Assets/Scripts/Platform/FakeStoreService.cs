@@ -1,0 +1,45 @@
+using System;
+using System.Collections.Generic;
+
+/// <summary>
+/// Stand-in for Unity IAP. In the editor purchases always succeed (sample prices);
+/// with unavailable = true (a build without IAP) the store is never ready.
+/// </summary>
+public class FakeStoreService : IStoreService
+{
+    private static readonly Dictionary<string, string> SamplePrices = new Dictionary<string, string>
+    {
+        { Wordys.Core.Entitlements.RemoveAds, "₺79,99 (test)" },
+        { "theme_neon", "₺49,99 (test)" },
+    };
+
+    private readonly bool unavailable;
+
+    public FakeStoreService(bool unavailable)
+    {
+        this.unavailable = unavailable;
+    }
+
+    public event Action OnStateChanged;
+    public event Action<string> OnEntitlement;
+
+    public bool Ready => !unavailable;
+
+    public void Initialize() => OnStateChanged?.Invoke();
+
+    public string PriceOf(string productId) =>
+        !unavailable && productId != null && SamplePrices.TryGetValue(productId, out var price) ? price : null;
+
+    public void Buy(string productId, Action<bool> onDone)
+    {
+        if (unavailable || PriceOf(productId) == null)
+        {
+            onDone?.Invoke(false);
+            return;
+        }
+        OnEntitlement?.Invoke(productId);
+        onDone?.Invoke(true);
+    }
+
+    public void Restore(Action<bool> onDone) => onDone?.Invoke(!unavailable);
+}

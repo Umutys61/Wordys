@@ -15,6 +15,8 @@ public enum PlayMode
 public class RoundResult
 {
     public PlayMode Mode;
+    /// <summary>Journey mode: the level that was played.</summary>
+    public int Level;
     public bool Won;
     public string Word;
     public int GuessesUsed;
@@ -279,11 +281,25 @@ public class GameManager : MonoBehaviour
         if (extraGuessUsed || !CoinManager.Instance.SpendCoins(economy.ExtraGuessCost))
             return false;
 
+        GrantExtraGuess();
+        return true;
+    }
+
+    /// <summary>Extra guess paid with a rewarded ad instead of coins.</summary>
+    public bool GrantExtraGuessFree()
+    {
+        if (extraGuessUsed)
+            return false;
+        GrantExtraGuess();
+        return true;
+    }
+
+    private void GrantExtraGuess()
+    {
         extraGuessUsed = true;
         Data.Journey(language).ExtraGuessUsed = true;
         SaveStore.Instance.MarkDirty();
         gridManager.AddRow();
-        return true;
     }
 
     /// <summary>Player declined the extra-guess offer.</summary>
@@ -343,6 +359,7 @@ public class GameManager : MonoBehaviour
     private RoundResult NewResult(bool won, int guesses) => new RoundResult
     {
         Mode = Mode,
+        Level = Mode == PlayMode.Journey && CurrentLevel != null ? CurrentLevel.Level : 0,
         Won = won,
         Word = wordManager.TargetWord,
         GuessesUsed = guesses,
@@ -352,6 +369,11 @@ public class GameManager : MonoBehaviour
     private void EndRound(RoundResult result)
     {
         SaveStore.Instance.MarkDirty();
+        if (Mode == PlayMode.Daily)
+            Services.Analytics?.Log("daily_end", ("won", result.Won), ("guesses", result.GuessesUsed));
+        else
+            Services.Analytics?.Log("level_end", ("mode", Mode.ToString()), ("level", result.Level),
+                ("length", wordLength), ("won", result.Won), ("guesses", result.GuessesUsed));
         UpdateLevelUI();
         ShowResult(result);
         OnRoundEnded?.Invoke(result);

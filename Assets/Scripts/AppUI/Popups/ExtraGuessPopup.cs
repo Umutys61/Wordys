@@ -1,17 +1,23 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Wordys.Core;
 
-/// <summary>Last row failed on a journey level: one more guess for coins (spec §5.3). Ad option is shown but off.</summary>
+/// <summary>Last row failed on a journey level: one more guess for coins or a rewarded ad (spec §5.3, §7.4).</summary>
 public class ExtraGuessPopup : Popup
 {
     private int cost;
     private bool canAfford;
     private Func<bool> onBuy;
     private Action onDecline;
+    private Func<bool> onFree;
+    private Button adButton;
+    private bool waitingForAd;
 
-    public void Setup(int price, bool affordable, Func<bool> buy, Action decline)
+    public void Setup(int price, bool affordable, Func<bool> buy, Func<bool> free, Action decline)
     {
+        onFree = free;
         cost = price;
         canAfford = affordable;
         onBuy = buy;
@@ -28,10 +34,49 @@ public class ExtraGuessPopup : Popup
         var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, height: 130);
         buy.interactable = canAfford;
 
-        var ad = UIKit.Button(card, L.Get("watch_ad_soon"), null, "surfaceAlt", "textSecondary", height: 100, fontSize: 34);
-        ad.interactable = false; // Plan 3
+        adButton = UIKit.Button(card, L.Get("extra_guess_ad"), WatchAd, "coin", "background", height: 110, fontSize: 38);
+        RefreshAdButton();
 
         UIKit.Button(card, L.Get("give_up"), Decline, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+    }
+
+    private void OnEnable()
+    {
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged += RefreshAdButton;
+    }
+
+    private void OnDisable()
+    {
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged -= RefreshAdButton;
+    }
+
+    private void RefreshAdButton()
+    {
+        if (adButton != null)
+            adButton.interactable = !waitingForAd && Services.Ads != null && Services.Ads.RewardedReady;
+    }
+
+    private void WatchAd()
+    {
+        waitingForAd = true;
+        RefreshAdButton();
+        Services.Ads.ShowRewarded(earned =>
+        {
+            if (this == null)
+                return;
+            waitingForAd = false;
+            if (earned && onFree != null && onFree())
+            {
+                AdPolicy.OnRewardedWatched(SaveStore.Instance.Data.Ads, Services.Now);
+                SaveStore.Instance.MarkDirty();
+                Services.Analytics.Log("ad_rewarded", ("kind", "extra_guess"));
+                Close();
+                return;
+            }
+            RefreshAdButton();
+        });
     }
 
     private void Buy()

@@ -139,14 +139,49 @@ public class ThemesScreen : ScreenBase
         }
         else
         {
-            text = L.Get("premium"); // bought in the shop (Plan 3)
+            text = L.Get("premium");
             enabled = false;
         }
 
+        // Premium themes can also be bought with real money at the store's localised price.
+        bool storeOption = !owned && t.UnlockType == "premium" && !string.IsNullOrEmpty(t.ProductId);
+        if (storeOption && !sellsForCoins)
+        {
+            StoreButton(parent, t);
+            return;
+        }
+
+        ThemedButton(parent, t, text, action, enabled);
+        if (storeOption)
+            StoreButton(parent, t);
+    }
+
+    private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled)
+    {
         var button = UIKit.Button(parent, text, action, height: 120);
         button.interactable = enabled;
         UIKit.Fixed(button.GetComponent<Image>(), t.Color(enabled ? "accent" : "surfaceAlt").ToColor());
         UIKit.Fixed(UIKit.ButtonLabel(button), t.Color(enabled ? "accentText" : "textSecondary").ToColor());
+    }
+
+    private void StoreButton(Transform parent, ThemeDefinition t)
+    {
+        string price = PriceText.Display(Services.Store.PriceOf(t.ProductId));
+        ThemedButton(parent, t, price ?? L.Get("store_unavailable"), () => BuyFromStore(t), price != null);
+    }
+
+    private void BuyFromStore(ThemeDefinition t)
+    {
+        Services.Store.Buy(t.ProductId, ok =>
+        {
+            Effects.Toast(L.Get(ok ? "purchase_done" : "purchase_failed"));
+            if (this == null)
+                return;
+            if (ok && Catalog.IsOwned(Data, t.Id))
+                Select(t.Id);
+            else
+                Rebuild();
+        });
     }
 
     private void Select(string id)

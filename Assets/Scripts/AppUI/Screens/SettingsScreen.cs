@@ -45,7 +45,11 @@ public class SettingsScreen : ScreenBase
         });
 
         var privacy = UIKit.Button(stack, L.Get("privacy"), null, "surfaceAlt", "textSecondary", height: 100, fontSize: 34);
-        privacy.interactable = false; // URL comes with Plan 3
+        privacy.interactable = false; // URL comes with Task 6
+
+        if (Services.Ads != null && Services.Ads.PrivacyOptionsRequired)
+            UIKit.Button(stack, L.Get("privacy_options"), () => Services.Ads.ShowPrivacyOptions(),
+                "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
 
         UIKit.Label(stack, L.Get("version", Application.version), 30, "textSecondary");
 

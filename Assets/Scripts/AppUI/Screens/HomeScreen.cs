@@ -19,6 +19,7 @@ public class HomeScreen : ScreenBase
     private ThemedGraphic dailyStatusColor, loginStatusColor;
     private GameObject adArea;
     private float nextRefresh;
+    private bool bannerPending;
 
     private static SaveData Data => SaveStore.Instance.Data;
 
@@ -54,9 +55,14 @@ public class HomeScreen : ScreenBase
         achSub.text = "";
         achievements.interactable = false;
 
-        var ad = UIKit.Panel(content, "surfaceAlt", "AdArea", rounded: true, alpha: 0.6f);
+        var ad = UIKit.Rect(content, "AdArea");
         UIKit.Bottom(ad, adHeight, 0, 48, 48);
-        UIKit.Stretch((RectTransform)UIKit.Label(ad, L.Get("ad_area"), 32, "textSecondary").transform);
+#if UNITY_EDITOR
+        // Placeholder so the banner's space is visible in the editor; on the device AdMob draws here.
+        var placeholder = UIKit.Panel(ad, "surfaceAlt", "Placeholder", rounded: true, alpha: 0.6f);
+        UIKit.Stretch(placeholder);
+        UIKit.Stretch((RectTransform)UIKit.Label(placeholder, L.Get("ad_area"), 32, "textSecondary").transform);
+#endif
         adArea = ad.gameObject;
     }
 
@@ -108,6 +114,7 @@ public class HomeScreen : ScreenBase
     public override void OnShow()
     {
         AppUI.Instance.Popups.OnClosed += Refresh;
+        AppUI.Instance.Popups.OnOpened += UpdateBanner;
         Refresh();
 
         // First home screen of the session: offer the daily reward (spec §7.2).
@@ -118,12 +125,44 @@ public class HomeScreen : ScreenBase
     public override void OnHide()
     {
         AppUI.Instance.Popups.OnClosed -= Refresh;
+        AppUI.Instance.Popups.OnOpened -= UpdateBanner;
+        Services.Ads?.SetBanner(false, default);
+    }
+
+    /// <summary>Banner only on the home screen, inside the reserved area, unless ads were removed (spec §7.4).</summary>
+    private void UpdateBanner()
+    {
+        if (Services.Ads == null)
+            return;
+        // Native banners draw above the UI, so hide it while a popup is open.
+        bool show = !Data.AdsRemoved && isActiveAndEnabled && !AppUI.Instance.Popups.IsOpen;
+        Services.Ads.SetBanner(show, show ? ScreenRect((RectTransform)adArea.transform) : default);
+    }
+
+    private static Rect ScreenRect(RectTransform rt)
+    {
+        var corners = new Vector3[4];
+        rt.GetWorldCorners(corners); // overlay canvas: world = screen pixels
+        return new Rect(corners[0].x, corners[0].y, corners[2].x - corners[0].x, corners[2].y - corners[0].y);
+    }
+
+    private void LateUpdate()
+    {
+        // Place the banner once the layout has its final size (first frame after showing).
+        if (bannerPending)
+        {
+            bannerPending = false;
+            UpdateBanner();
+        }
     }
 
     private void OnDestroy()
     {
         if (AppUI.Instance != null && AppUI.Instance.Popups != null)
+        {
             AppUI.Instance.Popups.OnClosed -= Refresh;
+            AppUI.Instance.Popups.OnOpened -= UpdateBanner;
+        }
     }
 
     private void OpenDailyReward()
@@ -163,6 +202,7 @@ public class HomeScreen : ScreenBase
         freeStatus.text = string.Join(" · ", lengths);
 
         adArea.SetActive(!Data.AdsRemoved);
+        bannerPending = true;
         RefreshCards();
     }
 

@@ -78,6 +78,7 @@ public class AppUI : MonoBehaviour
         BuildUI();
 
         GameSettings.OnLanguageChanged += HandleLanguageChanged;
+        Services.Init();
     }
 
     private void OnDestroy()
