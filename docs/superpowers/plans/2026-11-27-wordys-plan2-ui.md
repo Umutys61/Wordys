@@ -53,7 +53,7 @@
     - `CanBuyWithCoins`: sahip değil ve (`coins` türü veya `premium` + `CoinPrice > 0`) ve `Coins >= CoinPrice`. `BuyWithCoins` altını düşer, `Owned`'a ekler.
     - `Select`: sadece sahip olunan; `Selected`: seçili id sahip olunmuyor/yoksa `klasik`.
 
-- [ ] **Step 1: Failing testler** (`ThemeTests.cs`)
+- [x] **Step 1: Failing testler** (`ThemeTests.cs`)
 
 ```csharp
 Rgba_Parse: "#538D4E" → (83,141,78,255); "#00000080" → A 128; "538D4E" ve "#12" → FormatException
@@ -70,10 +70,10 @@ Select_OnlyOwned: Select("neon") sahip değilken false, Selected hâlâ "klasik"
 SelectedTheme_NotOwned_ResolvesToKlasik: Themes.Selected="neon", Owned=["klasik"] → Selected(data).Id == "klasik"
 ```
 
-- [ ] **Step 2: `dotnet test` → FAIL (tipler yok)**
-- [ ] **Step 3: Implement + tema JSON'ları.** Renkler: Klasik = mevcut `LetterCell`/`KeyboardKey` renkleri (doğru `#538D4E`, yanlış yer `#B59F3B`, yok `#3A3A3C`, arka plan `#121213`); Orman ve Neon = `.superpowers/brainstorm/*/content/themes.html` taslaklarındaki renkler. Klasik `tile.shape: rounded`, Orman `circle`, Neon `rounded` + `glow: true`; Orman `decor: leaves`, `winEffect: leaves`, `sounds: wood`; Neon `background: gradient`, `winEffect: sparks`, `sounds: synth`; Klasik `winEffect: confetti`, `sounds: soft`. Test csproj'a `<None Include="../../Assets/Resources/Themes/*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="Themes" />` eklenir; testler dosyaları `Themes/` altından okur.
-- [ ] **Step 4: `dotnet test` → PASS**
-- [ ] **Step 5: Commit** — `özellik: tema tanımı, ayrıştırıcı ve katalog; Klasik, Orman, Neon temaları`
+- [x] **Step 2: `dotnet test` → FAIL (tipler yok)**
+- [x] **Step 3: Implement + tema JSON'ları.** Renkler: Klasik = mevcut `LetterCell`/`KeyboardKey` renkleri (doğru `#538D4E`, yanlış yer `#B59F3B`, yok `#3A3A3C`, arka plan `#121213`); Orman ve Neon = `.superpowers/brainstorm/*/content/themes.html` taslaklarındaki renkler. Klasik `tile.shape: rounded`, Orman `circle`, Neon `rounded` + `glow: true`; Orman `decor: leaves`, `winEffect: leaves`, `sounds: wood`; Neon `background: gradient`, `winEffect: sparks`, `sounds: synth`; Klasik `winEffect: confetti`, `sounds: soft`. Test csproj'a `<None Include="../../Assets/Resources/Themes/*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="Themes" />` eklenir; testler dosyaları `Themes/` altından okur.
+- [x] **Step 4: `dotnet test` → PASS**
+- [x] **Step 5: Commit** — `özellik: tema tanımı, ayrıştırıcı ve katalog; Klasik, Orman, Neon temaları`
 
 ---
 
@@ -89,9 +89,9 @@ SelectedTheme_NotOwned_ResolvesToKlasik: Themes.Selected="neon", Owned=["klasik"
   - `GameSettings`: `GameLanguage Language { get; set; }` artık `SaveStore.Instance.Data.Settings.Language` üzerinden (null ise `FromSystemLanguage(Application.systemLanguage.ToString())` ile belirlenip kaydedilir); `bool Sound`, `bool Haptics` aynı şekilde; `event Action<GameLanguage> OnLanguageChanged` korunur; `event Action OnSettingsChanged` eklenir. PlayerPrefs "Language" artık okunmaz (Plan 1 migrasyonu zaten taşıdı).
   - SaveStore henüz yokken (`Instance == null`) `Language` getter cihaz dilini döndürür, setter yok sayar.
 
-- [ ] **Step 1: Failing test** — `FromSystemLanguage`: "Turkish"→Turkish; "English","German","Unknown",""→English.
-- [ ] **Step 2: FAIL → Step 3: Implement (Core + GameSettings) → Step 4: PASS + compile-check**
-- [ ] **Step 5: Commit** — `özellik: dil ve ayarlar kayıt dosyasına taşındı, ilk açılışta cihaz dili`
+- [x] **Step 1: Failing test** — `FromSystemLanguage`: "Turkish"→Turkish; "English","German","Unknown",""→English.
+- [x] **Step 2: FAIL → Step 3: Implement (Core + GameSettings) → Step 4: PASS + compile-check**
+- [x] **Step 5: Commit** — `özellik: dil ve ayarlar kayıt dosyasına taşındı, ilk açılışta cihaz dili`
 
 ---
 
@@ -110,7 +110,7 @@ SelectedTheme_NotOwned_ResolvesToKlasik: Themes.Selected="neon", Owned=["klasik"
     - `Daily`: `PlayedToday = LastPlayedDay == DayNumber(now)`; gösterilen `Streak` = `LastPlayedDay >= today−1 ? Streak : 0`; `SecondsUntilNext` = yerel gece yarısına kalan saniye, en az 0.
     - `WinPercent`: `Played == 0 ? 0 : round(100·Wins/Played)` (AwayFromZero).
 
-- [ ] **Step 1: Failing testler**
+- [x] **Step 1: Failing testler**
 
 ```csharp
 Chapter_Level1: (1, 0, 25, 25); Chapter_Level37: (2, 11, 25, 14); Chapter_Level25: (1, 24, 25, 1); Chapter_Level26: (2, 0, 25, 25)
@@ -121,8 +121,8 @@ Daily_SecondsUntilNext_NeverNegative
 WinPercent: (0,0)→0; (3,2)→67; (8,1)→13
 ```
 
-- [ ] **Step 2–4: FAIL → Implement → PASS.**
-- [ ] **Step 5: Commit** — `özellik: ana sayfa için bölüm, günlük kelime ve istatistik özetleri`
+- [x] **Step 2–4: FAIL → Implement → PASS.**
+- [x] **Step 5: Commit** — `özellik: ana sayfa için bölüm, günlük kelime ve istatistik özetleri`
 
 ---
 
@@ -135,7 +135,7 @@ WinPercent: (0,0)→0; (3,2)→67; (8,1)→13
 **Interfaces:**
 - Produces: `static class EliminateHint { const int Count = 3; List<char> Pick(string target, GameLanguage lang, ICollection<char> alreadyAbsent, Random rng); }` — alfabede olup hedefte olmayan ve `alreadyAbsent`'te olmayan harflerden en fazla 3 tane, rastgele; uygun yoksa boş liste.
 
-- [ ] **Step 1: Failing testler**
+- [x] **Step 1: Failing testler**
 
 ```csharp
 Pick_ReturnsThreeLettersNotInTarget: target "KALEM", tr → 3 farklı harf, hiçbiri K/A/L/E/M değil, hepsi Türkçe alfabede
@@ -144,8 +144,8 @@ Pick_NothingLeft_ReturnsEmpty
 Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü değil
 ```
 
-- [ ] **Step 2–4: FAIL → Implement → PASS.**
-- [ ] **Step 5: Commit** — `özellik: yanlış harfleri eleyen ipucu kuralı`
+- [x] **Step 2–4: FAIL → Implement → PASS.**
+- [x] **Step 5: Commit** — `özellik: yanlış harfleri eleyen ipucu kuralı`
 
 ---
 
@@ -161,8 +161,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `class SfxPlayer : MonoBehaviour { static SfxPlayer Instance; void Play(Sfx s); void SetPreset(string preset); }` — `AudioClip.Create` ile sentezlenmiş kısa sesler (sinüs/üçgen + zarf); preset `soft` (sinüs, yumuşak), `wood` (kısa üçgen, tok), `synth` (kare + hafif detune). `GameSettings.Sound` kapalıysa çalmaz. `AppUI` oluşturur.
   - `static class Haptics { void Light(); void Success(); }` — Android'de `Handheld.Vibrate()` yalnızca `Success`; `GameSettings.Haptics` kapalıysa hiçbir şey.
 
-- [ ] **Step 1: Implement** (saf Unity; mantık testi yok — çıktı görsel/işitsel). `python tools/unity_compile_check.py` → `0 Error(s)`.
-- [ ] **Step 2: Commit** — `özellik: kodla üretilen kutu/arka plan görselleri, tema sesleri ve titreşim`
+- [x] **Step 1: Implement** (saf Unity; mantık testi yok — çıktı görsel/işitsel). `python tools/unity_compile_check.py` → `0 Error(s)`.
+- [x] **Step 2: Commit** — `özellik: kodla üretilen kutu/arka plan görselleri, tema sesleri ve titreşim`
 
 ---
 
@@ -180,8 +180,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `class ThemedGraphic : MonoBehaviour { string role; bool tileSprite; }` — `Graphic.color`'ı (Image/TMP) role göre ayarlar; `tileSprite` true ise temanın kutu şeklini (`SpriteFactory`) Image'a koyar; `OnEnable` + `OnThemeChanged`'de yenilenir. Kod: `ThemedGraphic.Attach(GameObject go, string role, bool tileSprite = false)`.
   - `LetterCell` ve `KeyboardKey`: sabit renk alanları kaldırılır, renkler `ThemeColors.Get("tileCorrect")` vb.'den; tema değişince mevcut durum yeniden boyanır; `LetterCell` kutu şekli temadan; Neon `glow` → `Outline` rengi = durum rengi, `effectDistance (3,3)`.
 
-- [ ] **Step 1: Implement**, compile-check `0 Error(s)`.
-- [ ] **Step 2: Commit** — `özellik: tema yöneticisi; ızgara ve klavye temaya göre boyanıyor`
+- [x] **Step 1: Implement**, compile-check `0 Error(s)`.
+- [x] **Step 2: Commit** — `özellik: tema yöneticisi; ızgara ve klavye temaya göre boyanıyor`
 
 ---
 
@@ -204,8 +204,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `class TopBar` — sol: altın (coin rengi daire + sayı), seri (`streak_n`); sağ: ayarlar düğmesi ("⚙" yerine metin "AYARLAR"/"SETTINGS" — emoji yok). `CoinManager.OnCoinChange` ile güncellenir.
   - `MainMenuController.ShowMenu()` → `AppUI.Instance.ShowHome()`; `ShowGame()` → `AppUI.Instance.ShowGame()` (GameManager'ın mevcut çağrıları çalışmaya devam eder). Eski geçici düğme bağlama kodu silinir.
 
-- [ ] **Step 1: Implement**, compile-check.
-- [ ] **Step 2: Commit** — `özellik: koddan kurulan arayüz kiti, ekran yönlendirici, alt menü ve üst çubuk`
+- [x] **Step 1: Implement**, compile-check.
+- [x] **Step 2: Commit** — `özellik: koddan kurulan arayüz kiti, ekran yönlendirici, alt menü ve üst çubuk`
 
 ---
 
@@ -223,8 +223,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - Ana Sayfa ilk kez gösterildiğinde (uygulama açılışı) `LoginCalendar.GetStatus(...).CanClaim` ise `DailyRewardPopup` otomatik açılır: 7 günlük şerit (alınan günler işaretli), "AL" düğmesi → `Claim`; 1–6. gün `economy.LoginRewards[day−1]` altın, 7. gün `Chests.ForLoginDay7()` (`JourneyProgress.ApplyChest`); `SfxPlayer.Play(Coin/Chest)`; kayıt.
   - `FreePlayPopup`: açık uzunluklar için düğmeler → `GameManager.StartFreePlay(n)`; kilitli olanlar pasif ve "Seviye {0}'de açılır".
 
-- [ ] **Step 1: Implement**, compile-check.
-- [ ] **Step 2: Commit** — `özellik: yeni ana sayfa, günlük ödül ve serbest oyun pencereleri`
+- [x] **Step 1: Implement**, compile-check.
+- [x] **Step 2: Commit** — `özellik: yeni ana sayfa, günlük ödül ve serbest oyun pencereleri`
 
 ---
 
@@ -245,8 +245,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `PopupController.ShowWin/ShowLose/ShowExtraGuessOffer` imzaları aynı kalır, içleri `AppUI.Instance.Popups.Show(...)` çağırır; `OnContinue/OnMainMenu` korunur.
   - `static class ShareService { void ShareText(string text); }` — Android: `Intent.ACTION_SEND` (`AndroidJavaClass/Object`, `Intent.createChooser`); diğer platformlar: panoya kopyala + `copied` bildirimi. `GameManager.ShowResult`'taki otomatik pano kopyalama kaldırılır.
 
-- [ ] **Step 1: Implement**, compile-check.
-- [ ] **Step 2: Commit** — `özellik: yeni oyun ekranı üst çubuğu, iki ipucu, sonuç pencereleri ve paylaşım`
+- [x] **Step 1: Implement**, compile-check.
+- [x] **Step 2: Commit** — `özellik: yeni oyun ekranı üst çubuğu, iki ipucu, sonuç pencereleri ve paylaşım`
 
 ---
 
@@ -263,8 +263,8 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `StatsScreen`: üç bölüm — Yolculuk (seviye, en yüksek seviye, oyun, kazanma %, seri, en iyi seri, 6 çubuklu tahmin dağılımı), Günün Kelimesi (oyun, kazanma %, seri, en iyi seri), Serbest Oyun (uzunluk başına oyun/kazanma). Mevcut dil için.
   - `SettingsScreen` (TopBar'dan açılır, geri ile kapanır): Dil (TÜRKÇE / ENGLISH iki düğme), Ses (aç/kapa), Titreşim (aç/kapa), `privacy` "Gizlilik politikası" (pasif, Plan 3 URL), sürüm `Application.version`; yalnızca `UNITY_EDITOR || DEVELOPMENT_BUILD` iken görünen test düğmesi "+1000 altın" (`CoinManager.AddTestCoins`).
 
-- [ ] **Step 1: Implement**, compile-check.
-- [ ] **Step 2: Commit** — `özellik: temalar, mağaza, istatistik ve ayarlar ekranları`
+- [x] **Step 1: Implement**, compile-check.
+- [x] **Step 2: Commit** — `özellik: temalar, mağaza, istatistik ve ayarlar ekranları`
 
 ---
 
@@ -285,9 +285,9 @@ Pick_English_UsesEnglishAlphabet: "APPLE", en → hiçbiri Ç/Ğ/İ/Ö/Ş/Ü de�
   - `DecorLayer` — temanın `decor`'una göre (leaves/stars/bubbles; `none` → yok) arka planda yavaş süzülen 8–12 parçacık; `ThemeManager.OnThemeChanged`'de yeniden kurulur; arka plan `Background` (solid/gradient) AppUI'nin en altında.
   - Tuş basımında `Sfx.Key`, silmede `Sfx.Delete`, çevirmede `Sfx.Flip`; düğmelerde `Sfx.Button`.
 
-- [ ] **Step 1: Implement**, compile-check.
+- [x] **Step 1: Implement**, compile-check.
 - [ ] **Step 2: Kullanıcıyla Play modu kontrolü** — (a) açılışta günlük ödül penceresi, AL → altın arttı; (b) Ana Sayfa kartları (bölüm çubuğu, Günün Kelimesi durumu, sayaç) doğru; (c) OYNA → harfler pop, Enter → kutular sırayla çevriliyor, bu sırada yazılamıyor; (d) kazan → zıplama + konfeti + ses + titreşim, sonuç penceresinde altın uçuyor; (e) Harf Ele → 3 tuş griye döndü, 30 altın düştü; (f) Temalar → Neon önizleme 3 sn, 6000 altınla al (test altın düğmesi yok: geçici olarak `AddTestCoins` için Ayarlar'da sadece Editor'da görünen "+1000 altın" düğmesi) → tüm ekran neon; (g) Ayarlar → dil değiştir, ses kapat; (h) Android geri tuşu sırası; (i) Günün Kelimesi bitir → PAYLAŞ.
-- [ ] **Step 3: Commit** — `özellik: çevirme, zıplama, konfeti, altın uçuşu, dekor ve sesler`
+- [x] **Step 3: Commit** — `özellik: çevirme, zıplama, konfeti, altın uçuşu, dekor ve sesler`
 
 ---
 
