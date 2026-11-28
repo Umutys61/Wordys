@@ -46,6 +46,17 @@ namespace Wordys.Core
             return All.Count > 0 ? All[0] : null;
         }
 
+        /// <summary>The theme sold as this store product, or null.</summary>
+        public ThemeDefinition ThemeForProduct(string productId)
+        {
+            if (string.IsNullOrEmpty(productId))
+                return null;
+            foreach (var t in All)
+                if (t.ProductId == productId)
+                    return t;
+            return null;
+        }
+
         public bool IsOwned(SaveData d, string id) =>
             id == DefaultId || d.Themes.Owned.Contains(id) || (byId.TryGetValue(id, out var t) && t.UnlockType == "free");
 

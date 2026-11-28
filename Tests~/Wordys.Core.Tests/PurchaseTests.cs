@@ -1,0 +1,90 @@
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using Wordys.Core;
+
+namespace Wordys.Core.Tests
+{
+    public class PurchaseTests
+    {
+        private static ThemeCatalog Shipped() =>
+            new ThemeCatalog(new[] { "klasik", "orman", "neon" }.Select(id => ThemeParser.Parse(
+                File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Themes", id + ".json")))));
+
+        [Test]
+        public void Apply_RemoveAds_SetsFlag()
+        {
+            var d = new SaveData();
+            Assert.That(Entitlements.Apply(d, Shipped(), Entitlements.RemoveAds), Is.True);
+            Assert.That(d.AdsRemoved, Is.True);
+        }
+
+        [Test]
+        public void Apply_NeonProduct_OwnsNeon()
+        {
+            var d = new SaveData();
+            Assert.That(Entitlements.Apply(d, Shipped(), "theme_neon"), Is.True);
+            Assert.That(d.Themes.Owned, Does.Contain("neon"));
+            Assert.That(d.Coins, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Apply_Unknown_ReturnsFalse()
+        {
+            var d = new SaveData();
+            Assert.That(Entitlements.Apply(d, Shipped(), "coins_9999"), Is.False);
+            Assert.That(Entitlements.Apply(d, Shipped(), null), Is.False);
+            Assert.That(d.AdsRemoved, Is.False);
+        }
+
+        [Test]
+        public void Apply_Twice_NoDuplicate()
+        {
+            var d = new SaveData();
+            var catalog = Shipped();
+            Entitlements.Apply(d, catalog, "theme_neon");
+            Assert.That(Entitlements.Apply(d, catalog, "theme_neon"), Is.False);
+            Assert.That(d.Themes.Owned.Count(id => id == "neon"), Is.EqualTo(1));
+
+            Entitlements.Apply(d, catalog, Entitlements.RemoveAds);
+            Assert.That(Entitlements.Apply(d, catalog, Entitlements.RemoveAds), Is.False);
+        }
+
+        [Test]
+        public void ThemeForProduct_KnownAndUnknown()
+        {
+            var catalog = Shipped();
+            Assert.That(catalog.ThemeForProduct("theme_neon").Id, Is.EqualTo("neon"));
+            Assert.That(catalog.ThemeForProduct("nope"), Is.Null);
+            Assert.That(catalog.ThemeForProduct(null), Is.Null);
+        }
+
+        [Test]
+        public void RewardedRules_DoubleCoins_OnlyOnce()
+        {
+            var d = new SaveData { Coins = 100 };
+            var s = new RoundRewardState();
+            Assert.That(RewardedRules.CanDoubleCoins(25, false, s), Is.True);
+            Assert.That(RewardedRules.ClaimDoubleCoins(d, 25, s), Is.EqualTo(25));
+            Assert.That(d.Coins, Is.EqualTo(125));
+            Assert.That(RewardedRules.CanDoubleCoins(25, false, s), Is.False);
+            Assert.That(RewardedRules.ClaimDoubleCoins(d, 25, s), Is.EqualTo(0));
+            Assert.That(d.Coins, Is.EqualTo(125));
+        }
+
+        [Test]
+        public void RewardedRules_NoCoins_CannotDouble()
+        {
+            var d = new SaveData();
+            var s = new RoundRewardState();
+            Assert.That(RewardedRules.CanDoubleCoins(0, false, s), Is.False);
+            Assert.That(RewardedRules.ClaimDoubleCoins(d, 0, s), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void RewardedRules_AlreadyPlayed_CannotDouble()
+        {
+            Assert.That(RewardedRules.CanDoubleCoins(30, true, new RoundRewardState()), Is.False);
+        }
+    }
+}
