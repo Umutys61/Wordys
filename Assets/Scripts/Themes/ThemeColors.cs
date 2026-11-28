@@ -22,27 +22,44 @@ public static class ThemeColors
         }
     }
 
-    /// <summary>Puts the theme's tile shape on an Image (circle, rounded or square).</summary>
-    public static void ApplyTileShape(Image image, ThemeDefinition theme)
+    /// <summary>
+    /// Puts the theme's tile shape on an Image: raised (Kabarık 3D) or flat; circle themes get round tiles.
+    /// </summary>
+    public static void ApplyTileShape(Image image, ThemeDefinition theme, bool raised = false, int edge = 10, bool pressed = false)
     {
         if (image == null)
             return;
 
-        if (theme.Tile.Shape == "circle")
-        {
-            image.sprite = SpriteFactory.Circle();
-            image.type = Image.Type.Simple;
-            image.preserveAspect = true;
-        }
+        bool circle = theme.Tile.Shape == "circle";
+        float radius = circle ? 0.5f : theme.Tile.Shape == "square" ? 0.06f : Mathf.Max(theme.Tile.Radius, 0.1f);
+        if (raised)
+            ApplyRaised(image, radius, edge, pressed);
         else
-        {
-            image.sprite = SpriteFactory.RoundedRect(theme.Tile.Shape == "square" ? 0f : theme.Tile.Radius);
-            image.type = Image.Type.Sliced;
-            image.preserveAspect = false;
-        }
+            ApplyPanelShape(image, radius);
+        image.preserveAspect = false;
     }
 
-    /// <summary>Rounded rectangle used by buttons, cards and keys.</summary>
+    /// <summary>Sunken slot in the theme's tile shape (empty letter cell).</summary>
+    public static void ApplyTileInset(Image image, ThemeDefinition theme)
+    {
+        if (image == null)
+            return;
+        float radius = theme.Tile.Shape == "circle" ? 0.5f : theme.Tile.Shape == "square" ? 0.06f : Mathf.Max(theme.Tile.Radius, 0.1f);
+        image.sprite = PuffySprites.Inset(radius);
+        image.type = Image.Type.Sliced;
+        image.preserveAspect = false;
+    }
+
+    /// <summary>Raised "Kabarık 3D" sprite (sliced) with the given bottom edge thickness.</summary>
+    public static void ApplyRaised(Image image, float radius01, int edge, bool pressed = false)
+    {
+        if (image == null)
+            return;
+        image.sprite = PuffySprites.Raised(radius01, edge, pressed);
+        image.type = Image.Type.Sliced;
+    }
+
+    /// <summary>Flat rounded rectangle.</summary>
     public static void ApplyPanelShape(Image image, float radius01 = 0.25f)
     {
         if (image == null)

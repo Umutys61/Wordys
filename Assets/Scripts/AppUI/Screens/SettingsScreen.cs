@@ -23,9 +23,8 @@ public class SettingsScreen : ScreenBase
         UIKit.Stretch(stack);
 
         var header = UIKit.HStack(stack, 20, null, "Header", TextAnchor.MiddleLeft, expandWidth: false);
-        UIKit.Size(header, height: 110);
-        var back = UIKit.Button(header, "< " + L.Get("back"), () => AppUI.Instance.Back(), "surface", "textPrimary", height: 100, fontSize: 38);
-        UIKit.Size(back, height: 100, width: 250);
+        UIKit.Size(header, height: 100);
+        UIKit.IconButton(header, Icon.Back, () => AppUI.Instance.Back());
         var title = UIKit.Label(header, L.Get("settings"), 60, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         UIKit.Size(title, flexibleWidth: 1);
 
@@ -33,8 +32,8 @@ public class SettingsScreen : ScreenBase
         UIKit.Label(langCard, L.Get("language_label"), 40, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
         var langRow = UIKit.HStack(langCard, 20, null, "Languages");
         UIKit.Size(langRow, height: 110);
-        turkish = UIKit.Button(langRow, "TÜRKÇE", () => GameSettings.Language = GameLanguage.Turkish, height: 110, fontSize: 40);
-        english = UIKit.Button(langRow, "ENGLISH", () => GameSettings.Language = GameLanguage.English, height: 110, fontSize: 40);
+        turkish = UIKit.Button(langRow, "TÜRKÇE", () => GameSettings.Language = GameLanguage.Turkish);
+        english = UIKit.Button(langRow, "ENGLISH", () => GameSettings.Language = GameLanguage.English);
 
         sound = ToggleRow(stack, L.Get("sound"), () =>
         {
@@ -49,20 +48,20 @@ public class SettingsScreen : ScreenBase
             Refresh();
         });
 
-        UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
-        UIKit.Button(stack, L.Get("terms"), () => Application.OpenURL(TermsUrl), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+        UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", BtnSize.Small);
+        UIKit.Button(stack, L.Get("terms"), () => Application.OpenURL(TermsUrl), "surfaceAlt", "textPrimary", BtnSize.Small);
         UIKit.Button(stack, L.Get("contact"), () => Application.OpenURL($"mailto:{ContactEmail}?subject=Wordys%20{Application.version}"),
-            "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
-        UIKit.Button(stack, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>(), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+            "surfaceAlt", "textPrimary", BtnSize.Small);
+        UIKit.Button(stack, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>(), "surfaceAlt", "textPrimary", BtnSize.Small);
 
         if (Services.Ads != null && Services.Ads.PrivacyOptionsRequired)
             UIKit.Button(stack, L.Get("privacy_options"), () => Services.Ads.ShowPrivacyOptions(),
-                "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+                "surfaceAlt", "textPrimary", BtnSize.Small);
 
         UIKit.Label(stack, L.Get("version", Application.version), 30, "textSecondary");
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        UIKit.Button(stack, L.Get("test_coins"), () => CoinManager.Instance.AddTestCoins(), "surfaceAlt", "coin", height: 100, fontSize: 36);
+        UIKit.Button(stack, L.Get("test_coins"), () => CoinManager.Instance.AddTestCoins(), "surfaceAlt", "coin", BtnSize.Small, Icon.Coin);
 #endif
     }
 
@@ -80,8 +79,8 @@ public class SettingsScreen : ScreenBase
 
         var text = UIKit.Label(card, label, 42, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         UIKit.Size(text, flexibleWidth: 1);
-        var button = UIKit.Button(card, "", toggle, height: 94, fontSize: 36);
-        UIKit.Size(button, height: 94, width: 240);
+        var button = UIKit.Button(card, "", toggle, size: BtnSize.Small);
+        UIKit.Size(button, height: 96, width: 220);
         return button;
     }
 

@@ -5,15 +5,18 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Home "hub" (spec §9 B): chapter card, big PLAY button and four cards
+/// Home "hub" (spec §9 B): tile logo, chapter card, big PLAY button and four cards
 /// (daily word, daily reward, free play, achievements), banner space at the bottom.
 /// </summary>
 public class HomeScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Home;
 
+    private const float AdHeight = 150;
+    private static readonly string[] LogoRoles = { "tileCorrect", "tileWrongPlace", "tileCorrect", "tileAbsent", "tileCorrect", "tileWrongPlace" };
+
     private TMP_Text chapterTitle, chapterCount, chapterChest, hardHint;
-    private RectTransform chapterFill;
+    private RectTransform chapterFill, logo;
     private Button playButton;
     private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus;
     private ThemedGraphic dailyStatusColor, loginStatusColor;
@@ -27,67 +30,90 @@ public class HomeScreen : ScreenBase
     {
         var content = ContentArea(root);
 
-        const float adHeight = 150;
-        var stack = UIKit.VStack(content, 28, new RectOffset(48, 48, 0, 20), "Stack");
-        UIKit.Stretch(stack, 0, 0, 0, adHeight + 10);
+        // Centred vertically: on tall phones the spare height is shared above and below.
+        var stack = UIKit.VStack(content, UIKit.Gap + 6, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 8, 20), "Stack",
+            TextAnchor.MiddleCenter);
+        UIKit.Stretch(stack, 0, 0, 0, AdHeight + 10);
 
-        var logo = UIKit.Label(stack, "WORDYS", 120, "accent", style: FontStyles.Bold);
-        logo.characterSpacing = 14;
-
+        BuildLogo(stack);
         BuildChapterCard(stack);
 
-        playButton = UIKit.Button(stack, "", () => AppUI.Instance.Menu.OnPlayJourney(), height: 200, fontSize: 64);
-        hardHint = UIKit.Label(stack, "", 34, "danger", style: FontStyles.Bold);
+        playButton = UIKit.Button(stack, "", () => AppUI.Instance.Menu.OnPlayJourney(), size: BtnSize.Hero, icon: Icon.Play);
+        hardHint = UIKit.Label(stack, "", UIKit.CaptionSize, "danger", style: FontStyles.Bold);
 
-        var row1 = UIKit.HStack(stack, 24, null, "Row1");
-        UIKit.Size(row1, height: 250);
-        CardButton(row1, L.Get("daily_word"), () => AppUI.Instance.Menu.OnPlayDaily(), out dailyStatus, out dailySub);
+        var row1 = UIKit.HStack(stack, UIKit.Gap, null, "Row1");
+        UIKit.Size(row1, height: 230);
+        CardButton(row1, Icon.Calendar, "tileCorrect", L.Get("daily_word"), () => AppUI.Instance.Menu.OnPlayDaily(), out dailyStatus, out dailySub);
         dailyStatusColor = dailyStatus.GetComponent<ThemedGraphic>();
-        CardButton(row1, L.Get("daily_reward"), OpenDailyReward, out loginStatus, out loginSub);
+        CardButton(row1, Icon.Gift, "coin", L.Get("daily_reward"), OpenDailyReward, out loginStatus, out loginSub);
         loginStatusColor = loginStatus.GetComponent<ThemedGraphic>();
 
-        var row2 = UIKit.HStack(stack, 24, null, "Row2");
-        UIKit.Size(row2, height: 250);
-        CardButton(row2, L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
+        var row2 = UIKit.HStack(stack, UIKit.Gap, null, "Row2");
+        UIKit.Size(row2, height: 230);
+        CardButton(row2, Icon.Grid, "tileWrongPlace", L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
         freeSub.text = L.Get("tap_to_play");
-        var achievements = CardButton(row2, L.Get("achievements"), null, out var achStatus, out var achSub);
+        var achievements = CardButton(row2, Icon.Trophy, "surfaceAlt", L.Get("achievements"), null, out var achStatus, out var achSub);
         achStatus.text = L.Get("coming_soon");
         achSub.text = "";
         achievements.interactable = false;
 
         var ad = UIKit.Rect(content, "AdArea");
-        UIKit.Bottom(ad, adHeight, 0, 48, 48);
+        UIKit.Bottom(ad, AdHeight, 0, UIKit.Margin, UIKit.Margin);
 #if UNITY_EDITOR
         // Placeholder so the banner's space is visible in the editor; on the device AdMob draws here.
-        var placeholder = UIKit.Panel(ad, "surfaceAlt", "Placeholder", rounded: true, alpha: 0.6f);
+        var placeholder = UIKit.Panel(ad, "surfaceAlt", "Placeholder", Look.Inset, 0.2f, alpha: 0.6f);
         UIKit.Stretch(placeholder);
-        UIKit.Stretch((RectTransform)UIKit.Label(placeholder, L.Get("ad_area"), 32, "textSecondary").transform);
+        UIKit.Stretch((RectTransform)UIKit.Label(placeholder, L.Get("ad_area"), UIKit.CaptionSize, "textSecondary").transform);
 #endif
         adArea = ad.gameObject;
     }
 
-    private void BuildChapterCard(Transform parent)
+    /// <summary>"WORDYS" spelled in raised letter tiles, coloured like a solved guess.</summary>
+    private void BuildLogo(Transform parent)
     {
-        var card = UIKit.Card(parent, "ChapterCard", spacing: 14, padding: 30);
-
-        var header = UIKit.HStack(card, 10, null, "Header");
-        chapterTitle = UIKit.Label(header, "", 46, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
-        chapterCount = UIKit.Label(header, "", 40, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
-
-        UIKit.ProgressBar(card, out chapterFill, 30);
-        chapterChest = UIKit.Label(card, "", 34, "textSecondary", TextAlignmentOptions.Left);
+        logo = UIKit.HStack(parent, 12, null, "Logo", TextAnchor.MiddleCenter, expandWidth: false);
+        UIKit.Size(logo, height: 118);
+        const string word = "WORDYS";
+        for (int i = 0; i < word.Length; i++)
+        {
+            var tile = UIKit.Panel(logo, LogoRoles[i], word[i].ToString(), Look.Tile, edge: 10);
+            UIKit.Size(tile, height: 112, width: 112);
+            var letter = UIKit.Label(tile, word[i].ToString(), 68, "tileText", style: FontStyles.Bold);
+            UIKit.Stretch((RectTransform)letter.transform, 0, 0, 0, 10);
+        }
     }
 
-    /// <summary>Tappable card: title, status line (accent when something waits) and a small line under it.</summary>
-    private static Button CardButton(Transform parent, string title, Action onClick, out TMP_Text status, out TMP_Text sub)
+    private void BuildChapterCard(Transform parent)
+    {
+        var card = UIKit.Card(parent, "ChapterCard", spacing: 16, padding: 28);
+
+        var header = UIKit.HStack(card, 20, null, "Header", TextAnchor.MiddleLeft, expandWidth: false);
+        header.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        UIKit.IconBadge(header, Icon.Gift, "coin", "background", 84);
+
+        var titles = UIKit.VStack(header, 2, null, "Titles", TextAnchor.MiddleLeft);
+        UIKit.Size(titles, flexibleWidth: 1);
+        chapterTitle = UIKit.Label(titles, "", UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        chapterChest = UIKit.Label(titles, "", UIKit.CaptionSize, "textSecondary", TextAlignmentOptions.Left);
+
+        chapterCount = UIKit.Label(header, "", 40, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
+        chapterCount.textWrappingMode = TextWrappingModes.NoWrap;
+
+        UIKit.ProgressBar(card, out chapterFill);
+    }
+
+    /// <summary>Raised, pressable card: icon badge, title, status line and a small line under it.</summary>
+    private static Button CardButton(Transform parent, Icon icon, string badgeRole, string title, Action onClick,
+        out TMP_Text status, out TMP_Text sub)
     {
         var rt = UIKit.Rect(parent, title);
         var img = rt.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(rt.gameObject, "surface", panelSprite: true);
+        ThemedGraphic.Attach(rt.gameObject, "surface", Look.Raised, UIKit.CardRadius, UIKit.CardEdge);
         var button = rt.gameObject.AddComponent<Button>();
         button.targetGraphic = img;
         var colors = button.colors;
-        colors.disabledColor = new Color(1, 1, 1, 0.5f);
+        colors.disabledColor = new Color(1, 1, 1, 0.55f);
+        colors.pressedColor = colors.highlightedColor = colors.selectedColor = Color.white;
         button.colors = colors;
         if (onClick != null)
             button.onClick.AddListener(() =>
@@ -95,19 +121,25 @@ public class HomeScreen : ScreenBase
                 SfxPlayer.Instance?.Play(Sfx.Button);
                 onClick();
             });
-
-        var v = rt.gameObject.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(28, 28, 26, 26);
-        v.spacing = 10;
-        v.childAlignment = TextAnchor.UpperLeft;
-        v.childControlWidth = v.childControlHeight = true;
-        v.childForceExpandWidth = true;
-        v.childForceExpandHeight = false;
-
         UIKit.EqualWidth(rt);
-        UIKit.Label(rt, title, 36, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
-        status = UIKit.Label(rt, "", 32, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
-        sub = UIKit.Label(rt, "", 28, "textSecondary", TextAlignmentOptions.Left);
+
+        var content = UIKit.VStack(rt, 10, new RectOffset(24, 20, 20, 20), "Content", TextAnchor.MiddleLeft);
+        UIKit.Stretch(content, 0, 0, 0, UIKit.CardEdge);
+
+        // Badge and title on one row; status lines span the card width.
+        var head = UIKit.HStack(content, 14, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
+        UIKit.Size(head, height: 72);
+        head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        UIKit.IconBadge(head, icon, badgeRole, badgeRole == "surfaceAlt" ? "textSecondary" : "background", 68);
+        var titleLabel = UIKit.FitLabel(head, title, 34, "textPrimary", TextAlignmentOptions.Left);
+        UIKit.Size(titleLabel, flexibleWidth: 1);
+        titleLabel.textWrappingMode = TextWrappingModes.Normal;
+        titleLabel.fontSizeMin = 24;
+
+        status = UIKit.FitLabel(content, "", 30, "textSecondary", TextAlignmentOptions.Left);
+        sub = UIKit.FitLabel(content, "", 26, "textSecondary", TextAlignmentOptions.Left, FontStyles.Normal);
+
+        PressSink.Add(rt.gameObject, content);
         return button;
     }
 
@@ -116,6 +148,7 @@ public class HomeScreen : ScreenBase
         AppUI.Instance.Popups.OnClosed += Refresh;
         AppUI.Instance.Popups.OnOpened += UpdateBanner;
         Refresh();
+        AnimateLogo();
 
         // First home screen of the session: offer the daily reward (spec §7.2).
         if (AppUI.Instance.FirstHomeShow && LoginCalendar.GetStatus(Data.Login, DateTime.Now).CanClaim)
@@ -127,6 +160,24 @@ public class HomeScreen : ScreenBase
         AppUI.Instance.Popups.OnClosed -= Refresh;
         AppUI.Instance.Popups.OnOpened -= UpdateBanner;
         Services.Ads?.SetBanner(false, default);
+    }
+
+    private void OnDestroy()
+    {
+        if (AppUI.Instance != null && AppUI.Instance.Popups != null)
+        {
+            AppUI.Instance.Popups.OnClosed -= Refresh;
+            AppUI.Instance.Popups.OnOpened -= UpdateBanner;
+        }
+    }
+
+    /// <summary>Logo tiles hop one after another when the screen opens.</summary>
+    private void AnimateLogo()
+    {
+        if (logo == null)
+            return;
+        for (int i = 0; i < logo.childCount; i++)
+            Tween.Punch(logo.GetChild(i), 0.12f, 0.28f, i * 0.06f);
     }
 
     /// <summary>Banner only on the home screen, inside the reserved area, unless ads were removed (spec §7.4).</summary>
@@ -153,15 +204,6 @@ public class HomeScreen : ScreenBase
         {
             bannerPending = false;
             UpdateBanner();
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (AppUI.Instance != null && AppUI.Instance.Popups != null)
-        {
-            AppUI.Instance.Popups.OnClosed -= Refresh;
-            AppUI.Instance.Popups.OnOpened -= UpdateBanner;
         }
     }
 
@@ -199,7 +241,7 @@ public class HomeScreen : ScreenBase
         hardHint.gameObject.SetActive(spec.IsHard);
 
         var lengths = LevelRules.UnlockedLengths(journey.HighestLevel);
-        freeStatus.text = string.Join(" · ", lengths);
+        freeStatus.text = L.Get("n_letters_list", string.Join(" · ", lengths));
 
         adArea.SetActive(!Data.AdsRemoved);
         bannerPending = true;
@@ -222,7 +264,7 @@ public class HomeScreen : ScreenBase
         else
         {
             dailyStatus.text = L.Get("daily_ready");
-            dailyStatusColor.Role = "accent";
+            dailyStatusColor.Role = "tileCorrect";
             dailySub.text = daily.Streak > 0 ? L.Get("streak_n", daily.Streak) : L.Get("tap_to_play");
         }
 
@@ -231,7 +273,7 @@ public class HomeScreen : ScreenBase
         {
             loginStatus.text = L.Get("login_ready", login.Day);
             loginStatusColor.Role = "coin";
-            loginSub.text = L.Get("claim");
+            loginSub.text = L.Get("tap_to_claim");
         }
         else
         {

@@ -1,9 +1,10 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Wordys.Core;
 
-public class KeyboardKey : MonoBehaviour
+public class KeyboardKey : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
 {
     [SerializeField] private TMP_Text keyText;
     [SerializeField] private KeyboardManager keyboardManager;
@@ -12,6 +13,7 @@ public class KeyboardKey : MonoBehaviour
     private char keyChar;
     private LetterState currentState = LetterState.None;
     private bool disabled;
+    private bool pressed;
 
     public char KeyChar => keyChar;
     public LetterState State => currentState;
@@ -67,12 +69,29 @@ public class KeyboardKey : MonoBehaviour
     }
 
     /// <summary>Paints the key for its current state with the current theme's colours.</summary>
+    private const int KeyEdge = 8;
+
+    public void OnPointerDown(PointerEventData e) => SetPressed(!disabled);
+    public void OnPointerUp(PointerEventData e) => SetPressed(false);
+    public void OnPointerExit(PointerEventData e) => SetPressed(false);
+
+    private void SetPressed(bool value)
+    {
+        if (pressed == value)
+            return;
+        pressed = value;
+        Repaint();
+    }
+
     private void Repaint()
     {
         if (button == null || button.image == null)
             return;
 
-        ThemeColors.ApplyPanelShape(button.image, 0.2f);
+        // Kabarık 3D key; its label sits on the face, above the bottom edge, and sinks while pressed.
+        ThemeColors.ApplyRaised(button.image, 0.24f, KeyEdge, pressed);
+        int sink = pressed ? Mathf.RoundToInt(KeyEdge * 0.7f) : 0;
+        keyText.margin = new Vector4(0, sink, 0, KeyEdge - sink);
 
         if (disabled)
         {

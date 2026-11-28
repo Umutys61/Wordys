@@ -96,26 +96,48 @@ public class LetterCell : MonoBehaviour
         Repaint();
     }
 
-    /// <summary>Paints the cell for its current state with the colours and tile shape of the current theme.</summary>
+    private const int TileEdge = 8;
+
+    /// <summary>
+    /// Paints the cell in the Kabarık 3D style: an empty slot is sunk into the board, a typed letter
+    /// pops up as a raised tile, a scored tile is raised in its state colour (glowing on neon themes).
+    /// </summary>
     private void Repaint()
     {
         if (backgroundImage == null)
             return;
 
         var theme = ThemeColors.Theme;
-        ThemeColors.ApplyTileShape(backgroundImage, theme);
         letterText.color = ThemeColors.Get("tileText");
 
         if (scored)
         {
+            ThemeColors.ApplyTileShape(backgroundImage, theme, raised: true, edge: TileEdge);
             backgroundImage.color = ThemeColors.ForState(scoredState, "tileEmpty");
+            SetLetterLift(TileEdge);
             SetOutline(theme.Tile.Glow && scoredState != LetterState.None, backgroundImage.color, new Vector2(3, 3));
+        }
+        else if (!IsEmpty())
+        {
+            ThemeColors.ApplyTileShape(backgroundImage, theme, raised: true, edge: TileEdge);
+            backgroundImage.color = ThemeColors.Get("surfaceAlt");
+            SetLetterLift(TileEdge);
+            SetOutline(true, ThemeColors.Get("tileFilledBorder"), new Vector2(2, -2));
         }
         else
         {
+            ThemeColors.ApplyTileInset(backgroundImage, theme);
             backgroundImage.color = ThemeColors.Get("tileEmpty");
-            SetOutline(true, ThemeColors.Get(IsEmpty() ? "tileBorder" : "tileFilledBorder"), new Vector2(2, -2));
+            SetLetterLift(0);
+            SetOutline(true, ThemeColors.Get("tileBorder"), new Vector2(2, -2));
         }
+    }
+
+    /// <summary>Keeps the letter centred on the tile face (above the raised bottom edge).</summary>
+    private void SetLetterLift(int edge)
+    {
+        if (letterText != null)
+            letterText.margin = new Vector4(0, 0, 0, edge);
     }
 
     private void SetOutline(bool on, Color color, Vector2 distance)

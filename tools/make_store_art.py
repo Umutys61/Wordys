@@ -14,16 +14,38 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, "Assets", "TextMesh Pro", "Fonts", "LiberationSans.ttf")
 
-BG = (18, 18, 19)
-GREEN = (83, 141, 78)
-YELLOW = (181, 159, 59)
-GREY = (58, 58, 60)
+# Klasik theme (Wordys' own palette, not Wordle's).
+BG = (20, 24, 36)
+BG_TOP = (30, 36, 56)
+GREEN = (31, 181, 127)
+YELLOW = (245, 165, 36)
+GREY = (75, 85, 112)
 WHITE = (255, 255, 255)
 SS = 4  # supersampling for smooth edges
 
 
+def shade(color, k):
+    return tuple(max(0, min(255, int(c * k))) for c in color)
+
+
 def tile(draw, box, color, radius):
-    draw.rounded_rectangle(box, radius=radius, fill=color)
+    """Kabarık 3D tile: darker bottom edge, face on top with a lighter upper half."""
+    x0, y0, x1, y1 = box
+    edge = int((y1 - y0) * 0.09)
+    draw.rounded_rectangle((x0, y0 + edge, x1, y1), radius=radius, fill=shade(color, 0.62))
+    draw.rounded_rectangle((x0, y0, x1, y1 - edge), radius=radius, fill=color)
+    hi = int((y1 - y0 - edge) * 0.45)
+    draw.rounded_rectangle((x0 + 2, y0 + 2, x1 - 2, y0 + hi), radius=radius, fill=shade(color, 1.08))
+    draw.rectangle((x0 + radius, y0 + hi - radius, x1 - radius, y0 + hi), fill=shade(color, 1.08))
+
+
+def background(w, h):
+    img = Image.new("RGB", (w, h), BG)
+    d = ImageDraw.Draw(img)
+    for y in range(h):
+        t = y / max(1, h - 1)
+        d.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG)))
+    return img
 
 
 def letter(draw, center, text, size, color=WHITE):
@@ -34,7 +56,7 @@ def letter(draw, center, text, size, color=WHITE):
 
 def icon(size):
     s = size * SS
-    img = Image.new("RGB", (s, s), BG)
+    img = background(s, s)
     d = ImageDraw.Draw(img)
 
     # Two small tiles behind, one big green tile in front: a guess row at a glance.
@@ -46,13 +68,13 @@ def icon(size):
     big = int(s * 0.58)
     x0 = (s - big) // 2
     tile(d, (x0, x0, x0 + big, x0 + big), GREEN, int(big * 0.16))
-    letter(d, (s // 2, s // 2 + int(big * 0.03)), "W", int(big * 0.72))
+    letter(d, (s // 2, s // 2 - int(big * 0.02)), "W", int(big * 0.72))
     return img.resize((size, size), Image.LANCZOS)
 
 
 def feature_graphic():
     w, h = 1024 * SS, 500 * SS
-    img = Image.new("RGB", (w, h), BG)
+    img = background(w, h)
     d = ImageDraw.Draw(img)
 
     word = "WORDYS"
@@ -64,7 +86,7 @@ def feature_graphic():
     y = (h - size) // 2
     for ch, color in zip(word, colors):
         tile(d, (x, y, x + size, y + size), color, int(size * 0.14))
-        letter(d, (x + size // 2, y + size // 2 + int(size * 0.03)), ch, int(size * 0.62))
+        letter(d, (x + size // 2, y + size // 2 - int(size * 0.03)), ch, int(size * 0.62))
         x += size + gap
     return img.resize((1024, 500), Image.LANCZOS)
 

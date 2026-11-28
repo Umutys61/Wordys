@@ -29,10 +29,10 @@ public class FreePlayPopup : Popup
                     Close();
                     AppUI.Instance.Menu.OnFreePlay(n);
                 },
-                open ? "accent" : "surfaceAlt", open ? "accentText" : "textSecondary", height: 120, fontSize: 44);
+                open ? "accent" : "surfaceAlt", open ? "accentText" : "textSecondary", icon: open ? Icon.Play : Icon.Lock);
             button.interactable = open;
         }
 
-        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }
 }

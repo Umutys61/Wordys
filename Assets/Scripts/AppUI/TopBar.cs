@@ -2,14 +2,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Top of the main screens: coins and streak on the left, settings on the right.</summary>
+/// <summary>Top of the main screens: coin and streak pills on the left, settings (gear) on the right.</summary>
 public class TopBar : MonoBehaviour
 {
     public const float Height = 140;
 
     private TMP_Text coinText;
     private TMP_Text streakText;
-    private ThemedGraphic streakColor;
+    private GameObject streakPill;
+    private ThemedGraphic streakIcon;
 
     /// <summary>Where flying coins land.</summary>
     public RectTransform CoinIcon { get; private set; }
@@ -26,26 +27,25 @@ public class TopBar : MonoBehaviour
 
     private void Build(RectTransform rt)
     {
-        var row = UIKit.HStack(rt, 24, new RectOffset(40, 40, 24, 16), "Row", TextAnchor.MiddleLeft, expandWidth: false);
+        var row = UIKit.HStack(rt, 16, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 24, 16), "Row", TextAnchor.MiddleLeft, expandWidth: false);
         UIKit.Stretch(row);
+        row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
 
-        var coinPill = UIKit.HStack(row, 14, new RectOffset(22, 30, 10, 10), "Coins", TextAnchor.MiddleLeft, expandWidth: false);
-        coinPill.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(coinPill.gameObject, "surface", panelSprite: true);
-        CoinIcon = (RectTransform)UIKit.Dot(coinPill, "coin", 52).transform;
-        coinText = UIKit.Label(coinPill, "0", 44, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var coins = UIKit.Pill(row, name: "Coins");
+        CoinIcon = (RectTransform)UIKit.Coin(coins, 54).transform;
+        coinText = UIKit.Label(coins, "0", 42, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         coinText.textWrappingMode = TextWrappingModes.NoWrap;
 
-        streakText = UIKit.Label(row, "", 38, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var streak = UIKit.Pill(row, name: "Streak");
+        streakPill = streak.gameObject;
+        streakIcon = UIKit.IconImage(streak, Icon.Flame, "textSecondary", 44).GetComponent<ThemedGraphic>();
+        streakText = UIKit.Label(streak, "", 38, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         streakText.textWrappingMode = TextWrappingModes.NoWrap;
-        streakColor = streakText.GetComponent<ThemedGraphic>();
 
         var spacer = UIKit.Rect(row, "Spacer");
         UIKit.Size(spacer, flexibleWidth: 1);
 
-        var settings = UIKit.Button(row, L.Get("settings"), () => AppUI.Instance.Show(AppScreen.Settings),
-            "surface", "textPrimary", height: 90, fontSize: 34);
-        UIKit.Size(settings, height: 90, width: 250);
+        UIKit.IconButton(row, Icon.Gear, () => AppUI.Instance.Show(AppScreen.Settings));
     }
 
     private void OnEnable()
@@ -70,9 +70,9 @@ public class TopBar : MonoBehaviour
         coinText.text = data.Coins.ToString();
 
         int streak = data.Journey(GameSettings.Language).Streak;
-        streakText.text = streak > 0 ? L.Get("streak_n", streak) : "";
-        // The streak gets louder as it grows (spec §10).
-        streakColor.Role = streak >= 3 ? "coin" : "textSecondary";
-        streakText.fontSize = streak >= 7 ? 46 : 38;
+        streakPill.SetActive(streak > 0);
+        streakText.text = streak.ToString();
+        // The streak flame lights up as it grows (spec §10).
+        streakIcon.Role = streak >= 3 ? "tileWrongPlace" : "textSecondary";
     }
 }

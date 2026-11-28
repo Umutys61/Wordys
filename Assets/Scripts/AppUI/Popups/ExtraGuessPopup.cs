@@ -31,13 +31,13 @@ public class ExtraGuessPopup : Popup
         UIKit.Label(card, L.Get("extra_guess_title"), 62, "danger", style: FontStyles.Bold);
         UIKit.Label(card, canAfford ? L.Get("extra_guess_offer", cost) : L.Get("extra_guess_no_coins", cost), 40, "textPrimary");
 
-        var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, height: 130);
+        var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, size: BtnSize.Large, icon: Icon.Coin);
         buy.interactable = canAfford;
 
-        adButton = UIKit.Button(card, L.Get("extra_guess_ad"), WatchAd, "coin", "background", height: 110, fontSize: 38);
+        adButton = UIKit.Button(card, L.Get("extra_guess_ad"), WatchAd, "coin", "background", icon: Icon.Video);
         RefreshAdButton();
 
-        UIKit.Button(card, L.Get("give_up"), Decline, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+        UIKit.Button(card, L.Get("give_up"), Decline, "surfaceAlt", "textPrimary");
     }
 
     private void OnEnable()

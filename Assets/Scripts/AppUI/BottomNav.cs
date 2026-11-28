@@ -3,27 +3,33 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Bottom tabs: Home · Shop · Themes · Stats. Hidden in the game screen.</summary>
+/// <summary>Bottom tabs with icons: Home · Shop · Themes · Stats. Hidden in the game screen.</summary>
 public class BottomNav : MonoBehaviour
 {
     public const float Height = 170;
 
-    private static readonly (AppScreen screen, string key)[] Tabs =
+    private static readonly (AppScreen screen, string key, Icon icon)[] Tabs =
     {
-        (AppScreen.Home, "nav_home"),
-        (AppScreen.Shop, "nav_shop"),
-        (AppScreen.Themes, "nav_themes"),
-        (AppScreen.Stats, "nav_stats"),
+        (AppScreen.Home, "nav_home", Icon.Home),
+        (AppScreen.Shop, "nav_shop", Icon.Shop),
+        (AppScreen.Themes, "nav_themes", Icon.Palette),
+        (AppScreen.Stats, "nav_stats", Icon.Stats),
     };
 
-    private readonly Dictionary<AppScreen, (ThemedGraphic label, GameObject marker)> tabs =
-        new Dictionary<AppScreen, (ThemedGraphic, GameObject)>();
+    private class Tab
+    {
+        public ThemedGraphic Label, Icon;
+        public GameObject Pill;
+    }
+
+    private readonly Dictionary<AppScreen, Tab> tabs = new Dictionary<AppScreen, Tab>();
 
     public static BottomNav Create(Transform parent)
     {
-        var rt = UIKit.Panel(parent, "surface", "BottomNav");
+        var rt = UIKit.Panel(parent, "surface", "BottomNav", Look.Plain);
         UIKit.Bottom(rt, Height);
         rt.GetComponent<Image>().raycastTarget = true;
+        UIKit.Shadow(rt, 0.05f, offsetY: 6, alpha: 0.22f);
         var nav = rt.gameObject.AddComponent<BottomNav>();
         nav.Build(rt);
         return nav;
@@ -31,15 +37,15 @@ public class BottomNav : MonoBehaviour
 
     private void Build(RectTransform rt)
     {
-        var row = UIKit.HStack(rt, 0, new RectOffset(10, 10, 0, 10), "Tabs");
+        var row = UIKit.HStack(rt, 0, new RectOffset(16, 16, 10, 16), "Tabs");
         UIKit.Stretch(row);
 
-        foreach (var (screen, key) in Tabs)
+        foreach (var (screen, key, icon) in Tabs)
         {
-            var tab = UIKit.Rect(row, key);
-            var hit = tab.gameObject.AddComponent<Image>();
+            var tabRt = UIKit.Rect(row, key);
+            var hit = tabRt.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
-            var button = tab.gameObject.AddComponent<Button>();
+            var button = tabRt.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
             var target = screen;
             button.onClick.AddListener(() =>
@@ -48,21 +54,30 @@ public class BottomNav : MonoBehaviour
                 AppUI.Instance.Show(target);
             });
 
-            var marker = UIKit.Panel(tab, "accent", "Marker", rounded: true);
-            marker.anchorMin = new Vector2(0.3f, 1);
-            marker.anchorMax = new Vector2(0.7f, 1);
-            marker.pivot = new Vector2(0.5f, 1);
-            marker.offsetMin = new Vector2(0, -10);
-            marker.offsetMax = Vector2.zero;
+            // Selected tab: icon sits in a raised accent capsule.
+            var pill = UIKit.Panel(tabRt, "accent", "Pill", Look.Raised, 0.5f, 6);
+            pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1);
+            pill.pivot = new Vector2(0.5f, 1);
+            pill.sizeDelta = new Vector2(124, 76);
+            pill.anchoredPosition = new Vector2(0, -6);
 
-            var label = UIKit.Label(tab, L.Get(key), 36, "textSecondary", style: FontStyles.Bold);
-            label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 24;
-            label.fontSizeMax = 36;
-            UIKit.Stretch((RectTransform)label.transform, 6, 10, 6, 0);
+            var img = UIKit.IconImage(tabRt, icon, "textSecondary", 52);
+            var irt = img.rectTransform;
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 1);
+            irt.pivot = new Vector2(0.5f, 1);
+            irt.sizeDelta = new Vector2(52, 52);
+            irt.anchoredPosition = new Vector2(0, -16);
 
-            tabs[screen] = (label.GetComponent<ThemedGraphic>(), marker.gameObject);
+            var label = UIKit.FitLabel(tabRt, L.Get(key), 28, "textSecondary");
+            var lrt = (RectTransform)label.transform;
+            UIKit.Bottom(lrt, 40, 6, 4, 4);
+
+            tabs[screen] = new Tab
+            {
+                Label = label.GetComponent<ThemedGraphic>(),
+                Icon = img.GetComponent<ThemedGraphic>(),
+                Pill = pill.gameObject
+            };
         }
     }
 
@@ -71,8 +86,9 @@ public class BottomNav : MonoBehaviour
         foreach (var pair in tabs)
         {
             bool on = pair.Key == screen;
-            pair.Value.label.Role = on ? "accent" : "textSecondary";
-            pair.Value.marker.SetActive(on);
+            pair.Value.Label.Role = on ? "textPrimary" : "textSecondary";
+            pair.Value.Icon.Role = on ? "accentText" : "textSecondary";
+            pair.Value.Pill.SetActive(on);
         }
     }
 }

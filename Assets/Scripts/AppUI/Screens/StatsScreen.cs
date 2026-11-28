@@ -104,7 +104,7 @@ public class StatsScreen : ScreenBase
 
             var track = UIKit.Rect(row, "Track");
             UIKit.Stretch(track, 64, 4, 0, 4);
-            var fill = UIKit.Panel(track, counts[i] > 0 ? "tileCorrect" : "surfaceAlt", "Fill", rounded: true);
+            var fill = UIKit.Panel(track, counts[i] > 0 ? "tileCorrect" : "surfaceAlt", "Fill", Look.Raised, 0.4f, 6);
             fill.anchorMin = Vector2.zero;
             fill.anchorMax = new Vector2(Mathf.Max(0.08f, counts[i] / (float)max), 1);
             fill.offsetMin = fill.offsetMax = Vector2.zero;

@@ -3,12 +3,52 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Standard button sizes: every button in the game uses one of these.</summary>
+public enum BtnSize
+{
+    /// <summary>Main call to action (PLAY).</summary>
+    Hero,
+    /// <summary>Primary action in a card or popup.</summary>
+    Large,
+    /// <summary>Secondary actions, list rows.</summary>
+    Medium,
+    /// <summary>Compact (hints, toggles, chips).</summary>
+    Small
+}
+
 /// <summary>
-/// Builds themed uGUI objects from code. Every coloured part gets a ThemedGraphic,
-/// so a theme change recolours the whole UI without rebuilding it.
+/// Builds themed uGUI objects from code in the "Kabarık 3D" style. Every coloured part gets a
+/// ThemedGraphic, so a theme change recolours the whole UI without rebuilding it.
+/// Sizes, gaps and radii come from the constants below so screens stay consistent.
 /// </summary>
 public static class UIKit
 {
+    // ---- design tokens ---------------------------------------------------
+    public const float Margin = 40;       // screen side margin
+    public const float Gap = 24;          // between stacked elements
+    public const int CardPadding = 32;
+    public const float CardRadius = 0.2f;
+    public const int CardEdge = 8;
+    public const float ButtonRadius = 0.3f;
+
+    public const float TitleSize = 60;
+    public const float HeadingSize = 44;
+    public const float BodySize = 34;
+    public const float CaptionSize = 28;
+
+    private static (float height, float font, int edge, float icon) Metrics(BtnSize s)
+    {
+        switch (s)
+        {
+            case BtnSize.Hero: return (176, 62, 16, 64);
+            case BtnSize.Large: return (132, 48, 14, 52);
+            case BtnSize.Small: return (96, 34, 10, 40);
+            default: return (112, 40, 12, 44);
+        }
+    }
+
+    // ---- layout helpers ----------------------------------------------------
+
     public static RectTransform Rect(Transform parent, string name)
     {
         var go = new GameObject(name, typeof(RectTransform));
@@ -62,98 +102,6 @@ public static class UIKit
     /// <summary>Makes siblings in a horizontal stack share the width equally, whatever their content.</summary>
     public static void EqualWidth(Component c) => Size(c, width: 0, flexibleWidth: 1);
 
-    /// <summary>Plain coloured rectangle (theme role).</summary>
-    public static RectTransform Panel(Transform parent, string role, string name = "Panel", bool rounded = false, float alpha = 1f)
-    {
-        var rt = Rect(parent, name);
-        var img = rt.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(rt.gameObject, role, panelSprite: rounded, alpha: alpha);
-        img.raycastTarget = false;
-        return rt;
-    }
-
-    /// <summary>Rounded card in the theme's surface colour, laid out vertically.</summary>
-    public static RectTransform Card(Transform parent, string name = "Card", string role = "surface", float spacing = 12, int padding = 28)
-    {
-        var rt = Panel(parent, role, name, rounded: true);
-        var v = rt.gameObject.AddComponent<VerticalLayoutGroup>();
-        v.spacing = spacing;
-        v.padding = new RectOffset(padding, padding, padding, padding);
-        v.childAlignment = TextAnchor.MiddleCenter;
-        v.childControlWidth = v.childControlHeight = true;
-        v.childForceExpandWidth = true;
-        v.childForceExpandHeight = false;
-        return rt;
-    }
-
-    public static TMP_Text Label(Transform parent, string text, float size, string role = "textPrimary",
-        TextAlignmentOptions align = TextAlignmentOptions.Center, FontStyles style = FontStyles.Normal)
-    {
-        var rt = Rect(parent, "Label");
-        var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
-        t.text = text;
-        t.fontSize = size;
-        t.alignment = align;
-        t.fontStyle = style;
-        t.raycastTarget = false;
-        t.textWrappingMode = TextWrappingModes.Normal;
-        t.overflowMode = TextOverflowModes.Ellipsis;
-        ThemedGraphic.Attach(rt.gameObject, role);
-        return t;
-    }
-
-    /// <summary>Rounded themed button with a centred label. onClick also plays the button sound.</summary>
-    public static Button Button(Transform parent, string text, Action onClick, string role = "accent",
-        string textRole = "accentText", float height = 120, float fontSize = 46)
-    {
-        var rt = Rect(parent, "Button");
-        var img = rt.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(rt.gameObject, role, panelSprite: true);
-        var button = rt.gameObject.AddComponent<Button>();
-        button.targetGraphic = img;
-        var colors = button.colors;
-        colors.disabledColor = new Color(1, 1, 1, 0.45f);
-        colors.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
-        button.colors = colors;
-        if (onClick != null)
-            button.onClick.AddListener(() =>
-            {
-                SfxPlayer.Instance?.Play(Sfx.Button);
-                onClick();
-            });
-
-        var label = Label(rt, text, fontSize, textRole, style: FontStyles.Bold);
-        label.textWrappingMode = TextWrappingModes.NoWrap;
-        label.enableAutoSizing = true;
-        label.fontSizeMin = fontSize * 0.5f;
-        label.fontSizeMax = fontSize;
-        Stretch((RectTransform)label.transform, 16, 0, 16, 0);
-
-        Size(button, height: height);
-        return button;
-    }
-
-    public static TMP_Text ButtonLabel(Button b) => b.GetComponentInChildren<TMP_Text>(true);
-
-    /// <summary>Horizontal bar; move it with SetProgress(fill, 0..1).</summary>
-    public static Image ProgressBar(Transform parent, out RectTransform fill, float height = 28)
-    {
-        var back = Panel(parent, "surfaceAlt", "ProgressBar", rounded: true);
-        Size(back, height: height);
-        fill = Panel(back, "accent", "Fill", rounded: true);
-        Stretch(fill);
-        SetProgress(fill, 0);
-        return back.GetComponent<Image>();
-    }
-
-    public static void SetProgress(RectTransform fill, float value01)
-    {
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = new Vector2(Mathf.Clamp01(value01), 1);
-        fill.offsetMin = fill.offsetMax = Vector2.zero;
-        fill.gameObject.SetActive(value01 > 0.001f);
-    }
-
     public static RectTransform VStack(Transform parent, float spacing, RectOffset padding, string name = "VStack",
         TextAnchor align = TextAnchor.UpperCenter)
     {
@@ -185,7 +133,7 @@ public static class UIKit
     }
 
     /// <summary>Vertical scroll list; add children to content (it grows with them).</summary>
-    public static ScrollRect ScrollList(Transform parent, out RectTransform content, float spacing = 24, RectOffset padding = null)
+    public static ScrollRect ScrollList(Transform parent, out RectTransform content, float spacing = Gap, RectOffset padding = null)
     {
         var rt = Rect(parent, "Scroll");
         var scroll = rt.gameObject.AddComponent<ScrollRect>();
@@ -199,7 +147,7 @@ public static class UIKit
         var hit = viewport.gameObject.AddComponent<Image>();
         hit.color = new Color(0, 0, 0, 0); // catches drags between cards
 
-        content = VStack(viewport, spacing, padding ?? new RectOffset(40, 40, 30, 60), "Content");
+        content = VStack(viewport, spacing, padding ?? new RectOffset((int)Margin, (int)Margin, 20, 60), "Content");
         content.anchorMin = new Vector2(0, 1);
         content.anchorMax = new Vector2(1, 1);
         content.pivot = new Vector2(0.5f, 1);
@@ -218,12 +166,89 @@ public static class UIKit
             UnityEngine.Object.Destroy(t.GetChild(i).gameObject);
     }
 
-    /// <summary>Small coloured circle (coin icon, dots).</summary>
-    public static Image Dot(Transform parent, string role, float size)
+    // ---- surfaces ------------------------------------------------------------
+
+    /// <summary>Coloured rectangle (theme role) in the given look.</summary>
+    public static RectTransform Panel(Transform parent, string role, string name = "Panel", Look look = Look.Flat,
+        float radius = CardRadius, int edge = CardEdge, float alpha = 1f)
     {
-        var rt = Rect(parent, "Dot");
+        var rt = Rect(parent, name);
         var img = rt.gameObject.AddComponent<Image>();
-        img.sprite = SpriteFactory.Circle();
+        img.raycastTarget = false;
+        ThemedGraphic.Attach(rt.gameObject, role, look, radius, edge, alpha);
+        return rt;
+    }
+
+    /// <summary>Raised card in the theme's surface colour, laid out vertically.</summary>
+    public static RectTransform Card(Transform parent, string name = "Card", string role = "surface", float spacing = 16,
+        int padding = CardPadding, TextAnchor align = TextAnchor.MiddleCenter)
+    {
+        var rt = Panel(parent, role, name, Look.Raised, CardRadius, CardEdge);
+        var v = rt.gameObject.AddComponent<VerticalLayoutGroup>();
+        v.spacing = spacing;
+        v.padding = new RectOffset(padding, padding, padding, padding + CardEdge);
+        v.childAlignment = align;
+        v.childControlWidth = v.childControlHeight = true;
+        v.childForceExpandWidth = true;
+        v.childForceExpandHeight = false;
+        return rt;
+    }
+
+    /// <summary>
+    /// Soft drop shadow behind a rect that is positioned by anchors (popup cards, bars):
+    /// a sibling drawn just before the target that follows its size.
+    /// </summary>
+    public static void Shadow(RectTransform target, float radius = CardRadius, float offsetY = -14, float alpha = 0.45f)
+    {
+        var rt = Rect(target.parent, target.name + "Shadow");
+        rt.SetSiblingIndex(target.GetSiblingIndex());
+        rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        var img = rt.gameObject.AddComponent<Image>();
+        img.sprite = PuffySprites.Shadow(radius);
+        img.type = Image.Type.Sliced;
+        img.color = new Color(0, 0, 0, alpha);
+        img.raycastTarget = false;
+        var follow = rt.gameObject.AddComponent<FollowRect>();
+        follow.Target = target;
+        follow.Offset = new Vector2(0, offsetY);
+        follow.Grow = 40;
+    }
+
+    // ---- text & icons -----------------------------------------------------------
+
+    public static TMP_Text Label(Transform parent, string text, float size, string role = "textPrimary",
+        TextAlignmentOptions align = TextAlignmentOptions.Center, FontStyles style = FontStyles.Normal)
+    {
+        var rt = Rect(parent, "Label");
+        var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+        t.text = text;
+        t.fontSize = size;
+        t.alignment = align;
+        t.fontStyle = style;
+        t.raycastTarget = false;
+        t.textWrappingMode = TextWrappingModes.Normal;
+        t.overflowMode = TextOverflowModes.Ellipsis;
+        ThemedGraphic.Attach(rt.gameObject, role);
+        return t;
+    }
+
+    /// <summary>One-line label that shrinks to fit instead of wrapping.</summary>
+    public static TMP_Text FitLabel(Transform parent, string text, float size, string role = "textPrimary",
+        TextAlignmentOptions align = TextAlignmentOptions.Center, FontStyles style = FontStyles.Bold)
+    {
+        var t = Label(parent, text, size, role, align, style);
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.enableAutoSizing = true;
+        t.fontSizeMin = size * 0.55f;
+        t.fontSizeMax = size;
+        return t;
+    }
+
+    public static Image IconImage(Transform parent, Icon icon, string role, float size)
+    {
+        var rt = Rect(parent, icon.ToString());
+        var img = rt.gameObject.AddComponent<Image>();
+        img.sprite = Icons.Get(icon);
         img.preserveAspect = true;
         img.raycastTarget = false;
         ThemedGraphic.Attach(rt.gameObject, role);
@@ -231,14 +256,94 @@ public static class UIKit
         return img;
     }
 
-    /// <summary>Gives a graphic a fixed colour that no longer follows the current theme (theme previews).</summary>
-    public static void Fixed(Graphic g, Color color)
+    /// <summary>Icon on a round raised badge (home cards, result rows).</summary>
+    public static RectTransform IconBadge(Transform parent, Icon icon, string role, string iconRole, float size)
     {
-        var themed = g.GetComponent<ThemedGraphic>();
-        if (themed != null)
-            UnityEngine.Object.DestroyImmediate(themed);
-        g.color = color;
+        var badge = Panel(parent, role, "Badge", Look.Raised, 0.5f, 8);
+        Size(badge, height: size, width: size);
+        var img = IconImage(badge, icon, iconRole, size * 0.52f);
+        var irt = img.rectTransform;
+        irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f);
+        irt.sizeDelta = new Vector2(size * 0.52f, size * 0.52f);
+        irt.anchoredPosition = new Vector2(0, 4);
+        return badge;
     }
+
+    /// <summary>Raised capsule that lays its children out in a row (coin counter, streak, chips).</summary>
+    public static RectTransform Pill(Transform parent, string role = "surface", string name = "Pill", int edge = 8)
+    {
+        var pill = Panel(parent, role, name, Look.Raised, 0.5f, edge);
+        var h = pill.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = 12;
+        h.padding = new RectOffset(16, 28, 8, 8 + edge);
+        h.childAlignment = TextAnchor.MiddleLeft;
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = false;
+        h.childForceExpandHeight = false;
+        return pill;
+    }
+
+    /// <summary>Coin icon (used in counters and flying coins).</summary>
+    public static Image Coin(Transform parent, float size) => IconImage(parent, global::Icon.Coin, "coin", size);
+
+    // ---- buttons -------------------------------------------------------------------
+
+    /// <summary>
+    /// Raised button in one of the standard sizes, optional icon before the text.
+    /// Sinks while pressed; onClick also plays the button sound.
+    /// </summary>
+    public static Button Button(Transform parent, string text, Action onClick, string role = "accent",
+        string textRole = "accentText", BtnSize size = BtnSize.Medium, Icon? icon = null)
+    {
+        var m = Metrics(size);
+        var rt = Rect(parent, "Button");
+        var img = rt.gameObject.AddComponent<Image>();
+        ThemedGraphic.Attach(rt.gameObject, role, Look.Raised, ButtonRadius, m.edge);
+        var button = rt.gameObject.AddComponent<Button>();
+        button.targetGraphic = img;
+        var colors = button.colors;
+        colors.disabledColor = new Color(0.55f, 0.55f, 0.6f, 0.7f);
+        colors.pressedColor = Color.white;
+        colors.highlightedColor = Color.white;
+        colors.selectedColor = Color.white;
+        button.colors = colors;
+        if (onClick != null)
+            button.onClick.AddListener(() =>
+            {
+                SfxPlayer.Instance?.Play(Sfx.Button);
+                onClick();
+            });
+
+        // Content sits on the face (above the bottom edge) and moves down when pressed.
+        var content = HStack(rt, 14, new RectOffset(20, 20, 0, 0), "Content");
+        content.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+        UnityEngine.Object.Destroy(content.GetComponent<LayoutElement>());
+        Stretch(content, 0, 0, 0, m.edge);
+
+        if (icon.HasValue)
+            IconImage(content, icon.Value, textRole, m.icon);
+        // text == null means an icon-only button; "" still gets a label to fill in later.
+        if (text != null)
+        {
+            var label = FitLabel(content, text, m.font, textRole);
+            Size(label, flexibleWidth: icon.HasValue ? -1 : 1);
+        }
+
+        PressSink.Add(rt.gameObject, content);
+        Size(button, height: m.height);
+        return button;
+    }
+
+    /// <summary>Square raised button showing only an icon (back, settings).</summary>
+    public static Button IconButton(Transform parent, Icon icon, Action onClick, string role = "surfaceAlt",
+        string iconRole = "textPrimary", BtnSize size = BtnSize.Small)
+    {
+        var b = Button(parent, null, onClick, role, iconRole, size, icon);
+        Size(b, height: Metrics(size).height, width: Metrics(size).height);
+        return b;
+    }
+
+    public static TMP_Text ButtonLabel(Button b) => b.GetComponentInChildren<TMP_Text>(true);
 
     /// <summary>Toggle-style button: shows on/off text and colours.</summary>
     public static void SetToggle(Button b, bool on, string onText, string offText)
@@ -247,5 +352,38 @@ public static class UIKit
         var label = ButtonLabel(b);
         label.text = on ? onText : offText;
         label.GetComponent<ThemedGraphic>().Role = on ? "accentText" : "textSecondary";
+    }
+
+    // ---- progress -------------------------------------------------------------------
+
+    /// <summary>Sunken track with a raised fill; move it with SetProgress(fill, 0..1).</summary>
+    public static Image ProgressBar(Transform parent, out RectTransform fill, float height = 34)
+    {
+        var back = Panel(parent, "surfaceAlt", "ProgressBar", Look.Inset, 0.5f);
+        Size(back, height: height);
+        fill = Panel(back, "accent", "Fill", Look.Raised, 0.5f, 6);
+        Stretch(fill);
+        SetProgress(fill, 0);
+        return back.GetComponent<Image>();
+    }
+
+    public static void SetProgress(RectTransform fill, float value01)
+    {
+        fill.anchorMin = Vector2.zero;
+        fill.anchorMax = new Vector2(Mathf.Clamp01(value01), 1);
+        fill.offsetMin = fill.offsetMax = Vector2.zero;
+        fill.gameObject.SetActive(value01 > 0.001f);
+    }
+
+    /// <summary>Gives a graphic a fixed colour that no longer follows the current theme (theme previews).</summary>
+    public static void Fixed(Graphic g, Color color)
+    {
+        var themed = g.GetComponent<ThemedGraphic>();
+        if (themed != null)
+        {
+            // Keep the sprite the look already set; just stop following the theme.
+            UnityEngine.Object.DestroyImmediate(themed);
+        }
+        g.color = color;
     }
 }

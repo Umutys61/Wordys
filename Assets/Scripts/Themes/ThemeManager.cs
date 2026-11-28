@@ -124,13 +124,13 @@ public class ThemeManager : MonoBehaviour
     private const string FallbackKlasikJson = @"{
       ""id"": ""klasik"", ""names"": { ""tr"": ""Klasik Gece"", ""en"": ""Classic Night"" },
       ""colors"": {
-        ""background"": ""#121213"", ""surface"": ""#1E1E20"", ""surfaceAlt"": ""#2A2A2C"",
-        ""textPrimary"": ""#FFFFFF"", ""textSecondary"": ""#A0A0A5"", ""accent"": ""#538D4E"",
-        ""accentText"": ""#FFFFFF"", ""coin"": ""#F2C94C"", ""danger"": ""#D9534F"",
-        ""tileEmpty"": ""#121213"", ""tileBorder"": ""#3A3A3C"", ""tileFilledBorder"": ""#565758"",
-        ""tileText"": ""#FFFFFF"", ""tileCorrect"": ""#538D4E"", ""tileWrongPlace"": ""#B59F3B"",
-        ""tileAbsent"": ""#3A3A3C"", ""keyDefault"": ""#818384"", ""keyText"": ""#FFFFFF"", ""keyDisabled"": ""#262628""
+        ""background"": ""#141824"", ""surface"": ""#222A3D"", ""surfaceAlt"": ""#323C55"",
+        ""textPrimary"": ""#FFFFFF"", ""textSecondary"": ""#A7B0C8"", ""accent"": ""#1FB57F"",
+        ""accentText"": ""#FFFFFF"", ""coin"": ""#FFC93C"", ""danger"": ""#F2555A"",
+        ""tileEmpty"": ""#1A2030"", ""tileBorder"": ""#3A4560"", ""tileFilledBorder"": ""#64718F"",
+        ""tileText"": ""#FFFFFF"", ""tileCorrect"": ""#1FB57F"", ""tileWrongPlace"": ""#F5A524"",
+        ""tileAbsent"": ""#4B5570"", ""keyDefault"": ""#56627F"", ""keyText"": ""#FFFFFF"", ""keyDisabled"": ""#1F2535""
       },
-      ""tile"": { ""shape"": ""rounded"", ""radius"": 0.12 }
+      ""tile"": { ""shape"": ""rounded"", ""radius"": 0.2 }
     }";
 }

@@ -50,22 +50,27 @@ public class ShopScreen : ScreenBase
         var neon = catalog.ThemeForProduct(NeonProduct);
 
         Title(stack, L.Get("shop"));
-        Product(L.Get("remove_ads"), L.Get("remove_ads_desc"), Entitlements.RemoveAds, data.AdsRemoved);
-        Product(L.Get("neon_theme"), L.Get("neon_theme_desc"), NeonProduct, neon != null && catalog.IsOwned(data, neon.Id));
+        Product(Icon.Video, "danger", L.Get("remove_ads"), L.Get("remove_ads_desc"), Entitlements.RemoveAds, data.AdsRemoved);
+        Product(Icon.Palette, "tileWrongPlace", L.Get("neon_theme"), L.Get("neon_theme_desc"), NeonProduct, neon != null && catalog.IsOwned(data, neon.Id));
 
-        var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textPrimary", height: 110, fontSize: 38);
+        var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textPrimary");
         restore.interactable = Services.Store.Ready && !busy;
     }
 
-    private void Product(string title, string description, string productId, bool owned)
+    private void Product(Icon icon, string badgeRole, string title, string description, string productId, bool owned)
     {
-        var card = UIKit.Card(stack, title, spacing: 16, padding: 34);
-        UIKit.Label(card, title, 48, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var card = UIKit.Card(stack, title, spacing: 16, padding: 30);
+        var head = UIKit.HStack(card, 18, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
+        UIKit.Size(head, height: 84);
+        head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        UIKit.IconBadge(head, icon, badgeRole, "textPrimary", 80);
+        var titleLabel = UIKit.FitLabel(head, title, UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left);
+        UIKit.Size(titleLabel, flexibleWidth: 1);
         UIKit.Label(card, description, 32, "textSecondary", TextAlignmentOptions.Left);
 
         string price = PriceText.Display(Services.Store.PriceOf(productId));
         string text = owned ? L.Get("owned") : price ?? L.Get("store_unavailable");
-        var buy = UIKit.Button(card, text, () => Buy(productId), height: 110, fontSize: 40);
+        var buy = UIKit.Button(card, text, () => Buy(productId), size: BtnSize.Large, icon: owned ? Icon.Check : (Icon?)null);
         buy.interactable = !owned && price != null && !busy;
     }
 

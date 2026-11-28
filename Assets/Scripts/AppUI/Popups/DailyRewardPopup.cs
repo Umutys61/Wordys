@@ -28,7 +28,7 @@ public class DailyRewardPopup : Popup
 
             var slot = UIKit.VStack(strip, 6, new RectOffset(4, 4, 16, 16), $"Day{day}", TextAnchor.MiddleCenter);
             slot.gameObject.AddComponent<UnityEngine.UI.Image>();
-            ThemedGraphic.Attach(slot.gameObject, role, panelSprite: true);
+            ThemedGraphic.Attach(slot.gameObject, role, Look.Raised, 0.22f, 8);
             UIKit.EqualWidth(slot);
 
             var dayLabel = UIKit.Label(slot, L.Get("login_day", day), 24, textRole, style: FontStyles.Bold);
@@ -47,9 +47,9 @@ public class DailyRewardPopup : Popup
         string info = status.CanClaim ? RewardText(status.Day) : L.Get("login_claimed");
         UIKit.Label(card, info, 40, status.CanClaim ? "coin" : "textSecondary", style: FontStyles.Bold);
 
-        var claim = UIKit.Button(card, L.Get(status.CanClaim ? "claim" : "claimed"), Claim, height: 130);
+        var claim = UIKit.Button(card, L.Get(status.CanClaim ? "claim" : "claimed"), Claim, size: BtnSize.Large, icon: Icon.Gift);
         claim.interactable = status.CanClaim;
-        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }
 
     private static string RewardText(int day)

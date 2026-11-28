@@ -45,6 +45,7 @@ public class PopupHost : MonoBehaviour
         card.sizeDelta = new Vector2(940, 0);
         card.anchoredPosition = Vector2.zero;
         card.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        UIKit.Shadow(card, offsetY: -18, alpha: 0.55f);
 
         var popup = overlay.gameObject.AddComponent<T>();
         popup.Host = this;

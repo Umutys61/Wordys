@@ -21,6 +21,6 @@ public class CreditsPopup : Popup
     {
         UIKit.Label(card, L.Get("credits"), 56, "textPrimary", style: FontStyles.Bold);
         UIKit.Label(card, Attribution, 26, "textSecondary", TextAlignmentOptions.Left);
-        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }
 }

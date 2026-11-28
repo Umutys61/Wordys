@@ -14,7 +14,7 @@ public class GameHud : ScreenBase
     public override bool ShowsNav => false;
 
     private const float BarHeight = 140;
-    private const float HintRowHeight = 110;
+    private const float HintRowHeight = 96; // BtnSize.Small
     /// <summary>Space reserved above the grid for this HUD.</summary>
     private const float ReservedTop = BarHeight + HintRowHeight + 40;
 
@@ -32,11 +32,11 @@ public class GameHud : ScreenBase
         game = AppUI.Instance.Game;
         hints = FindFirstObjectByType<HintManager>();
 
-        var bar = UIKit.HStack(root, 20, new RectOffset(30, 30, 20, 10), "Bar", TextAnchor.MiddleCenter, expandWidth: false);
+        var bar = UIKit.HStack(root, 20, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 22, 10), "Bar", TextAnchor.MiddleCenter, expandWidth: false);
         UIKit.Top(bar, BarHeight);
+        bar.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
 
-        var back = UIKit.Button(bar, "<", () => game.ReturnToMenu(), "surface", "textPrimary", height: 100, fontSize: 56);
-        UIKit.Size(back, height: 100, width: 110);
+        UIKit.IconButton(bar, Icon.Back, () => game.ReturnToMenu());
 
         var titles = UIKit.VStack(bar, 0, null, "Titles", TextAnchor.MiddleCenter);
         UIKit.Size(titles, flexibleWidth: 1);
@@ -44,19 +44,18 @@ public class GameHud : ScreenBase
         title.textWrappingMode = TextWrappingModes.NoWrap;
         subtitle = UIKit.Label(titles, "", 30, "danger", style: FontStyles.Bold);
 
-        var coinPill = UIKit.HStack(bar, 12, new RectOffset(20, 26, 10, 10), "Coins", TextAnchor.MiddleLeft, expandWidth: false);
-        coinPill.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(coinPill.gameObject, "surface", panelSprite: true);
-        CoinIcon = (RectTransform)UIKit.Dot(coinPill, "coin", 46).transform;
+        var coinPill = UIKit.Pill(bar, name: "Coins");
+        CoinIcon = (RectTransform)UIKit.Coin(coinPill, 50).transform;
         coinText = UIKit.Label(coinPill, "0", 40, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         coinText.textWrappingMode = TextWrappingModes.NoWrap;
-        UIKit.Size(coinPill, width: 220);
 
-        var hintRow = UIKit.HStack(root, 24, new RectOffset(40, 40, 0, 0), "Hints");
+        var hintRow = UIKit.HStack(root, 18, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 0, 0), "Hints");
         UIKit.Top(hintRow, HintRowHeight, BarHeight + 10);
-        revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", height: HintRowHeight, fontSize: 38);
-        eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", height: HintRowHeight, fontSize: 38);
-        freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", height: HintRowHeight, fontSize: 34);
+        revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Bulb);
+        eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Eraser);
+        freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", BtnSize.Small, Icon.Video);
+        foreach (var b in new[] { revealButton, eliminateButton, freeHintButton })
+            UIKit.EqualWidth(b);
     }
 
     public override void OnShow()

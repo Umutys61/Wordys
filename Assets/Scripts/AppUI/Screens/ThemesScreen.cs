@@ -158,7 +158,7 @@ public class ThemesScreen : ScreenBase
 
     private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled)
     {
-        var button = UIKit.Button(parent, text, action, height: 120);
+        var button = UIKit.Button(parent, text, action);
         button.interactable = enabled;
         UIKit.Fixed(button.GetComponent<Image>(), t.Color(enabled ? "accent" : "surfaceAlt").ToColor());
         UIKit.Fixed(UIKit.ButtonLabel(button), t.Color(enabled ? "accentText" : "textSecondary").ToColor());

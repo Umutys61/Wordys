@@ -36,7 +36,7 @@ public class ResultPopup : Popup
         {
             coinRow = UIKit.HStack(card, 14, null, "Coins", TextAnchor.MiddleCenter, expandWidth: false);
             UIKit.Size(coinRow, height: 70);
-            UIKit.Dot(coinRow, "coin", 54);
+            UIKit.Coin(coinRow, 56);
             var coins = UIKit.Label(coinRow, L.Get("plus_coins", r.CoinsEarned), 50, "coin", style: FontStyles.Bold);
             coins.textWrappingMode = TextWrappingModes.NoWrap;
         }
@@ -57,19 +57,19 @@ public class ResultPopup : Popup
 
         if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
         {
-            doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", height: 110, fontSize: 38);
+            doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", icon: Icon.Video);
             RefreshAdButton();
         }
 
         if (r.ShareText != null)
-            UIKit.Button(card, L.Get("share"), () => ShareService.ShareText(r.ShareText), "tileWrongPlace", "tileText", height: 120);
+            UIKit.Button(card, L.Get("share"), () => ShareService.ShareText(r.ShareText), "tileWrongPlace", "tileText");
 
         if (r.Mode != PlayMode.Daily)
         {
             string key = r.Mode == PlayMode.Journey && r.Won ? "next_level" : "new_word";
-            UIKit.Button(card, L.Get(key), Continue, height: 130);
+            UIKit.Button(card, L.Get(key), Continue, size: BtnSize.Large, icon: Icon.Play);
         }
-        UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", height: 110, fontSize: 40);
+        UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Home);
     }
 
     private void OnEnable()
@@ -143,7 +143,7 @@ public class ResultPopup : Popup
         {
             var tile = UIKit.Rect(row, c.ToString());
             var img = tile.gameObject.AddComponent<Image>();
-            ThemedGraphic.Attach(tile.gameObject, won ? "tileCorrect" : "tileAbsent", tileSprite: true);
+            ThemedGraphic.Attach(tile.gameObject, won ? "tileCorrect" : "tileAbsent", Look.Tile, edge: 8);
             UIKit.Size(img, height: size, width: size);
             var letter = UIKit.Label(tile, c.ToString(), size * 0.55f, "tileText", style: FontStyles.Bold);
             UIKit.Stretch((RectTransform)letter.transform);
