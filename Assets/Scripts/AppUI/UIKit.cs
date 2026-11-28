@@ -225,6 +225,15 @@ public static class UIKit
         return img;
     }
 
+    /// <summary>Gives a graphic a fixed colour that no longer follows the current theme (theme previews).</summary>
+    public static void Fixed(Graphic g, Color color)
+    {
+        var themed = g.GetComponent<ThemedGraphic>();
+        if (themed != null)
+            UnityEngine.Object.DestroyImmediate(themed);
+        g.color = color;
+    }
+
     /// <summary>Toggle-style button: shows on/off text and colours.</summary>
     public static void SetToggle(Button b, bool on, string onText, string offText)
     {
