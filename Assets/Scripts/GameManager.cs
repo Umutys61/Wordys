@@ -214,9 +214,13 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>A hint was used in this round (the "no hints" achievement).</summary>
+    public bool HintUsedThisRound { get; set; }
+
     private void BeginRound(int maxGuesses)
     {
         extraGuessUsed = false;
+        HintUsedThisRound = false;
         gridManager.SetupGrid(wordLength, maxGuesses, language);
         UpdateLevelUI();
     }
@@ -260,6 +264,8 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
+        Achievements.RecordWin(Data, guesses, Mode == PlayMode.Journey && CurrentLevel != null && CurrentLevel.IsHard,
+            HintUsedThisRound);
         EndRound(result);
     }
 

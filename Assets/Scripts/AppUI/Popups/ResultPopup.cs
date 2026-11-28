@@ -65,6 +65,19 @@ public class ResultPopup : Popup
             streak.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
+        // Achievements this round unlocked: a line in the window (a toast would cover the card's top).
+        var fresh = Achievements.TakeNewlyUnlocked(SaveStore.Instance.Data);
+        if (fresh.Count > 0)
+        {
+            SaveStore.Instance.MarkDirty();
+            var achRow = UIKit.HStack(card, 10, null, "Achievement", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(achRow, height: 52);
+            UIKit.IconImage(achRow, Icon.Trophy, "coin", 44);
+            string text = fresh.Count == 1 ? L.Get("ach_new_one", fresh[0].Name(GameSettings.Language)) : L.Get("ach_new_many", fresh.Count);
+            var achLabel = UIKit.Label(achRow, text, 34, "coin", style: FontStyles.Bold);
+            achLabel.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+
         if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
         {
             doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", icon: Icon.Video);

@@ -45,6 +45,8 @@ public class HintManager : MonoBehaviour
 
     private void Pay(int cost)
     {
+        if (gameManager != null)
+            gameManager.HintUsedThisRound = true;
         if (Data.HintTokens > 0)
         {
             Data.HintTokens--;

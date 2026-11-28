@@ -81,6 +81,7 @@ namespace Wordys.Core
         public AdState Ads = new AdState();
         public ThemeState Themes = new ThemeState();
         public SettingsState Settings = new SettingsState();
+        public AchievementState Achievements = new AchievementState();
 
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
@@ -97,6 +98,19 @@ namespace Wordys.Core
             if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
                 Themes.Selected = "klasik";
             Settings ??= new SettingsState();
+            Achievements ??= new AchievementState();
+            if (!Achievements.Seeded)
+            {
+                // Save from before achievements: count the words already found so progress is not lost.
+                Achievements.Seeded = true;
+                foreach (var j in Journeys.Values) Achievements.WordsFound += j?.Wins ?? 0;
+                foreach (var d in Daily.Values) Achievements.WordsFound += d?.Wins ?? 0;
+                foreach (var byLength in FreePlay.Values)
+                    if (byLength != null)
+                        foreach (var s in byLength.Values) Achievements.WordsFound += s?.Wins ?? 0;
+            }
+            Achievements.Claimed ??= new List<string>();
+            Achievements.Announced ??= new List<string>();
 
             foreach (var key in new List<string>(Journeys.Keys))
             {

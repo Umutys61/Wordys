@@ -22,7 +22,8 @@ public class HomeScreen : ScreenBase
     private ThemedGraphic chapterBadge, chapterBadgeIcon, chapterNumberColor, chapterFillColor;
     private RectTransform chapterFill, logo;
     private Button playButton;
-    private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus;
+    private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus, achStatus, achSub;
+    private ThemedGraphic achSubColor;
     private ThemedGraphic dailyStatusColor, loginStatusColor;
     private GameObject adArea;
     private float nextRefresh;
@@ -56,10 +57,9 @@ public class HomeScreen : ScreenBase
         UIKit.Size(row2, height: 230);
         CardButton(row2, Icon.Grid, "tileWrongPlace", L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
         freeSub.text = L.Get("tap_to_play");
-        CardButton(row2, Icon.Help, "accent", L.Get("how_to_play_card"), () => AppUI.Instance.Popups.Show<HowToPlayPopup>(),
-            out var helpStatus, out var helpSub);
-        helpStatus.text = L.Get("how_to_play_status");
-        helpSub.text = L.Get("tap_to_open_short");
+        CardButton(row2, Icon.Trophy, "coin", L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
+            out achStatus, out achSub);
+        achSubColor = achSub.GetComponent<ThemedGraphic>();
 
         var ad = UIKit.Rect(content, "AdArea");
         UIKit.Bottom(ad, AdHeight, 0, UIKit.Margin, UIKit.Margin);
@@ -176,6 +176,7 @@ public class HomeScreen : ScreenBase
         AppUI.Instance.Popups.OnOpened += UpdateBanner;
         Refresh();
         AnimateLogo();
+        AchievementToast.Check(0.6f);
 
         // First home screen of the session: offer the daily reward (spec §7.2).
         if (AppUI.Instance.FirstHomeShow && LoginCalendar.GetStatus(Data.Login, DateTime.Now).CanClaim)
@@ -309,6 +310,11 @@ public class HomeScreen : ScreenBase
             dailyStatusColor.Role = "tileCorrect";
             dailySub.text = daily.Streak > 0 ? L.Get("streak_n", daily.Streak) : L.Get("tap_to_play");
         }
+
+        int claimable = Achievements.ClaimableCount(Data);
+        achStatus.text = L.Get("ach_progress", Achievements.UnlockedCount(Data), Achievements.All.Length);
+        achSub.text = claimable > 0 ? L.Get("ach_claimable", claimable) : L.Get("tap_to_open_short");
+        achSubColor.Role = claimable > 0 ? "coin" : "textSecondary";
 
         var login = LoginCalendar.GetStatus(Data.Login, now);
         if (login.CanClaim)

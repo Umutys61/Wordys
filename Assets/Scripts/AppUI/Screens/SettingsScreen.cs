@@ -56,6 +56,8 @@ public class SettingsScreen : ScreenBase
             Refresh();
         });
 
+        UIKit.Button(stack, L.Get("how_to_play_card"), () => AppUI.Instance.Popups.Show<HowToPlayPopup>(), "surfaceAlt", "textPrimary",
+            BtnSize.Small, Icon.Help);
         UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", BtnSize.Small);
         UIKit.Button(stack, L.Get("terms"), () => Application.OpenURL(TermsUrl), "surfaceAlt", "textPrimary", BtnSize.Small);
         UIKit.Button(stack, L.Get("contact"), () => Application.OpenURL($"mailto:{ContactEmail}?subject=Wordys%20{Application.version}"),

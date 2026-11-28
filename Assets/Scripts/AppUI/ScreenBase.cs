@@ -7,6 +7,7 @@ public enum AppScreen
     Themes,
     Stats,
     Settings,
+    Achievements,
     Game
 }
 

@@ -145,7 +145,7 @@ public class AppUI : MonoBehaviour
     private static readonly Type[] ScreenTypes =
     {
         typeof(HomeScreen), typeof(ShopScreen), typeof(ThemesScreen), typeof(StatsScreen),
-        typeof(SettingsScreen), typeof(GameHud)
+        typeof(SettingsScreen), typeof(AchievementsScreen), typeof(GameHud)
     };
 
     /// <summary>Screens, bars and layers. Called again after a language change.</summary>

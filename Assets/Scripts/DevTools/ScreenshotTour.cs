@@ -48,7 +48,7 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(0.5f);
         yield return Shot("home");
 
-        foreach (var screen in new[] { AppScreen.Shop, AppScreen.Themes, AppScreen.Stats, AppScreen.Settings })
+        foreach (var screen in new[] { AppScreen.Shop, AppScreen.Themes, AppScreen.Stats, AppScreen.Settings, AppScreen.Achievements })
         {
             ui.Show(screen);
             yield return Wait(0.6f);
