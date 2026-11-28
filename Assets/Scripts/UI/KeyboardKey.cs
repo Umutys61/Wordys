@@ -9,15 +9,9 @@ public class KeyboardKey : MonoBehaviour
     [SerializeField] private KeyboardManager keyboardManager;
     [SerializeField] private Button button;
 
-    [Header("Colors")]
-    [SerializeField] private Color defaultColor = new Color(0.506f, 0.514f, 0.518f);
-    [SerializeField] private Color correctColor = new Color(0.325f, 0.553f, 0.306f);
-    [SerializeField] private Color wrongPlaceColor = new Color(0.71f, 0.624f, 0.231f);
-    [SerializeField] private Color notInWordColor = new Color(0.227f, 0.227f, 0.235f);
-    [SerializeField] private Color disabledColor = new Color(0.15f, 0.15f, 0.15f, 0.8f);
-
     private char keyChar;
-    private LetterState currentState = LetterState.NotInWord;
+    private LetterState currentState = LetterState.None;
+    private bool disabled;
 
     public char KeyChar => keyChar;
 
@@ -27,6 +21,20 @@ public class KeyboardKey : MonoBehaviour
         ResetState();
     }
 
+    private void OnEnable()
+    {
+        ThemeManager.Instance.OnThemeChanged += HandleThemeChanged;
+        Repaint();
+    }
+
+    private void OnDisable()
+    {
+        if (ThemeManager.Exists)
+            ThemeManager.Instance.OnThemeChanged -= HandleThemeChanged;
+    }
+
+    private void HandleThemeChanged(ThemeDefinition _) => Repaint();
+
     public void OnClick()
     {
         keyboardManager.PressLetter(keyChar);
@@ -34,37 +42,47 @@ public class KeyboardKey : MonoBehaviour
 
     public void SetState(LetterState newState)
     {
-
         if (newState < currentState)
             return;
 
         currentState = newState;
-        button.image.color = GetColor(newState);
+        Repaint();
     }
 
     public void ResetState()
     {
-        currentState = LetterState.NotInWord;
-        button.image.color = defaultColor;
+        currentState = LetterState.None;
+        disabled = false;
         button.interactable = true;
-        keyText.color = Color.white;
+        Repaint();
     }
 
     public void DisableKey()
     {
+        disabled = true;
         button.interactable = false;
-        button.image.color = disabledColor;
-        keyText.color = new Color(0.85f, 0.85f, 0.85f);
+        Repaint();
     }
 
-    private Color GetColor(LetterState state)
+    /// <summary>Paints the key for its current state with the current theme's colours.</summary>
+    private void Repaint()
     {
-        return state switch
+        if (button == null || button.image == null)
+            return;
+
+        ThemeColors.ApplyPanelShape(button.image, 0.2f);
+
+        if (disabled)
         {
-            LetterState.Correct => correctColor,
-            LetterState.WrongPlace => wrongPlaceColor,
-            LetterState.NotInWord => notInWordColor,
-            _ => defaultColor
-        };
+            button.image.color = ThemeColors.Get("keyDisabled");
+            var text = ThemeColors.Get("keyText");
+            text.a *= 0.45f;
+            keyText.color = text;
+            return;
+        }
+
+        button.image.color = ThemeColors.ForState(currentState, "keyDefault");
+        // Scored keys sit on tile colours, so they use the tile text colour for contrast.
+        keyText.color = ThemeColors.Get(currentState == LetterState.None ? "keyText" : "tileText");
     }
 }

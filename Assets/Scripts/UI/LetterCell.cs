@@ -10,16 +10,6 @@ public class LetterCell : MonoBehaviour
     [SerializeField] private TMP_Text letterText;
     [SerializeField] private Image backgroundImage;
 
-    [Header("Colors")]
-    [SerializeField] private Color normalColor = new Color(0.07f, 0.07f, 0.075f);
-    [SerializeField] private Color correctColor = new Color(0.325f, 0.553f, 0.306f);
-    [SerializeField] private Color wrongPlaceColor = new Color(0.71f, 0.624f, 0.231f);
-    [SerializeField] private Color notInWordColor = new Color(0.227f, 0.227f, 0.235f);
-
-    [Header("Border Colors")]
-    [SerializeField] private Color emptyBorderColor = new Color(0.227f, 0.227f, 0.235f);
-    [SerializeField] private Color filledBorderColor = new Color(0.337f, 0.341f, 0.345f);
-
     public char Letter { get; private set; }
 
     private RectTransform rectTransform;
@@ -28,6 +18,9 @@ public class LetterCell : MonoBehaviour
 
     private bool locked;
     public bool IsLocked => locked;
+
+    private bool scored;
+    private LetterState scoredState;
 
     private void Awake()
     {
@@ -43,6 +36,20 @@ public class LetterCell : MonoBehaviour
         Clear();
     }
 
+    private void OnEnable()
+    {
+        ThemeManager.Instance.OnThemeChanged += HandleThemeChanged;
+        Repaint();
+    }
+
+    private void OnDisable()
+    {
+        if (ThemeManager.Exists)
+            ThemeManager.Instance.OnThemeChanged -= HandleThemeChanged;
+    }
+
+    private void HandleThemeChanged(ThemeDefinition _) => Repaint();
+
     public void SetLetter(char letter)
     {
         if (locked) return;
@@ -51,10 +58,8 @@ public class LetterCell : MonoBehaviour
 
         letterText.text = Letter.ToString();
 
-        backgroundImage.color = normalColor;
-
-        outline.enabled = true;
-        outline.effectColor = filledBorderColor;
+        scored = false;
+        Repaint();
     }
 
     public void SetLetterForced(char letter)
@@ -78,31 +83,48 @@ public class LetterCell : MonoBehaviour
     {
         Letter = '\0';
         letterText.text = string.Empty;
-        backgroundImage.color = normalColor;
 
         locked = false;
-
-        if (outline != null)
-        {
-            outline.enabled = true;
-            outline.effectColor = emptyBorderColor;
-        }
+        scored = false;
+        Repaint();
     }
 
     public void SetState(LetterState state)
     {
-        backgroundImage.color = state switch
-        {
-            LetterState.Correct => correctColor,
-            LetterState.WrongPlace => wrongPlaceColor,
-            LetterState.NotInWord => notInWordColor,
-            _ => normalColor
-        };
+        scored = true;
+        scoredState = state;
+        Repaint();
+    }
 
-        if (outline != null)
+    /// <summary>Paints the cell for its current state with the colours and tile shape of the current theme.</summary>
+    private void Repaint()
+    {
+        if (backgroundImage == null)
+            return;
+
+        var theme = ThemeColors.Theme;
+        ThemeColors.ApplyTileShape(backgroundImage, theme);
+        letterText.color = ThemeColors.Get("tileText");
+
+        if (scored)
         {
-            outline.enabled = false;
+            backgroundImage.color = ThemeColors.ForState(scoredState, "tileEmpty");
+            SetOutline(theme.Tile.Glow && scoredState != LetterState.None, backgroundImage.color, new Vector2(3, 3));
         }
+        else
+        {
+            backgroundImage.color = ThemeColors.Get("tileEmpty");
+            SetOutline(true, ThemeColors.Get(IsEmpty() ? "tileBorder" : "tileFilledBorder"), new Vector2(2, -2));
+        }
+    }
+
+    private void SetOutline(bool on, Color color, Vector2 distance)
+    {
+        if (outline == null)
+            return;
+        outline.enabled = on;
+        outline.effectColor = color;
+        outline.effectDistance = distance;
     }
 
     public void Shake(float strength = 10f, float duration = 0.15f)

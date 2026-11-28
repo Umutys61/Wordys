@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Wordys.Core;
+
+/// <summary>
+/// Loads every theme from Resources/Themes/*.json and holds the one on screen.
+/// Created on first use, lives for the whole session.
+/// </summary>
+public class ThemeManager : MonoBehaviour
+{
+    private static ThemeManager instance;
+
+    public static ThemeManager Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                var go = new GameObject("ThemeManager");
+                DontDestroyOnLoad(go);
+                instance = go.AddComponent<ThemeManager>();
+                instance.Load();
+            }
+            return instance;
+        }
+    }
+
+    /// <summary>True while a manager is alive; use in OnDisable so quitting does not create a new one.</summary>
+    public static bool Exists => instance != null;
+
+    public ThemeCatalog Catalog { get; private set; }
+    public ThemeDefinition Current { get; private set; }
+    public event Action<ThemeDefinition> OnThemeChanged;
+
+    private bool previewing;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        if (Catalog == null)
+            Load();
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+
+    private void Load()
+    {
+        var themes = new List<ThemeDefinition>();
+        foreach (var file in Resources.LoadAll<TextAsset>("Themes"))
+        {
+            try
+            {
+                themes.Add(ThemeParser.Parse(file.text));
+            }
+            catch (ThemeFormatException e)
+            {
+                Debug.LogError($"Theme file '{file.name}' skipped: {e.Message}");
+            }
+        }
+
+        if (themes.Count == 0)
+        {
+            Debug.LogError("No theme could be loaded; using the built-in classic colours.");
+            themes.Add(ThemeParser.Parse(FallbackKlasikJson));
+        }
+
+        Catalog = new ThemeCatalog(themes);
+        Current = SaveStore.Instance != null ? Catalog.Selected(SaveStore.Instance.Data) : Catalog.Get(ThemeCatalog.DefaultId);
+        SfxPlayer.Instance?.SetPreset(Current.SoundPreset);
+    }
+
+    /// <summary>Select and save an owned theme.</summary>
+    public void Apply(string id)
+    {
+        var data = SaveStore.Instance.Data;
+        if (!Catalog.Select(data, id))
+            return;
+        SaveStore.Instance.MarkDirty();
+        previewing = false;
+        Show(Catalog.Selected(data));
+    }
+
+    /// <summary>Show a theme without saving it (theme shop preview).</summary>
+    public void Preview(string id)
+    {
+        previewing = true;
+        Show(Catalog.Get(id));
+    }
+
+    public void EndPreview()
+    {
+        if (!previewing)
+            return;
+        previewing = false;
+        Show(Catalog.Selected(SaveStore.Instance.Data));
+    }
+
+    /// <summary>Re-read the saved choice (e.g. after a chest unlocked a theme the player had selected before).</summary>
+    public void Refresh()
+    {
+        if (!previewing && SaveStore.Instance != null)
+            Show(Catalog.Selected(SaveStore.Instance.Data));
+    }
+
+    private void Show(ThemeDefinition theme)
+    {
+        if (theme == null || theme == Current)
+            return;
+        Current = theme;
+        SfxPlayer.Instance?.SetPreset(theme.SoundPreset);
+        OnThemeChanged?.Invoke(theme);
+    }
+
+    private const string FallbackKlasikJson = @"{
+      ""id"": ""klasik"", ""names"": { ""tr"": ""Klasik Gece"", ""en"": ""Classic Night"" },
+      ""colors"": {
+        ""background"": ""#121213"", ""surface"": ""#1E1E20"", ""surfaceAlt"": ""#2A2A2C"",
+        ""textPrimary"": ""#FFFFFF"", ""textSecondary"": ""#A0A0A5"", ""accent"": ""#538D4E"",
+        ""accentText"": ""#FFFFFF"", ""coin"": ""#F2C94C"", ""danger"": ""#D9534F"",
+        ""tileEmpty"": ""#121213"", ""tileBorder"": ""#3A3A3C"", ""tileFilledBorder"": ""#565758"",
+        ""tileText"": ""#FFFFFF"", ""tileCorrect"": ""#538D4E"", ""tileWrongPlace"": ""#B59F3B"",
+        ""tileAbsent"": ""#3A3A3C"", ""keyDefault"": ""#818384"", ""keyText"": ""#FFFFFF"", ""keyDisabled"": ""#262628""
+      },
+      ""tile"": { ""shape"": ""rounded"", ""radius"": 0.12 }
+    }";
+}
