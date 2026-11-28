@@ -1,0 +1,373 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+using Wordys.Core;
+
+/// <summary>
+/// The new UI, built entirely from code when the scene loads (plan 2).
+/// Layers, back to front: theme background canvas (-100) → old scene Canvas with the
+/// grid and keyboard (0) → this canvas (10): screens, bars, popups, effects, toasts.
+/// The old menu/stats/coin/banner objects of the scene are hidden, not deleted.
+/// </summary>
+public class AppUI : MonoBehaviour
+{
+    public static AppUI Instance { get; private set; }
+
+    public AppScreen Current { get; private set; } = AppScreen.Home;
+    public PopupHost Popups { get; private set; }
+    public TopBar TopBar { get; private set; }
+    public BottomNav Nav { get; private set; }
+    /// <summary>Full-screen layer above popups for particles and flying coins.</summary>
+    public RectTransform EffectsLayer { get; private set; }
+    public Canvas Canvas { get; private set; }
+    public RectTransform SafeRoot { get; private set; }
+
+    public GameManager Game { get; private set; }
+    public MainMenuController Menu { get; private set; }
+    public GameObject GamePanel { get; private set; }
+
+    /// <summary>Raised after the UI was rebuilt (language change).</summary>
+    public event Action OnRebuilt;
+
+    private readonly Dictionary<AppScreen, ScreenBase> screens = new Dictionary<AppScreen, ScreenBase>();
+    private RectTransform uiRoot;
+    private RectTransform toastLayer;
+    private AppScreen previous = AppScreen.Home;
+    private Rect lastSafeArea;
+    private bool homeShownOnce;
+
+    /// <summary>True the first time the home screen appears in this session (auto daily reward).</summary>
+    public bool FirstHomeShow { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (Instance != null || FindFirstObjectByType<GameManager>() == null)
+            return;
+        new GameObject("AppUI").AddComponent<AppUI>();
+    }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        Game = FindFirstObjectByType<GameManager>();
+        Menu = FindFirstObjectByType<MainMenuController>();
+        GamePanel = Menu != null ? Menu.GamePanel : null;
+
+        if (SfxPlayer.Instance == null)
+            gameObject.AddComponent<SfxPlayer>();
+        ThemeManager.Instance.Refresh();
+        SfxPlayer.Instance.SetPreset(ThemeManager.Instance.Current.SoundPreset);
+        ThemeManager.Instance.OnThemeChanged += HandleThemeChanged;
+
+        EnsureEventSystem();
+        BuildBackground();
+        BuildCanvas();
+        HideLegacy();
+        BuildUI();
+
+        GameSettings.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDestroy()
+    {
+        GameSettings.OnLanguageChanged -= HandleLanguageChanged;
+        if (ThemeManager.Exists)
+            ThemeManager.Instance.OnThemeChanged -= HandleThemeChanged;
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void HandleThemeChanged(ThemeDefinition theme) => SfxPlayer.Instance?.SetPreset(theme.SoundPreset);
+
+    #region Building
+
+    private static void EnsureEventSystem()
+    {
+        if (FindFirstObjectByType<EventSystem>() != null)
+            return;
+        var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+        DontDestroyOnLoad(es);
+    }
+
+    private static Canvas NewCanvas(string name, int order, Transform parent)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.layer = 5;
+        go.transform.SetParent(parent, false);
+        var canvas = go.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = order;
+        var scaler = go.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1080, 1920);
+        scaler.matchWidthOrHeight = 0.5f;
+        return canvas;
+    }
+
+    private void BuildBackground()
+    {
+        var canvas = NewCanvas("AppBackground", -100, transform);
+        var bg = UIKit.Rect(canvas.transform, "Background");
+        UIKit.Stretch(bg);
+        bg.gameObject.AddComponent<Image>().raycastTarget = false;
+        bg.gameObject.AddComponent<ThemeBackground>();
+        DecorHook?.Invoke(canvas.transform);
+    }
+
+    /// <summary>Set by DecorLayer (Task 11) to add floating decor above the background.</summary>
+    public static Action<Transform> DecorHook;
+
+    private void BuildCanvas()
+    {
+        Canvas = NewCanvas("AppCanvas", 10, transform);
+        Canvas.gameObject.AddComponent<GraphicRaycaster>();
+
+        SafeRoot = UIKit.Rect(Canvas.transform, "SafeArea");
+        ApplySafeArea();
+    }
+
+    /// <summary>Screens, bars and layers. Called again after a language change.</summary>
+    private void BuildUI()
+    {
+        uiRoot = UIKit.Rect(SafeRoot, "UI");
+        UIKit.Stretch(uiRoot);
+
+        var screenLayer = UIKit.Rect(uiRoot, "Screens");
+        UIKit.Stretch(screenLayer);
+
+        screens.Clear();
+        var screenTypes = typeof(ScreenBase).Assembly.GetTypes()
+            .Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(ScreenBase)))
+            .OrderBy(t => t.Name);
+        foreach (var type in screenTypes)
+        {
+            var root = UIKit.Rect(screenLayer, type.Name);
+            UIKit.Stretch(root);
+            var screen = (ScreenBase)root.gameObject.AddComponent(type);
+            screen.Init(root);
+            screens[screen.Id] = screen;
+            root.gameObject.SetActive(false);
+        }
+
+        TopBar = TopBar.Create(uiRoot);
+        Nav = BottomNav.Create(uiRoot);
+
+        var popupLayer = UIKit.Rect(uiRoot, "Popups");
+        UIKit.Stretch(popupLayer);
+        Popups = popupLayer.gameObject.AddComponent<PopupHost>();
+
+        // Effects and toasts cover the whole screen, safe area or not.
+        EffectsLayer = UIKit.Rect(uiRoot, "Effects");
+        UIKit.Stretch(EffectsLayer);
+        toastLayer = UIKit.Rect(uiRoot, "Toasts");
+        UIKit.Stretch(toastLayer);
+    }
+
+    private void HandleLanguageChanged(GameLanguage _)
+    {
+        var current = Current;
+        Popups.CloseAll();
+        Destroy(uiRoot.gameObject);
+        BuildUI();
+        if (current == AppScreen.Game)
+            ShowGame();
+        else
+            Show(current);
+        OnRebuilt?.Invoke();
+    }
+
+    /// <summary>Hides the old scene UI that the new screens replace.</summary>
+    private void HideLegacy()
+    {
+        if (GamePanel == null)
+            return;
+
+        var canvas = GamePanel.transform.parent;
+        foreach (var name in new[] { "MainMenuPanel", "StatsPanel", "CoinText", "AdBanner" })
+        {
+            var t = canvas.Find(name);
+            if (t != null)
+                t.gameObject.SetActive(false);
+        }
+
+        // The game screen has no banner: let the grid and keyboard use the full height.
+        var panel = (RectTransform)GamePanel.transform;
+        panel.offsetMin = new Vector2(panel.offsetMin.x, 0);
+        panel.offsetMax = new Vector2(panel.offsetMax.x, 0);
+    }
+
+    #endregion
+
+    #region Navigation
+
+    public ScreenBase Get(AppScreen id) => screens.TryGetValue(id, out var s) ? s : null;
+
+    public void Show(AppScreen id)
+    {
+        if (id == AppScreen.Game)
+        {
+            ShowGame();
+            return;
+        }
+
+        if (GamePanel != null)
+            GamePanel.SetActive(false);
+
+        if (id != Current && Current != AppScreen.Settings)
+            previous = Current == AppScreen.Game ? AppScreen.Home : Current;
+
+        if (id == AppScreen.Home && !homeShownOnce)
+        {
+            homeShownOnce = true;
+            FirstHomeShow = true;
+        }
+        SwitchTo(id);
+        FirstHomeShow = false;
+    }
+
+    /// <summary>Game screen: the scene's grid and keyboard plus the game HUD.</summary>
+    public void ShowGame()
+    {
+        if (GamePanel != null)
+            GamePanel.SetActive(true);
+        SwitchTo(AppScreen.Game);
+    }
+
+    public void ShowHome()
+    {
+        Popups.CloseAll();
+        Show(AppScreen.Home);
+    }
+
+    private void SwitchTo(AppScreen id)
+    {
+        var old = Get(Current);
+        if (old != null && old.gameObject.activeSelf)
+        {
+            old.OnHide();
+            old.gameObject.SetActive(false);
+        }
+
+        Current = id;
+        var screen = Get(id);
+        bool inGame = id == AppScreen.Game;
+        TopBar.gameObject.SetActive(!inGame);
+        Nav.gameObject.SetActive(!inGame && (screen == null || screen.ShowsNav));
+        Nav.Select(id);
+
+        if (screen != null)
+        {
+            screen.gameObject.SetActive(true);
+            screen.OnShow();
+        }
+    }
+
+    /// <summary>Android back (Escape): popup → sub screen → game → home; nothing on home.</summary>
+    public void Back()
+    {
+        if (Popups.IsOpen)
+        {
+            Popups.CloseTop();
+            return;
+        }
+
+        switch (Current)
+        {
+            case AppScreen.Home:
+                return;
+            case AppScreen.Game:
+                Game.ReturnToMenu();
+                return;
+            case AppScreen.Settings:
+                Show(previous);
+                return;
+            default:
+                Show(AppScreen.Home);
+                return;
+        }
+    }
+
+    private void Update()
+    {
+        var kb = Keyboard.current;
+        if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            Back();
+
+        if (Screen.safeArea != lastSafeArea)
+            ApplySafeArea();
+    }
+
+    #endregion
+
+    #region Safe area
+
+    private void ApplySafeArea()
+    {
+        lastSafeArea = Screen.safeArea;
+        if (SafeRoot == null || Screen.width <= 0 || Screen.height <= 0)
+            return;
+        var size = new Vector2(Screen.width, Screen.height);
+        SafeRoot.anchorMin = lastSafeArea.position / size;
+        SafeRoot.anchorMax = (lastSafeArea.position + lastSafeArea.size) / size;
+        SafeRoot.offsetMin = SafeRoot.offsetMax = Vector2.zero;
+    }
+
+    /// <summary>Height hidden by a notch at the top, in canvas units.</summary>
+    public float TopInset
+    {
+        get
+        {
+            float scale = Canvas != null && Canvas.scaleFactor > 0 ? Canvas.scaleFactor : 1f;
+            return (Screen.height - Screen.safeArea.yMax) / scale;
+        }
+    }
+
+    #endregion
+
+    #region Toast
+
+    /// <summary>Short message near the top of the screen for 1.5 seconds.</summary>
+    public void Toast(string text)
+    {
+        if (toastLayer == null || string.IsNullOrEmpty(text))
+            return;
+
+        UIKit.Clear(toastLayer); // one at a time
+        var pill = UIKit.HStack(toastLayer, 0, new RectOffset(44, 44, 22, 22), "Toast");
+        pill.gameObject.AddComponent<Image>();
+        ThemedGraphic.Attach(pill.gameObject, "surfaceAlt", panelSprite: true);
+        pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1);
+        pill.pivot = new Vector2(0.5f, 1);
+        pill.anchoredPosition = new Vector2(0, -320);
+        var fitter = pill.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var label = UIKit.Label(pill, text, 40, "textPrimary", style: FontStyles.Bold);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+
+        var group = pill.gameObject.AddComponent<CanvasGroup>();
+        group.blocksRaycasts = false;
+        group.alpha = 0;
+        Tween.Fade(group, 1, 0.15f);
+        Tween.Fade(group, 0, 0.3f, delay: 1.5f, done: () =>
+        {
+            if (pill != null)
+                Destroy(pill.gameObject);
+        });
+    }
+
+    #endregion
+}
