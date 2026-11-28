@@ -1,0 +1,155 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace Wordys.EditorTools
+{
+    /// <summary>
+    /// Android release build, callable from the menu or from the command line:
+    /// Unity -batchmode -quit -buildTarget Android -executeMethod Wordys.EditorTools.BuildScript.BuildAndroid
+    ///       -versionName 1.0.0 -versionCode 1
+    /// Signing comes from environment variables (never from the repo):
+    /// WORDYS_KEYSTORE, WORDYS_KEYSTORE_PASS, WORDYS_KEY_ALIAS, WORDYS_KEY_PASS.
+    /// </summary>
+    public static class BuildScript
+    {
+        public const string PackageName = "com.umutys.wordys";
+        private const string IconPath = "Assets/Textures/AppIcon.png";
+        private static readonly string[] AndroidDefines = { "WORDYS_ADMOB", "WORDYS_IAP" };
+
+        [MenuItem("Wordys/Apply Android Player Settings")]
+        public static void ApplyPlayerSettings()
+        {
+            var android = NamedBuildTarget.Android;
+
+            PlayerSettings.companyName = "Umutys";
+            PlayerSettings.productName = "Wordys";
+            PlayerSettings.SetApplicationIdentifier(android, PackageName);
+            PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
+            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+
+            var defines = PlayerSettings.GetScriptingDefineSymbols(android)
+                .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                .Union(AndroidDefines)
+                .ToArray();
+            PlayerSettings.SetScriptingDefineSymbols(android, string.Join(";", defines));
+
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+            if (icon != null)
+                PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+            else
+                Debug.LogWarning($"App icon missing at {IconPath} (run tools/make_store_art.py).");
+
+            ApplyAdMobAppId();
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>
+        /// Copies the app id from Resources/ads_config.json into the Google Mobile Ads plugin settings
+        /// (its settings class is internal, so it is reached by reflection). Without it the app crashes on start.
+        /// </summary>
+        private static void ApplyAdMobAppId()
+        {
+            var config = JsonUtility.FromJson<AdsConfig>(File.ReadAllText("Assets/Resources/ads_config.json"));
+            var type = Type.GetType("GoogleMobileAds.Editor.GoogleMobileAdsSettings, GoogleMobileAds.Editor");
+            var load = type?.GetMethod("LoadInstance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (load == null)
+            {
+                Debug.LogWarning("Google Mobile Ads settings not found; is the plugin installed?");
+                return;
+            }
+
+            var settings = (UnityEngine.Object)load.Invoke(null, null);
+            var so = new SerializedObject(settings);
+            so.FindProperty("adMobAndroidAppId").stringValue = config.appId;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(settings);
+            if (config.IsTest)
+                Debug.LogWarning("AdMob is using Google's TEST app id (fine for testing, replace before production).");
+        }
+
+        public static void BuildAndroid()
+        {
+            try
+            {
+                string versionName = Arg("-versionName") ?? PlayerSettings.bundleVersion;
+                int versionCode = int.TryParse(Arg("-versionCode"), out int code) ? code : PlayerSettings.Android.bundleVersionCode;
+
+                ApplyPlayerSettings();
+                PlayerSettings.bundleVersion = versionName;
+                PlayerSettings.Android.bundleVersionCode = versionCode;
+                EditorUserBuildSettings.buildAppBundle = true;
+
+                if (!ApplySigning())
+                {
+                    Fail("Signing environment variables are missing (WORDYS_KEYSTORE, WORDYS_KEYSTORE_PASS, WORDYS_KEY_ALIAS, WORDYS_KEY_PASS).");
+                    return;
+                }
+
+                var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                Directory.CreateDirectory("Builds");
+                string output = $"Builds/Wordys-{versionName}-{versionCode}.aab";
+
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = output,
+                    target = BuildTarget.Android,
+                    targetGroup = BuildTargetGroup.Android,
+                    options = BuildOptions.None
+                });
+
+                if (report.summary.result != BuildResult.Succeeded)
+                {
+                    Fail($"Build {report.summary.result} with {report.summary.totalErrors} error(s).");
+                    return;
+                }
+
+                Debug.Log($"Build succeeded: {output} ({report.summary.totalSize / (1024 * 1024)} MB)");
+            }
+            catch (Exception e)
+            {
+                Fail(e.ToString());
+            }
+        }
+
+        private static bool ApplySigning()
+        {
+            string keystore = Environment.GetEnvironmentVariable("WORDYS_KEYSTORE");
+            string storePass = Environment.GetEnvironmentVariable("WORDYS_KEYSTORE_PASS");
+            string alias = Environment.GetEnvironmentVariable("WORDYS_KEY_ALIAS");
+            string keyPass = Environment.GetEnvironmentVariable("WORDYS_KEY_PASS");
+            if (string.IsNullOrEmpty(keystore) || string.IsNullOrEmpty(storePass) || string.IsNullOrEmpty(alias) || string.IsNullOrEmpty(keyPass))
+                return false;
+
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = keystore;
+            PlayerSettings.Android.keystorePass = storePass;
+            PlayerSettings.Android.keyaliasName = alias;
+            PlayerSettings.Android.keyaliasPass = keyPass;
+            return true;
+        }
+
+        private static string Arg(string name)
+        {
+            var args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, name);
+            return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        }
+
+        private static void Fail(string message)
+        {
+            Debug.LogError("BUILD FAILED: " + message);
+            if (Application.isBatchMode)
+                EditorApplication.Exit(1);
+        }
+    }
+}

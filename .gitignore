@@ -30,3 +30,9 @@ Tests~/**/obj/
 
 # Python caches (tools)
 __pycache__/
+
+# Android builds
+/Builds/
+
+# Unity temp
+/.utmp/
