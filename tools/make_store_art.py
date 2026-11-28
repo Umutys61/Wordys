@@ -5,16 +5,17 @@ Outputs:
   docs/store/icon-512.png          512x512   (Play listing icon)
   docs/store/feature-graphic.png   1024x500  (Play feature graphic)
 
-Font: LiberationSans (SIL Open Font License) from the project's TextMesh Pro folder.
+Fonts: Baloo 2 ExtraBold for the icon and LiberationSans for the feature graphic.
 Usage:  python tools/make_store_art.py  (needs Pillow)
 """
+import json
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, "Assets", "TextMesh Pro", "Fonts", "LiberationSans.ttf")
 
-# Klasik theme (Wordys' own palette, not Wordle's).
+# Feature graphic palette.
 BG = (20, 24, 36)
 BG_TOP = (30, 36, 56)
 GREEN = (31, 181, 127)
@@ -55,21 +56,44 @@ def letter(draw, center, text, size, color=WHITE):
 
 
 def icon(size):
-    s = size * SS
-    img = background(s, s)
-    d = ImageDraw.Draw(img)
+    with open(os.path.join(ROOT, "Assets", "Resources", "Themes", "klasik.json"), encoding="utf-8") as source:
+        theme = json.load(source)
+    side = size * SS
+    top = ImageColor.getrgb(theme["background"]["top"])
+    bottom = ImageColor.getrgb(theme["background"]["bottom"])
+    img = Image.new("RGB", (side, side))
+    draw = ImageDraw.Draw(img)
+    for y in range(side):
+        t = y / (side - 1)
+        draw.line((0, y, side, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
 
-    # Two small tiles behind, one big green tile in front: a guess row at a glance.
-    small = int(s * 0.30)
-    r_small = int(small * 0.18)
-    tile(d, (int(s * 0.10), int(s * 0.10), int(s * 0.10) + small, int(s * 0.10) + small), YELLOW, r_small)
-    tile(d, (int(s * 0.60), int(s * 0.60), int(s * 0.60) + small, int(s * 0.60) + small), GREY, r_small)
+    # A lifted amber tile breaks the grid while keeping the silhouette compact.
+    positions = [(0.16, 0.17, "tileCorrect"), (0.51, 0.12, "tileWrongPlace"),
+                 (0.16, 0.52, "tileCorrect"), (0.51, 0.52, "tileAbsent")]
+    width = round(side * 0.33)
+    radius = round(width * 0.22)
+    rim = max(1, round(side * 0.003))
+    for x, y, role in positions:
+        left, top_y = round(x * side), round(y * side)
+        right, base = left + width, top_y + width
+        face = ImageColor.getrgb(theme["colors"][role])
+        draw.rounded_rectangle((left, top_y, right, base), radius, fill=shade(face, 0.51),
+                               outline=bottom, width=rim)
+        draw.rounded_rectangle((left + rim, top_y + rim, right - rim, base - width // 9),
+                               radius - rim, fill=face)
+        draw.line((left + radius, top_y + rim, right - radius, top_y + rim),
+                  fill=tuple(round(v + (255 - v) * 0.30) for v in face), width=rim)
 
-    big = int(s * 0.58)
-    x0 = (s - big) // 2
-    tile(d, (x0, x0, x0 + big, x0 + big), GREEN, int(big * 0.16))
-    letter(d, (s // 2, s // 2 - int(big * 0.02)), "W", int(big * 0.72))
-    return img.resize((size, size), Image.LANCZOS)
+    font_path = os.path.join(ROOT, "Assets", "Resources", "Fonts", "Baloo2-ExtraBold.ttf")
+    font = ImageFont.truetype(font_path, round(side * 0.64))
+    l, t, r, b = draw.textbbox((0, 0), "W", font=font)
+    x = (side - l - r) / 2
+    y = side * 0.49 - (t + b) / 2
+    draw.text((x, y + side * 0.012), "W", font=font, fill=bottom,
+              stroke_width=round(side * 0.010), stroke_fill=bottom)
+    draw.text((x, y), "W", font=font, fill=theme["colors"]["tileText"],
+              stroke_width=round(side * 0.006), stroke_fill=bottom)
+    return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def feature_graphic():
