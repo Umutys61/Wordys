@@ -20,6 +20,7 @@ public class TopBar : MonoBehaviour
         UIKit.Top(rt, Height);
         var bar = rt.gameObject.AddComponent<TopBar>();
         bar.Build(rt);
+        bar.Refresh(); // OnEnable ran before Build, when there were no labels to fill yet
         return bar;
     }
 

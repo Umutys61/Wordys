@@ -53,8 +53,9 @@ public static class UIKit
         var le = c.GetComponent<LayoutElement>() ?? c.gameObject.AddComponent<LayoutElement>();
         if (height >= 0) le.preferredHeight = le.minHeight = height;
         if (width >= 0) le.preferredWidth = le.minWidth = width;
-        le.flexibleWidth = flexibleWidth;
-        le.flexibleHeight = flexibleHeight;
+        // A fixed size means "do not grow" unless flexibility is asked for explicitly.
+        le.flexibleWidth = flexibleWidth >= 0 ? flexibleWidth : width >= 0 ? 0 : -1;
+        le.flexibleHeight = flexibleHeight >= 0 ? flexibleHeight : height >= 0 ? 0 : -1;
         return le;
     }
 
@@ -178,6 +179,8 @@ public static class UIKit
         h.childControlWidth = h.childControlHeight = true;
         h.childForceExpandWidth = expandWidth;
         h.childForceExpandHeight = true;
+        // Inside a vertical stack a row is as tall as its content, not stretched to fill.
+        rt.gameObject.AddComponent<LayoutElement>().flexibleHeight = 0;
         return rt;
     }
 

@@ -11,6 +11,8 @@ public class SettingsScreen : ScreenBase
 
     /// <summary>GitHub Pages copy of docs/privacy/index.html.</summary>
     public const string PrivacyUrl = "https://umutys61.github.io/Wordys/privacy/";
+    public const string TermsUrl = "https://umutys61.github.io/Wordys/terms/";
+    public const string ContactEmail = "umutys.games@gmail.com";
 
     private Button turkish, english, sound, haptics;
 
@@ -48,6 +50,9 @@ public class SettingsScreen : ScreenBase
         });
 
         UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+        UIKit.Button(stack, L.Get("terms"), () => Application.OpenURL(TermsUrl), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+        UIKit.Button(stack, L.Get("contact"), () => Application.OpenURL($"mailto:{ContactEmail}?subject=Wordys%20{Application.version}"),
+            "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
         UIKit.Button(stack, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>(), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
 
         if (Services.Ads != null && Services.Ads.PrivacyOptionsRequired)

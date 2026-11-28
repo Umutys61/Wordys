@@ -39,6 +39,7 @@ public class AppUI : MonoBehaviour
     private RectTransform toastLayer;
     private AppScreen previous = AppScreen.Home;
     private Rect lastSafeArea;
+    private Vector2Int lastScreenSize;
     private bool homeShownOnce;
 
     /// <summary>True the first time the home screen appears in this session (auto daily reward).</summary>
@@ -313,11 +314,29 @@ public class AppUI : MonoBehaviour
 
         if (Screen.safeArea != lastSafeArea)
             ApplySafeArea();
+        if (Screen.width != lastScreenSize.x || Screen.height != lastScreenSize.y)
+            ApplyScaleMode();
     }
 
     #endregion
 
     #region Safe area
+
+    /// <summary>
+    /// The layout is designed for 1080 units of width. On screens taller than 16:9 (most phones)
+    /// match the width so nothing overflows sideways; on wider ones (tablets) match the height.
+    /// Applied to every canvas, the scene's old one (grid + keyboard) included.
+    /// </summary>
+    private void ApplyScaleMode()
+    {
+        lastScreenSize = new Vector2Int(Screen.width, Screen.height);
+        if (Screen.width <= 0)
+            return;
+        float match = Screen.height / (float)Screen.width >= 1920f / 1080f ? 0f : 1f;
+        foreach (var scaler in FindObjectsByType<CanvasScaler>(FindObjectsSortMode.None))
+            if (scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+                scaler.matchWidthOrHeight = match;
+    }
 
     private void ApplySafeArea()
     {

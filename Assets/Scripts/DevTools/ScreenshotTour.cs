@@ -1,0 +1,149 @@
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+using System;
+using System.Collections;
+using System.IO;
+using System.Text;
+using UnityEngine;
+
+/// <summary>
+/// Automated visual check (development builds only). Started with the command-line flag
+/// "-wordysTour <folder>": walks through every screen, plays one round, saves a screenshot
+/// of each step and every logged error/exception to errors.txt, then quits.
+/// </summary>
+public class ScreenshotTour : MonoBehaviour
+{
+    private string folder;
+    private readonly StringBuilder errors = new StringBuilder();
+    private int shot;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Boot()
+    {
+        var args = Environment.GetCommandLineArgs();
+        int i = Array.IndexOf(args, "-wordysTour");
+        if (i < 0 || i + 1 >= args.Length)
+            return;
+
+        var tour = new GameObject("ScreenshotTour").AddComponent<ScreenshotTour>();
+        tour.folder = args[i + 1];
+        Directory.CreateDirectory(tour.folder);
+    }
+
+    private void OnEnable() => Application.logMessageReceived += OnLog;
+    private void OnDisable() => Application.logMessageReceived -= OnLog;
+
+    private void OnLog(string message, string stack, LogType type)
+    {
+        if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+            errors.Append('[').Append(type).Append("] ").AppendLine(message).AppendLine(stack);
+    }
+
+    private IEnumerator Start()
+    {
+        yield return Wait(2f);
+        var ui = AppUI.Instance;
+
+        yield return Shot("daily_reward_popup");
+        ui.Popups.CloseAll();
+        yield return Wait(0.5f);
+        yield return Shot("home");
+
+        foreach (var screen in new[] { AppScreen.Shop, AppScreen.Themes, AppScreen.Stats, AppScreen.Settings })
+        {
+            ui.Show(screen);
+            yield return Wait(0.6f);
+            yield return Shot(screen.ToString().ToLowerInvariant());
+        }
+
+        ui.Popups.Show<CreditsPopup>();
+        yield return Wait(0.6f);
+        yield return Shot("credits");
+        ui.Popups.CloseAll();
+
+        // One journey round: a wrong guess, then the answer.
+        ui.Show(AppScreen.Home);
+        ui.Menu.OnPlayJourney();
+        yield return Wait(1f);
+        yield return Shot("game_start");
+
+        var game = ui.Game;
+        string target = game.Words.TargetWord;
+        string wrong = null;
+        foreach (var w in game.Words.Answers)
+        {
+            string upper = Wordys.Core.LanguageInfo.ToUpper(w, game.RoundLanguage);
+            if (upper != target)
+            {
+                wrong = upper;
+                break;
+            }
+        }
+
+        if (wrong != null)
+        {
+            yield return Type(game.Grid, wrong);
+            yield return Wait(2.5f); // flip animation
+            yield return Shot("game_after_guess");
+        }
+
+        var hints = FindFirstObjectByType<HintManager>();
+        CoinManager.Instance.AddCoins(200);
+        hints.UseEliminate();
+        yield return Wait(0.5f);
+        yield return Shot("game_eliminate_hint");
+
+        yield return Type(game.Grid, target);
+        yield return Wait(target.Length * 0.25f + 0.5f);
+        yield return Shot("game_win_effect");
+        yield return Wait(1.5f);
+        yield return Shot("result_popup");
+
+        // Themes: preview Orman and Neon on the home screen.
+        ui.Popups.CloseAll();
+        ui.Show(AppScreen.Home);
+        foreach (var theme in new[] { "orman", "neon" })
+        {
+            ThemeManager.Instance.Preview(theme);
+            yield return Wait(1f);
+            yield return Shot("home_" + theme);
+        }
+        ThemeManager.Instance.Preview("neon");
+        ui.Menu.OnPlayJourney();
+        yield return Wait(1f);
+        yield return Shot("game_neon");
+        ThemeManager.Instance.EndPreview();
+
+        // English UI.
+        ui.Show(AppScreen.Home);
+        GameSettings.Language = Wordys.Core.GameLanguage.English;
+        yield return Wait(0.8f);
+        yield return Shot("home_english");
+        GameSettings.Language = Wordys.Core.GameLanguage.Turkish;
+
+        File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
+        yield return Wait(0.5f);
+        Application.Quit();
+    }
+
+    private static IEnumerator Type(GridManager grid, string word)
+    {
+        foreach (char c in word)
+        {
+            grid.AddLetter(c);
+            yield return Wait(0.08f);
+        }
+        grid.SubmitRow();
+    }
+
+    private IEnumerator Shot(string name)
+    {
+        yield return new WaitForEndOfFrame();
+        shot++;
+        ScreenCapture.CaptureScreenshot(Path.Combine(folder, $"{shot:00}_{name}.png"));
+        yield return null;
+        yield return null;
+    }
+
+    private static WaitForSecondsRealtime Wait(float s) => new WaitForSecondsRealtime(s);
+}
+#endif

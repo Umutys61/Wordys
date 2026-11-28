@@ -121,6 +121,31 @@ namespace Wordys.EditorTools
             }
         }
 
+        /// <summary>Windows development build used for the automated screenshot tour (ScreenshotTour).</summary>
+        public static void BuildWindowsTour()
+        {
+            try
+            {
+                var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = "Builds/WinTour/Wordys.exe",
+                    target = BuildTarget.StandaloneWindows64,
+                    targetGroup = BuildTargetGroup.Standalone,
+                    options = BuildOptions.Development
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    Fail($"Windows build {report.summary.result}");
+                else
+                    Debug.Log("Build succeeded: Builds/WinTour/Wordys.exe");
+            }
+            catch (Exception e)
+            {
+                Fail(e.ToString());
+            }
+        }
+
         private static bool ApplySigning()
         {
             string keystore = Environment.GetEnvironmentVariable("WORDYS_KEYSTORE");
