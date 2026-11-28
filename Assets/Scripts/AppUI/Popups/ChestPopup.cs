@@ -13,7 +13,7 @@ public class ChestPopup : Popup
     private const float StageHeight = 440;
 
     private ChestContent chest;
-    private int chapter;
+    private string header, title, afterOpen;
     private Color color;
 
     private RectTransform chestRoot, lid, lockBadge, rays, glow, rewards, coinChip;
@@ -21,11 +21,22 @@ public class ChestPopup : Popup
     private Button button;
     private bool opening, opened;
 
+    /// <summary>Chapter chest: "Chapter 4 complete", the chapter's name and colour, the next chapter after opening.</summary>
     public void Setup(ChestContent content, int completedChapter)
     {
+        var lang = GameSettings.Language;
+        Setup(content, L.Get("chapter_done", completedChapter), Chapters.Get(completedChapter).Name(lang),
+            ThemeColors.Chapter(completedChapter), L.Get("next_chapter", Chapters.Get(completedChapter + 1).Name(lang)));
+    }
+
+    /// <summary>Any chest (day 7 of the login calendar too): small header, big title, chest colour, line shown once open.</summary>
+    public void Setup(ChestContent content, string headerText, string titleText, Color chestColor, string afterOpenText)
+    {
         chest = content;
-        chapter = completedChapter;
-        color = ThemeColors.Chapter(completedChapter);
+        header = headerText;
+        title = titleText;
+        color = chestColor;
+        afterOpen = afterOpenText;
     }
 
     public override void OnBack()
@@ -40,9 +51,9 @@ public class ChestPopup : Popup
     public override void Build(RectTransform card)
     {
         var lang = GameSettings.Language;
-        var done = UIKit.Label(card, L.Get("chapter_done", chapter), UIKit.CaptionSize + 4, "accent", style: FontStyles.Bold);
+        var done = UIKit.Label(card, header, UIKit.CaptionSize + 4, "accent", style: FontStyles.Bold);
         done.GetComponent<ThemedGraphic>().FixedColor = color;
-        UIKit.FitLabel(card, Chapters.Get(chapter).Name(lang), UIKit.TitleSize, "textPrimary");
+        UIKit.FitLabel(card, title, UIKit.TitleSize, "textPrimary");
 
         var stage = UIKit.Rect(card, "Stage");
         UIKit.Size(stage, height: StageHeight);
@@ -231,7 +242,7 @@ public class ChestPopup : Popup
         Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => target != null, () =>
         {
             Effects.CoinFly(target, AppUI.Instance.CoinTarget, Mathf.Clamp(chest.Coins / 20, 4, 10));
-            hint.text = L.Get("next_chapter", Chapters.Get(chapter + 1).Name(GameSettings.Language));
+            hint.text = afterOpen ?? "";
             UIKit.ButtonLabel(button).text = L.Get("collect");
             button.interactable = true;
         }, delay + 0.1f);

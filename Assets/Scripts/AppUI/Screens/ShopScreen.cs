@@ -4,7 +4,8 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Shop (spec §9, §7.5): Remove Ads and the Neon theme at the store's localised price, plus restore.
+/// Shop (spec §9, §7.5): Remove Ads (with what it removes) and the Neon theme (with a preview board)
+/// at the store's localised price, a way to the coin themes, and restore.
 /// </summary>
 public class ShopScreen : ScreenBase
 {
@@ -18,8 +19,8 @@ public class ShopScreen : ScreenBase
     protected override void Build(RectTransform root)
     {
         var content = ContentArea(root);
-        stack = UIKit.VStack(content, 30, new RectOffset(40, 40, 0, 40), "Stack");
-        UIKit.Stretch(stack);
+        var scroll = UIKit.ScrollList(content, out stack, 30, new RectOffset(40, 40, 0, 60));
+        UIKit.Stretch((RectTransform)scroll.transform);
     }
 
     public override void OnShow()
@@ -50,27 +51,69 @@ public class ShopScreen : ScreenBase
         var neon = catalog.ThemeForProduct(NeonProduct);
 
         Title(stack, L.Get("shop"));
-        Product(Icon.Video, "danger", L.Get("remove_ads"), L.Get("remove_ads_desc"), Entitlements.RemoveAds, data.AdsRemoved);
-        Product(Icon.Palette, "tileWrongPlace", L.Get("neon_theme"), L.Get("neon_theme_desc"), NeonProduct, neon != null && catalog.IsOwned(data, neon.Id));
 
-        var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textPrimary");
+        var ads = Product(Icon.Video, "danger", L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved, crossed: true);
+        foreach (var key in new[] { "no_banner", "no_interstitial", "rewarded_optional" })
+            Benefit(ads, L.Get(key));
+        BuyButton(ads, Entitlements.RemoveAds, data.AdsRemoved);
+
+        bool neonOwned = neon != null && catalog.IsOwned(data, neon.Id);
+        var neonCard = Product(Icon.Palette, "tileWrongPlace", L.Get("neon_theme"), NeonProduct, neonOwned);
+        if (neon != null)
+            ThemesScreen.MiniBoard(neonCard, neon);
+        UIKit.Label(neonCard, L.Get("neon_theme_desc"), 32, "textSecondary");
+        BuyButton(neonCard, NeonProduct, neonOwned);
+
+        // Themes for coins live on the Themes screen; point there instead of repeating them.
+        var more = Product(Icon.Palette, "coin", L.Get("coin_themes"), null, false);
+        UIKit.Label(more, L.Get("coin_themes_desc"), 32, "textSecondary", TextAlignmentOptions.Left);
+        UIKit.Button(more, L.Get("go_to_themes"), () => AppUI.Instance.Show(AppScreen.Themes), "surfaceAlt", "textPrimary",
+            icon: Icon.Palette);
+
+        var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textSecondary", BtnSize.Small);
         restore.interactable = Services.Store.Ready && !busy;
     }
 
-    private void Product(Icon icon, string badgeRole, string title, string description, string productId, bool owned)
+    /// <summary>Card with an icon badge and title; crossed draws a red slash over the icon ("no ads").</summary>
+    private RectTransform Product(Icon icon, string badgeRole, string title, string productId, bool owned, bool crossed = false)
     {
-        var card = UIKit.Card(stack, title, spacing: 16, padding: 30);
+        var card = UIKit.Card(stack, title, spacing: 18, padding: 30);
         var head = UIKit.HStack(card, 18, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
-        UIKit.Size(head, height: 84);
+        UIKit.Size(head, height: 88);
         head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        UIKit.IconBadge(head, icon, badgeRole, "textPrimary", 80);
+        var badge = UIKit.IconBadge(head, icon, badgeRole, badgeRole == "coin" ? "background" : "textPrimary", 84);
+        if (crossed)
+        {
+            var slash = UIKit.Panel(badge, "textPrimary", "Slash", Look.Flat, 0.5f);
+            slash.sizeDelta = new Vector2(70, 9);
+            slash.anchoredPosition = new Vector2(0, 4);
+            slash.localEulerAngles = new Vector3(0, 0, 40);
+        }
         var titleLabel = UIKit.FitLabel(head, title, UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left);
         UIKit.Size(titleLabel, flexibleWidth: 1);
-        UIKit.Label(card, description, 32, "textSecondary", TextAlignmentOptions.Left);
+        if (owned)
+            UIKit.IconImage(head, Icon.Check, "accent", 56);
+        return card;
+    }
 
+    private static void Benefit(Transform card, string text)
+    {
+        var row = UIKit.HStack(card, 14, new RectOffset(6, 0, 0, 0), "Benefit", TextAnchor.MiddleLeft, expandWidth: false);
+        row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        UIKit.IconImage(row, Icon.Check, "accent", 40);
+        var label = UIKit.Label(row, text, 32, "textPrimary", TextAlignmentOptions.Left);
+        UIKit.Size(label, flexibleWidth: 1);
+    }
+
+    private void BuyButton(Transform card, string productId, bool owned)
+    {
         string price = PriceText.Display(Services.Store.PriceOf(productId));
         string text = owned ? L.Get("owned") : price ?? L.Get("store_unavailable");
-        var buy = UIKit.Button(card, text, () => Buy(productId), size: BtnSize.Large, icon: owned ? Icon.Check : (Icon?)null);
+        // No price yet (store offline): a quiet grey button instead of a dimmed big green one.
+        bool unavailable = !owned && price == null;
+        var buy = UIKit.Button(card, text, () => Buy(productId), unavailable ? "surfaceAlt" : "accent",
+            unavailable ? "textSecondary" : "accentText", unavailable ? BtnSize.Medium : BtnSize.Large,
+            owned ? Icon.Check : (Icon?)null);
         buy.interactable = !owned && price != null && !busy;
     }
 

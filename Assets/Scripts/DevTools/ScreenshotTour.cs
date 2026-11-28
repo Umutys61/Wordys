@@ -63,6 +63,11 @@ public class ScreenshotTour : MonoBehaviour
         // One journey round: a wrong guess, then the answer.
         ui.Show(AppScreen.Home);
         SaveStore.Instance.Data.Settings.TutorialSeen = false; // first round: "how to play" opens
+        SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish).Level = 30; // a hard level (every 10th)
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.6f);
+        yield return Shot("home_hard_level");
         ui.Menu.OnPlayJourney();
         yield return Wait(2.2f);
         yield return Shot("how_to_play");

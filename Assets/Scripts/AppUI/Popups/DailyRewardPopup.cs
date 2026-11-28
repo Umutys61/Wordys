@@ -18,30 +18,34 @@ public class DailyRewardPopup : Popup
         UIKit.Label(card, L.Get("daily_reward"), 58, "textPrimary", style: FontStyles.Bold);
 
         var strip = UIKit.HStack(card, 10, null, "Days");
-        UIKit.Size(strip, height: 190);
+        UIKit.Size(strip, height: 210);
         for (int day = 1; day <= 7; day++)
         {
             bool claimed = day <= claimedUpTo;
             bool today = status.CanClaim && day == status.Day;
-            string role = claimed ? "accent" : today ? "coin" : "surfaceAlt";
-            string textRole = claimed ? "accentText" : today ? "background" : "textSecondary";
+            // Today stands out (green, a little bigger); collected days are ticked; day 7 is a gift.
+            string role = today ? "accent" : "surfaceAlt";
+            string textRole = today ? "accentText" : claimed ? "textSecondary" : "textPrimary";
 
-            var slot = UIKit.VStack(strip, 6, new RectOffset(4, 4, 16, 16), $"Day{day}", TextAnchor.MiddleCenter);
+            var slot = UIKit.VStack(strip, 4, new RectOffset(4, 4, 14, 20), $"Day{day}", TextAnchor.MiddleCenter);
             slot.gameObject.AddComponent<UnityEngine.UI.Image>();
-            ThemedGraphic.Attach(slot.gameObject, role, Look.Raised, 0.22f, 8);
+            ThemedGraphic.Attach(slot.gameObject, role, Look.Raised, 0.22f, 8, claimed ? 0.6f : 1f);
             UIKit.EqualWidth(slot);
+            if (today)
+                slot.localScale = Vector3.one * 1.08f;
 
-            var dayLabel = UIKit.Label(slot, L.Get("login_day", day), 24, textRole, style: FontStyles.Bold);
-            dayLabel.textWrappingMode = TextWrappingModes.NoWrap;
-            dayLabel.enableAutoSizing = true;
-            dayLabel.fontSizeMin = 16;
-            dayLabel.fontSizeMax = 24;
+            var dayLabel = UIKit.FitLabel(slot, L.Get("login_day", day), 22, textRole);
+            dayLabel.fontSizeMin = 14;
+
+            Icon icon = claimed ? Icon.Check : day == 7 ? Icon.Gift : Icon.Coin;
+            string iconRole = claimed ? "accent" : day == 7 && today ? "accentText" : "coin";
+            var iconRow = UIKit.HStack(slot, 0, null, "Icon", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(iconRow, height: 56);
+            UIKit.IconImage(iconRow, icon, iconRole, claimed ? 44 : 52);
+
             string reward = day == 7 ? L.Get("chest") : Economy.LoginRewards[day - 1].ToString();
-            var rewardLabel = UIKit.Label(slot, reward, day == 7 ? 26 : 38, textRole, style: FontStyles.Bold);
-            rewardLabel.textWrappingMode = TextWrappingModes.NoWrap;
-            rewardLabel.enableAutoSizing = true;
-            rewardLabel.fontSizeMin = 18;
-            rewardLabel.fontSizeMax = day == 7 ? 26 : 38;
+            var rewardLabel = UIKit.FitLabel(slot, reward, day == 7 ? 24 : 32, textRole);
+            rewardLabel.fontSizeMin = 14;
         }
 
         string info = status.CanClaim ? RewardText(status.Day) : L.Get("login_claimed");
@@ -77,8 +81,15 @@ public class DailyRewardPopup : Popup
         }
         else
         {
-            JourneyProgress.ApplyChest(data, Chests.ForLoginDay7());
-            SfxPlayer.Instance?.Play(Sfx.Chest);
+            // Day 7: the chest opens in the same window as a chapter chest.
+            var chest = Chests.ForLoginDay7();
+            JourneyProgress.ApplyChest(data, chest);
+            SaveStore.Instance.MarkDirty();
+            var host = Host;
+            Close();
+            host.Show<ChestPopup>(p => p.Setup(chest, L.Get("day7_chest"), L.Get("weekly_reward"),
+                ThemeColors.Get("coin"), L.Get("see_you_tomorrow")));
+            return;
         }
         SaveStore.Instance.MarkDirty();
 

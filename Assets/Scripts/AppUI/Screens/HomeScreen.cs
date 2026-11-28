@@ -6,7 +6,8 @@ using Wordys.Core;
 
 /// <summary>
 /// Home "hub" (spec §9 B): tile logo, chapter card, big PLAY button and four cards
-/// (daily word, daily reward, free play, achievements), banner space at the bottom.
+/// (daily word, daily reward, free play, how to play), banner space at the bottom.
+/// Achievements come in 1.1; until then their slot teaches the rules instead of saying "coming soon".
 /// </summary>
 public class HomeScreen : ScreenBase
 {
@@ -15,7 +16,9 @@ public class HomeScreen : ScreenBase
     private const float AdHeight = 150;
     private static readonly string[] LogoRoles = { "tileCorrect", "tileWrongPlace", "tileCorrect", "tileAbsent", "tileCorrect", "tileWrongPlace" };
 
-    private TMP_Text chapterNumber, chapterTitle, chapterCount, chapterChest, hardHint;
+    private TMP_Text chapterNumber, chapterTitle, chapterCount, chapterChest, hardText;
+    private GameObject hardBadge;
+    private float nextLogoWave;
     private ThemedGraphic chapterBadge, chapterBadgeIcon, chapterNumberColor, chapterFillColor;
     private RectTransform chapterFill, logo;
     private Button playButton;
@@ -40,7 +43,7 @@ public class HomeScreen : ScreenBase
         BuildChapterCard(stack);
 
         playButton = UIKit.Button(stack, "", () => AppUI.Instance.Menu.OnPlayJourney(), size: BtnSize.Hero, icon: Icon.Play);
-        hardHint = UIKit.Label(stack, "", UIKit.CaptionSize, "danger", style: FontStyles.Bold);
+        BuildHardBadge(playButton.transform);
 
         var row1 = UIKit.HStack(stack, UIKit.Gap, null, "Row1");
         UIKit.Size(row1, height: 230);
@@ -53,10 +56,10 @@ public class HomeScreen : ScreenBase
         UIKit.Size(row2, height: 230);
         CardButton(row2, Icon.Grid, "tileWrongPlace", L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
         freeSub.text = L.Get("tap_to_play");
-        var achievements = CardButton(row2, Icon.Trophy, "surfaceAlt", L.Get("achievements"), null, out var achStatus, out var achSub);
-        achStatus.text = L.Get("coming_soon");
-        achSub.text = "";
-        achievements.interactable = false;
+        CardButton(row2, Icon.Help, "accent", L.Get("how_to_play_card"), () => AppUI.Instance.Popups.Show<HowToPlayPopup>(),
+            out var helpStatus, out var helpSub);
+        helpStatus.text = L.Get("how_to_play_status");
+        helpSub.text = L.Get("tap_to_open_short");
 
         var ad = UIKit.Rect(content, "AdArea");
         UIKit.Bottom(ad, AdHeight, 0, UIKit.Margin, UIKit.Margin);
@@ -82,6 +85,24 @@ public class HomeScreen : ScreenBase
             var letter = UIKit.Label(tile, word[i].ToString(), 68, "tileText", style: FontStyles.Bold);
             UIKit.Stretch((RectTransform)letter.transform, 0, 0, 0, 10);
         }
+    }
+
+    /// <summary>"Hard · 2×" sticker on the PLAY button's top-right corner, shown on hard levels.</summary>
+    private void BuildHardBadge(Transform button)
+    {
+        var badge = UIKit.Pill(button, "danger", "HardBadge", 6);
+        badge.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 22, 4, 10);
+        var fitter = badge.gameObject.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        badge.anchorMin = badge.anchorMax = new Vector2(1, 1);
+        badge.pivot = new Vector2(1, 0.5f);
+        badge.anchoredPosition = new Vector2(-12, 4);
+        badge.localEulerAngles = new Vector3(0, 0, -5);
+        UIKit.IconImage(badge, Icon.Flame, "accentText", 34);
+        hardText = UIKit.Label(badge, "", 28, "accentText", style: FontStyles.Bold);
+        hardText.textWrappingMode = TextWrappingModes.NoWrap;
+        hardBadge = badge.gameObject;
     }
 
     private void BuildChapterCard(Transform parent)
@@ -226,6 +247,14 @@ public class HomeScreen : ScreenBase
             return;
         nextRefresh = Time.unscaledTime + 1f;
         RefreshCards();
+
+        // Every few seconds the logo tiles do a little wave, so the screen never feels frozen.
+        if (Time.unscaledTime >= nextLogoWave)
+        {
+            if (nextLogoWave > 0)
+                AnimateLogo();
+            nextLogoWave = Time.unscaledTime + 7f;
+        }
     }
 
     private void Refresh()
@@ -250,8 +279,8 @@ public class HomeScreen : ScreenBase
 
         UIKit.ButtonLabel(playButton).text = L.Get("play_level", journey.Level);
         var spec = LevelRules.Get(journey.Level);
-        hardHint.text = spec.IsHard ? L.Get("hard_level_hint", spec.MaxGuesses) : "";
-        hardHint.gameObject.SetActive(spec.IsHard);
+        hardText.text = L.Get("hard_level_sticker", spec.MaxGuesses);
+        hardBadge.SetActive(spec.IsHard);
 
         var lengths = LevelRules.UnlockedLengths(journey.HighestLevel);
         freeStatus.text = L.Get("n_letters_list", string.Join(" · ", lengths));

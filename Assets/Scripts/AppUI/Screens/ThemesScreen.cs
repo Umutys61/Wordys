@@ -75,7 +75,7 @@ public class ThemesScreen : ScreenBase
     }
 
     /// <summary>Five tiles (KALEM / WORDS) in the theme's tile shape and colours.</summary>
-    private static void MiniBoard(Transform parent, ThemeDefinition t)
+    public static void MiniBoard(Transform parent, ThemeDefinition t)
     {
         string word = GameSettings.Language == GameLanguage.Turkish ? "KALEM" : "WORDS";
         var row = UIKit.HStack(parent, 14, null, "Board", TextAnchor.MiddleCenter, expandWidth: false);
@@ -116,11 +116,13 @@ public class ThemesScreen : ScreenBase
         string text;
         System.Action action = null;
         bool enabled = true;
+        Icon? icon = null;
 
         if (selected)
         {
             text = L.Get("selected");
             enabled = false;
+            icon = Icon.Check;
         }
         else if (owned)
         {
@@ -131,16 +133,19 @@ public class ThemesScreen : ScreenBase
         {
             text = L.Get("unlock_chapter", t.UnlockChapter);
             enabled = false;
+            icon = Icon.Lock;
         }
         else if (sellsForCoins)
         {
             text = t.CoinPrice.ToString();
             action = () => Buy(t.Id);
+            icon = Icon.Coin;
         }
         else
         {
             text = L.Get("premium");
             enabled = false;
+            icon = Icon.Lock;
         }
 
         // Premium themes can also be bought with real money at the store's localised price.
@@ -151,18 +156,26 @@ public class ThemesScreen : ScreenBase
             return;
         }
 
-        ThemedButton(parent, t, text, action, enabled, sellsForCoins && !owned && !selected);
+        ThemedButton(parent, t, text, action, enabled, icon);
         if (storeOption)
             StoreButton(parent, t);
     }
 
     private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled,
-        bool coinPrice = false)
+        Icon? icon = null)
     {
-        var button = UIKit.Button(parent, text, action, icon: coinPrice ? Icon.Coin : (Icon?)null, iconRole: "coin");
+        var button = UIKit.Button(parent, text, action, icon: icon);
         button.interactable = enabled;
+        // Locked / selected buttons stay readable in the theme's own colours (no grey-on-grey).
+        var colors = button.colors;
+        colors.disabledColor = Color.white;
+        button.colors = colors;
         UIKit.Fixed(button.GetComponent<Image>(), t.Color(enabled ? "accent" : "surfaceAlt").ToColor());
-        UIKit.Fixed(UIKit.ButtonLabel(button), t.Color(enabled ? "accentText" : "textSecondary").ToColor());
+        var textColor = enabled ? t.Color("accentText").ToColor() : t.Color("textPrimary").ToColor() * new Color(1, 1, 1, 0.75f);
+        UIKit.Fixed(UIKit.ButtonLabel(button), textColor);
+        var iconImage = icon.HasValue ? button.transform.Find("Content/" + icon.Value) : null;
+        if (iconImage != null)
+            UIKit.Fixed(iconImage.GetComponent<Image>(), icon == Icon.Coin ? t.Color("coin").ToColor() : textColor);
     }
 
     private void StoreButton(Transform parent, ThemeDefinition t)

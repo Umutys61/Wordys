@@ -29,7 +29,7 @@ public class StatsScreen : ScreenBase
 
         var journey = data.Journey(lang);
         var j = Section(L.Get("journey"));
-        Numbers(j, (journey.Level, "level_label"), (journey.HighestLevel, "highest_level"), (journey.Played, "played"));
+        Numbers(j, (journey.Level, "level_label"), (HubSummary.Chapter(journey).Chapter, "chapter_label"), (journey.Played, "played"));
         Numbers(j, (HubSummary.WinPercent(journey), "win_pct"), (journey.Streak, "streak"), (journey.BestStreak, "best_streak"));
         Distribution(j, journey.GuessDistribution);
 

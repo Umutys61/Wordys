@@ -26,11 +26,16 @@ public class ResultPopup : Popup
     {
         var r = result;
         UIKit.Label(card, L.Get(r.Won ? "congrats" : "you_lost"), 66, r.Won ? "accent" : "danger", style: FontStyles.Bold);
+        // The next level, inside the window (a toast here would overlap the card's top edge).
+        if (r.Won && r.Mode == PlayMode.Journey && !r.AlreadyPlayed)
+            UIKit.Label(card, L.Get("level_unlocked", r.Level + 1), 34, "textPrimary", style: FontStyles.Bold);
         if (r.AlreadyPlayed)
             UIKit.Label(card, L.Get("already_played_today"), 36, "textSecondary");
 
         UIKit.Label(card, L.Get("the_word"), 32, "textSecondary");
         WordTiles(card, r.Word, r.Won);
+        if (r.Won && r.GuessesUsed > 0 && r.MaxGuesses > 0)
+            UIKit.Label(card, L.Get("solved_in", r.GuessesUsed, r.MaxGuesses), 32, "textSecondary", style: FontStyles.Bold);
 
         if (r.CoinsEarned > 0 && !r.AlreadyPlayed)
         {
@@ -39,10 +44,26 @@ public class ResultPopup : Popup
             UIKit.Coin(coinRow, 56);
             var coins = UIKit.Label(coinRow, L.Get("plus_coins", r.CoinsEarned), 50, "coin", style: FontStyles.Bold);
             coins.textWrappingMode = TextWrappingModes.NoWrap;
+
+            // Hard level paid double: say so next to the coins.
+            if (r.Mode == PlayMode.Journey && r.Level > 0 && LevelRules.Get(r.Level).IsHard)
+            {
+                var badge = UIKit.Pill(coinRow, "danger", "Hard", 6);
+                badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(12, 18, 2, 8);
+                UIKit.IconImage(badge, Icon.Flame, "accentText", 30);
+                var x2 = UIKit.Label(badge, "2×", 30, "accentText", style: FontStyles.Bold);
+                x2.textWrappingMode = TextWrappingModes.NoWrap;
+            }
         }
 
         if (r.Won && r.Streak >= 2 && !r.AlreadyPlayed)
-            UIKit.Label(card, L.Get("streak_n", r.Streak), 38, "textPrimary", style: FontStyles.Bold);
+        {
+            var streakRow = UIKit.HStack(card, 10, null, "Streak", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(streakRow, height: 52);
+            UIKit.IconImage(streakRow, Icon.Flame, "tileWrongPlace", 44);
+            var streak = UIKit.Label(streakRow, L.Get("streak_n", r.Streak), 38, "textPrimary", style: FontStyles.Bold);
+            streak.textWrappingMode = TextWrappingModes.NoWrap;
+        }
 
         if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
         {
@@ -115,8 +136,6 @@ public class ResultPopup : Popup
             Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => this != null,
                 () => Host.Show<ChestPopup>(p => p.Setup(r.Chest, LevelRules.Get(r.Level).Chapter)), delay: 0.6f);
         }
-        if (result.Won && result.Mode == PlayMode.Journey)
-            Effects.Toast(L.Get("level_up", SaveStore.Instance.Data.Journey(AppUI.Instance.Game.RoundLanguage).Level));
 
         if (coinRow != null)
         {

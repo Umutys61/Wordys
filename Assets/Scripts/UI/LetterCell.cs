@@ -22,6 +22,13 @@ public class LetterCell : MonoBehaviour
     private bool scored;
     private LetterState scoredState;
 
+    /// <summary>Letter size follows the cell size (GridManager).</summary>
+    public void SetTextSize(float size)
+    {
+        if (letterText != null)
+            letterText.fontSize = size;
+    }
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();

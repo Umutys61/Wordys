@@ -52,6 +52,7 @@ public class GridManager : MonoBehaviour
         for (int i = 0; i < rows * columns; i++)
         {
             var cell = Instantiate(cellPrefab, gridContainer);
+            cell.SetTextSize(cellTextSize);
             cells.Add(cell);
         }
         
@@ -209,6 +210,13 @@ public class GridManager : MonoBehaviour
     #region Helpers
 
     /// <summary>Square cells sized to fit both the width (columns) and, if known, the height (rows).</summary>
+    /// <summary>Re-sizes the cells after the grid area changed size (GameLayoutFitter).</summary>
+    public void RefreshLayout()
+    {
+        if (gridContainer != null)
+            ApplyLayout();
+    }
+
     private void ApplyLayout()
     {
         var gridLayout = gridContainer.GetComponent<UnityEngine.UI.GridLayoutGroup>();
@@ -217,7 +225,7 @@ public class GridManager : MonoBehaviour
 
         gridLayout.constraintCount = columns;
         gridLayout.spacing = columns > 5 ? new Vector2(8, 8) : new Vector2(15, 15);
-        gridLayout.childAlignment = columns > 5 ? TextAnchor.MiddleCenter : TextAnchor.LowerCenter;
+        gridLayout.childAlignment = TextAnchor.MiddleCenter;
 
         RectTransform rt = gridContainer.GetComponent<RectTransform>();
         float width = rt.rect.width;
@@ -236,7 +244,7 @@ public class GridManager : MonoBehaviour
         }
 
         float availableWidth = width - (columns - 1) * gridLayout.spacing.x - gridLayout.padding.left - gridLayout.padding.right;
-        float cellSize = Mathf.Min(availableWidth / columns, columns <= 5 ? 145f : 150f);
+        float cellSize = Mathf.Min(availableWidth / columns, columns <= 5 ? 180f : 150f);
 
         if (height > 1)
         {
@@ -245,7 +253,13 @@ public class GridManager : MonoBehaviour
         }
 
         gridLayout.cellSize = new Vector2(cellSize, cellSize);
+        cellTextSize = cellSize * 0.5f;
+        foreach (var cell in cells)
+            if (cell != null)
+                cell.SetTextSize(cellTextSize);
     }
+
+    private float cellTextSize = 72f;
 
     private void ShakeCurrentRow()
     {

@@ -24,6 +24,8 @@ public class GameHud : ScreenBase
     private GameManager game;
     private HintManager hints;
     private bool legacyHidden;
+    private GameObject hardBadge;
+    private LevelSpec announced;
 
     public RectTransform CoinIcon { get; private set; }
 
@@ -43,7 +45,14 @@ public class GameHud : ScreenBase
         UIKit.Size(titles, flexibleWidth: 1);
         title = UIKit.Label(titles, "", 42, "textPrimary", style: FontStyles.Bold);
         title.textWrappingMode = TextWrappingModes.NoWrap;
-        subtitle = UIKit.Label(titles, "", 30, "danger", style: FontStyles.Bold);
+        // Hard level: a red badge with a flame under the title.
+        var badgeRow = UIKit.HStack(titles, 0, null, "HardRow", TextAnchor.MiddleCenter, expandWidth: false);
+        var badge = UIKit.Pill(badgeRow, "danger", "HardBadge", 6);
+        badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 20, 2, 8);
+        UIKit.IconImage(badge, Icon.Flame, "accentText", 30);
+        subtitle = UIKit.Label(badge, "", 26, "accentText", style: FontStyles.Bold);
+        subtitle.textWrappingMode = TextWrappingModes.NoWrap;
+        hardBadge = badgeRow.gameObject;
 
         var coinPill = UIKit.Pill(bar, name: "Coins");
         CoinIcon = (RectTransform)UIKit.Coin(coinPill, 50).transform;
@@ -72,6 +81,16 @@ public class GameHud : ScreenBase
         // First round ever: explain the colours before the first guess.
         if (!SaveStore.Instance.Data.Settings.TutorialSeen)
             ShowHowToPlay();
+    }
+
+    /// <summary>Once per hard level, when it starts: what changes (fewer tries, double coins).</summary>
+    private void AnnounceHardLevel(LevelSpec level)
+    {
+        if (!level.IsHard || ReferenceEquals(level, announced))
+            return;
+        announced = level;
+        Effects.Toast(L.Get("hard_level_toast", level.MaxGuesses));
+        Tween.Punch(hardBadge.transform, 0.25f, 0.4f, 0.2f);
     }
 
     private void ShowHowToPlay()
@@ -109,6 +128,7 @@ public class GameHud : ScreenBase
         if (!legacyHidden)
         {
             legacyHidden = true;
+            GameLayoutFitter.Attach(panel);
             foreach (var path in new[] { "Hint", "BackBtn", "PopupCanvas", "GameLayout/TitleText", "GameLayout/LevelText" })
             {
                 var t = panel.transform.Find(path);
@@ -136,7 +156,8 @@ public class GameHud : ScreenBase
         {
             case PlayMode.Journey when game.CurrentLevel != null:
                 title.text = L.Get("level_chapter", game.CurrentLevel.Level, game.CurrentLevel.Chapter);
-                subtitle.text = game.CurrentLevel.IsHard ? L.Get("hard_level") : "";
+                subtitle.text = game.CurrentLevel.IsHard ? L.Get("hard_level_badge") : "";
+                AnnounceHardLevel(game.CurrentLevel);
                 break;
             case PlayMode.FreePlay:
                 title.text = L.Get("free_play_n", game.CurrentWordLength);
@@ -147,7 +168,7 @@ public class GameHud : ScreenBase
                 subtitle.text = "";
                 break;
         }
-        subtitle.gameObject.SetActive(subtitle.text.Length > 0);
+        hardBadge.SetActive(subtitle.text.Length > 0);
 
         var data = SaveStore.Instance.Data;
         coinText.text = data.Coins.ToString();
