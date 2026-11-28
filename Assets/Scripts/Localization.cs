@@ -138,7 +138,8 @@ public static class L
         { "on",               new[] { "AÇIK",                  "ON" } },
         { "off",              new[] { "KAPALI",                "OFF" } },
         { "language_label",   new[] { "Dil",                   "Language" } },
-        { "privacy",          new[] { "Gizlilik politikası · Yakında", "Privacy policy · Coming soon" } },
+        { "privacy",          new[] { "Gizlilik politikası",   "Privacy policy" } },
+        { "credits",          new[] { "Emeği geçenler",        "Credits" } },
         { "version",          new[] { "Sürüm {0}",             "Version {0}" } },
         { "test_coins",       new[] { "+1000 altın (test)",    "+1000 coins (test)" } },
     };

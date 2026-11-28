@@ -46,11 +46,11 @@
   - `ThemeCatalog.ThemeForProduct(string productId) → ThemeDefinition` (yoksa `null`).
   - `class RoundRewardState { bool DoubleCoinsClaimed; }`, `static class RewardedRules { static bool CanDoubleCoins(int coinsEarned, bool alreadyPlayed, RoundRewardState s); static int ClaimDoubleCoins(SaveData d, int coinsEarned, RoundRewardState s); }` — ikinci çağrı 0 döner ve altın eklemez.
 
-- [ ] **Step 1: Failing testler** — `Apply_RemoveAds_SetsFlag`, `Apply_NeonProduct_OwnsNeon` (gerçek `neon.json` ile), `Apply_Unknown_ReturnsFalse`, `Apply_Twice_NoDuplicate` (Owned'da tek `neon`, ikinci çağrı `false`), `ThemeForProduct_Unknown_Null`, `RewardedRules_DoubleCoins_OnlyOnce` (ilk çağrı +N, ikinci 0), `RewardedRules_NoCoins_CannotDouble`, `RewardedRules_AlreadyPlayed_CannotDouble`.
-- [ ] **Step 2: `dotnet test` → FAIL**
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: `dotnet test` → PASS**
-- [ ] **Step 5: Commit** — `özellik: satın alma hakları ve ödüllü reklam kuralları`
+- [x] **Step 1: Failing testler** — `Apply_RemoveAds_SetsFlag`, `Apply_NeonProduct_OwnsNeon` (gerçek `neon.json` ile), `Apply_Unknown_ReturnsFalse`, `Apply_Twice_NoDuplicate` (Owned'da tek `neon`, ikinci çağrı `false`), `ThemeForProduct_Unknown_Null`, `RewardedRules_DoubleCoins_OnlyOnce` (ilk çağrı +N, ikinci 0), `RewardedRules_NoCoins_CannotDouble`, `RewardedRules_AlreadyPlayed_CannotDouble`.
+- [x] **Step 2: `dotnet test` → FAIL**
+- [x] **Step 3: Implement**
+- [x] **Step 4: `dotnet test` → PASS**
+- [x] **Step 5: Commit** — `özellik: satın alma hakları ve ödüllü reklam kuralları`
 
 ---
 
@@ -70,8 +70,8 @@
   - `FakeAdService`: ödüllü/geçiş 1 sn sonra biter ve üstte `test_ad` bildirimi gösterir; `unavailable` modunda hiçbir şey hazır değildir. `FakeStoreService`: fiyatlar `"₺49,99"` gibi örnek metinler, `Buy` başarılı.
   - Bağlantılar: `ResultPopup` "2× altın" → `RewardedRules.ClaimDoubleCoins` (düğme ilk basışta pasif, reklam hazır değilse pasif); `ExtraGuessPopup` "Reklam izle" → `GameManager.GrantExtraGuessFree()` (altın harcamadan `AddRow`); `GameHud` üçüncü düğme `hint_free_ad` "Bedava ipucu (reklam)" → `AdPolicy.CanWatchFreeHintAd` ise reklam, sonunda `HintTokens++` + `OnFreeHintAdWatched`; her ödüllüde `AdPolicy.OnRewardedWatched`. `PopupController.OnContinue/OnMainMenu`: yolculuk seviyesi bittiyse `AdPolicy.ShouldShowInterstitial(..., completedLevel, isDailyMode, AdsRemoved, now)` → göster, kapanınca `OnInterstitialShown` ve devam; hazır değilse hemen devam. `HomeScreen`: `OnShow` → `SetBanner(!AdsRemoved)`, `OnHide` → `SetBanner(false)`; yer tutucu yalnızca Editor'da. `ShopScreen`: ürün kartları `PriceOf` ile, `Buy`; sahipse `owned` "SAHİPSİN"; `restore` → `Restore`. `ThemesScreen`: premium tema düğmesi mağaza fiyatıyla satın alır (altın seçeneği yanında kalır). Analitik olayları: `level_end` (level, won, guesses), `daily_end` (won), `ad_rewarded` (kind), `ad_interstitial`, `purchase` (product).
 
-- [ ] **Step 1: Implement**, compile-check `0 Error(s)`.
-- [ ] **Step 2: Commit** — `özellik: reklam ve mağaza servis arayüzleri, sahte servisler ve düğme bağlantıları`
+- [x] **Step 1: Implement**, compile-check `0 Error(s)`.
+- [x] **Step 2: Commit** — `özellik: reklam ve mağaza servis arayüzleri, sahte servisler ve düğme bağlantıları`
 
 ---
 
@@ -85,9 +85,9 @@
 - Consumes: Task 2 `IAdService`.
 - Produces: `class AdMobAdService : IAdService` (`#if WORDYS_ADMOB && UNITY_ANDROID && !UNITY_EDITOR`; `WORDYS_ADMOB` Android scripting define'ı). Sıra: `ConsentInformation.Update` → `ConsentForm.LoadAndShowConsentFormIfRequired` → `CanRequestAds` ise `MobileAds.Initialize` → ödüllü + geçiş yükle (hata → 5, 10, 20… en fazla 120 sn bekleyip tekrar) → banner `AdSize.Banner`, `AdPosition.Bottom`, yalnızca `SetBanner(true)` iken. `ads_config.json`: `{ "appId": "ca-app-pub-3940256099942544~3347511713", "rewarded": "ca-app-pub-3940256099942544/5224354917", "interstitial": "ca-app-pub-3940256099942544/1033173712", "banner": "ca-app-pub-3940256099942544/6300978111" }` (Google test kimlikleri; kullanıcı gerçek kimlikleri yayından önce koyar). `SettingsScreen`: `PrivacyOptionsRequired` ise `privacy_options` "Gizlilik seçenekleri" düğmesi → `ShowPrivacyOptions`.
 
-- [ ] **Step 1: Paketleri ekle**, Unity batchmode açılışı hatasız; eklentinin API'si `Library/PackageCache` içinden doğrulanır.
-- [ ] **Step 2: Implement**, compile-check + batchmode.
-- [ ] **Step 3: Commit** — `özellik: AdMob reklamları ve UMP rıza formu`
+- [x] **Step 1: Paketleri ekle**, Unity batchmode açılışı hatasız; eklentinin API'si `Library/PackageCache` içinden doğrulanır.
+- [x] **Step 2: Implement**, compile-check + batchmode.
+- [x] **Step 3: Commit** — `özellik: AdMob reklamları ve UMP rıza formu`
 
 ---
 
@@ -101,9 +101,9 @@
 - Consumes: Task 2 `IStoreService`, Task 1 `Entitlements.RemoveAds`.
 - Produces: `class UnityStoreService : IStoreService` (`#if WORDYS_IAP && !UNITY_EDITOR`) — iki tüketilmez ürün (`remove_ads`, `theme_neon`); bağlanınca ürünleri ve mevcut satın almaları çeker (her biri `OnEntitlement`); `PriceOf` = ürünün yerelleştirilmiş fiyat metni, yoksa `null`; satın alma onaylanınca (`Confirm`) `OnEntitlement`; `Restore` = satın almaları yeniden çek. Bağlantı koparsa `Ready = false`, 30 sn sonra yeniden bağlan.
 
-- [ ] **Step 1: Paketi ekle**, batchmode hatasız; API `Library/PackageCache` içinden doğrulanır.
-- [ ] **Step 2: Implement**, compile-check + batchmode.
-- [ ] **Step 3: Commit** — `özellik: Unity IAP ile Reklamları Kaldır ve Neon satın alması`
+- [x] **Step 1: Paketi ekle**, batchmode hatasız; API `Library/PackageCache` içinden doğrulanır.
+- [x] **Step 2: Implement**, compile-check + batchmode.
+- [x] **Step 3: Commit** — `özellik: Unity IAP ile Reklamları Kaldır ve Neon satın alması`
 
 ---
 
@@ -116,9 +116,9 @@
 **Interfaces:**
 - Produces: `Wordys.EditorTools.BuildScript.BuildAndroid()` — `-executeMethod` ile; `ApplyPlayerSettings()` (Global Constraints'teki değerler + `bundleVersion` / `AndroidBundleVersionCode` komut satırından `-versionName`, `-versionCode`), `EditorUserBuildSettings.buildAppBundle = true`, imza bilgisi ortam değişkenlerinden: `WORDYS_KEYSTORE`, `WORDYS_KEYSTORE_PASS`, `WORDYS_KEY_ALIAS`, `WORDYS_KEY_PASS`; çıktı `Builds/Wordys-{versionName}-{versionCode}.aab`; hata olursa `EditorApplication.Exit(1)`. `tools/build_android.ps1`: anahtar yoksa Unity'nin OpenJDK `keytool`'u ile `%USERPROFILE%\.wordys\upload.keystore` üretir (parola rastgele, `%USERPROFILE%\.wordys\keystore.txt`), ortam değişkenlerini kurar, Unity'yi batchmode çalıştırır.
 
-- [ ] **Step 1: Implement**, compile-check.
-- [ ] **Step 2: `powershell tools/build_android.ps1 -VersionName 1.0.0 -VersionCode 1`** → `Builds/Wordys-1.0.0-1.aab` oluşur, log'da `Build succeeded`.
-- [ ] **Step 3: Commit** — `özellik: imzalı Android AAB derleme betiği ve uygulama ikonu`
+- [x] **Step 1: Implement**, compile-check.
+- [x] **Step 2: `powershell tools/build_android.ps1 -VersionName 1.0.0 -VersionCode 1`** → `Builds/Wordys-1.0.0-1.aab` oluşur, log'da `Build succeeded`.
+- [x] **Step 3: Commit** — `özellik: imzalı Android AAB derleme betiği ve uygulama ikonu`
 
 ---
 
@@ -131,8 +131,8 @@
 **Interfaces:**
 - Produces: `const string PrivacyUrl` (`SettingsScreen` içinde; GitHub Pages adresi `https://umutys61.github.io/Wordys/privacy/` — kullanıcı Pages'i açınca geçerli olur).
 
-- [ ] **Step 1: Belgeleri yaz; Ayarlar'a emeği geçenler + gizlilik bağlantısı**, compile-check.
-- [ ] **Step 2: Commit** — `belge: gizlilik politikası, mağaza metinleri, veri güvenliği ve yayın kontrol listesi`
+- [x] **Step 1: Belgeleri yaz; Ayarlar'a emeği geçenler + gizlilik bağlantısı**, compile-check.
+- [x] **Step 2: Commit** — `belge: gizlilik politikası, mağaza metinleri, veri güvenliği ve yayın kontrol listesi`
 
 ---
 

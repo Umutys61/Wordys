@@ -9,6 +9,9 @@ public class SettingsScreen : ScreenBase
     public override AppScreen Id => AppScreen.Settings;
     public override bool ShowsNav => false;
 
+    /// <summary>GitHub Pages copy of docs/privacy/index.html.</summary>
+    public const string PrivacyUrl = "https://umutys61.github.io/Wordys/privacy/";
+
     private Button turkish, english, sound, haptics;
 
     protected override void Build(RectTransform root)
@@ -44,8 +47,8 @@ public class SettingsScreen : ScreenBase
             Refresh();
         });
 
-        var privacy = UIKit.Button(stack, L.Get("privacy"), null, "surfaceAlt", "textSecondary", height: 100, fontSize: 34);
-        privacy.interactable = false; // URL comes with Task 6
+        UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
+        UIKit.Button(stack, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>(), "surfaceAlt", "textPrimary", height: 100, fontSize: 34);
 
         if (Services.Ads != null && Services.Ads.PrivacyOptionsRequired)
             UIKit.Button(stack, L.Get("privacy_options"), () => Services.Ads.ShowPrivacyOptions(),
