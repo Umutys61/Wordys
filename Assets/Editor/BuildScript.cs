@@ -122,6 +122,62 @@ namespace Wordys.EditorTools
             }
         }
 
+        /// <summary>
+        /// Test APK for the developer's own phone: development build (Google test ads, test coins button),
+        /// package com.umutys.wordys.dev named "Wordys Test" so it sits next to the Play version, signed with
+        /// the debug key. Player settings are restored afterwards, so the release setup never changes.
+        /// Unity -batchmode -quit -buildTarget Android -executeMethod Wordys.EditorTools.BuildScript.BuildTestApk
+        /// </summary>
+        [MenuItem("Wordys/Build test APK")]
+        public static void BuildTestApk()
+        {
+            var android = NamedBuildTarget.Android;
+            ApplyPlayerSettings();
+            string id = PlayerSettings.GetApplicationIdentifier(android);
+            string name = PlayerSettings.productName;
+            bool customKey = PlayerSettings.Android.useCustomKeystore;
+            bool bundle = EditorUserBuildSettings.buildAppBundle;
+            string error = null;
+            try
+            {
+                PlayerSettings.SetApplicationIdentifier(android, PackageName + ".dev");
+                PlayerSettings.productName = "Wordys Test";
+                PlayerSettings.Android.useCustomKeystore = false;
+                EditorUserBuildSettings.buildAppBundle = false;
+
+                var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                Directory.CreateDirectory("Builds");
+                const string output = "Builds/Wordys-Test.apk";
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = output,
+                    target = BuildTarget.Android,
+                    targetGroup = BuildTargetGroup.Android,
+                    options = BuildOptions.Development
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    error = $"Test APK {report.summary.result} with {report.summary.totalErrors} error(s).";
+                else
+                    Debug.Log($"Build succeeded: {output} ({report.summary.totalSize / (1024 * 1024)} MB)");
+            }
+            catch (Exception e)
+            {
+                error = e.ToString();
+            }
+            finally
+            {
+                // Restore before Fail: in batch mode Fail quits Unity at once.
+                PlayerSettings.SetApplicationIdentifier(android, id);
+                PlayerSettings.productName = name;
+                PlayerSettings.Android.useCustomKeystore = customKey;
+                EditorUserBuildSettings.buildAppBundle = bundle;
+                AssetDatabase.SaveAssets();
+            }
+            if (error != null)
+                Fail(error);
+        }
+
         /// <summary>Windows development build used for the automated screenshot tour (ScreenshotTour).</summary>
         public static void BuildWindowsTour()
         {
