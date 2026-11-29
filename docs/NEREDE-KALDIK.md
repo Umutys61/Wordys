@@ -43,6 +43,10 @@ _Son güncelleme: 2026-11-29_
 - Codex 13:07'den beri çalışıyor, commit'lenmedi: GameHud (ödüllü ipucu limiti), SettingsScreen +
   NotificationScheduler (bildirim izni/engelli satırları), HomeScreen YENİDEN TASARIM (kısayollar tek kartta,
   bölüm kartında eğik harfler, renkler soluk) — kullanıcının onayladığı tasarımı değiştiriyor, kullanıcıya soruldu.
+- BAŞTAN TASARIM (29 Kas): kullanıcı "butonlar oturmamış, premium/akıcı olsun, çok renkli olmasın ama B kadar sade de değil" dedi.
+  Taslaklar (scratchpad): design_directions.html (A/B/C), design_mix.html (D/E), premium_current.html = MEVCUT YAPI + premium dil
+  (yumuşak derinlikli kartlar, tek tip düğme: birincil zümrüt / ikincil koyu / ödül altın çerçeve, renkli küçük simge rozetleri,
+  ince barlar, başlık Baloo 2 + metin Inter). Kullanıcının onayı bekleniyor; onaydan sonra UIKit tasarım sistemi + tüm ekranlar.
 - Mağaza ekran görüntüleri: kullanıcı "çok sonra, tasarım daha değişecek" dedi.
 
 ## Sıradaki işler (kullanıcıyla anlaşılan sıra)
