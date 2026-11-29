@@ -132,3 +132,7 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - ✅ Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 00:17) — Sprint 1 B + anlamlar. Kullanıcı telefonda deneyecek.
 - Sıradaki: Codex 02 (haftalık görevler çekirdeği, `codex/haftalik-gorevler`) Codex'e verilebilir; Claude: Sprint 2
   (A ilk açılış deneyimi, D sonuç ekranında anlam + İstatistik'te Sözlüğüm sekmesi).
+- ✅ main GitHub'a push edildi (30 Kas, `3acb18d`): site ana sayfası + Firebase'li gizlilik metni yayında.
+- Codex görev listesi yazıldı (sırayla, her biri kendi dalında): 02 haftalık görevler (verildi) → 03 metin anahtarı
+  denetimi → 04 analitik olay sözlüğü → 05 anlam kapsamı + Günün Kelimesi denetimi → 06 ekonomi simülasyonu.
+  Hepsi araç/veri/test işi; Sprint 2'de Claude'un dokunduğu ekran dosyalarına girmiyor.
