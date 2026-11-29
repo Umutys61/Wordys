@@ -31,10 +31,11 @@ _Son güncelleme: 2026-11-29_
 - Codex paralel çalışıyor (29 Kas 11:45'ten beri): serbest oyunda yarım turu sürdürme, popup'lar
   (Chest/ExtraGuess/FreePlay/Result), GameManager, SaveData.FreePlayState. Bunlar commit'lenmedi —
   Codex bitince gözden geçirilip commit'lenecek. Aynı dosyalara dokunmadan önce Codex'in bitmesini bekle.
-- Kullanıcı: "oyun çok yapay zeka duruyor, tasarım çok basit", barlar (1/25) düzgün değil, Ayarlar dilini
-  diğer ekranlara taşı → EVET. Taslak gösterildi (scratchpad redesign_drafts.html): bar stili A kanal / B parçalı+sandık /
-  C kalın yazılı + Başarımlar (kategori, renkli simge, kademe, toplu al), Ana Sayfa (bölüm renkli kart, renkli kutucuklar),
-  İstatistik (sekmeli, kutucuk sayılar). Kullanıcının bar seçimi ve onayı bekleniyor; sonra tüm ekranlara uygulanacak.
+- Yeni tasarım dili uygulandı (kullanıcı bar stili A'yı seçti; her tema kendi renkleriyle):
+  bar "A · Kanal" + RoundFit, kategorili Başarımlar (Hepsini Al, kademe etiketleri), renkli Ana Sayfa kartları,
+  sekmeli İstatistik, renkli Mağaza kartları — `d345733`, `3cda6a4`. Aynı kelime iki kez tahmin edilemiyor.
+- Henüz yeni dile geçmeyenler: popup'lar (Sonuç, Sandık, Günlük Ödül, Ekstra Tahmin, Serbest Oyun) —
+  Codex bu dosyalarda çalıştığı için bekletiliyor. Temalar ekranı zaten tema renkleriyle zengin, dokunulmadı.
 
 ## Sıradaki işler
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
