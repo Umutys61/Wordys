@@ -86,8 +86,8 @@ kayıt yedeği, TR+EN, 190 otomatik test. Telefona inen boyut ~36 MB.
 
 ## 6 · Senden gerekenler
 
-- [ ] Parça seçimi: Düğme ?, Kart ?, Kutucuk ?, Zemin ?
-- [ ] Serbest oyunda 5 harf baştan açık mı olsun?
+- [x] Parça seçimi: Düğme A, Kart A, Kısayol B, Zemin B
+- [x] Serbest oyunda 5 harf baştan açık: evet
 - [ ] Firebase projesi + `google-services.json`
 - [ ] AdMob GDPR mesajını yayınla
 - [ ] Test APK'sıyla oyna, gördüklerini yaz

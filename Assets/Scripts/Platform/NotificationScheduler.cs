@@ -5,6 +5,13 @@ using Wordys.Core;
 using Unity.Notifications.Android;
 #endif
 
+public enum NotificationAccess
+{
+    Allowed,
+    NeedsPermission,
+    Blocked
+}
+
 /// <summary>
 /// Daily word reminders as local notifications (no server). Every time the app goes to the
 /// background the next few are planned again from the save (DailyReminder), so they always match
@@ -26,6 +33,49 @@ public class NotificationScheduler : MonoBehaviour
 
     /// <summary>The package also compiles in the editor (for type checks); only a real phone may call into it.</summary>
     private static bool OnDevice => Application.platform == RuntimePlatform.Android;
+
+    public static NotificationAccess Access
+    {
+        get
+        {
+#if UNITY_ANDROID
+            if (OnDevice)
+            {
+                switch (AndroidNotificationCenter.UserPermissionToPost)
+                {
+                    case PermissionStatus.Allowed:
+                        var channel = AndroidNotificationCenter.GetNotificationChannel(Channel);
+                        return channel.Id == Channel && channel.Importance == Importance.None
+                            ? NotificationAccess.Blocked : NotificationAccess.Allowed;
+                    case PermissionStatus.NotRequested:
+                    case PermissionStatus.RequestPending:
+                        return NotificationAccess.NeedsPermission;
+                    default:
+                        return NotificationAccess.Blocked;
+                }
+            }
+#endif
+            return NotificationAccess.Allowed;
+        }
+    }
+
+    public static void OpenSystemSettings()
+    {
+#if UNITY_ANDROID
+        if (!OnDevice)
+            return;
+        try
+        {
+            bool appAllowed = AndroidNotificationCenter.UserPermissionToPost == PermissionStatus.Allowed;
+            AndroidNotificationCenter.OpenNotificationSettings(appAllowed ? Channel : null);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Could not open notification settings: {e.Message}");
+            Effects.Toast(L.Get("notif_settings_unavailable"));
+        }
+#endif
+    }
 
     private void Start()
     {
@@ -59,7 +109,7 @@ public class NotificationScheduler : MonoBehaviour
             AndroidNotificationCenter.CancelAllScheduledNotifications();
             if (!GameSettings.Notifications || SaveStore.Instance == null)
                 return;
-            if (AndroidNotificationCenter.UserPermissionToPost != PermissionStatus.Allowed)
+            if (Access != NotificationAccess.Allowed)
                 return;
 
             var now = DateTime.Now;

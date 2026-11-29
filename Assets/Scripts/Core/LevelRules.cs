@@ -51,8 +51,7 @@ namespace Wordys.Core
 
         public static IReadOnlyList<int> UnlockedLengths(int highestLevelReached)
         {
-            var lengths = new List<int> { 4 };
-            if (highestLevelReached >= FiveLetterUnlock) lengths.Add(5);
+            var lengths = new List<int> { 4, 5 };
             if (highestLevelReached >= SixLetterUnlock) lengths.Add(6);
             if (highestLevelReached >= SevenLetterUnlock) lengths.Add(7);
             return lengths;

@@ -19,6 +19,8 @@ public class RoundResult
     public int Level;
     public bool Won;
     public string Word;
+    public GameLanguage Language;
+    public int? DailyArchiveDay;
     public int GuessesUsed;
     public int MaxGuesses;
     public int CoinsEarned;
@@ -52,12 +54,14 @@ public class GameManager : MonoBehaviour
     private int wordLength = 5;
     private bool extraGuessUsed;
     private int dailyDay;
+    private DailyArchiveRound archiveRound;
     private RoundHints roundHints;
 
     public PlayMode Mode { get; private set; }
     /// <summary>Journey mode only.</summary>
     public LevelSpec CurrentLevel { get; private set; }
     public int CurrentWordLength => wordLength;
+    public int? DailyArchiveDay => archiveRound != null ? dailyDay : null;
     public EconomyConfig Economy => economy;
 
     public event Action<RoundResult> OnRoundEnded;
@@ -89,6 +93,7 @@ public class GameManager : MonoBehaviour
 
     public void StartJourney()
     {
+        archiveRound = null;
         Mode = PlayMode.Journey;
         language = GameSettings.Language;
 
@@ -117,6 +122,7 @@ public class GameManager : MonoBehaviour
 
     public void StartFreePlay(int length)
     {
+        archiveRound = null;
         Mode = PlayMode.FreePlay;
         language = GameSettings.Language;
         CurrentLevel = null;
@@ -141,19 +147,31 @@ public class GameManager : MonoBehaviour
         ResumeRound(free.CurrentGuesses);
     }
 
-    public void StartDaily()
+    public void StartDaily() => StartDaily(null);
+
+    public void StartDaily(int? archiveDay)
     {
+        archiveRound = null;
         Mode = PlayMode.Daily;
         language = GameSettings.Language;
         CurrentLevel = null;
         wordLength = 5;
 
+        int today = DailyWord.DayNumber(DateTime.Now);
+        if (archiveDay.HasValue && !DailyProgress.IsArchiveDay(archiveDay.Value, today))
+        {
+            mainMenuController.ShowMenu();
+            Effects.Toast(L.Get("daily_unavailable"));
+            return;
+        }
         if (!LoadWordsOrReturn(wordLength))
             return;
 
         var daily = Data.DailyFor(language);
-        dailyDay = DailyWord.DayNumber(DateTime.Now);
-        string word = DailyProgress.SavedAnswer(daily, dailyDay);
+        dailyDay = archiveDay ?? today;
+        string word = archiveDay.HasValue
+            ? DailyProgress.FindArchiveRound(daily, dailyDay)?.Word
+            : DailyProgress.SavedAnswer(daily, dailyDay);
         if (string.IsNullOrEmpty(word))
         {
             var dailyList = wordManager.LoadDailyList(language);
@@ -167,6 +185,20 @@ public class GameManager : MonoBehaviour
         }
         wordManager.SetTarget(word);
 
+        if (archiveDay.HasValue)
+        {
+            archiveRound = DailyProgress.OpenArchiveRound(daily, dailyDay, today, wordManager.TargetWord);
+            SaveStore.Instance.MarkDirty();
+            if (archiveRound.Won.HasValue)
+                ShowStoredDailyResult(archiveRound.Guesses, archiveRound.Won.Value, 0);
+            else
+            {
+                BeginRound(LevelRules.NormalGuesses, archiveRound.Hints);
+                ResumeRound(archiveRound.Guesses);
+            }
+            return;
+        }
+
         if (DailyProgress.HasPlayed(daily, dailyDay))
         {
             if (string.IsNullOrEmpty(daily.LastWord))
@@ -174,7 +206,7 @@ public class GameManager : MonoBehaviour
                 daily.LastWord = wordManager.TargetWord;
                 SaveStore.Instance.MarkDirty();
             }
-            ShowStoredDailyResult(daily, wordManager.TargetWord);
+            ShowStoredDailyResult(daily.LastGuesses, daily.LastWon, daily.Streak);
             return;
         }
 
@@ -217,6 +249,8 @@ public class GameManager : MonoBehaviour
         roundHints.RevealedColumns.Clear();
         if (Mode == PlayMode.Journey)
             Data.Journey(language).CurrentGuesses.Add(guess);
+        else if (archiveRound != null)
+            archiveRound.Guesses.Add(guess);
         else if (Mode == PlayMode.Daily)
             Data.DailyFor(language).InProgressGuesses.Add(guess);
         else
@@ -264,6 +298,12 @@ public class GameManager : MonoBehaviour
     {
         int guesses = gridManager.CurrentRow + 1;
         var result = NewResult(true, guesses);
+        if (archiveRound != null)
+        {
+            archiveRound.Won = true;
+            EndRound(result);
+            return;
+        }
 
         switch (Mode)
         {
@@ -393,6 +433,12 @@ public class GameManager : MonoBehaviour
     private void OnLose()
     {
         var result = NewResult(false, gridManager.CurrentRow);
+        if (archiveRound != null)
+        {
+            archiveRound.Won = false;
+            EndRound(result);
+            return;
+        }
 
         switch (Mode)
         {
@@ -417,28 +463,18 @@ public class GameManager : MonoBehaviour
         EndRound(result);
     }
 
-    private void ShowStoredDailyResult(DailyState daily, string word)
+    private void ShowStoredDailyResult(IReadOnlyList<string> guesses, bool won, int streak)
     {
-        var rows = new List<LetterState[]>();
-        foreach (var guess in daily.LastGuesses)
-            rows.Add(GuessScorer.Score(guess, word));
-
-        var result = new RoundResult
-        {
-            Mode = PlayMode.Daily,
-            Won = daily.LastWon,
-            Word = word,
-            GuessesUsed = rows.Count,
-            MaxGuesses = LevelRules.NormalGuesses,
-            Streak = daily.Streak,
-            AlreadyPlayed = true,
-            ShareText = ShareText.Build(language, dailyDay, rows, daily.LastWon, LevelRules.NormalGuesses, daily.Streak)
-        };
-
         mainMenuController.ShowGame();
         gridManager.SetupGrid(wordLength, LevelRules.NormalGuesses, language);
-        gridManager.ReplayGuesses(daily.LastGuesses); // show today's board behind the result
+        gridManager.ReplayGuesses(guesses);
         gridManager.gameEnded = true;
+
+        var result = NewResult(won, guesses.Count);
+        result.Streak = streak;
+        result.AlreadyPlayed = true;
+        if (archiveRound == null)
+            result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, won, LevelRules.NormalGuesses, streak);
         UpdateLevelUI();
         ShowResult(result);
     }
@@ -449,6 +485,8 @@ public class GameManager : MonoBehaviour
         Level = Mode == PlayMode.Journey && CurrentLevel != null ? CurrentLevel.Level : 0,
         Won = won,
         Word = wordManager.TargetWord,
+        Language = language,
+        DailyArchiveDay = DailyArchiveDay,
         GuessesUsed = guesses,
         MaxGuesses = gridManager.MaxRows
     };
@@ -456,7 +494,9 @@ public class GameManager : MonoBehaviour
     private void EndRound(RoundResult result)
     {
         SaveStore.Instance.MarkDirty();
-        if (Mode == PlayMode.Daily)
+        if (archiveRound != null)
+            Services.Analytics?.Log("daily_archive_end", ("won", result.Won), ("guesses", result.GuessesUsed));
+        else if (Mode == PlayMode.Daily)
             Services.Analytics?.Log("daily_end", ("won", result.Won), ("guesses", result.GuessesUsed));
         else
             Services.Analytics?.Log("level_end", ("mode", Mode.ToString()), ("level", result.Level),
@@ -512,7 +552,7 @@ public class GameManager : MonoBehaviour
                 levelText.text = L.Get("free_play_n", wordLength);
                 break;
             default:
-                levelText.text = L.Get("daily_word");
+                levelText.text = L.Get(archiveRound != null ? "daily_archive" : "daily_word");
                 break;
         }
     }

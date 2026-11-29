@@ -56,7 +56,7 @@ public class HomeScreen : ScreenBase
 
         var row1 = UIKit.HStack(stack, UIKit.Gap, null, "Row1");
         UIKit.Size(row1, height: 230);
-        CardButton(row1, Icon.Calendar, DailyColor, L.Get("daily_word"), () => AppUI.Instance.Menu.OnPlayDaily(), out dailyStatus, out dailySub);
+        CardButton(row1, Icon.Calendar, DailyColor, L.Get("daily_word"), () => AppUI.Instance.Popups.Show<DailyArchivePopup>(), out dailyStatus, out dailySub);
         dailyStatusColor = dailyStatus.GetComponent<ThemedGraphic>();
         CardButton(row1, Icon.Gift, RewardColor, L.Get("daily_reward"), OpenDailyReward, out loginStatus, out loginSub);
         loginStatusColor = loginStatus.GetComponent<ThemedGraphic>();

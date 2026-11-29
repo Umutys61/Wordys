@@ -197,7 +197,7 @@ namespace Wordys.Core.Tests
         [Test]
         public void Deserialize_FutureVersion_StillReadsKnownFields()
         {
-            var d = SaveSerializer.Deserialize("{\"Version\":2,\"Coins\":40,\"NewThing\":1}");
+            var d = SaveSerializer.Deserialize("{\"Version\":3,\"Coins\":40,\"NewThing\":1}");
             Assert.That(d, Is.Not.Null);
             Assert.That(d.Coins, Is.EqualTo(40));
         }

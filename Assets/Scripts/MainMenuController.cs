@@ -25,6 +25,12 @@ public class MainMenuController : MonoBehaviour
         gameManager.StartDaily();
     }
 
+    public void OnPlayDailyArchive(int day)
+    {
+        ShowGame();
+        gameManager.StartDaily(day);
+    }
+
     public void OnFreePlay(int length)
     {
         ShowGame();

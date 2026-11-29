@@ -33,6 +33,8 @@ public class SettingsScreen : ScreenBase
     private static readonly Color Gold = new Color32(0xE0, 0xA8, 0x1C, 255);
 
     private Button sound, music, haptics, notifications;
+    private GameObject blockedNotificationRow, permissionNotificationRow;
+    private float nextNotificationRefresh;
     private Button[] language, frameRate;
     private int[] frameRateValues;
     private TMP_Text profileTitle, profileSub, levelValue, streakValue, coinValue;
@@ -84,6 +86,11 @@ public class SettingsScreen : ScreenBase
             GameSettings.Notifications = !GameSettings.Notifications;
             Refresh();
         });
+        blockedNotificationRow = Link(prefs, Icon.Gear, Slate, L.Get("notif_system_blocked"),
+            NotificationScheduler.OpenSystemSettings);
+        permissionNotificationRow = Link(prefs, Icon.Bell, Slate, L.Get("notif_allow"), NotificationScheduler.Ask);
+        blockedNotificationRow.SetActive(false);
+        permissionNotificationRow.SetActive(false);
         Divider(prefs);
         BuildFrameRate(prefs);
 
@@ -191,7 +198,7 @@ public class SettingsScreen : ScreenBase
     }
 
     /// <summary>Whole row is tappable; a chevron on the right says it opens something.</summary>
-    private static void Link(Transform group, Icon icon, Color badge, string text, Action onTap)
+    private static GameObject Link(Transform group, Icon icon, Color badge, string text, Action onTap)
     {
         var slot = Row(group, icon, badge, text);
         UIKit.IconImage(slot, Icon.Chevron, "textSecondary", 36);
@@ -207,6 +214,7 @@ public class SettingsScreen : ScreenBase
             SfxPlayer.Instance?.Play(Sfx.Button);
             onTap();
         });
+        return row;
     }
 
     /// <summary>Smoothness row: 30 / 60, plus the screen's top rate on 90-120 Hz phones; a short note below.</summary>
@@ -229,6 +237,23 @@ public class SettingsScreen : ScreenBase
 
     public override void OnShow() => Refresh();
 
+    private void Update()
+    {
+        if (Time.unscaledTime < nextNotificationRefresh)
+            return;
+        nextNotificationRefresh = Time.unscaledTime + 1f;
+        RefreshNotificationAccess();
+    }
+
+    private void RefreshNotificationAccess()
+    {
+        if (blockedNotificationRow == null || permissionNotificationRow == null)
+            return;
+        var access = GameSettings.Notifications ? NotificationScheduler.Access : NotificationAccess.Allowed;
+        blockedNotificationRow.SetActive(access == NotificationAccess.Blocked);
+        permissionNotificationRow.SetActive(access == NotificationAccess.NeedsPermission);
+    }
+
     private void Refresh()
     {
         var lang = GameSettings.Language;
@@ -237,6 +262,7 @@ public class SettingsScreen : ScreenBase
         UIKit.SetSwitch(music, GameSettings.Music);
         UIKit.SetSwitch(haptics, GameSettings.Haptics);
         UIKit.SetSwitch(notifications, GameSettings.Notifications);
+        RefreshNotificationAccess();
 
         // A saved "max" on a 60 Hz screen behaves as 60.
         int rate = GameSettings.FrameRate;

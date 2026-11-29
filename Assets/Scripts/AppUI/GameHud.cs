@@ -21,6 +21,8 @@ public class GameHud : ScreenBase
     private TMP_Text title, subtitle, coinText, revealPrice, eliminatePrice;
     private Button revealButton, eliminateButton, freeHintButton;
     private bool waitingForAd;
+    private DateTime lastHintAvailabilityDate;
+    private float nextHintDateCheck;
     private GameManager game;
     private HintManager hints;
     private bool legacyHidden;
@@ -164,7 +166,9 @@ public class GameHud : ScreenBase
                 subtitle.text = "";
                 break;
             default:
-                title.text = L.Get("daily_word");
+                title.text = game.DailyArchiveDay is int day
+                    ? DailyProgress.ArchiveDate(day, game.RoundLanguage)
+                    : L.Get("daily_word");
                 subtitle.text = "";
                 break;
         }
@@ -179,9 +183,30 @@ public class GameHud : ScreenBase
         SetHintLabel(revealButton, revealPrice, tokens, "hint_reveal_token", "hint_reveal_name", economy.HintRevealCost);
         SetHintLabel(eliminateButton, eliminatePrice, tokens, "hint_eliminate_token", "hint_eliminate_name", economy.HintEliminateCost);
         eliminateButton.interactable = hints == null || hints.CanEliminate();
+        RefreshRewardedHint();
+    }
+
+    private void Update()
+    {
+        if (Time.unscaledTime < nextHintDateCheck)
+            return;
+        nextHintDateCheck = Time.unscaledTime + 1f;
+        if (lastHintAvailabilityDate != DateTime.Today)
+            RefreshRewardedHint();
+    }
+
+    private void RefreshRewardedHint()
+    {
+        if (freeHintButton == null || game == null || SaveStore.Instance == null)
+            return;
+        lastHintAvailabilityDate = DateTime.Today;
         bool allowRewardedHint = game.Mode != PlayMode.Daily;
         freeHintButton.gameObject.SetActive(allowRewardedHint);
-        freeHintButton.interactable = allowRewardedHint && !waitingForAd && Services.Ads != null && Services.Ads.RewardedReady;
+        if (!allowRewardedHint)
+            return;
+        bool canWatch = AdPolicy.CanWatchFreeHintAd(game.Economy, SaveStore.Instance.Data.Ads, lastHintAvailabilityDate);
+        UIKit.ButtonLabel(freeHintButton).text = L.Get(canWatch ? "hint_free_ad" : "free_hint_limit_short");
+        freeHintButton.interactable = canWatch && !waitingForAd && Services.Ads?.RewardedReady == true;
     }
 
     private static void SetHintLabel(Button button, TMP_Text price, int tokens, string tokenKey, string nameKey, int cost)
@@ -200,6 +225,7 @@ public class GameHud : ScreenBase
         var data = SaveStore.Instance.Data;
         if (!AdPolicy.CanWatchFreeHintAd(game.Economy, data.Ads, DateTime.Now))
         {
+            RefreshRewardedHint();
             Effects.Toast(L.Get("free_hint_limit"));
             return;
         }

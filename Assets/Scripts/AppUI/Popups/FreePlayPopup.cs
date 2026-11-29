@@ -2,13 +2,13 @@ using TMPro;
 using UnityEngine;
 using Wordys.Core;
 
-/// <summary>Pick a word length for free play; lengths not reached in the journey yet are locked.</summary>
+/// <summary>Pick a word length for free play; six and seven letters unlock in the journey.</summary>
 public class FreePlayPopup : Popup
 {
     private static readonly (int length, int unlockLevel)[] Lengths =
     {
         (4, 1),
-        (5, LevelRules.FiveLetterUnlock),
+        (5, 1),
         (6, LevelRules.SixLetterUnlock),
         (7, LevelRules.SevenLetterUnlock),
     };

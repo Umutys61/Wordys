@@ -53,9 +53,10 @@ namespace Wordys.Core.Tests
             Assert.That(spec.LevelInChapter, Is.EqualTo(inChapter));
         }
 
-        [TestCase(1, new[] { 4 })]
-        [TestCase(31, new[] { 4, 5 })]
+        [TestCase(1, new[] { 4, 5 })]
+        [TestCase(100, new[] { 4, 5 })]
         [TestCase(101, new[] { 4, 5, 6 })]
+        [TestCase(250, new[] { 4, 5, 6 })]
         [TestCase(251, new[] { 4, 5, 6, 7 })]
         public void UnlockedLengths(int highest, int[] expected)
         {

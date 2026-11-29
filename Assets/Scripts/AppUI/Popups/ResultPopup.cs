@@ -35,11 +35,16 @@ public class ResultPopup : Popup
         // The next level, inside the window (a toast here would overlap the card's top edge).
         if (r.Won && r.Mode == PlayMode.Journey && !r.AlreadyPlayed)
             UIKit.Label(card, L.Get("level_unlocked", r.Level + 1), 34, "textPrimary", style: FontStyles.Bold);
-        if (r.AlreadyPlayed)
+        if (r.DailyArchiveDay is int day)
+            UIKit.Label(card, L.Get("daily_archive_date", DailyProgress.ArchiveDate(day, r.Language)), 36, "textSecondary");
+        else if (r.AlreadyPlayed)
             UIKit.Label(card, L.Get("already_played_today"), 36, "textSecondary");
 
         UIKit.Label(card, L.Get("the_word"), 32, "textSecondary");
         WordTiles(card, r.Word, r.Won);
+        var meaning = WordDefinitions.Find(r.Word, r.Language);
+        if (meaning != null)
+            UIKit.Label(card, meaning, UIKit.CaptionSize, "textSecondary");
         if (r.Won && r.GuessesUsed > 0 && r.MaxGuesses > 0)
             UIKit.Label(card, L.Get("solved_in", r.GuessesUsed, r.MaxGuesses), 32, "textSecondary", style: FontStyles.Bold);
 
@@ -72,8 +77,8 @@ public class ResultPopup : Popup
         }
 
         // Achievements this round unlocked: a line in the window (a toast would cover the card's top).
-        var fresh = Achievements.TakeNewlyUnlocked(SaveStore.Instance.Data);
-        if (fresh.Count > 0)
+        var fresh = r.DailyArchiveDay.HasValue ? null : Achievements.TakeNewlyUnlocked(SaveStore.Instance.Data);
+        if (fresh != null && fresh.Count > 0)
         {
             SaveStore.Instance.MarkDirty();
             var achRow = UIKit.HStack(card, 10, null, "Achievement", TextAnchor.MiddleCenter, expandWidth: false);

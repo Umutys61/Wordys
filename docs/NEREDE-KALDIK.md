@@ -29,6 +29,18 @@ _Son güncelleme: 2026-11-29_
 
 - Ayarlar ekranı taslak C (profil başlıklı) ile yenilendi, Türkçe klavye tam Q düzeni (Q W X soluk) — `ff941df`.
 
+## 29 Kas akşam oturumu (yol haritası sırası: Codex → tasarım → Firebase → cihaz testi → seri koruma/başlangıç paketi/sandıkta 2× → kelime anlamları → Play Console)
+- ✅ 1. adım: Codex işi commit'lendi: ödüllü ipucu günlük sınırı ("Hak doldu"), bildirim izni / telefonda kapalı satırları,
+  Serbest Oyun'da 5 harf baştan açık (kullanıcı onayladı), 7 günlük Günün Kelimesi arşivi (ücretsiz; Günün Kelimesi kartı arşiv
+  penceresini açar; benim düzeltmem: 1 Aralık öncesi günler listelenmez), kelime anlamı altyapısı (~130 kelime, YZ metni —
+  6. adımda doğrulanmış kaynakla değişecek). Codex'in Ana Sayfa yeniden tasarımı ALINMADI (kullanıcı kararı).
+- Tasarım parçaları SEÇİLDİ: Düğme A · Işıklı kenar, Kart A · Düz, Kısayol B · Köşeden renk sızan, Zemin B · Hafif ışıma
+  (zemini bana bıraktı). Sıradaki: 2. adım tasarım sistemi + tüm ekranlar + geçiş animasyonları.
+- Firebase: kullanıcı henüz projeyi açmadı (sırası gelince adımları yazacağım).
+- Not: Codex'in 13:54'te başlattığı batchmode Unity (PID 31452) takılı kaldı ve Library/ScriptAssemblies'i yarım bıraktı
+  (TextMeshPro DLL'i yok). Kapatma izni verilmedi; kullanıcı kapatıp Unity'de projeyi bir kez açmalı. Derleme kontrolü
+  MiniFootballManager'ın DLL'leri ödünç alınarak yapıldı (bildirim paketi hariç her şey temiz; bildirim API'leri kaynaktan doğrulandı).
+
 ## Şu an
 - Yeni tasarım dili uygulandı (kullanıcı bar stili A'yı seçti; her tema kendi renkleriyle):
   bar "A · Kanal" + RoundFit, kategorili Başarımlar (Hepsini Al, kademe etiketleri), renkli Ana Sayfa kartları,

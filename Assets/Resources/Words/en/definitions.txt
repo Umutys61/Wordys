@@ -1,0 +1,130 @@
+ALTAR	A raised table or platform used in religious ceremonies.
+AMONGST	In the middle of or included in a group.
+ARCHER	A person who shoots with a bow and arrows.
+ARGUE	To disagree in words or give reasons for a position.
+ATTIC	A room or storage space directly below a roof.
+AUCTION	A sale where buyers compete by offering higher prices.
+AWAKE	Conscious and no longer asleep.
+BACK	The rear part of something, or toward a previous position.
+BAKER	A person who makes bread, cakes, or pastries.
+BARGAIN	Something bought for a good price, or an agreement between people.
+BARREL	A large round container, usually with curved sides.
+BEWARE	Be careful of a possible danger.
+BLAME	To hold someone responsible for a fault or mistake.
+BLAST	An explosion, or a powerful gust or burst of sound.
+BLUNT	Having an edge or point that is not sharp.
+BREEZE	A light wind.
+BRIBE	Something offered to make someone act dishonestly in your favor.
+BUTLER	A person in charge of domestic service in a large household.
+CABINET	A cupboard for storing things, or a group of senior government ministers.
+CANNON	A large gun that fires heavy projectiles.
+CAST	To throw something, or the performers in a show.
+CEASE	To stop happening or to bring something to an end.
+CELLAR	A room below ground, often used for storage.
+CHAMP	An informal word for a champion.
+CHART	A diagram or table that shows information.
+CHOIR	A group of singers who perform together.
+CHUCKLE	To laugh quietly.
+CLUE	A piece of information that helps solve a problem or mystery.
+COAST	The land alongside a sea or ocean.
+COLONY	A group of organisms living together, or a territory governed from elsewhere.
+COME	To move toward a place or person.
+CONSENT	Permission or agreement for something to happen.
+COUNSEL	Advice, or a lawyer who gives legal advice.
+CRAFT	Skill in making things by hand, or a boat or aircraft.
+CURRY	A dish cooked with spices, often in a sauce.
+DAWN	The time when daylight first appears.
+DELTA	Low land formed by sediment where a river divides near its mouth.
+DIGNITY	A quality of being worthy of respect or acting with self-respect.
+DINER	A casual restaurant, or a person eating a meal.
+DISCO	A style of dance music or a venue where people dance to it.
+DONOR	A person or organization that gives something to help others.
+DRILL	A tool for boring holes, or a repeated practice exercise.
+DRINK	To swallow a liquid, or a liquid intended for swallowing.
+EMBASSY	The official office of one country's representatives in another.
+ENGAGE	To take part in an activity or hold someone's attention.
+FATE	Events seen as beyond a person's control.
+FINCH	A small songbird, often with a short, strong bill.
+FLUID	A substance that flows, such as a liquid or gas.
+FROST	A layer of tiny ice crystals formed on a cold surface.
+FURIOUS	Extremely angry.
+GENUINE	Real, authentic, or sincerely felt.
+GOOD	Of a high standard, useful, or morally right.
+GRAIN	A small, hard seed such as wheat or rice, or a tiny particle.
+GREEN	The color of grass and many leaves.
+GUILT	Responsibility for wrongdoing, or the feeling it causes.
+HARBOR	A sheltered area of water where boats can anchor.
+HATCH	To come out of an egg, or a small opening with a cover.
+HENCE	For this reason, or from this point onward.
+HOWDY	An informal greeting meaning hello.
+HUNCH	A feeling or guess based on little evidence.
+JURY	A group chosen to decide a case or judge a contest.
+JUST	Fair or reasonable. It can also mean only or very recently.
+KARMA	The idea that a person's actions have consequences for their future.
+KNOW	To have information about something or be familiar with it.
+LAYER	One level of material covering or resting on another.
+LEASE	An agreement to use property in exchange for payment for a set time.
+LODGE	A small house or shelter, often near a place for outdoor activities.
+LOOK	To direct your eyes toward something or to seem a certain way.
+MARSH	Wet land where grasses and similar plants grow.
+MARSHAL	An official with duties such as enforcing laws or organizing events.
+MARTIAL	Related to war, soldiers, or fighting.
+METER	A device for measuring something, or a unit of length.
+MORTAL	Subject to death, or a human being.
+MUTUAL	Shared or felt by both sides.
+NIECE	A daughter of a person's sibling or sibling-in-law.
+PANEL	A flat section of a surface, or a group chosen to discuss or decide something.
+PAROLE	Conditional release from prison before the end of a sentence.
+PEARL	A smooth, rounded object that forms inside certain mollusks.
+PETTY	Of little importance, or too concerned with small matters.
+PHOENIX	A mythical bird said to rise again from its ashes.
+PHONY	Fake or insincere.
+PIERCE	To make a hole through something with a sharp object.
+PINCH	To squeeze between a finger and thumb, or a small amount held that way.
+PLAGUE	A deadly infectious disease, or a serious widespread trouble.
+PLANT	A living thing such as a tree or grass, or to place seeds in the ground.
+PLEAD	To ask earnestly, or formally state a position in court.
+PORTER	A person whose job is to carry luggage or other loads.
+PRANK	A trick played for amusement.
+RALLY	A large meeting in support of a cause, or a recovery after a setback.
+RANSOM	Money demanded to release someone or something held captive.
+RASCAL	A mischievous person.
+RAZOR	A sharp tool used for shaving.
+REALM	A kingdom or a particular area of activity.
+RIDER	Someone who travels on a horse, bicycle, or motorcycle.
+RIDGE	A long, narrow raised part of land or another surface.
+RITUAL	A set of actions performed regularly in a fixed way.
+ROGUE	A dishonest person, or someone acting independently of a group.
+RUNWAY	A long strip where aircraft take off and land.
+SCHEME	A plan or arrangement, sometimes a dishonest one.
+SCREECH	To make a loud, high, harsh sound.
+SEIZE	To take hold of something suddenly or by force.
+SERVE	To provide food, help, or a service.
+SHRIMP	A small aquatic animal with a long body and a shell.
+SLICE	A thin, flat piece cut from something.
+SOLAR	Relating to the sun or using its energy.
+SORROW	A feeling of deep sadness.
+SPACE	A gap or area that is empty or available for use.
+STAFF	The people who work for an organization.
+STALL	A booth for selling goods, or to delay or stop making progress.
+STAMP	A small mark or label, such as proof that postage has been paid.
+STATIC	Staying in one position, or interference heard as crackling noise.
+STEAL	To take something that belongs to someone else without permission.
+STEER	To control the direction in which something moves.
+STING	To cause a sharp pain, often by injecting venom.
+STUNT	A daring action performed to entertain or attract attention.
+SWAMP	Wet land with standing water, often with trees.
+TAKE	To get hold of something or carry it from one place to another.
+TENDER	Soft, gentle, or painful to the touch.
+TIME	The measurable passage of events or the moment something happens.
+TOXIC	Poisonous or harmful.
+VERDICT	A formal decision in a trial, usually made by the jury.
+VILLA	A large country or vacation house.
+VIOLET	A blue-purple color or a plant with small flowers.
+WAIST	The part of the body between the ribs and hips.
+WANT	To wish for something or to feel a need for it.
+WARDEN	A person responsible for supervising a facility or protected area.
+WELL	In a good or satisfactory way, or a deep shaft that supplies water.
+WHACK	To strike something with a sharp blow.
+WHEAT	A grain commonly ground into flour.
+YACHT	A boat used for pleasure trips or racing.

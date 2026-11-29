@@ -1,0 +1,138 @@
+ACİZ	Gücü yetmeyen veya çaresiz durumda olan.
+ADAM	Yetişkin erkek veya genel anlamda bir kişi.
+AĞAÇ	Odunsu gövdesi ve dalları olan bitki.
+ALAMET	Bir durumu haber veren işaret veya belirti.
+ANNE	Çocuğu olan kadın.
+ANONİM	Yazarı ya da sahibi bilinmeyen.
+ANSIZIN	Beklenmedik bir anda.
+ARZU	Bir şeyi elde etme veya yapma isteği.
+ATAK	Hızla başlatılan saldırı ya da girişim.
+AVANS	Bir ödemenin iş tamamlanmadan verilen bölümü.
+AYLAK	Bir işle uğraşmadan vakit geçiren.
+BABA	Çocuğu olan erkek.
+BAHARAT	Yiyeceklere tat veya koku veren bitkisel madde.
+BARİKAT	Geçişi engellemek için kurulan siper.
+BATIL	Gerçeğe dayanmayan, asılsız.
+BEDEL	Bir şey karşılığında ödenen değer.
+BEKÇİ	Bir yeri veya eşyayı korumakla görevli kişi.
+BELLEK	Bilgiyi saklama ve gerektiğinde hatırlama yetisi.
+BERAAT	Mahkemenin sanığı suçlu bulmadığı karar.
+BERRAK	Duru, saydam veya kolayca anlaşılır.
+BLÖF	Birini yanıltmak için elindekinden daha güçlü görünme.
+CİLT	İnsan derisi, kitap kapağı veya çok bölümlü bir eserin ayrı kitabı.
+CÜRET	Çekinmeden bir işe girişme cesareti.
+ÇİZGİ	Bir yüzeyde uzanan ince ve uzun iz.
+DAHİLİ	İçle ilgili, içe ait.
+DATA	İşlemeye veya değerlendirmeye elverişli veri.
+DEKAN	Üniversitede bir fakültenin yöneticisi.
+DEŞİFRE	Şifreli bir metni çözme veya gizli bir bilgiyi açığa çıkarma.
+EĞİTMEN	Bir konuda eğitim veren kişi.
+EKSİK	Bir bütünde bulunması gerekirken bulunmayan.
+ENDER	Az rastlanan.
+ENKAZ	Yıkılmış bir yapının veya aracın kalıntıları.
+ERZAK	Saklanan ya da sağlanan yiyecek ve içecek.
+ESASEN	Aslında, temel olarak.
+ETRAF	Bir şeyin çevresi.
+FERAGAT	Bir haktan kendi isteğiyle vazgeçme.
+FİYASKO	Büyük bir başarısızlıkla sonuçlanan iş.
+FREKANS	Tekrarlanan bir olayın birim zamandaki sayısı.
+GADDAR	Başkalarına acımadan kötü davranan.
+GECE	Güneşin batışı ile doğuşu arasındaki zaman.
+GERİ	Arkada kalan yere veya önceki duruma doğru.
+GEVREK	Çiğnendiğinde veya büküldüğünde kolayca kırılan.
+GREV	Çalışanların taleplerini duyurmak için topluca işi bırakması.
+HAKİKAT	Bir şeyin aslı, gerçek.
+HASAT	Olgunlaşan tarım ürününü toplama işi.
+HAVALE	Birine para gönderme veya bir işi başka birine yönlendirme.
+HAVLU	Kurulanmaya yarayan emici kumaş parçası.
+HEBA	Boşa gitme veya yok olup kaybolma.
+HUKUK	Toplumsal ilişkileri düzenleyen kurallar bütünü.
+ISTAKOZ	Sert kabuklu, iri kıskaçlı bir deniz canlısı.
+ISTIRAP	Şiddetli acı veya sıkıntı.
+IZDIRAP	Derin acı ve üzüntü.
+İLKEL	Gelişimin erken aşamasında olan.
+İNFAZ	Bir mahkeme kararının veya cezanın yerine getirilmesi.
+İPOTEK	Bir borca karşı taşınmazın güvence gösterilmesi.
+İRİS	Göz bebeğini çevreleyen renkli bölüm.
+İZİN	Bir işi yapabilmek için verilen onay.
+KABİNE	Bakanlardan oluşan hükûmet kurulu.
+KAĞIT	Üzerine yazı yazılabilen, liflerden yapılan ince yaprak.
+KALİBRE	Ateşli silahlarda namlunun iç çapı.
+KAST	Bir eylemi bilerek ve isteyerek yapma niyeti.
+KEFİL	Bir başkasının borcu ödenmezse onu üstlenmeyi kabul eden kişi.
+KEYFİ	Bir kurala dayanmadan kişisel isteğe göre yapılan.
+KILAVUZ	Yol gösteren kişi veya bilgi veren kitapçık.
+KLİŞE	Çok tekrarlandığı için özgünlüğünü yitirmiş söz veya düşünce.
+KOLAÇAN	Bir şey olup olmadığını anlamak için çevreyi gözden geçirme.
+KÖTÜ	Olumsuz, zararlı veya beklenen niteliklerden yoksun.
+KRONİK	Uzun süren veya sık tekrarlanan.
+KURGU	Bir anlatının olaylarını belli bir düzene göre birleştirme.
+LAKE	Parlak bir katmanla kaplanmış yüzey ya da bu kaplama.
+MAESTRO	Orkestra şefi veya alanında büyük ustalık gösteren kişi.
+MAHCUP	Utanmış veya sıkılmış durumda olan.
+MAJESTE	Hükümdarlara hitap ederken kullanılan unvan.
+MANEVRA	Yön veya konum değiştirmek için yapılan hareket.
+MAREŞAL	Orduda en yüksek askerî rütbelerden biri.
+MAYIS	Yılın beşinci ayı.
+MEÇHUL	Kimliği veya niteliği bilinmeyen.
+MEDİKAL	Tıpla veya sağlıkla ilgili.
+MEDYA	Haber ve içerik ileten kitle iletişim araçları.
+MEKİK	Dokuma tezgâhında ipliği bir yandan öte yana taşıyan parça.
+MELEZ	Farklı tür, ırk veya çeşitlerin çaprazlanmasıyla ortaya çıkan.
+MİNNET	Görülen bir iyilikten dolayı duyulan gönül borcu.
+MİZAH	Güldürürken düşündüren anlatım.
+MORAL	Bir kişinin ya da topluluğun güven ve istek durumu.
+MÜDDET	Belirli bir zaman aralığı, süre.
+MÜEBBET	Ömür boyu süren.
+MÜLK	Birinin sahibi olduğu taşınmaz veya varlık.
+MÜLTECİ	Zulüm veya ciddi tehlike yüzünden ülkesinden kaçıp başka bir ülkede koruma gören kişi.
+MÜNASİP	Duruma uygun, yerinde.
+NAFAKA	Geçimini sağlamak için birine düzenli olarak ödenen para.
+NARİN	İnce, zarif veya kolay zarar görebilen.
+NASİHAT	Yol göstermek amacıyla verilen öğüt.
+NEŞTER	Cerrahide kullanılan küçük, keskin bıçak.
+NUMUNE	Bir bütünü temsil eden küçük örnek.
+OTOSTOP	Yoldan geçen bir araca ücretsiz binmek için işaret etme.
+ÖRNEK	Bir düşünceyi açıklayan veya bir bütünü temsil eden şey.
+ÖZÜR	Bir hata için üzüntüyü belirtip bağışlanma isteme.
+PAHA	Bir şeyin para ile ölçülen değeri.
+PARAVAN	Bir alanı ayıran veya görüşü kesen taşınabilir bölme.
+PEDER	Baba anlamında kullanılan eski bir söz.
+PELERİN	Omuzlardan aşağı sarkan kolsuz dış giysi.
+PERDE	Işığı veya görüşü engellemek için asılan örtü.
+RAHAT	Sıkıntı vermeyen ya da huzur içinde olan.
+REŞİT	Yasal olarak erginlik çağına ulaşmış olan.
+RİTİM	Seslerin veya hareketlerin düzenli aralıklarla tekrarlanması.
+RUTİN	Düzenli olarak tekrarlanan alışılmış iş.
+SABOTAJ	Bir işi veya sistemi gizlice bozup işlemez hâle getirme.
+SARF	Bir şeyi harcama veya kullanma.
+SEFALET	Çok ağır yoksulluk ve geçim sıkıntısı.
+SEVK	Birini veya bir şeyi başka bir yere gönderme.
+SEYYAR	Sabit bir yerde durmayan, taşınabilir veya gezici.
+SİPER	Tehlikeden korunmak için arkasına geçilen yer.
+SOYLU	Seçkin bir soydan gelen ya da yüce nitelikler taşıyan.
+ŞAHİKA	Bir dağın en yüksek noktası, doruk.
+TAHLİL	Bir bütünü bileşenlerine ayırarak inceleme.
+TANI	Bir hastalığın belirtilere bakılarak belirlenmesi.
+TASVİR	Bir şeyi sözle veya resimle betimleme.
+TEFTİŞ	Bir işi, kurumu veya yeri yetkiyle denetleme.
+TEMİNAT	Bir yükümlülüğün yerine getirileceğini gösteren güvence.
+TERFİ	Görevde veya rütbede yükselme.
+TOKSİN	Canlıların üretebildiği zehirli madde.
+TÖVBE	Bir davranıştan pişman olup onu yinelememeye karar verme.
+UZUN	Boyu, mesafesi veya süresi fazla olan.
+ÜNİTE	Bir bütünün kendi başına işlev gören parçası.
+ÜSTAT	Bir işte üstün becerisi olan kimse.
+VAAT	İleride bir işi yapacağına dair verilen söz.
+VAAZ	Dinî veya ahlaki öğüt veren konuşma.
+VASİYET	Birinin ölümünden sonra yerine getirilmesini istediği şey.
+VAZİFE	Yerine getirilmesi gereken görev.
+VEBA	Bir bakterinin yol açtığı bulaşıcı hastalık.
+VURGUN	Birine tutkuyla bağlanmış olma veya büyük kazanç elde etme.
+YATKIN	Belli bir işe eğilimi veya yeteneği olan.
+YAYGARA	Gürültülü ve abartılı tepki.
+YENİ	Kısa süre önce ortaya çıkmış ya da kullanılmamış olan.
+YETKİ	Bir işi yapma veya bir konuda karar verme hakkı.
+YETKİN	Gereken bilgi ve beceriye sahip, yeterli.
+YÜZÜK	Parmağa takılan halka biçimindeki takı.
+ZANLI	Bir suçu işlemiş olabileceğinden şüphe edilen kişi.

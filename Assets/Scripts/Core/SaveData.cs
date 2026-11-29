@@ -65,6 +65,15 @@ namespace Wordys.Core
         }
     }
 
+    public class DailyArchiveRound
+    {
+        public string Word;
+        public List<string> Guesses = new List<string>();
+        public RoundHints Hints = new RoundHints();
+        /// <summary>Null until the round ends.</summary>
+        public bool? Won;
+    }
+
     public class DailyState : ModeStats
     {
         /// <summary>Day number of the last finished daily word; int.MinValue = never.</summary>
@@ -77,6 +86,7 @@ namespace Wordys.Core
         public string InProgressWord;
         public List<string> InProgressGuesses = new List<string>();
         public RoundHints Hints = new RoundHints();
+        public Dictionary<int, DailyArchiveRound> Archive = new Dictionary<int, DailyArchiveRound>();
     }
 
     public class ThemeState
@@ -103,7 +113,7 @@ namespace Wordys.Core
     /// <summary>Everything the game remembers, in one versioned file (spec §13).</summary>
     public class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         public int Version = CurrentVersion;
         public int Coins;
@@ -125,6 +135,7 @@ namespace Wordys.Core
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
         {
+            if (Version < CurrentVersion) Version = CurrentVersion;
             DeliveredPurchases ??= new HashSet<string>();
             Journeys ??= new Dictionary<string, JourneyState>();
             FreePlay ??= new Dictionary<string, Dictionary<int, FreePlayState>>();
@@ -186,6 +197,18 @@ namespace Wordys.Core
                 d.LastGuesses ??= new List<string>();
                 d.InProgressGuesses ??= new List<string>();
                 (d.Hints ??= new RoundHints()).Repair();
+                d.Archive ??= new Dictionary<int, DailyArchiveRound>();
+                foreach (int day in new List<int>(d.Archive.Keys))
+                {
+                    if (d.Archive[day] == null)
+                    {
+                        d.Archive.Remove(day);
+                        continue;
+                    }
+                    var round = d.Archive[day];
+                    round.Guesses ??= new List<string>();
+                    (round.Hints ??= new RoundHints()).Repair();
+                }
             }
 
             return this;
