@@ -34,12 +34,9 @@
     "glow": false
   },
   "background": {
-    "type": "gradient",
-    "top": "#1A1A22",
-    "bottom": "#040405",
-    "glow": "#5D95F5"
+    "type": "solid"
   },
-  "decor": "glow",
+  "decor": "none",
   "winEffect": "confetti",
   "sounds": "soft",
   "buttons": {

@@ -37,8 +37,7 @@
   "background": {
     "type": "gradient",
     "top": "#FFF9EE",
-    "bottom": "#F0E4CF",
-    "glowStrength": 0.5
+    "bottom": "#F0E4CF"
   },
   "decor": "letters",
   "winEffect": "confetti",

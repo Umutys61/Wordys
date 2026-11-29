@@ -91,7 +91,7 @@ public class ShopScreen : ScreenBase
     private RectTransform Product(Icon icon, Color color, string title, string productId, bool owned, bool crossed = false)
     {
         var card = UIKit.Card(stack, title, spacing: 18, padding: 30);
-        UIKit.CornerGlow(card, color, 0.26f);
+        UIKit.CornerGlow(card, color, 0.2f);
         var head = UIKit.HStack(card, 18, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
         UIKit.Size(head, height: 88);
         head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
@@ -144,7 +144,7 @@ public class ShopScreen : ScreenBase
         {
             var pack = CoinPacks.All[i];
             var card = UIKit.Card(row, pack.ProductId, spacing: 10, padding: 18);
-            UIKit.CornerGlow(card, CoinColor, 0.26f);
+            UIKit.CornerGlow(card, CoinColor, 0.2f);
             UIKit.EqualWidth(card);
 
             // Ribbon (or an empty line of the same height, so the three cards line up).

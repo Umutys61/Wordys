@@ -41,9 +41,12 @@ _Son güncelleme: 2026-11-29_
   UIKit.CornerGlow = sol üst köşeden renk sızan ışıma (Mask ile yuvarlak köşeye kırpılır) → Ana Sayfa kısayolları
   ve Mağaza ürün/altın kartları (kendi rengi olan kutular); bilgi kartları ve pencereler tamamen düz (renk = rozet).
   Düz kutu basılınca %97'ye küçülür (PressSink). ThemeBackground: sol üstte ana renk, sağ altta "glow" rengi
-  ışıması (tema JSON'da background.glow / glowStrength; Klasik glow #5D95F5; Aydınlık/Defter/Çini 0.5).
+  ışıması — SONRA KALDIRILDI (aşağıya bak).
   Ekran geçişi: yeni ekran 0,2 sn solarak 36 birim yükselir (oyun ekranı hariç).
-  Sıradaki: Unity'de ekran turu (Assets/Scripts/DevTools/ScreenshotTour.cs) ile bakıp ayar → kullanıcıya göster.
+  Ekran turuyla bakıldı (tour3). Kullanıcı zemin ışımasını BEĞENMEDİ → kaldırıldı, Klasik düz #09090C + süssüz.
+  Hap/oval seçim vurguları köşeli dikdörtgene çevrildi (sekmeler, alt menü). Kenar çizgisi 0.016 (Linear renk uzayı).
+  Altın simgeli düğmelerde simge artık sarı (ButtonSkin yalnızca yazı rengindeki simgeyi boyar).
+  Sıradaki: kullanıcı onayı → 3. adım Firebase (kullanıcı projeyi açacak).
 - Firebase: kullanıcı henüz projeyi açmadı (sırası gelince adımları yazacağım).
 - Not: Codex'in 13:54'te başlattığı batchmode Unity (PID 31452) takılı kaldı ve Library/ScriptAssemblies'i yarım bıraktı
   (TextMeshPro DLL'i yok). Kapatma izni verilmedi; kullanıcı kapatıp Unity'de projeyi bir kez açmalı. Derleme kontrolü

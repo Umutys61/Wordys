@@ -212,7 +212,9 @@ public static class UIKit
     /// Thin light line just inside a rounded rect's outline, so flat cards separate from the
     /// background without a heavy shadow. Ignores layout and draws above the fill.
     /// </summary>
-    public static Image Hairline(RectTransform target, float radius = CardRadius, float alpha = 0.07f)
+    // The project blends in linear colour space: a faint white over a dark card shows about three times
+    // stronger than the same alpha in a web draft, so this stays very low (≈ #ffffff10 on screen).
+    public static Image Hairline(RectTransform target, float radius = CardRadius, float alpha = 0.016f)
     {
         var rt = Rect(target, "Hairline");
         rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
@@ -477,6 +479,8 @@ public static class UIKit
     // ---- switch & segmented control ---------------------------------------------------
 
     private const float SwitchW = 116, SwitchH = 66, KnobSize = 52;
+    // Radii are fractions of the 128 px source sprite: 0.18 ≈ 23 units, 0.14 ≈ 18 units on screen.
+    private const float SegmentSlotRadius = 0.18f, SegmentFillRadius = 0.14f;
 
     /// <summary>On/off switch (settings rows); show its state with SetSwitch.</summary>
     public static Button Switch(Transform parent, Action onClick)
@@ -520,7 +524,8 @@ public static class UIKit
     /// <summary>Segmented control: options side by side in a sunken slot; the chosen one is lit (SetSegment).</summary>
     public static Button[] Segmented(Transform parent, string[] labels, Action<int> onPick, float height = 80)
     {
-        var slot = Panel(parent, "surfaceAlt", "Segmented", Look.Inset, 0.4f);
+        // Rounded rectangles like the cards (not pills): corners of about 23 and 18 units.
+        var slot = Panel(parent, "surfaceAlt", "Segmented", Look.Inset, SegmentSlotRadius);
         Size(slot, height: height);
         var h = slot.gameObject.AddComponent<HorizontalLayoutGroup>();
         h.spacing = 6;
@@ -537,7 +542,7 @@ public static class UIKit
             EqualWidth(chip);
             var img = chip.gameObject.AddComponent<Image>();
             img.color = Color.clear;
-            var fill = Panel(chip, "accent", "Fill", Look.Raised, 0.4f, 4);
+            var fill = Panel(chip, "accent", "Fill", Look.Flat, SegmentFillRadius);
             Stretch(fill);
             var b = chip.gameObject.AddComponent<Button>();
             b.targetGraphic = img;

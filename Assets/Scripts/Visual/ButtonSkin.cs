@@ -397,8 +397,9 @@ public class ButtonSkin : MonoBehaviour
             themed.FixedColor = tint;
         else if (tint.HasValue)
             Label.color = tint.Value;
+        // Only an icon drawn in the label's colour follows it; an icon with its own role (gold coin) keeps it.
         var iconThemed = Icon != null ? Icon.GetComponent<ThemedGraphic>() : null;
-        if (iconThemed != null)
+        if (iconThemed != null && (themed == null || iconThemed.Role == themed.Role))
             iconThemed.FixedColor = tint;
 
         var mat = Label.fontMaterial; // per-label material instance

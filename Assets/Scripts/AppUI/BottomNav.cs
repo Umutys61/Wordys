@@ -54,12 +54,13 @@ public class BottomNav : MonoBehaviour
                 AppUI.Instance.Show(target);
             });
 
-            // Selected tab: icon sits in a raised accent capsule.
-            var pill = UIKit.Panel(tabRt, "accent", "Pill", Look.Raised, 0.5f, 6);
+            // Selected tab: a soft accent wash behind the icon, a rounded rectangle like the cards
+            // (corner ≈ 20 units, never a pill) — the icon itself turns accent.
+            var pill = UIKit.Panel(tabRt, "accent", "Pill", Look.Flat, 0.16f, alpha: 0.16f);
             pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1);
             pill.pivot = new Vector2(0.5f, 1);
-            pill.sizeDelta = new Vector2(124, 76);
-            pill.anchoredPosition = new Vector2(0, -6);
+            pill.sizeDelta = new Vector2(116, 68);
+            pill.anchoredPosition = new Vector2(0, -8);
 
             var img = UIKit.IconImage(tabRt, icon, "textSecondary", 52);
             var irt = img.rectTransform;
@@ -87,7 +88,7 @@ public class BottomNav : MonoBehaviour
         {
             bool on = pair.Key == screen;
             pair.Value.Label.Role = on ? "textPrimary" : "textSecondary";
-            pair.Value.Icon.Role = on ? "accentText" : "textSecondary";
+            pair.Value.Icon.Role = on ? "accent" : "textSecondary";
             pair.Value.Pill.SetActive(on);
         }
     }

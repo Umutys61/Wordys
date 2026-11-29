@@ -47,13 +47,6 @@ namespace Wordys.Core
         public string Type = "solid";
         public Rgba Top;
         public Rgba Bottom;
-        /// <summary>
-        /// Background "B · Hafif ışıma": the accent glows softly from the top-left corner and this
-        /// colour ("glow", default the accent) from the bottom-right one.
-        /// </summary>
-        public Rgba Glow;
-        /// <summary>0 = no glow, 1 = full ("glowStrength"; light themes use less).</summary>
-        public float GlowStrength = 1f;
     }
 
     /// <summary>One theme: the whole look of the game (spec §8.1). Loaded from Resources/Themes/{id}.json.</summary>
