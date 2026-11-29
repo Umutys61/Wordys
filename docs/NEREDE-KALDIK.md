@@ -5,6 +5,8 @@ Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, 
 
 _Son güncelleme: 2026-11-29_
 
+**İşe dönünce önce `docs/YOL-HARITASI.md`'yi oku: inceleme, eksikler ve önerilen sıra orada.**
+
 ## Bitenler (commit'li)
 - Oyun çekirdeği, tek yol ilerleme, bölümler + sandıklar, Günün Kelimesi, giriş takvimi.
 - TR + EN kelime listeleri gözden geçirildi; 21 başarım; temalar: Klasik (siyah, zümrüt ışıklı kenar), Aydınlık, Defter, Harf, Orman, Okyanus, Yıldızlı Gece, Gün Batımı, Uzay, Neon, Çini.
