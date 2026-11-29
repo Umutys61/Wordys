@@ -28,9 +28,6 @@ _Son güncelleme: 2026-11-29_
 - Ayarlar ekranı taslak C (profil başlıklı) ile yenilendi, Türkçe klavye tam Q düzeni (Q W X soluk) — `ff941df`.
 
 ## Şu an
-- Codex paralel çalışıyor (29 Kas 11:45'ten beri): serbest oyunda yarım turu sürdürme, popup'lar
-  (Chest/ExtraGuess/FreePlay/Result), GameManager, SaveData.FreePlayState. Bunlar commit'lenmedi —
-  Codex bitince gözden geçirilip commit'lenecek. Aynı dosyalara dokunmadan önce Codex'in bitmesini bekle.
 - Yeni tasarım dili uygulandı (kullanıcı bar stili A'yı seçti; her tema kendi renkleriyle):
   bar "A · Kanal" + RoundFit, kategorili Başarımlar (Hepsini Al, kademe etiketleri), renkli Ana Sayfa kartları,
   sekmeli İstatistik, renkli Mağaza kartları — `d345733`, `3cda6a4`. Aynı kelime iki kez tahmin edilemiyor.
@@ -41,10 +38,10 @@ _Son güncelleme: 2026-11-29_
   Kullanıcıda kalan: AdMob GDPR rıza mesajı, kendi telefonunu test cihazı yapmak, app-ads.txt.
 
 ## Sıradaki işler (kullanıcıyla anlaşılan sıra)
-A. Codex'in yarım işi (Serbest Oyun'da yarım turu sürdürme) gözden geçir + commit.
-B. Popup'ları yeni tasarıma çevir (Sonuç, Sandık, Günlük Ödül, Ekstra Tahmin, Serbest Oyun).
-C. Günlük yerel bildirim ("Bugünün kelimesi hazır", seri hatırlatma).
-D. Uygulama içi puan isteme (Google In-App Review).
+A. ✅ Codex'in işi commit'lendi (`4316155`): Serbest Oyun'da yarım tur, kelime bildirme, güvenli ödüllü reklam.
+B. Popup'ları yeni tasarıma çevir (Sonuç, Sandık, Günlük Ödül, Ekstra Tahmin, Serbest Oyun) ← ŞU AN.
+C. ✅ Günlük yerel bildirim (`c80fd0d`), 19:00, en fazla 3 gün; izin 3. seviyeden sonra.
+D. ✅ Uygulama içi puan isteme (`b83d486`), 12. ve 60. seviyeden sonra. Cihazda denenmedi.
 E. Ses/dokunma cilası. Bulut kayıt 1.1'e. APK/AAB en son.
 
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
