@@ -191,7 +191,9 @@ public class HomeScreen : ScreenBase
         AnimateLogo();
         AchievementToast.Check(0.6f);
 
-        if (Data.Journey(GameSettings.Language).HighestLevel > 3 && GameSettings.Notifications)
+        // One system prompt per visit at most: the review sheet first (later levels), else notifications.
+        int highest = Data.Journey(GameSettings.Language).HighestLevel;
+        if (!ReviewPrompt.MaybeAsk(highest) && highest > 3 && GameSettings.Notifications)
             NotificationScheduler.AskOnce();
 
         var save = SaveStore.Instance;
