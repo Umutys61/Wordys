@@ -1,7 +1,7 @@
 {
   "id": "cini",
   "names": { "tr": "Çini", "en": "Iznik Tile" },
-  "unlock": { "type": "premium", "coins": 6000, "productId": "theme_cini" },
+  "unlock": { "type": "premium", "coins": 12000, "productId": "theme_cini" },
   "colors": {
     "background": "#F3EDE0", "surface": "#FFFDF7", "surfaceAlt": "#E9EEF6",
     "textPrimary": "#163F7A", "textSecondary": "#5B6E8F",

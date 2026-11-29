@@ -13,7 +13,8 @@ using Store = UnityEngine.Purchasing.StoreController;
 /// </summary>
 public class UnityStoreService : IStoreService
 {
-    private static readonly string[] ProductIds = { Wordys.Core.Entitlements.RemoveAds, "theme_neon", "theme_cini" };
+    private static readonly string[] ProductIds =
+        { Wordys.Core.Entitlements.RemoveAds, Wordys.Core.Entitlements.StarterPack, "theme_neon", "theme_cini" };
     private const float ReconnectSeconds = 30f;
 
     private Store controller;

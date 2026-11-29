@@ -1,7 +1,7 @@
 {
   "id": "uzay",
   "names": { "tr": "Uzay", "en": "Space" },
-  "unlock": { "type": "coins", "coins": 3500 },
+  "unlock": { "type": "coins", "coins": 6000 },
   "colors": {
     "background": "#05060F", "surface": "#0B1024", "surfaceAlt": "#121A36",
     "textPrimary": "#E8FBFF", "textSecondary": "#8FB3C9",

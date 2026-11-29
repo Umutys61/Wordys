@@ -18,7 +18,7 @@ namespace Wordys.Core
             if (!CanDoubleCoins(coinsEarned, false, s))
                 return 0;
             s.DoubleCoinsClaimed = true;
-            d.Coins += coinsEarned;
+            CoinFlow.Earn(d, coinsEarned, "ad_double");
             return coinsEarned;
         }
     }

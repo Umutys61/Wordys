@@ -38,7 +38,10 @@ namespace Wordys.Core
         public static DailyStatus Daily(DailyState d, DateTime now)
         {
             int today = DailyWord.DayNumber(now);
-            bool streakAlive = d.LastPlayedDay != int.MinValue && d.LastPlayedDay >= today - 1;
+            // Alive if played yesterday or today, or if the shields held can cover the days missed since.
+            int anchor = DailyProgress.StreakAnchor(d);
+            bool streakAlive = d.LastPlayedDay != int.MinValue &&
+                               (anchor >= today - 1 || today - 1 - anchor <= d.Shields);
             double secondsLeft = (now.Date.AddDays(1) - now).TotalSeconds;
 
             return new DailyStatus

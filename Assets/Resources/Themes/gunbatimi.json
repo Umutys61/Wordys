@@ -1,7 +1,7 @@
 {
   "id": "gunbatimi",
   "names": { "tr": "Gün Batımı", "en": "Sunset" },
-  "unlock": { "type": "coins", "coins": 3000 },
+  "unlock": { "type": "coins", "coins": 4500 },
   "colors": {
     "background": "#3B1D63", "surface": "#2E1645", "surfaceAlt": "#45215E",
     "textPrimary": "#FFF1E8", "textSecondary": "#E2BBD0",

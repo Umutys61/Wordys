@@ -79,7 +79,7 @@ public class DailyRewardPopup : Popup
 
         if (result.Day < 7)
         {
-            data.Coins += Economy.LoginRewards[result.Day - 1];
+            CoinFlow.Earn(data, Economy.LoginRewards[result.Day - 1], "login");
             SfxPlayer.Instance?.Play(Sfx.Coin);
         }
         else

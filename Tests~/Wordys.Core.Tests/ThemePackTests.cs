@@ -24,18 +24,18 @@ namespace Wordys.Core.Tests
         public void ExtraThemes_ForCoins()
         {
             Assert.That((Theme("aydinlik").UnlockType, Theme("aydinlik").CoinPrice), Is.EqualTo(("coins", 1000)));
-            Assert.That((Theme("harf").UnlockType, Theme("harf").CoinPrice), Is.EqualTo(("coins", 2000)));
-            Assert.That((Theme("gunbatimi").UnlockType, Theme("gunbatimi").CoinPrice), Is.EqualTo(("coins", 3000)));
+            Assert.That((Theme("harf").UnlockType, Theme("harf").CoinPrice), Is.EqualTo(("coins", 2500)));
+            Assert.That((Theme("gunbatimi").UnlockType, Theme("gunbatimi").CoinPrice), Is.EqualTo(("coins", 4500)));
         }
 
         [Test]
         public void NewThemes_UnlockAsAgreed()
         {
-            Assert.That((Theme("defter").UnlockType, Theme("defter").CoinPrice), Is.EqualTo(("coins", 1500)));
+            Assert.That((Theme("defter").UnlockType, Theme("defter").CoinPrice), Is.EqualTo(("coins", 2000)));
             Assert.That((Theme("okyanus").UnlockType, Theme("okyanus").UnlockChapter), Is.EqualTo(("chapter", 8)));
-            Assert.That((Theme("uzay").UnlockType, Theme("uzay").CoinPrice), Is.EqualTo(("coins", 3500)));
+            Assert.That((Theme("uzay").UnlockType, Theme("uzay").CoinPrice), Is.EqualTo(("coins", 6000)));
             var cini = Theme("cini");
-            Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 6000, "theme_cini")));
+            Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 12000, "theme_cini")));
         }
 
         [TestCase("klasik", "rim")]

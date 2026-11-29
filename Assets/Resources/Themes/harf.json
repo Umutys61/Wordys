@@ -1,7 +1,7 @@
 {
   "id": "harf",
   "names": { "tr": "Harf Yağmuru", "en": "Letter Rain" },
-  "unlock": { "type": "coins", "coins": 2000 },
+  "unlock": { "type": "coins", "coins": 2500 },
   "colors": {
     "background": "#1A1B4A", "surface": "#26265E", "surfaceAlt": "#33337A",
     "textPrimary": "#FFFFFF", "textSecondary": "#B4B2E8",

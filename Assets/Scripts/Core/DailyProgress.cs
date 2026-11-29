@@ -69,6 +69,74 @@ namespace Wordys.Core
 
         public static bool HasPlayed(DailyState s, int day) => s.LastPlayedDay == day;
 
+        // ---- streak shields ----------------------------------------------------------------------
+
+        /// <summary>The day the streak counts from: the last daily word played, or a day covered by shields.</summary>
+        public static int StreakAnchor(DailyState s) => Math.Max(s.LastPlayedDay, s.StreakBridgedTo);
+
+        /// <summary>
+        /// Covers missed days with shields, one shield per day, so the streak survives. Only when all the
+        /// missed days can be covered; otherwise nothing is spent and the streak will end as before.
+        /// Returns the shields spent (also added to ShieldsJustUsed for the home screen's note).
+        /// </summary>
+        public static int ApplyShields(DailyState s, int today)
+        {
+            if (s.LastPlayedDay == int.MinValue || s.Streak <= 0)
+                return 0;
+            int missed = today - 1 - StreakAnchor(s);
+            if (missed <= 0 || missed > s.Shields)
+                return 0;
+            s.Shields -= missed;
+            s.StreakBridgedTo = today - 1;
+            s.ShieldsJustUsed += missed;
+            return missed;
+        }
+
+        public static bool CanAddShield(DailyState s, EconomyConfig c) => s.Shields < c.MaxStreakShields;
+
+        /// <summary>One shield per day may come from a rewarded ad.</summary>
+        public static bool CanEarnShieldByAd(DailyState s, EconomyConfig c, int today) =>
+            CanAddShield(s, c) && s.ShieldAdDay != today;
+
+        public static bool AddShieldFromAd(DailyState s, EconomyConfig c, int today)
+        {
+            if (!CanEarnShieldByAd(s, c, today))
+                return false;
+            s.Shields++;
+            s.ShieldAdDay = today;
+            return true;
+        }
+
+        public static bool BuyShield(SaveData d, DailyState s, EconomyConfig c)
+        {
+            if (!CanAddShield(s, c) || !CoinFlow.Spend(d, c.StreakShieldCost, "streak_shield"))
+                return false;
+            s.Shields++;
+            return true;
+        }
+
+        // ---- archive access --------------------------------------------------------------------
+
+        public enum ArchiveAccess
+        {
+            /// <summary>Already played or started: open it freely.</summary>
+            Open,
+            /// <summary>Today's free past day is still unused.</summary>
+            Free,
+            /// <summary>Costs coins or a rewarded ad.</summary>
+            Paid
+        }
+
+        public static ArchiveAccess AccessFor(DailyState s, int day, int today)
+        {
+            if (FindArchiveRound(s, day) != null)
+                return ArchiveAccess.Open;
+            return s.ArchiveFreeDay == today ? ArchiveAccess.Paid : ArchiveAccess.Free;
+        }
+
+        /// <summary>Marks today's free past day as used (call when a Free day is opened).</summary>
+        public static void UseFreeArchive(DailyState s, int today) => s.ArchiveFreeDay = today;
+
         public static string SavedAnswer(DailyState s, int day)
         {
             if (HasPlayed(s, day))
@@ -104,8 +172,9 @@ namespace Wordys.Core
         {
             KeepPreviousRound(s, s.LastPlayedDay, day);
             TrimArchive(s, day);
-            // The daily streak only continues from yesterday's daily word.
-            if (s.LastPlayedDay != day - 1)
+            // The daily streak only continues from yesterday's daily word, or from a day a shield covered.
+            ApplyShields(s, day);
+            if (StreakAnchor(s) != day - 1)
                 s.Streak = 0;
 
             if (won)

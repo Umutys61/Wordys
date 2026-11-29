@@ -141,7 +141,7 @@ namespace Wordys.Core
             if (a == null || !CanClaim(d, a))
                 return 0;
             d.Achievements.Claimed.Add(a.Id);
-            d.Coins += a.Reward;
+            CoinFlow.Earn(d, a.Reward, "achievement");
             return a.Reward;
         }
 

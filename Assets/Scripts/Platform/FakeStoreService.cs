@@ -10,6 +10,7 @@ public class FakeStoreService : IStoreService
     private static readonly Dictionary<string, string> SamplePrices = new Dictionary<string, string>
     {
         { Wordys.Core.Entitlements.RemoveAds, "₺79,99 (test)" },
+        { Wordys.Core.Entitlements.StarterPack, "₺79,99 (test)" },
         { "theme_neon", "₺49,99 (test)" },
         { "theme_cini", "₺49,99 (test)" },
         { "coins_1000", "₺24,99 (test)" },

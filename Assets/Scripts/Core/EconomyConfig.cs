@@ -11,7 +11,8 @@ namespace Wordys.Core
         public int WinPerUnusedRow = 5;
         public int HardMultiplier = 2;
         public int FreePlayWin = 5;
-        public int DailyWordWin = 30;
+        /// <summary>The daily habit is worth more than a level (30 → 50, economy review 30 Nov 2026).</summary>
+        public int DailyWordWin = 50;
         /// <summary>Coins for login calendar days 1..6; day 7 is a chest.</summary>
         public int[] LoginRewards = { 20, 30, 40, 50, 60, 80 };
 
@@ -19,7 +20,20 @@ namespace Wordys.Core
         public int HintRevealCost = 50;
         public int HintEliminateCost = 30;
         public int ExtraGuessCost = 80;
-        public int PremiumThemeCoinCost = 6000;
+        /// <summary>Neon / Çini for coins (their real-money price stays); the theme files carry the same number.</summary>
+        public int PremiumThemeCoinCost = 12000;
+        /// <summary>A past daily word beyond the free one of the day (or a rewarded ad).</summary>
+        public int ArchiveDayCost = 100;
+        /// <summary>Streak shield: keeps the daily streak over one missed day.</summary>
+        public int StreakShieldCost = 300;
+        public int MaxStreakShields = 2;
+
+        // Starter pack (starter_pack): remove ads + coins + a theme, offered in the first hours only.
+        public int StarterPackCoins = 2000;
+        public string StarterPackTheme = "gece";
+        public int StarterPackHours = 72;
+        /// <summary>The offer also opens once as a window after this journey level.</summary>
+        public int StarterPackPopupLevel = 5;
 
         // Ads
         public int MaxFreeHintAdsPerDay = 5;

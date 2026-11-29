@@ -37,7 +37,8 @@ public class CoinManager : MonoBehaviour
 
     public int GetCoins() => SaveStore.Instance.Data.Coins;
 
-    public void AddCoins(int amount)
+    /// <summary>Adds coins; source names where they came from (analytics, see CoinFlow).</summary>
+    public void AddCoins(int amount, string source = "other")
     {
         if (amount < 0)
         {
@@ -45,11 +46,12 @@ public class CoinManager : MonoBehaviour
             return;
         }
 
-        SaveStore.Instance.Data.Coins += amount;
+        Wordys.Core.CoinFlow.Earn(SaveStore.Instance.Data, amount, source);
         SaveStore.Instance.MarkDirty();
     }
 
-    public bool SpendCoins(int amount)
+    /// <summary>Spends coins if affordable; sink names what they were spent on.</summary>
+    public bool SpendCoins(int amount, string sink = "other")
     {
         if (amount < 0)
         {
@@ -57,11 +59,8 @@ public class CoinManager : MonoBehaviour
             return false;
         }
 
-        var data = SaveStore.Instance.Data;
-        if (data.Coins < amount)
+        if (!Wordys.Core.CoinFlow.Spend(SaveStore.Instance.Data, amount, sink))
             return false;
-
-        data.Coins -= amount;
         SaveStore.Instance.MarkDirty();
         return true;
     }

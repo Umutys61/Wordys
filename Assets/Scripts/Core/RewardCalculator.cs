@@ -19,12 +19,16 @@ namespace Wordys.Core
             return (int)Math.Round(coins, MidpointRounding.AwayFromZero);
         }
 
-        /// <summary>3-streak ×1.2, 5-streak ×1.5, 10-streak ×2 (cap).</summary>
+        /// <summary>
+        /// 3-streak ×1.1, 5-streak ×1.25, 10-streak ×1.5 (cap). Softer than the first ×1.2 / ×1.5 / ×2:
+        /// strong players sat at ×2 almost always and, with the rewarded 2×, earned four times the base
+        /// (economy review 30 Nov 2026).
+        /// </summary>
         public static double StreakMultiplier(int streak)
         {
-            if (streak >= 10) return 2.0;
-            if (streak >= 5) return 1.5;
-            if (streak >= 3) return 1.2;
+            if (streak >= 10) return 1.5;
+            if (streak >= 5) return 1.25;
+            if (streak >= 3) return 1.1;
             return 1.0;
         }
     }

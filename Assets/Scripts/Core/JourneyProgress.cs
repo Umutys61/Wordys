@@ -29,7 +29,7 @@ namespace Wordys.Core
             {
                 Coins = RewardCalculator.LevelWin(c, spec.MaxGuesses, guessesUsed, spec.IsHard, j.Streak)
             };
-            d.Coins += outcome.Coins;
+            CoinFlow.Earn(d, outcome.Coins, "level_win");
 
             if (spec.LevelInChapter == LevelRules.LevelsPerChapter)
             {
@@ -57,9 +57,9 @@ namespace Wordys.Core
             j.ExtraGuessUsed = false;
         }
 
-        public static void ApplyChest(SaveData d, ChestContent chest)
+        public static void ApplyChest(SaveData d, ChestContent chest, string source = "chest")
         {
-            d.Coins += chest.Coins;
+            CoinFlow.Earn(d, chest.Coins, source);
             d.HintTokens += chest.HintTokens;
             if (chest.ThemeId != null && !d.Themes.Owned.Contains(chest.ThemeId))
                 d.Themes.Owned.Add(chest.ThemeId);

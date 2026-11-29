@@ -38,6 +38,14 @@ public static class Services
 #else
         Analytics = new LogAnalytics();
 #endif
+        // Every coin in and out, under Firebase's own event names so its economy reports pick them up.
+        CoinFlow.Moved += (amount, source) =>
+        {
+            if (amount > 0)
+                Analytics.Log("earn_virtual_currency", ("virtual_currency_name", "coins"), ("value", amount), ("source", source));
+            else
+                Analytics.Log("spend_virtual_currency", ("virtual_currency_name", "coins"), ("value", -amount), ("item_name", source));
+        };
         if (SaveStore.Instance.WritesBlocked)
             Store = new FakeStoreService(unavailable: true);
 

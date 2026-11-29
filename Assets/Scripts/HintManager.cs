@@ -43,7 +43,7 @@ public class HintManager : MonoBehaviour
 
     private bool CanPay(int cost) => Data.HintTokens > 0 || CoinManager.Instance.GetCoins() >= cost;
 
-    private void Pay(int cost)
+    private void Pay(int cost, string sink)
     {
         if (Data.HintTokens > 0)
         {
@@ -52,7 +52,7 @@ public class HintManager : MonoBehaviour
         }
         else
         {
-            CoinManager.Instance.SpendCoins(cost);
+            CoinManager.Instance.SpendCoins(cost, sink);
         }
     }
 
@@ -70,7 +70,7 @@ public class HintManager : MonoBehaviour
             return HintResult.NotNow;
 
         gameManager.RecordRevealedColumn(column);
-        Pay(cost);
+        Pay(cost, "hint_reveal");
         return HintResult.Used;
     }
 
@@ -90,7 +90,7 @@ public class HintManager : MonoBehaviour
 
         keyboardManager.MarkAbsent(picks);
         gameManager.RecordEliminatedLetters(picks);
-        Pay(cost);
+        Pay(cost, "hint_eliminate");
         return HintResult.Used;
     }
 

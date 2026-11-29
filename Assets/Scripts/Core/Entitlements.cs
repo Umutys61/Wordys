@@ -9,6 +9,8 @@ namespace Wordys.Core
     public static class Entitlements
     {
         public const string RemoveAds = "remove_ads";
+        /// <summary>One-time bundle: remove ads + coins + a theme (EconomyConfig.StarterPack*).</summary>
+        public const string StarterPack = "starter_pack";
 
         /// <summary>Delivers a cart and records it in the same save. Restores carry only non-consumables.</summary>
         public static bool Deliver(SaveData data, ThemeCatalog catalog, IReadOnlyList<string> products,
@@ -26,12 +28,14 @@ namespace Wordys.Core
                     return true;
 
                 foreach (string product in products)
-                    if (product != RemoveAds && !CoinPacks.IsPack(product) && catalog?.ThemeForProduct(product) == null)
+                    if (product != RemoveAds && product != StarterPack && !CoinPacks.IsPack(product) &&
+                        catalog?.ThemeForProduct(product) == null)
                         return false;
             }
 
             int coins = data.Coins;
             bool adsRemoved = data.AdsRemoved;
+            bool starterDelivered = data.StarterPackDelivered;
             int ownedCount = data.Themes.Owned.Count;
             foreach (string product in products)
                 if (transactionId != null || !CoinPacks.IsPack(product))
@@ -44,6 +48,7 @@ namespace Wordys.Core
 
             data.Coins = coins;
             data.AdsRemoved = adsRemoved;
+            data.StarterPackDelivered = starterDelivered;
             data.Themes.Owned.RemoveRange(ownedCount, data.Themes.Owned.Count - ownedCount);
             if (deliveryKey != null)
                 data.DeliveredPurchases.Remove(deliveryKey);
@@ -61,7 +66,7 @@ namespace Wordys.Core
             var pack = CoinPacks.Get(productId);
             if (pack != null)
             {
-                d.Coins += pack.Coins;
+                CoinFlow.Earn(d, pack.Coins, "coin_pack");
                 return true;
             }
 
@@ -73,11 +78,40 @@ namespace Wordys.Core
                 return true;
             }
 
+            if (productId == StarterPack)
+                return ApplyStarterPack(d, EconomyConfig.Default);
+
             var theme = catalog?.ThemeForProduct(productId);
             if (theme == null || d.Themes.Owned.Contains(theme.Id))
                 return false;
             d.Themes.Owned.Add(theme.Id);
             return true;
+        }
+
+        /// <summary>
+        /// Remove ads and the theme are entitlements (a restore gives them back); the coins are paid only
+        /// once, the first time the pack is delivered.
+        /// </summary>
+        private static bool ApplyStarterPack(SaveData d, EconomyConfig c)
+        {
+            bool changed = false;
+            if (!d.AdsRemoved)
+            {
+                d.AdsRemoved = true;
+                changed = true;
+            }
+            if (!d.Themes.Owned.Contains(c.StarterPackTheme))
+            {
+                d.Themes.Owned.Add(c.StarterPackTheme);
+                changed = true;
+            }
+            if (!d.StarterPackDelivered)
+            {
+                d.StarterPackDelivered = true;
+                CoinFlow.Earn(d, c.StarterPackCoins, "starter_pack");
+                changed = true;
+            }
+            return changed;
         }
     }
 }

@@ -1,7 +1,7 @@
 {
   "id": "gece",
   "names": { "tr": "Yıldızlı Gece", "en": "Starry Night" },
-  "unlock": { "type": "coins", "coins": 2500 },
+  "unlock": { "type": "coins", "coins": 3500 },
   "colors": {
     "background": "#0B1030", "surface": "#161D44", "surfaceAlt": "#212A58",
     "textPrimary": "#EEF0FF", "textSecondary": "#A9B1D9",

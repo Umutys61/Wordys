@@ -320,7 +320,7 @@ public class GameManager : MonoBehaviour
                 var free = Data.FreePlayStats(language, wordLength);
                 JourneyProgress.RecordWin(free, guesses);
                 free.ClearRound();
-                Data.Coins += economy.FreePlayWin;
+                CoinFlow.Earn(Data, economy.FreePlayWin, "free_play_win");
                 result.CoinsEarned = economy.FreePlayWin;
                 result.Streak = free.Streak;
                 break;
@@ -328,7 +328,7 @@ public class GameManager : MonoBehaviour
             case PlayMode.Daily:
                 var daily = Data.DailyFor(language);
                 DailyProgress.ApplyResult(daily, dailyDay, true, guesses, gridManager.Guesses);
-                Data.Coins += economy.DailyWordWin;
+                CoinFlow.Earn(Data, economy.DailyWordWin, "daily_win");
                 result.CoinsEarned = economy.DailyWordWin;
                 result.Streak = daily.Streak;
                 result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, true, LevelRules.NormalGuesses, daily.Streak);
@@ -355,7 +355,7 @@ public class GameManager : MonoBehaviour
 
     public bool TryBuyExtraGuess()
     {
-        if (extraGuessUsed || !CoinManager.Instance.SpendCoins(economy.ExtraGuessCost))
+        if (extraGuessUsed || !CoinManager.Instance.SpendCoins(economy.ExtraGuessCost, "extra_guess"))
             return false;
 
         GrantExtraGuess();

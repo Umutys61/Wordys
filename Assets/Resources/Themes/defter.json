@@ -1,7 +1,7 @@
 {
   "id": "defter",
   "names": { "tr": "Defter", "en": "Notebook" },
-  "unlock": { "type": "coins", "coins": 1500 },
+  "unlock": { "type": "coins", "coins": 2000 },
   "colors": {
     "background": "#FBF8EF", "surface": "#FFFFFF", "surfaceAlt": "#EEF2F8",
     "textPrimary": "#1D3A75", "textSecondary": "#5A6B8C",

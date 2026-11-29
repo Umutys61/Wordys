@@ -34,5 +34,12 @@ namespace Wordys.Core
         {
             return new ChestContent { Coins = 150, HintTokens = 1 };
         }
+
+        /// <summary>
+        /// The extra half of a doubled chest (rewarded ad after opening): the same coins and hint tokens
+        /// once more; a theme is never given twice.
+        /// </summary>
+        public static ChestContent Bonus(ChestContent chest) =>
+            new ChestContent { Coins = chest.Coins, HintTokens = chest.HintTokens, ThemeId = null };
     }
 }

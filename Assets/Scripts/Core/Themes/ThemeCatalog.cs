@@ -72,7 +72,7 @@ namespace Wordys.Core
         {
             if (!CanBuyWithCoins(d, id))
                 return false;
-            d.Coins -= byId[id].CoinPrice;
+            CoinFlow.Spend(d, byId[id].CoinPrice, "theme");
             d.Themes.Owned.Add(id);
             return true;
         }

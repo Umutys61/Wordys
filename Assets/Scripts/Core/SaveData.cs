@@ -87,6 +87,17 @@ namespace Wordys.Core
         public List<string> InProgressGuesses = new List<string>();
         public RoundHints Hints = new RoundHints();
         public Dictionary<int, DailyArchiveRound> Archive = new Dictionary<int, DailyArchiveRound>();
+
+        /// <summary>Streak shields held (each covers one missed day; see DailyProgress.ApplyShields).</summary>
+        public int Shields;
+        /// <summary>Last day a shield was earned with a rewarded ad (one per day).</summary>
+        public int ShieldAdDay = int.MinValue;
+        /// <summary>Missed days up to this one were covered by shields: the streak continues from here.</summary>
+        public int StreakBridgedTo = int.MinValue;
+        /// <summary>Shields spent since the player was last told (home shows a note, then clears it).</summary>
+        public int ShieldsJustUsed;
+        /// <summary>Day the free past daily word of the day was used.</summary>
+        public int ArchiveFreeDay = int.MinValue;
     }
 
     public class ThemeState
@@ -120,6 +131,13 @@ namespace Wordys.Core
         public int HintTokens;
         public bool AdsRemoved;
         public HashSet<string> DeliveredPurchases = new HashSet<string>();
+
+        /// <summary>First time this save was used (UTC seconds; 0 = not recorded yet). Starts the starter-pack window.</summary>
+        public long FirstLaunchUnixSeconds;
+        /// <summary>The starter pack's one-time coins were given (a restore must not give them again).</summary>
+        public bool StarterPackDelivered;
+        /// <summary>The starter-pack window opened by itself once already.</summary>
+        public bool StarterOfferShown;
 
         /// <summary>Keyed by language code ("tr", "en").</summary>
         public Dictionary<string, JourneyState> Journeys = new Dictionary<string, JourneyState>();
