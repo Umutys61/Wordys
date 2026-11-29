@@ -1,0 +1,7 @@
+{
+  "name": "com.google.external-dependency-manager",
+  "version": "1.2.190",
+  "displayName": "EDM stub (Unity EDM provides it)",
+  "description": "Empty stand-in so Firebase's dependency on Google's External Dependency Manager resolves. The project uses com.unity.external-dependency-manager (needed by AdMob), which ships the same Google.* editor assemblies; installing Google's copy as well would duplicate them.",
+  "unity": "2022.3"
+}

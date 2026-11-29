@@ -90,3 +90,16 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 3. Yeni AAB derle (`tools/build_android.ps1`), Play Console dahili test.
 4. Kullanıcının yapacakları: `docs/release-checklist.md` (Play Console, AdMob gerçek kimlikleri, GitHub Pages, 12 test kullanıcısı, `%USERPROFILE%\.wordys` yedeği).
 5. 1.0 sonrası: başka diller (ES/FR/DE/PT) için dil paketi altyapısı.
+
+## 29 Kas gece: Firebase + tema yenileme
+- ✅ 3. adım Firebase Analytics (14.2.0) bağlandı: FirebaseAnalyticsService (yalnızca Android cihaz; analitik izni açık,
+  reklam izinleri kapalı), gizlilik politikasına Firebase bölümü eklendi (GitHub Pages'e push edilince yayına girer).
+  SDK paketleri (60 MB) ve google-services.json git'te YOK: yeni makinede `tools/get_firebase.ps1` çalıştır
+  (json yedeği %USERPROFILE%\.wordys\google-services.json). AdMob'un Unity EDM'i ile çakışmasın diye
+  Packages/com.google.external-dependency-manager boş yer tutucu paket. Test APK derlendi (test paketi .dev olduğu için
+  orada Firebase sessizce kapalı kalır; gerçek veri yalnızca yayın sürümünden gelir).
+  Kullanıcıya kalan: Play Console veri güvenliği formunda "Uygulama etkileşimleri / cihaz kimliği (analitik)" işaretlenecek.
+- Tema yenileme taslakları (scratchpad theme_revamp.html, 10 tema) kullanıcı TARAFINDAN BEĞENİLDİ — uygulanacak.
+  Plan: tema JSON'da "keys" ve "tiles" için ayrı stil, boş kutucuk "outline" görünümü, açılma efektleri
+  (highlighter/flicker/shine/scan), Defter çizik + eğri kutucuk, yeni süsler (neon ızgara, gün batımı, su ışığı,
+  çini gül deseni, güneş), renkler taslağa göre.

@@ -36,3 +36,18 @@ __pycache__/
 
 # Unity temp
 /.utmp/
+
+# Firebase: SDK packages are downloaded by tools/get_firebase.ps1 (the app package is 60 MB);
+# the project's config stays local (copy kept in %USERPROFILE%\.wordys), and so does what Firebase generates from it.
+/Packages/firebase/
+/Assets/google-services.json
+/Assets/google-services.json.meta
+/Assets/Plugins/Android/FirebaseApp.androidlib/
+/Assets/Plugins/Android/FirebaseApp.androidlib.meta
+/Assets/StreamingAssets/google-services-desktop.json
+/Assets/StreamingAssets/google-services-desktop.json.meta
+# EDM copies Firebase's Android libraries here from the packages on every resolve (22 MB).
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+/Assets/StreamingAssets/
+/Assets/StreamingAssets.meta

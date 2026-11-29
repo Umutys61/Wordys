@@ -33,7 +33,11 @@ public static class Services
         Store = new FakeStoreService(unavailable: true);
 #endif
 #endif
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Analytics = new FirebaseAnalyticsService();
+#else
         Analytics = new LogAnalytics();
+#endif
         if (SaveStore.Instance.WritesBlocked)
             Store = new FakeStoreService(unavailable: true);
 
