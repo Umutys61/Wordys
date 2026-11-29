@@ -127,4 +127,8 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - GitHub Pages ana sayfası eklendi (`aecadae`, docs/index.html). PUSH EDİLMEDİ: kullanıcı onayı bekleniyor
   (push edilince Firebase'li gizlilik metni de yayına girer).
 - Codex kart 01'i kendi dalında commit'ledi (`codex/anlamlar` @ `bc9c097`, Vikisözlük/WordNet anlamları) — inceleme sırada.
-- Sıradaki: Codex 01 incelemesi + birleştirme → yeni test APK'sı → Sprint 2 (A ilk açılış, D Sözlüğüm).
+- ✅ Codex 01 incelendi ve main'e birleştirildi (`a858bf4`): TR %90,9 (1891/2080), EN %99,1. Benim ekim: etiketsiz cinsel
+  anlamlar da atlanıyor (`385a056`), Emekçiler penceresine Vikisözlük/WordNet/Firebase atfı (`7160418`).
+- ✅ Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 00:17) — Sprint 1 B + anlamlar. Kullanıcı telefonda deneyecek.
+- Sıradaki: Codex 02 (haftalık görevler çekirdeği, `codex/haftalik-gorevler`) Codex'e verilebilir; Claude: Sprint 2
+  (A ilk açılış deneyimi, D sonuç ekranında anlam + İstatistik'te Sözlüğüm sekmesi).
