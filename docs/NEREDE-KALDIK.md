@@ -22,6 +22,13 @@ _Son güncelleme: 2026-11-29_
 - Codex bir test APK'sı derledi: `Builds/Wordys-Android-Test.apk` (paket `com.umutys.wordys.dev`, telefona
   gerçek sürümün yanına kurulabilir). Derleme betiği depoya girmedi, proje ayarları gerçek pakete geri alındı.
 
+- Paylaşım mesajı dolu hâle geldi (başlık, 🏆 skor, 🔥 seri, kareler, Play bağlantısı) ve kare hızı ayarı eklendi
+  (Android varsayılan 30 FPS'ti → artık 60; Ayarlar'da 30 / 60 / ekranın en yüksek Hz'i) — `fead45c`.
+
+## Şu an
+- Ayarlar ekranı "çok sade" bulundu. Üç taslak hazırlandı (A gruplu liste, B oyunsu kartlar, C profil başlıklı),
+  kullanıcının seçimi bekleniyor. Seçilince Unity'de uygulanacak; aynı profesyonel görünüm diğer ekranlara da taşınabilir.
+
 ## Sıradaki işler
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
 2. Denemede çıkan sorunları düzelt.
