@@ -38,6 +38,13 @@ _Son güncelleme: 2026-11-29_
   GitHub Pages yayında: https://umutys61.github.io/Wordys/privacy/ (bildirim/değerlendirme bölümleri eklendi).
   Kullanıcıda kalan: AdMob'da gizlilik URL'sini girip GDPR rıza mesajını yayınlamak, test cihazı, app-ads.txt.
 
+- Boyut/açılış/çökme (`0f43bb5`): telefona inen ~36 MB (önce ~55), Unity splash kapalı, AAB'de
+  hata ayıklama sembolleri (Play Console Android vitals; Firebase yerine — kullanıcı isterse 1.1'de Firebase).
+- Codex 13:07'den beri çalışıyor, commit'lenmedi: GameHud (ödüllü ipucu limiti), SettingsScreen +
+  NotificationScheduler (bildirim izni/engelli satırları), HomeScreen YENİDEN TASARIM (kısayollar tek kartta,
+  bölüm kartında eğik harfler, renkler soluk) — kullanıcının onayladığı tasarımı değiştiriyor, kullanıcıya soruldu.
+- Mağaza ekran görüntüleri: kullanıcı "çok sonra, tasarım daha değişecek" dedi.
+
 ## Sıradaki işler (kullanıcıyla anlaşılan sıra)
 A. ✅ Codex'in işi commit'lendi (`4316155`): Serbest Oyun'da yarım tur, kelime bildirme, güvenli ödüllü reklam.
 B. ✅ Pencereler yeni dilde (`4747aba`): renkli kart + üst kenarda yuvarlak rozet, sandık bölüm renginde.
