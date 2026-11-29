@@ -89,6 +89,7 @@ public class GridManager : MonoBehaviour
         cells[targetIndex].SetLetter(letter);
         cells[targetIndex].Pop();
         SfxPlayer.Instance?.Play(Sfx.Key);
+        Haptics.Tick();
 
         currentColumn++;
 
@@ -125,6 +126,7 @@ public class GridManager : MonoBehaviour
         cells[targetIndex].Clear();
         currentColumn = col;
         SfxPlayer.Instance?.Play(Sfx.Delete);
+        Haptics.Tick();
     }
 
 
@@ -193,7 +195,7 @@ public class GridManager : MonoBehaviour
 
         float end = 0;
         for (int i = 0; i < columns; i++)
-            end = cells[GetIndex(row, i)].Flip(states[i], i * FlipStagger);
+            end = cells[GetIndex(row, i)].Flip(states[i], i * FlipStagger, i);
         yield return new WaitForSeconds(end);
 
         keyboardManager.UpdateKeyStates(guess, states);

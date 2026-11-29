@@ -199,13 +199,14 @@ public class LetterCell : MonoBehaviour
     /// Flips the tile on its horizontal axis and shows the state colour at the halfway point.
     /// Returns the time (from now) when the flip ends.
     /// </summary>
-    public float Flip(LetterState state, float delay)
+    /// <param name="order">Position in the row being revealed (each tile sounds a step higher).</param>
+    public float Flip(LetterState state, float delay, int order = 0)
     {
-        StartCoroutine(FlipRoutine(state, delay));
+        StartCoroutine(FlipRoutine(state, delay, order));
         return delay + FlipDuration;
     }
 
-    private IEnumerator FlipRoutine(LetterState state, float delay)
+    private IEnumerator FlipRoutine(LetterState state, float delay, int order)
     {
         if (delay > 0)
             yield return new WaitForSeconds(delay);
@@ -218,7 +219,9 @@ public class LetterCell : MonoBehaviour
         }
 
         SetState(state);
-        SfxPlayer.Instance?.Play(Sfx.Flip);
+        SfxPlayer.Instance?.PlayReveal(state, order);
+        if (state == LetterState.Correct)
+            Haptics.Click();
 
         for (float t = 0; t < half; t += Time.deltaTime)
         {
