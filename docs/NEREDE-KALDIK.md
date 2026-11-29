@@ -43,7 +43,7 @@ A. ✅ Codex'in işi commit'lendi (`4316155`): Serbest Oyun'da yarım tur, kelim
 B. ✅ Pencereler yeni dilde (`4747aba`): renkli kart + üst kenarda yuvarlak rozet, sandık bölüm renginde.
 C. ✅ Günlük yerel bildirim (`c80fd0d`), 19:00, en fazla 3 gün; izin 3. seviyeden sonra.
 D. ✅ Uygulama içi puan isteme (`b83d486`), 12. ve 60. seviyeden sonra. Cihazda denenmedi.
-E. Ses/dokunma cilası ← SIRADAKİ (kullanıcıya sorulacak). Bulut kayıt 1.1'e. APK/AAB en son.
+E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yankı, Android tık titreşimleri. Önizleme: Builds/SfxPreview/*.wav. Cihazda denenmedi. Bulut kayıt 1.1'e. APK/AAB en son.
 
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
 2. Denemede çıkan sorunları düzelt.
