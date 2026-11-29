@@ -45,7 +45,8 @@ C. ✅ Günlük yerel bildirim (`c80fd0d`), 19:00, en fazla 3 gün; izin 3. sevi
 D. ✅ Uygulama içi puan isteme (`b83d486`), 12. ve 60. seviyeden sonra. Cihazda denenmedi.
 E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yankı, Android tık titreşimleri. Önizleme: Builds/SfxPreview/*.wav. Cihazda denenmedi. Bulut kayıt 1.1'e. APK/AAB en son.
 
-1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
+1. `Builds/Wordys-Test.apk` (29 Kas 13:09, `BuildScript.BuildTestApk`) telefona kurulup deneniyor — kullanıcının geri bildirimi bekleniyor.
+   Codex 13:07'den beri GameHud/SettingsScreen/NotificationScheduler/Localization'da çalışıyor (commit'lenmedi).
 2. Denemede çıkan sorunları düzelt.
 3. Yeni AAB derle (`tools/build_android.ps1`), Play Console dahili test.
 4. Kullanıcının yapacakları: `docs/release-checklist.md` (Play Console, AdMob gerçek kimlikleri, GitHub Pages, 12 test kullanıcısı, `%USERPROFILE%\.wordys` yedeği).
