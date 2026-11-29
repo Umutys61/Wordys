@@ -149,6 +149,7 @@ namespace Wordys.Core
         public ThemeState Themes = new ThemeState();
         public SettingsState Settings = new SettingsState();
         public AchievementState Achievements = new AchievementState();
+        public WeeklyQuestState Quests = new WeeklyQuestState();
 
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
@@ -170,6 +171,7 @@ namespace Wordys.Core
             if (Settings.FrameRate != 0 && Settings.FrameRate != 30 && Settings.FrameRate != 60)
                 Settings.FrameRate = 60;
             Achievements ??= new AchievementState();
+            Quests ??= new WeeklyQuestState();
             if (!Achievements.Seeded)
             {
                 // Save from before achievements: count the words already found so progress is not lost.
