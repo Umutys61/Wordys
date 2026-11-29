@@ -64,6 +64,8 @@ DEPENDENT_DEFINITION = re.compile(
     r"^bu\s+(?:bitki|süre|araç|hayvan|kimse|iş|madde|yer|söz|tohum|organ|eylem|hareket|durum)",
     re.I,
 )
+# A word game for all ages: skip senses whose text itself is sexual, even without a label.
+UNSUITABLE_TEXT = re.compile(r"\b(?:cinsel|sexual)", re.IGNORECASE)
 SAMPLE_SEED = 61
 
 
@@ -166,6 +168,8 @@ def turkish_definition(wikitext, title):
         if labels and UNSUITABLE_LABEL.search(labels[0]):
             continue
         text = clean_markup(raw)
+        if UNSUITABLE_TEXT.search(text):
+            continue
         normalized = " ".join(text.translate(TR_LOWER).lower().split()).strip(" .")
         parts = normalized.split()
         circular_compound = len(parts) == 2 and (
@@ -252,7 +256,7 @@ def english_definitions(path, words):
                         # WordNet marks its usage examples with a semicolon and double quote.
                         gloss = line.decode("ascii").split("|", 1)[1].split('; "', 1)[0].strip()
                         label = LABELS.match(gloss)
-                        if not label or not UNSUITABLE_LABEL.search(label[0]):
+                        if (not label or not UNSUITABLE_LABEL.search(label[0])) and not UNSUITABLE_TEXT.search(gloss):
                             glosses[pos, line[:8].decode("ascii")] = format_definition(gloss, "en")
 
     found = {}

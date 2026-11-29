@@ -1070,7 +1070,7 @@ MASSAGE	Kneading and rubbing parts of the body to increase circulation and promo
 MASSIVE	Imposing in size or bulk or solidity.
 MASTER	An artist of consummate skill.
 MATCH	Be compatible, similar or consistent; coincide in their characteristics.
-MATE	Engage in sexual intercourse.
+MATE	The officer below the master on a commercial ship.
 MATTER	A vaguely specified concern.
 MATURE	Develop and reach maturity; undergo maturation.
 MAXIMUM	The greatest or most complete or best possible.
@@ -1154,7 +1154,7 @@ NATION	A politically organized body of people under a single government.
 NATIVE	Characteristic of or existing by virtue of geographic origin.
 NATURAL	In accordance with nature; relating to or concerning nature.
 NATURE	The essential qualities or characteristics by which something is recognized.
-NAUGHTY	Suggestive of sexual impropriety.
+NAUGHTY	Badly behaved.
 NAVAL	Connected with or belonging to or used in a navy.
 NEARBY	Close at hand.
 NEARLY	(Of actions or states) slightly short of or not quite accomplished; all but.

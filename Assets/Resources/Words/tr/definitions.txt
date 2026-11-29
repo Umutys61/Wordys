@@ -1597,7 +1597,7 @@ TABUT	Ölünün içine konulduğu sandık biçiminde araç; sal, ölü salı, d�
 TAHLİL	Çözümleme.
 TAHLİYE	Boşaltma.
 TAHMİN	Akla, bazı verilere veya sezgiye dayanarak gelecek bir şeyi, olayı kestirme.
-TAHRİK	Cinsel isteği, duyguları uyandırma, artırma.
+TAHRİK	Bir kişiyi, kötü iş yapması için harekete geçirme, kışkırtma.
 TAHRİP	Kırıp dökme.
 TAHTA	Çeşitli işlerde kullanılmak üzere düz, enlice, uzun ve az kalın biçimde işlenmiş ağaç parçası.
 TAKAS	Değiş tokuş.
