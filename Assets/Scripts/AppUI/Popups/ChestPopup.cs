@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +21,7 @@ public class ChestPopup : Popup
     private TMP_Text hint;
     private Button button;
     private bool opening, opened;
+    public event Action RewardsRevealed;
 
     /// <summary>Chapter chest: "Chapter 4 complete", the chapter's name and colour, the next chapter after opening.</summary>
     public void Setup(ChestContent content, int completedChapter)
@@ -44,7 +46,7 @@ public class ChestPopup : Popup
         // Back skips straight to the rewards first, so nobody misses them.
         if (!opened)
             Open();
-        else
+        else if (button.interactable)
             Close();
     }
 
@@ -177,7 +179,7 @@ public class ChestPopup : Popup
     {
         if (!opened)
             Open();
-        else
+        else if (button.interactable)
             Close();
     }
 
@@ -245,6 +247,7 @@ public class ChestPopup : Popup
             hint.text = afterOpen ?? "";
             UIKit.ButtonLabel(button).text = L.Get("collect");
             button.interactable = true;
+            RewardsRevealed?.Invoke();
         }, delay + 0.1f);
     }
 }

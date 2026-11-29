@@ -85,6 +85,7 @@ public class GridManager : MonoBehaviour
             return;
 
         int targetIndex = GetIndex(currentRow, currentColumn);
+        AppUI.Instance?.DismissToastAction();
         cells[targetIndex].SetLetter(letter);
         cells[targetIndex].Pop();
         SfxPlayer.Instance?.Play(Sfx.Key);
@@ -120,6 +121,7 @@ public class GridManager : MonoBehaviour
             return;
 
         int targetIndex = GetIndex(currentRow, col);
+        AppUI.Instance?.DismissToastAction();
         cells[targetIndex].Clear();
         currentColumn = col;
         SfxPlayer.Instance?.Play(Sfx.Delete);
@@ -146,7 +148,21 @@ public class GridManager : MonoBehaviour
             ShakeCurrentRow();
             SfxPlayer.Instance?.Play(Sfx.Invalid);
             Haptics.Light();
-            Effects.Toast(L.Get(rejected));
+            var ui = AppUI.Instance;
+            if (rejected == "not_in_list" && ui != null)
+            {
+                var language = gameManager.RoundLanguage;
+                int rejectedRow = currentRow;
+                ui.Toast(L.Get(rejected), L.Get("report_word"), () =>
+                {
+                    if (ui.Current == AppScreen.Game && !ui.Popups.IsOpen && !gameEnded &&
+                        !inputLocked && currentRow == rejectedRow && GetCurrentRowWord() == guess &&
+                        gameManager.RoundLanguage == language)
+                        ui.Popups.Show<WordReportPopup>(popup => popup.Setup(guess, language));
+                });
+            }
+            else
+                Effects.Toast(L.Get(rejected));
             return;
         }
 

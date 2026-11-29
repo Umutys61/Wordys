@@ -265,6 +265,8 @@ public class AppUI : MonoBehaviour
 
     private void SwitchTo(AppScreen id)
     {
+        if (Current != id)
+            DismissToastAction();
         var old = Get(Current);
         if (old != null && old.gameObject.activeSelf)
         {
@@ -368,15 +370,29 @@ public class AppUI : MonoBehaviour
 
     #region Toast
 
-    /// <summary>Short message near the top of the screen for 1.5 seconds.</summary>
-    public void Toast(string text)
+    private GameObject actionableToast;
+
+    public void DismissToastAction()
+    {
+        if (actionableToast != null)
+        {
+            actionableToast.SetActive(false);
+            Destroy(actionableToast);
+        }
+        actionableToast = null;
+    }
+
+    /// <summary>Short message near the top, with extra time when it offers an action.</summary>
+    public void Toast(string text, string actionLabel = null, Action action = null)
     {
         if (toastLayer == null || string.IsNullOrEmpty(text))
             return;
 
+        DismissToastAction();
         UIKit.Clear(toastLayer); // one at a time
-        var pill = UIKit.HStack(toastLayer, 0, new RectOffset(44, 44, 22, 22), "Toast");
-        pill.gameObject.AddComponent<Image>();
+        bool hasAction = action != null;
+        var pill = UIKit.HStack(toastLayer, hasAction ? 18 : 0, new RectOffset(44, 44, 22, 22), "Toast");
+        pill.gameObject.AddComponent<Image>().raycastTarget = false;
         ThemedGraphic.Attach(pill.gameObject, "surfaceAlt", Look.Raised, 0.5f, 8);
         pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1);
         pill.pivot = new Vector2(0.5f, 1);
@@ -384,14 +400,23 @@ public class AppUI : MonoBehaviour
         var fitter = pill.gameObject.AddComponent<ContentSizeFitter>();
         fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        var label = UIKit.Label(pill, text, 40, "textPrimary", style: FontStyles.Bold);
+        var label = UIKit.Label(pill, text, hasAction ? 32 : 40, "textPrimary", style: FontStyles.Bold);
         label.textWrappingMode = TextWrappingModes.NoWrap;
 
         var group = pill.gameObject.AddComponent<CanvasGroup>();
-        group.blocksRaycasts = false;
+        group.blocksRaycasts = hasAction;
+        if (hasAction)
+        {
+            actionableToast = pill.gameObject;
+            UIKit.Button(pill, actionLabel, () =>
+            {
+                DismissToastAction();
+                action();
+            }, size: BtnSize.Small);
+        }
         group.alpha = 0;
         Tween.Fade(group, 1, 0.15f);
-        Tween.Fade(group, 0, 0.3f, delay: 1.5f, done: () =>
+        Tween.Fade(group, 0, 0.3f, delay: hasAction ? 6f : 1.5f, done: () =>
         {
             if (pill != null)
                 Destroy(pill.gameObject);

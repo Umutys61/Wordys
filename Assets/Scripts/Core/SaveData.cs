@@ -51,6 +51,20 @@ namespace Wordys.Core
         }
     }
 
+    public class FreePlayState : ModeStats
+    {
+        public string CurrentWord;
+        public List<string> CurrentGuesses = new List<string>();
+        public RoundHints Hints = new RoundHints();
+
+        public void ClearRound()
+        {
+            CurrentWord = null;
+            CurrentGuesses.Clear();
+            Hints = new RoundHints();
+        }
+    }
+
     public class DailyState : ModeStats
     {
         /// <summary>Day number of the last finished daily word; int.MinValue = never.</summary>
@@ -99,7 +113,7 @@ namespace Wordys.Core
 
         /// <summary>Keyed by language code ("tr", "en").</summary>
         public Dictionary<string, JourneyState> Journeys = new Dictionary<string, JourneyState>();
-        public Dictionary<string, Dictionary<int, ModeStats>> FreePlay = new Dictionary<string, Dictionary<int, ModeStats>>();
+        public Dictionary<string, Dictionary<int, FreePlayState>> FreePlay = new Dictionary<string, Dictionary<int, FreePlayState>>();
         public Dictionary<string, DailyState> Daily = new Dictionary<string, DailyState>();
 
         public LoginState Login = new LoginState();
@@ -113,7 +127,7 @@ namespace Wordys.Core
         {
             DeliveredPurchases ??= new HashSet<string>();
             Journeys ??= new Dictionary<string, JourneyState>();
-            FreePlay ??= new Dictionary<string, Dictionary<int, ModeStats>>();
+            FreePlay ??= new Dictionary<string, Dictionary<int, FreePlayState>>();
             Daily ??= new Dictionary<string, DailyState>();
             Login ??= new LoginState();
             Ads ??= new AdState();
@@ -155,9 +169,14 @@ namespace Wordys.Core
 
             foreach (var key in new List<string>(FreePlay.Keys))
             {
-                var byLength = FreePlay[key] ??= new Dictionary<int, ModeStats>();
+                var byLength = FreePlay[key] ??= new Dictionary<int, FreePlayState>();
                 foreach (var len in new List<int>(byLength.Keys))
-                    RepairStats(byLength[len] ??= new ModeStats());
+                {
+                    var free = byLength[len] ??= new FreePlayState();
+                    RepairStats(free);
+                    free.CurrentGuesses ??= new List<string>();
+                    (free.Hints ??= new RoundHints()).Repair();
+                }
             }
 
             foreach (var key in new List<string>(Daily.Keys))
@@ -196,13 +215,13 @@ namespace Wordys.Core
             return j;
         }
 
-        public ModeStats FreePlayStats(GameLanguage lang, int length)
+        public FreePlayState FreePlayStats(GameLanguage lang, int length)
         {
             string key = LanguageInfo.Code(lang);
             if (!FreePlay.TryGetValue(key, out var byLength))
-                FreePlay[key] = byLength = new Dictionary<int, ModeStats>();
+                FreePlay[key] = byLength = new Dictionary<int, FreePlayState>();
             if (!byLength.TryGetValue(length, out var stats))
-                byLength[length] = stats = new ModeStats();
+                byLength[length] = stats = new FreePlayState();
             return stats;
         }
 

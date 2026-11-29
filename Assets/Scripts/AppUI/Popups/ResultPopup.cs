@@ -9,15 +9,18 @@ public class ResultPopup : Popup
 {
     private RoundResult result;
     private Action onContinue, onMainMenu;
+    private Action<Action<int>> watchForDoubleCoins;
     private RectTransform coinRow;
     private Button doubleButton;
-    private readonly RoundRewardState rewards = new RoundRewardState();
+    private Button chestButton;
+    private bool chestViewed;
 
-    public void Setup(RoundResult r, Action continueAction, Action mainMenuAction)
+    public void Setup(RoundResult r, Action continueAction, Action mainMenuAction, Action<Action<int>> watch)
     {
         result = r;
         onContinue = continueAction;
         onMainMenu = mainMenuAction;
+        watchForDoubleCoins = watch;
     }
 
     public override void OnBack() => GoHome();
@@ -78,7 +81,10 @@ public class ResultPopup : Popup
             achLabel.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
-        if (r.Won && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, rewards))
+        if (r.ChapterCompleted && r.Chest != null)
+            chestButton = UIKit.Button(card, L.Get("open_chest"), ShowChest, "coin", "background", icon: Icon.Gift);
+
+        if (r.Won && r.Mode != PlayMode.Daily && RewardedRules.CanDoubleCoins(r.CoinsEarned, r.AlreadyPlayed, r.Rewards))
         {
             doubleButton = UIKit.Button(card, L.Get("double_coins_ad"), WatchForDoubleCoins, "coin", "background", icon: Icon.Video);
             RefreshAdButton();
@@ -111,26 +117,22 @@ public class ResultPopup : Popup
     {
         if (doubleButton != null)
             doubleButton.interactable = Services.Ads != null && Services.Ads.RewardedReady &&
-                                        RewardedRules.CanDoubleCoins(result.CoinsEarned, result.AlreadyPlayed, rewards);
+                                        !result.RewardAdPending &&
+                                        RewardedRules.CanDoubleCoins(result.CoinsEarned, result.AlreadyPlayed, result.Rewards);
     }
 
     private void WatchForDoubleCoins()
     {
-        doubleButton.interactable = false; // one tap = one ad
-        Services.Ads.ShowRewarded(earned =>
+        if (result.RewardAdPending || Services.Ads?.RewardedReady != true)
+            return;
+        GetComponent<CanvasGroup>().interactable = false;
+        watchForDoubleCoins(added =>
         {
             if (this == null)
                 return;
-            if (earned)
-            {
-                var data = SaveStore.Instance.Data;
-                int added = RewardedRules.ClaimDoubleCoins(data, result.CoinsEarned, rewards);
-                AdPolicy.OnRewardedWatched(data.Ads, Services.Now);
-                SaveStore.Instance.MarkDirty();
-                Services.Analytics.Log("ad_rewarded", ("kind", "double_coins"));
-                if (added > 0 && coinRow != null)
-                    Effects.CoinFly(coinRow, AppUI.Instance.CoinTarget, 6);
-            }
+            GetComponent<CanvasGroup>().interactable = true;
+            if (added > 0 && coinRow != null)
+                Effects.CoinFly(coinRow, AppUI.Instance.CoinTarget, 6);
             RefreshAdButton();
         });
     }
@@ -142,14 +144,6 @@ public class ResultPopup : Popup
 
         if (!result.Won)
             SfxPlayer.Instance?.Play(Sfx.Lose);
-        // Chapter finished: the chest opens in its own window over this one.
-        if (result.ChapterCompleted && result.Chest != null)
-        {
-            var r = result;
-            Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => this != null,
-                () => Host.Show<ChestPopup>(p => p.Setup(r.Chest, LevelRules.Get(r.Level).Chapter)), delay: 0.6f);
-        }
-
         if (coinRow != null)
         {
             var from = coinRow;
@@ -157,6 +151,35 @@ public class ResultPopup : Popup
             Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => from != null,
                 () => Effects.CoinFly(from, AppUI.Instance.CoinTarget, count), delay: 0.35f);
         }
+    }
+
+    private void ShowChest()
+    {
+        if (chestViewed || result.RewardAdPending || Host.Has<ChestPopup>())
+            return;
+
+        Host.Show<ChestPopup>(popup =>
+        {
+            popup.Setup(result.Chest, LevelRules.Get(result.Level).Chapter);
+            popup.RewardsRevealed += () =>
+            {
+                if (this == null)
+                    return;
+                chestViewed = true;
+                chestButton.interactable = false;
+                UIKit.ButtonLabel(chestButton).text = L.Get("chapter_chest_opened");
+            };
+        });
+    }
+
+    private bool CanLeave()
+    {
+        if (result.RewardAdPending)
+            return false;
+        if (chestButton == null || chestViewed)
+            return true;
+        ShowChest();
+        return false;
     }
 
     /// <summary>Row of tiles spelling the answer: green when solved, grey when not.</summary>
@@ -178,12 +201,16 @@ public class ResultPopup : Popup
 
     private void Continue()
     {
+        if (!CanLeave())
+            return;
         Close();
         onContinue?.Invoke();
     }
 
     private void GoHome()
     {
+        if (!CanLeave())
+            return;
         Close();
         onMainMenu?.Invoke();
     }

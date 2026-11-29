@@ -9,6 +9,36 @@ namespace Wordys.Core.Tests
     public class SaveSerializerTests
     {
         [Test]
+        public void FreePlayRound_RestoresByLanguageAndLengthAndKeepsOldStats()
+        {
+            var data = SaveSerializer.Deserialize(@"{""FreePlay"":{""tr"":{""4"":{""Wins"":3,""Played"":4}}}}");
+            var round = data.FreePlayStats(GameLanguage.Turkish, 4);
+            Assert.That(round.CurrentWord, Is.Null);
+            Assert.That(round.Wins, Is.EqualTo(3));
+
+            round.CurrentWord = "MASA";
+            round.CurrentGuesses.Add("KALE");
+            round.Hints.Used = true;
+            round.Hints.RevealedColumns.Add(2);
+            data.FreePlayStats(GameLanguage.Turkish, 5).CurrentWord = "KALEM";
+            data.FreePlayStats(GameLanguage.English, 4).CurrentWord = "BOOK";
+
+            data = SaveSerializer.Deserialize(SaveSerializer.Serialize(data));
+            round = data.FreePlayStats(GameLanguage.Turkish, 4);
+            Assert.That(round.CurrentWord, Is.EqualTo("MASA"));
+            Assert.That(round.CurrentGuesses, Is.EqualTo(new[] { "KALE" }));
+            Assert.That(round.Hints.Used && round.Hints.RevealedColumns.Contains(2), Is.True);
+
+            round.ClearRound();
+            Assert.That(round.CurrentWord, Is.Null);
+            Assert.That(round.CurrentGuesses, Is.Empty);
+            Assert.That(round.Hints.Used, Is.False);
+            Assert.That(round.Wins, Is.EqualTo(3));
+            Assert.That(data.FreePlayStats(GameLanguage.Turkish, 5).CurrentWord, Is.EqualTo("KALEM"));
+            Assert.That(data.FreePlayStats(GameLanguage.English, 4).CurrentWord, Is.EqualTo("BOOK"));
+        }
+
+        [Test]
         public void SaveFile_UnreadablePrimaryCannotBeOverwrittenEvenAfterUnlock()
         {
             InSaveDirectory(path =>

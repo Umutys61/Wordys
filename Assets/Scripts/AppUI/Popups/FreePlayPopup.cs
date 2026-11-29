@@ -17,13 +17,17 @@ public class FreePlayPopup : Popup
     {
         UIKit.Label(card, L.Get("free_play"), 58, "textPrimary", style: FontStyles.Bold);
 
-        int highest = SaveStore.Instance.Data.Journey(GameSettings.Language).HighestLevel;
+        var data = SaveStore.Instance.Data;
+        var language = GameSettings.Language;
+        int highest = data.Journey(language).HighestLevel;
         foreach (var (length, unlockLevel) in Lengths)
         {
             bool open = highest >= unlockLevel;
             int n = length;
+            bool canResume = open && data.FreePlayStats(language, n).CurrentWord?.Length == n;
             var button = UIKit.Button(card,
-                open ? L.Get("n_letters_btn", n) : $"{L.Get("n_letters_btn", n)} · {L.Get("unlocks_at", unlockLevel)}",
+                open ? L.Get(canResume ? "resume_free_play" : "n_letters_btn", n) :
+                    $"{L.Get("n_letters_btn", n)} · {L.Get("unlocks_at", unlockLevel)}",
                 () =>
                 {
                     Close();

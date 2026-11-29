@@ -25,14 +25,15 @@ public class PopupController : MonoBehaviour
     private void ShowResult(RoundResult r)
     {
         lastResult = r;
-        AppUI.Instance.Popups.Show<ResultPopup>(p => p.Setup(r, OnContinue, OnMainMenu));
+        AppUI.Instance.Popups.Show<ResultPopup>(p => p.Setup(r, OnContinue, OnMainMenu,
+            completed => gameManager.WatchForDoubleCoins(r, completed)));
     }
 
     /// <summary>Last row failed: offer one more guess for coins or a rewarded ad.</summary>
     public void ShowExtraGuessOffer(int cost, bool canAfford)
     {
         AppUI.Instance.Popups.Show<ExtraGuessPopup>(p =>
-            p.Setup(cost, canAfford, gameManager.TryBuyExtraGuess, gameManager.GrantExtraGuessFree, gameManager.DeclineExtraGuess));
+            p.Setup(cost, canAfford, gameManager.TryBuyExtraGuess, gameManager.WatchForExtraGuess, gameManager.DeclineExtraGuess));
     }
 
     // Also bound to the old (hidden) scene popup buttons.

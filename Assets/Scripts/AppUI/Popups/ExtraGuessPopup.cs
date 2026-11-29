@@ -11,13 +11,13 @@ public class ExtraGuessPopup : Popup
     private bool canAfford;
     private Func<bool> onBuy;
     private Action onDecline;
-    private Func<bool> onFree;
+    private Action<Action<bool>> watchForExtraGuess;
     private Button adButton;
     private bool waitingForAd;
 
-    public void Setup(int price, bool affordable, Func<bool> buy, Func<bool> free, Action decline)
+    public void Setup(int price, bool affordable, Func<bool> buy, Action<Action<bool>> watch, Action decline)
     {
-        onFree = free;
+        watchForExtraGuess = watch;
         cost = price;
         canAfford = affordable;
         onBuy = buy;
@@ -60,18 +60,19 @@ public class ExtraGuessPopup : Popup
 
     private void WatchAd()
     {
+        if (waitingForAd || Services.Ads?.RewardedReady != true)
+            return;
         waitingForAd = true;
+        GetComponent<CanvasGroup>().interactable = false;
         RefreshAdButton();
-        Services.Ads.ShowRewarded(earned =>
+        watchForExtraGuess(granted =>
         {
             if (this == null)
                 return;
             waitingForAd = false;
-            if (earned && onFree != null && onFree())
+            GetComponent<CanvasGroup>().interactable = true;
+            if (granted)
             {
-                AdPolicy.OnRewardedWatched(SaveStore.Instance.Data.Ads, Services.Now);
-                SaveStore.Instance.MarkDirty();
-                Services.Analytics.Log("ad_rewarded", ("kind", "extra_guess"));
                 Close();
                 return;
             }
@@ -81,6 +82,8 @@ public class ExtraGuessPopup : Popup
 
     private void Buy()
     {
+        if (waitingForAd)
+            return;
         if (onBuy != null && onBuy())
         {
             SfxPlayer.Instance?.Play(Sfx.Coin);
@@ -94,6 +97,8 @@ public class ExtraGuessPopup : Popup
 
     private void Decline()
     {
+        if (waitingForAd)
+            return;
         Close();
         onDecline?.Invoke();
     }

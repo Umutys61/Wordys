@@ -29,6 +29,8 @@ public class RoundResult
     public string ShareText;
     /// <summary>Daily mode only: today's word was already played; this is the stored result.</summary>
     public bool AlreadyPlayed;
+    public readonly RoundRewardState Rewards = new RoundRewardState();
+    public bool RewardAdPending { get; set; }
 }
 
 /// <summary>
@@ -125,8 +127,18 @@ public class GameManager : MonoBehaviour
         if (!LoadWordsOrReturn(wordLength))
             return;
 
-        wordManager.SelectRandomWord();
-        BeginRound(LevelRules.NormalGuesses);
+        var free = Data.FreePlayStats(language, wordLength);
+        if (free.CurrentWord == null || free.CurrentWord.Length != wordLength)
+        {
+            free.ClearRound();
+            wordManager.SelectRandomWord();
+            free.CurrentWord = wordManager.TargetWord;
+            SaveStore.Instance.MarkDirty();
+        }
+        else
+            wordManager.SetTarget(free.CurrentWord);
+        BeginRound(LevelRules.NormalGuesses, free.Hints);
+        ResumeRound(free.CurrentGuesses);
     }
 
     public void StartDaily()
@@ -208,7 +220,7 @@ public class GameManager : MonoBehaviour
         else if (Mode == PlayMode.Daily)
             Data.DailyFor(language).InProgressGuesses.Add(guess);
         else
-            return;
+            Data.FreePlayStats(language, wordLength).CurrentGuesses.Add(guess);
 
         SaveStore.Instance.MarkDirty();
     }
@@ -267,6 +279,7 @@ public class GameManager : MonoBehaviour
             case PlayMode.FreePlay:
                 var free = Data.FreePlayStats(language, wordLength);
                 JourneyProgress.RecordWin(free, guesses);
+                free.ClearRound();
                 Data.Coins += economy.FreePlayWin;
                 result.CoinsEarned = economy.FreePlayWin;
                 result.Streak = free.Streak;
@@ -309,13 +322,61 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    /// <summary>Extra guess paid with a rewarded ad instead of coins.</summary>
-    public bool GrantExtraGuessFree()
+    /// <summary>Associate the earned right with the original journey round, even after its UI closes.</summary>
+    public void WatchForExtraGuess(Action<bool> completed)
     {
-        if (extraGuessUsed)
-            return false;
-        GrantExtraGuess();
-        return true;
+        if (Mode != PlayMode.Journey || !gridManager.gameEnded || extraGuessUsed)
+        {
+            completed?.Invoke(false);
+            return;
+        }
+        var journey = Data.Journey(language);
+        var round = journey.Hints;
+        Services.Ads.ShowRewarded(earned =>
+        {
+            bool granted = earned && journey.Hints == round && !journey.ExtraGuessUsed;
+            if (granted)
+            {
+                journey.ExtraGuessUsed = true;
+                if (Mode == PlayMode.Journey && roundHints == round &&
+                    gridManager.GridRect.gameObject.activeInHierarchy)
+                {
+                    extraGuessUsed = true;
+                    gridManager.AddRow();
+                }
+                RecordRewardedAd("extra_guess");
+            }
+            completed?.Invoke(granted);
+        });
+    }
+
+    public void WatchForDoubleCoins(RoundResult result, Action<int> completed)
+    {
+        if (result.Mode == PlayMode.Daily || result.RewardAdPending ||
+            !RewardedRules.CanDoubleCoins(result.CoinsEarned, result.AlreadyPlayed, result.Rewards))
+        {
+            completed?.Invoke(0);
+            return;
+        }
+
+        result.RewardAdPending = true;
+        Services.Ads.ShowRewarded(earned =>
+        {
+            result.RewardAdPending = false;
+            int added = earned ? RewardedRules.ClaimDoubleCoins(Data, result.CoinsEarned, result.Rewards) : 0;
+            if (added > 0)
+                RecordRewardedAd("double_coins");
+            completed?.Invoke(added);
+        });
+    }
+
+    private void RecordRewardedAd(string kind)
+    {
+        AdPolicy.OnRewardedWatched(Data.Ads, Services.Now);
+        var save = SaveStore.Instance;
+        save.MarkDirty();
+        save.Save(flushToDisk: true);
+        Services.Analytics?.Log("ad_rewarded", ("kind", kind));
     }
 
     private void GrantExtraGuess()
@@ -341,7 +402,9 @@ public class GameManager : MonoBehaviour
                 break;
 
             case PlayMode.FreePlay:
-                JourneyProgress.RecordLoss(Data.FreePlayStats(language, wordLength));
+                var free = Data.FreePlayStats(language, wordLength);
+                JourneyProgress.RecordLoss(free);
+                free.ClearRound();
                 break;
 
             case PlayMode.Daily:
