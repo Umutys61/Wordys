@@ -3,7 +3,7 @@
 Bu dosya her oturumda güncellenir. Yeni bir oturuma başlarken önce bunu oku.
 Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, yayın adımları: `docs/release-checklist.md`.
 
-_Son güncelleme: 2026-11-29_
+_Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
@@ -114,3 +114,17 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Görev kartları: Codex 01 (Vikisözlük/WordNet anlam verisi, dal `codex/anlamlar`), Codex 02 (haftalık görevler çekirdeği,
   dal `codex/haftalik-gorevler`, 01'den sonra), Sohbet S1 (mağaza metinleri + test davet mesajı).
 - Sıradaki (Claude, Sprint 1): B — Seri Kalkanı, sandıkta 2×, başlangıç paketi; sonra yeni test APK'sı.
+
+## 30 Kas: ekonomi + Sprint 1 B
+- ✅ Ekonomi gözden geçirildi ve uygulandı (`151ae97`): CoinFlow ile tüm altın giriş/çıkışı Firebase'e gidiyor,
+  Günün Kelimesi 50, premium tema 12000, seri çarpanı 1.1/1.25/1.5, Seri Kalkanı / arşiv / başlangıç paketi çekirdeği + testler.
+- ✅ Sprint 1 B arayüzü (`1390d63`): Günün Kelimesi penceresinde Seri Kalkanı satırı (2 yuva, "KALKAN AL" →
+  300 altın ya da günde 1 reklam), arşivde günde 1 gün bedava, sonrası 100 altın / reklam (UnlockPopup);
+  sandık açılınca "Reklam izle: 2× ödül" (altın + ipucu, tema değil); başlangıç paketi mağazada en üstte kart
+  + 5. seviyeden sonra Ana Sayfa'ya dönünce bir kez açılan pencere (geri sayımlı); kalkan seriyi kurtarınca
+  Ana Sayfa'da bildirim. Ekran turu: tour7 (19_daily_archive, 20_unlock_shield, 21_starter_pack).
+  Windows'ta mağaza/reklam olmadığı için 2× düğmesi ve fiyat orada görünmez — cihazda denenecek.
+- GitHub Pages ana sayfası eklendi (`aecadae`, docs/index.html). PUSH EDİLMEDİ: kullanıcı onayı bekleniyor
+  (push edilince Firebase'li gizlilik metni de yayına girer).
+- Codex kart 01'i kendi dalında commit'ledi (`codex/anlamlar` @ `bc9c097`, Vikisözlük/WordNet anlamları) — inceleme sırada.
+- Sıradaki: Codex 01 incelemesi + birleştirme → yeni test APK'sı → Sprint 2 (A ilk açılış, D Sözlüğüm).
