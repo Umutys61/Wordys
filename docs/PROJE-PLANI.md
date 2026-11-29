@@ -1,0 +1,88 @@
+# Wordys · Proje planı (1.0'a giden yol)
+
+_Hazırlanma: 30 Kasım 2026 · Proje lideri: Claude (Claude Code) · Sahibi: Umut_
+
+Bu dosya kim neyi, hangi sırayla, hangi kurallarla yapıyor sorusunun tek cevabıdır. Her iş bitince güncellenir.
+Günlük durum için `docs/NEREDE-KALDIK.md`, ayrıntılı tasarım kararları için `docs/superpowers/specs/` okunur.
+
+## 1 · Hedef
+
+**1.0 = "seviye atlamış" Wordys** ile kapalı teste (12 kişi × 14 gün), ardından Play Store'a çıkmak.
+Kapalı test, aşağıdaki dört özellik bittikten sonra başlar (Umut'un kararı, 29 Kas).
+
+| Özellik | Neden | Ölçtüğümüz şey (Firebase) |
+|---|---|---|
+| **A. İlk açılış deneyimi** | Oyuncu ilk 2 dakikada kalır ya da gider. | `tutorial_step`, `tutorial_done` · hedef: %80 tamamlar |
+| **B. Seri koruma + sandıkta 2× + başlangıç paketi** | Geri gelme sebebi + gelir. | `streak_freeze_used`, `chest_double`, `starter_offer_view` / `_buy` |
+| **C. Haftalık görevler** | Her hafta yeni hedef → haftalık geri dönüş. | `quest_complete`, `quest_week_done` |
+| **D. Kelime anlamları + Sözlüğüm** | Türkçe kelime oyunları arasında farkımız: "her gün bir kelime öğren". | `meaning_shown`, `dictionary_open` |
+
+Yayın sonrası hedefler (ilk 2 hafta, Firebase'den): 1. gün geri dönüş ≥ %35 · 7. gün ≥ %12 · çökme olmayan kullanıcı ≥ %99,5 ·
+oyuncu başına günde ≥ 1,5 ödüllü reklam.
+
+## 2 · Ekip ve kurallar
+
+| Kim | Rolü |
+|---|---|
+| **Umut** | Ürün sahibi: karar verir, telefonda dener, mağaza ve hesap işlerini yapar. |
+| **Claude (Claude Code)** | Proje lideri ve **tek birleştirici**: ekranlar, oyun akışı, ortak dosyalar, gözden geçirme, ana dala alma, derleme. |
+| **Codex** | Kendi dalında, dosyaları belli tek bir görev (aşağıdaki görev kartları). |
+| **ChatGPT / Gemini** | Kod dışı içerik: mağaza metinleri, davet mesajları, kontrol listeleri. |
+
+**Çakışmayı önleyen kurallar (herkes için):**
+1. `main` dalına yalnızca Claude commit eder. Diğer yapay zekâlar kendi dalında çalışır (`codex/<görev-adı>`).
+2. Her görev kartı **dokunulabilecek dosyaları** listeler; listede olmayan dosyaya dokunulmaz. Gerekirse not düşülür, Claude yapar.
+3. Bu projede **Unity açılmaz / batchmode çalıştırılmaz** (Claude'un derlemeleriyle çakışıyor; 29 Kas'ta takılı kalan süreç bu yüzdendi).
+   Doğrulama: `dotnet test Tests~/Wordys.Core.Tests` (çekirdek mantık) ve görev kartındaki betikler.
+4. Commit mesajları **Türkçe**. Biten görev için Umut'a "bitti" denir; Claude gözden geçirip alır.
+5. Gizli dosyalar depoya girmez: `google-services.json`, keystore, `Packages/firebase/*.tgz`.
+
+## 3 · Takvim
+
+| Sprint | Tarih | Claude | Codex | Sohbet YZ | Umut |
+|---|---|---|---|---|---|
+| **1** | 30 Kas – 3 Ara | B: seri koruma, sandıkta 2×, başlangıç paketi · yeni test APK | Görev 01: Vikisözlük anlam verisi | Görev S1: mağaza metinleri + test davet mesajı | Test APK'sını oyna · Play Console uygulaması + ürünler · AdMob GDPR mesajı · 12 test kişisini topla |
+| **2** | 4 – 8 Ara | A: ilk açılış deneyimi · D: anlamları oyuna bağla + Sözlüğüm ekranı · Görev 01'i al | Görev 02: haftalık görevler çekirdeği | — | Telefonda dene, geri bildirim |
+| **3** | 9 – 11 Ara | C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | — | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
+| Test | ~12 – 26 Ara | Test geri bildirimleri, Firebase verisiyle ekonomi ayarı | gerekirse yeni kart | — | Testçileri hatırlat |
+| Yayın | ~27 Ara | Üretim sürümü | | | Yayına al |
+
+## 4 · Özellik tanımları (öneri — Umut değiştirebilir)
+
+**A · İlk açılış:** telefon diline göre TR/EN önerilir, değiştirilebilir → ilk seviyede ekranda ok ve kısa yazılarla ilk tahmini birlikte yapma
+(renklerin anlamı yaşanarak öğrenilir) → 1. seviye bitince "+50 altın, hoş geldin" → 3. seviyeden sonra bildirim izni (zaten var).
+"Nasıl oynanır" penceresi yerinde kalır.
+
+**B1 · Seri Kalkanı:** Günün Kelimesi'ni bir gün kaçırınca seri bitmez, bir kalkan harcanır. En fazla 2 kalkan biriktirilir.
+Kalkan: günde bir kez ödüllü reklamla ya da 300 altınla. Kalkan harcandığında Ana Sayfa'da "Serin korundu" bildirimi.
+**B2 · Sandıkta 2×:** bölüm sandığı açılınca bir kez "Reklam izle, ödülü ikiye katla".
+**B3 · Başlangıç paketi** (`starter_pack`, tek seferlik, ≈ 2,99 USD): Reklamsız + 2000 altın + Yıldızlı Gece teması.
+İlk açılıştan sonraki 72 saat görünür, Mağaza'da en üstte ve 5. seviye sonunda bir kez pencere olarak.
+
+**C · Haftalık görevler:** her pazartesi 00:00'da (telefon saati) havuzdan 3 görev; her biri altın, üçü bitince küçük sandık.
+Örnek: "3 zor seviye geç", "5 Günün Kelimesi çöz", "İpucusuz 10 seviye", "Serbest Oyun'da 6 harfli kelime bul".
+
+**D · Anlamlar + Sözlüğüm:** kaynak Vikisözlük (TR) ve WordNet (EN), açık lisans, Emekçiler ekranında kaynak gösterilir.
+Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulunan kelimeler, anlamlarıyla, arama ve dil filtresiyle.
+
+## 5 · "Bitti" tanımı (her özellik için)
+
+- Çekirdek mantık `Assets/Scripts/Core` altında, `dotnet test` ile test edildi.
+- Ekran turunda (`DevTools/ScreenshotTour.cs`) görüldü, Klasik + bir açık + bir koyu temada bakıldı.
+- Firebase olayları eklendi (yukarıdaki tablo), kişisel veri yok.
+- TR + EN metinler `Localization.cs`'de.
+- `docs/NEREDE-KALDIK.md` güncellendi, Türkçe commit.
+
+## 6 · Açık kararlar (Umut)
+
+- [ ] Başlangıç paketi içeriği ve fiyatı (öneri yukarıda).
+- [ ] Seri Kalkanı fiyatı: 300 altın uygun mu?
+- [ ] Sözlüğüm nerede dursun: İstatistik ekranında sekme mi, Ana Sayfa'da kısayol mu?
+
+## 7 · Görev kartları
+
+| Kart | Kime | Durum |
+|---|---|---|
+| [`gorevler/codex-01-vikisozluk.md`](gorevler/codex-01-vikisozluk.md) | Codex | Hazır |
+| [`gorevler/codex-02-haftalik-gorevler.md`](gorevler/codex-02-haftalik-gorevler.md) | Codex | Hazır (Görev 01 bitince) |
+| [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |

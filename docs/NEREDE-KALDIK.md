@@ -5,7 +5,7 @@ Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, 
 
 _Son güncelleme: 2026-11-29_
 
-**İşe dönünce önce `docs/YOL-HARITASI.md`'yi oku: inceleme, eksikler ve önerilen sıra orada.**
+**İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
 ## Bitenler (commit'li)
 - Oyun çekirdeği, tek yol ilerleme, bölümler + sandıklar, Günün Kelimesi, giriş takvimi.
@@ -108,3 +108,9 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   "backdrop" (sunlight/neonGrid/sunset/caustics/rosette/warp → Visual/ThemeBackdrop.cs). Ekran turu artık her temada
   bir tahmin yapıp kutucukları gösteriyor (tour6). Kontrast testleri koyu dolgulu stilleri gerçek dolguya göre ölçüyor.
   Sıradaki: kullanıcı telefonda/ekran görüntülerinde temalara baksın; sonra 4. adım cihaz testi.
+
+## 30 Kas: proje planı
+- Proje lideri olarak plan yazıldı: `docs/PROJE-PLANI.md` (kapsam A-D, sprintler, ekip kuralları, KPI'lar, açık kararlar).
+- Görev kartları: Codex 01 (Vikisözlük/WordNet anlam verisi, dal `codex/anlamlar`), Codex 02 (haftalık görevler çekirdeği,
+  dal `codex/haftalik-gorevler`, 01'den sonra), Sohbet S1 (mağaza metinleri + test davet mesajı).
+- Sıradaki (Claude, Sprint 1): B — Seri Kalkanı, sandıkta 2×, başlangıç paketi; sonra yeni test APK'sı.
