@@ -75,7 +75,7 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 
 ## 6 · Açık kararlar (Umut)
 
-- [ ] Başlangıç paketi içeriği ve fiyatı (öneri yukarıda).
+- [x] Başlangıç paketi: Reklamsız + 2000 altın + Yıldızlı Gece, ≈ 2,99 USD, ilk 72 saat (Umut onayladı, 30 Kas). TR fiyat önerileri `release-checklist.md`de.
 - [ ] Seri Kalkanı fiyatı: 300 altın uygun mu?
 - [ ] Sözlüğüm nerede dursun: İstatistik ekranında sekme mi, Ana Sayfa'da kısayol mu?
 
