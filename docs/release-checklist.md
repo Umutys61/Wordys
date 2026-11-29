@@ -27,10 +27,11 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ☐ Lisans testi: Play Console › Ayarlar › Lisans testi'ne kendi Gmail'ini ekle (test satın almaları ücretsiz olur).
 
 ## 4. AdMob
-- ☐ AdMob › Uygulamalar › Uygulama ekle (Android, Play'de yayınlanmış: henüz hayır → sonra bağla).
-- ☐ 3 reklam birimi: **Ödüllü**, **Geçiş**, **Banner**. Uygulama kimliğini ve 3 birim kimliğini bana gönder → `Assets/Resources/ads_config.json`'a ben koyarım (şu an Google **test** kimlikleri var; kapalı testte test kimlikleri kalabilir).
+- ✅ AdMob uygulaması eklendi (Android). Play'de yayınlanınca AdMob › Uygulama ayarları'ndan mağaza kaydına **bağla**.
+- ✅ 3 reklam birimi ve uygulama kimliği `Assets/Resources/ads_config.json`'da. Editör ve geliştirme derlemeleri otomatik olarak Google'ın **test** birimlerini kullanır; gerçek reklamlar sadece Play derlemesinde.
+- ☐ Kendi telefonunu AdMob › Ayarlar › **Test cihazları**'na ekle: Play'den kurduğun sürümde gerçek reklama tıklarsan hesap askıya alınabilir.
 - ☐ AdMob › Gizlilik ve mesajlaşma › GDPR (AB rıza) mesajını oluştur ve yayınla (rıza formu bu mesajdan gelir).
-- ☐ `app-ads.txt`: AdMob'un verdiği satırı geliştirici web sitesine koy (GitHub Pages ile aynı yere koyabiliriz).
+- ☐ `app-ads.txt`: `google.com, pub-8768835915949156, DIRECT, f08c47fec0942fa0` satırı geliştirici sitesinin **kök** adresinde olmalı (ör. `umutys61.github.io/app-ads.txt` → ayrı `umutys61.github.io` deposu gerekir). Play Console'daki web sitesi adresiyle aynı alan adı olmalı.
 
 ## 5. Mağaza sayfası ve politikalar
 - ☐ GitHub › depo › Settings › Pages › Kaynak: `main` dalı, `/docs` klasörü. Adres: `https://umutys61.github.io/Wordys/privacy/` (depo herkese açık olmalı ya da Pages ücretli planla).
@@ -43,7 +44,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ✅ Yeni sürüm: `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 2` (her yüklemede VersionCode bir artar).
 
 ## 7. Üretim
-- ☐ `ads_config.json` gerçek AdMob kimlikleriyle (ben güncellerim) → yeni AAB.
+- ✅ `ads_config.json` gerçek AdMob kimlikleriyle (29 Kas 2026).
 - ☐ 14 gün dolunca Play Console › Üretime erişim başvurusu → üretim sürümü.
 
 ## Kodda bekleyenler
