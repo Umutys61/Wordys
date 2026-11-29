@@ -35,7 +35,8 @@ _Son güncelleme: 2026-11-29_
   Codex bu dosyalarda çalıştığı için bekletiliyor. Temalar ekranı zaten tema renkleriyle zengin, dokunulmadı.
 
 - Gerçek AdMob kimlikleri bağlandı (`a30718c`); editör/geliştirme derlemeleri otomatik test reklamı gösterir.
-  Kullanıcıda kalan: AdMob GDPR rıza mesajı, kendi telefonunu test cihazı yapmak, app-ads.txt.
+  GitHub Pages yayında: https://umutys61.github.io/Wordys/privacy/ (bildirim/değerlendirme bölümleri eklendi).
+  Kullanıcıda kalan: AdMob'da gizlilik URL'sini girip GDPR rıza mesajını yayınlamak, test cihazı, app-ads.txt.
 
 ## Sıradaki işler (kullanıcıyla anlaşılan sıra)
 A. ✅ Codex'in işi commit'lendi (`4316155`): Serbest Oyun'da yarım tur, kelime bildirme, güvenli ödüllü reklam.

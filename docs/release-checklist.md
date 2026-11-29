@@ -34,7 +34,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ☐ `app-ads.txt`: `google.com, pub-8768835915949156, DIRECT, f08c47fec0942fa0` satırı geliştirici sitesinin **kök** adresinde olmalı (ör. `umutys61.github.io/app-ads.txt` → ayrı `umutys61.github.io` deposu gerekir). Play Console'daki web sitesi adresiyle aynı alan adı olmalı.
 
 ## 5. Mağaza sayfası ve politikalar
-- ☐ GitHub › depo › Settings › Pages › Kaynak: `main` dalı, `/docs` klasörü. Adres: `https://umutys61.github.io/Wordys/privacy/` (depo herkese açık olmalı ya da Pages ücretli planla).
+- ✅ GitHub Pages açık (`main` / `/docs`, 29 Kas 2026): gizlilik https://umutys61.github.io/Wordys/privacy/ · koşullar https://umutys61.github.io/Wordys/terms/ — sayfalar `docs/` değişince push ile güncellenir.
 - ☐ Mağaza sayfası: `docs/store/listing.md` metinleri, `docs/store/icon-512.png`, `docs/store/feature-graphic.png`, en az 4 ekran görüntüsü.
 - ☐ Uygulama içeriği: gizlilik politikası adresi, reklam içeriyor = evet, hedef kitle 13+, içerik derecelendirmesi, Veri güvenliği → `docs/store/data-safety.md`.
 
