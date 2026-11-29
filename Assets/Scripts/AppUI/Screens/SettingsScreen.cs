@@ -168,11 +168,7 @@ public class SettingsScreen : ScreenBase
         row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
         UIKit.Size(row, height: RowHeight);
 
-        var b = UIKit.IconBadge(row, icon, "accent", "accentText", BadgeSize);
-        b.GetComponent<ThemedGraphic>().FixedColor = badge;
-        foreach (var g in b.GetComponentsInChildren<ThemedGraphic>(true))
-            if (g.transform != b)
-                g.FixedColor = Color.white;
+        UIKit.TintBadge(UIKit.IconBadge(row, icon, "accent", "accentText", BadgeSize), badge);
 
         var label = UIKit.FitLabel(row, text, 38, "textPrimary", TextAlignmentOptions.Left);
         UIKit.Size(label, flexibleWidth: 1);

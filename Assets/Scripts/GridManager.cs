@@ -138,12 +138,15 @@ public class GridManager : MonoBehaviour
 
         string guess = GetCurrentRowWord();
 
-        if (!wordManager.IsValidWord(guess))
+        // A repeated guess tells the player nothing new and would waste a row.
+        string rejected = guesses.Contains(guess) ? "already_guessed"
+            : !wordManager.IsValidWord(guess) ? "not_in_list" : null;
+        if (rejected != null)
         {
             ShakeCurrentRow();
             SfxPlayer.Instance?.Play(Sfx.Invalid);
             Haptics.Light();
-            Effects.Toast(L.Get("not_in_list"));
+            Effects.Toast(L.Get(rejected));
             return;
         }
 

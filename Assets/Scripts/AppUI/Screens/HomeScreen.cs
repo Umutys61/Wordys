@@ -30,6 +30,14 @@ public class HomeScreen : ScreenBase
 
     private static SaveData Data => SaveStore.Instance.Data;
 
+    // Hub card colours (fixed, like the settings and achievement badges): each card is recognisable.
+    private static readonly Color DailyColor = new Color32(0x12, 0xA8, 0x6B, 255);
+    private static readonly Color RewardColor = new Color32(0xE0, 0xA0, 0x1A, 255);
+    private static readonly Color FreeColor = new Color32(0x2F, 0x6F, 0xD8, 255);
+    private static readonly Color AchievementColor = new Color32(0x7A, 0x4F, 0xD6, 255);
+
+    private ThemedGraphic chapterTint;
+
     protected override void Build(RectTransform root)
     {
         var content = ContentArea(root);
@@ -48,16 +56,16 @@ public class HomeScreen : ScreenBase
 
         var row1 = UIKit.HStack(stack, UIKit.Gap, null, "Row1");
         UIKit.Size(row1, height: 230);
-        CardButton(row1, Icon.Calendar, "tileCorrect", L.Get("daily_word"), () => AppUI.Instance.Menu.OnPlayDaily(), out dailyStatus, out dailySub);
+        CardButton(row1, Icon.Calendar, DailyColor, L.Get("daily_word"), () => AppUI.Instance.Menu.OnPlayDaily(), out dailyStatus, out dailySub);
         dailyStatusColor = dailyStatus.GetComponent<ThemedGraphic>();
-        CardButton(row1, Icon.Gift, "coin", L.Get("daily_reward"), OpenDailyReward, out loginStatus, out loginSub);
+        CardButton(row1, Icon.Gift, RewardColor, L.Get("daily_reward"), OpenDailyReward, out loginStatus, out loginSub);
         loginStatusColor = loginStatus.GetComponent<ThemedGraphic>();
 
         var row2 = UIKit.HStack(stack, UIKit.Gap, null, "Row2");
         UIKit.Size(row2, height: 230);
-        CardButton(row2, Icon.Grid, "tileWrongPlace", L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
+        CardButton(row2, Icon.Grid, FreeColor, L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
         freeSub.text = L.Get("tap_to_play");
-        CardButton(row2, Icon.Trophy, "coin", L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
+        CardButton(row2, Icon.Trophy, AchievementColor, L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
             out achStatus, out achSub);
         achSubColor = achSub.GetComponent<ThemedGraphic>();
 
@@ -109,6 +117,7 @@ public class HomeScreen : ScreenBase
     private void BuildChapterCard(Transform parent)
     {
         var card = UIKit.Card(parent, "ChapterCard", spacing: 16, padding: 28);
+        chapterTint = UIKit.Tint(card, Color.white, 0.18f);
 
         var header = UIKit.HStack(card, 20, null, "Header", TextAnchor.MiddleLeft, expandWidth: false);
         header.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
@@ -126,12 +135,12 @@ public class HomeScreen : ScreenBase
         chapterCount = UIKit.Label(header, "", 40, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
         chapterCount.textWrappingMode = TextWrappingModes.NoWrap;
 
-        UIKit.ProgressBar(card, out chapterFill);
+        UIKit.ProgressBar(card, out chapterFill, 40);
         chapterFillColor = chapterFill.GetComponent<ThemedGraphic>();
     }
 
     /// <summary>Raised, pressable card: icon badge, title, status line and a small line under it.</summary>
-    private static Button CardButton(Transform parent, Icon icon, string badgeRole, string title, Action onClick,
+    private static Button CardButton(Transform parent, Icon icon, Color color, string title, Action onClick,
         out TMP_Text status, out TMP_Text sub)
     {
         var rt = UIKit.Rect(parent, title);
@@ -150,6 +159,7 @@ public class HomeScreen : ScreenBase
                 onClick();
             });
         UIKit.EqualWidth(rt);
+        UIKit.Tint(rt, color, 0.15f);
 
         var content = UIKit.VStack(rt, 10, new RectOffset(24, 20, 20, 20), "Content", TextAnchor.MiddleLeft);
         UIKit.Stretch(content, 0, 0, 0, UIKit.CardEdge);
@@ -158,7 +168,7 @@ public class HomeScreen : ScreenBase
         var head = UIKit.HStack(content, 14, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
         UIKit.Size(head, height: 72);
         head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        UIKit.IconBadge(head, icon, badgeRole, badgeRole == "surfaceAlt" ? "textSecondary" : "background", 68);
+        UIKit.TintBadge(UIKit.IconBadge(head, icon, "accent", "accentText", 68), color);
         var titleLabel = UIKit.FitLabel(head, title, 34, "textPrimary", TextAlignmentOptions.Left);
         UIKit.Size(titleLabel, flexibleWidth: 1);
         titleLabel.textWrappingMode = TextWrappingModes.Normal;
@@ -314,6 +324,7 @@ public class HomeScreen : ScreenBase
         chapterBadge.FixedColor = color;
         chapterBadgeIcon.FixedColor = Color.white;
         chapterFillColor.FixedColor = color;
+        chapterTint.FixedColor = new Color(color.r, color.g, color.b, 0.18f);
         chapterCount.text = $"{chapter.Done}/{chapter.Total}";
         UIKit.SetProgress(chapterFill, chapter.Done / (float)chapter.Total);
         chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);

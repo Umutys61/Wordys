@@ -176,6 +176,8 @@ public static class UIKit
         var img = rt.gameObject.AddComponent<Image>();
         img.raycastTarget = false;
         ThemedGraphic.Attach(rt.gameObject, role, look, radius, edge, alpha);
+        if (look == Look.Flat || look == Look.Inset)
+            rt.gameObject.AddComponent<RoundFit>();
         return rt;
     }
 
@@ -192,6 +194,30 @@ public static class UIKit
         v.childForceExpandWidth = true;
         v.childForceExpandHeight = false;
         return rt;
+    }
+
+    /// <summary>
+    /// Washes a card's face with a colour (chapter colour, hub card colour) so cards are not all the
+    /// same grey. The wash sits behind the content and skips the raised bottom edge; recolour it via
+    /// the returned ThemedGraphic's FixedColor.
+    /// </summary>
+    public static ThemedGraphic Tint(RectTransform card, Color color, float alpha = 0.16f, int edge = CardEdge,
+        float radius = CardRadius)
+    {
+        var wash = Panel(card, "surface", "Tint", Look.Flat, radius);
+        wash.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        wash.SetAsFirstSibling();
+        Stretch(wash, 0, 0, 0, edge);
+        var g = wash.GetComponent<ThemedGraphic>();
+        g.FixedColor = new Color(color.r, color.g, color.b, alpha);
+        return g;
+    }
+
+    /// <summary>Gives an icon badge a fixed colour with a white icon (category colours).</summary>
+    public static void TintBadge(RectTransform badge, Color color)
+    {
+        foreach (var g in badge.GetComponentsInChildren<ThemedGraphic>(true))
+            g.FixedColor = g.transform == badge ? color : Color.white;
     }
 
     /// <summary>
@@ -480,23 +506,38 @@ public static class UIKit
 
     // ---- progress -------------------------------------------------------------------
 
-    /// <summary>Sunken track with a raised fill; move it with SetProgress(fill, 0..1).</summary>
-    public static Image ProgressBar(Transform parent, out RectTransform fill, float height = 34)
+    /// <summary>
+    /// Bar style "A · Kanal": a sunken track with the fill sitting inside it and a light streak along
+    /// the top of the fill. Move it with SetProgress(fill, 0..1); recolour with the fill's ThemedGraphic.
+    /// </summary>
+    public static Image ProgressBar(Transform parent, out RectTransform fill, float height = 30, string role = "accent")
     {
-        var back = Panel(parent, "surfaceAlt", "ProgressBar", Look.Inset, 0.5f);
-        Size(back, height: height);
-        fill = Panel(back, "accent", "Fill", Look.Raised, 0.5f, 6);
-        Stretch(fill);
-        SetProgress(fill, 0);
-        return back.GetComponent<Image>();
+        var track = Panel(parent, "background", "ProgressBar", Look.Inset, 0.5f);
+        Size(track, height: height);
+
+        fill = Panel(track, role, "Fill", Look.Flat, 0.5f);
+        var gloss = Panel(fill, role, "Gloss", Look.Flat, 0.5f);
+        gloss.GetComponent<ThemedGraphic>().FixedColor = new Color(1, 1, 1, 0.32f);
+        float inner = height - 2 * BarPadding(height);
+        gloss.anchorMin = new Vector2(0, 0.58f);
+        gloss.anchorMax = new Vector2(1, 0.86f);
+        gloss.offsetMin = new Vector2(inner * 0.35f, 0);
+        gloss.offsetMax = new Vector2(-inner * 0.35f, 0);
+
+        var bar = track.gameObject.AddComponent<BarFill>();
+        bar.Padding = BarPadding(height);
+        bar.Fill = fill;
+        bar.Value = 0;
+        return track.GetComponent<Image>();
     }
+
+    private static float BarPadding(float height) => Mathf.Clamp(Mathf.Round(height * 0.16f), 3, 6);
 
     public static void SetProgress(RectTransform fill, float value01)
     {
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = new Vector2(Mathf.Clamp01(value01), 1);
-        fill.offsetMin = fill.offsetMax = Vector2.zero;
-        fill.gameObject.SetActive(value01 > 0.001f);
+        var bar = fill.parent.GetComponent<BarFill>();
+        if (bar != null)
+            bar.Value = value01;
     }
 
     /// <summary>Gives a graphic a fixed colour that no longer follows the current theme (theme previews).</summary>
