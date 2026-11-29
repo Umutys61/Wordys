@@ -35,7 +35,8 @@ public enum Icon
     Mail,
     Document,
     Star,
-    Bell
+    Bell,
+    Shield
 }
 
 /// <summary>
@@ -219,6 +220,11 @@ public static class Icons
                     Box(x, y, 30, 36, 98, 76, 2)),
                     Box(x, y, 16, 26, 112, 42, 8)),
                     Min(Circle(x, y, 64, 16, 11), Circle(x, y, 64, 108, 8)));
+            case Icon.Shield:
+                // Streak shield: a crest with a flat top and a point at the bottom, a check cut out of it.
+                return (x, y) => Sub(
+                    Min(Box(x, y, 22, 58, 106, 114, 12), Tri(x, y, 22, 66, 106, 66, 64, 8)),
+                    Min(Segment(x, y, 44, 66, 58, 52, 7), Segment(x, y, 58, 52, 86, 82, 7)));
             default:
                 return (x, y) => Circle(x, y, 64, 64, 50);
         }

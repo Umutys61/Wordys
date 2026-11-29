@@ -17,10 +17,10 @@ public class ChestPopup : Popup
     private string header, title, afterOpen;
     private Color color;
 
-    private RectTransform chestRoot, lid, lockBadge, rays, glow, rewards, coinChip;
+    private RectTransform chestRoot, lid, lockBadge, rays, glow, rewards, coinChip, hintChip;
     private TMP_Text hint;
-    private Button button;
-    private bool opening, opened;
+    private Button button, doubleButton;
+    private bool opening, opened, doubled;
     public event Action RewardsRevealed;
 
     /// <summary>Chapter chest: "Chapter 4 complete", the chapter's name and colour, the next chapter after opening.</summary>
@@ -68,7 +68,7 @@ public class ChestPopup : Popup
         UIKit.Size(rewards, height: 96);
         coinChip = RewardChip(rewards, Icon.Coin, "coin", L.Get("plus_n", chest.Coins));
         if (chest.HintTokens > 0)
-            RewardChip(rewards, Icon.Bulb, "tileWrongPlace", L.Get("plus_n", chest.HintTokens));
+            hintChip = RewardChip(rewards, Icon.Bulb, "tileWrongPlace", L.Get("plus_n", chest.HintTokens));
         if (chest.ThemeId != null)
         {
             var theme = ThemeManager.Instance.Catalog.Get(chest.ThemeId);
@@ -81,6 +81,52 @@ public class ChestPopup : Popup
         hint = UIKit.Label(card, L.Get("tap_to_open"), UIKit.CaptionSize, "textSecondary");
 
         button = UIKit.Button(card, L.Get("open_chest"), OnButton, "coin", "background", BtnSize.Large, Icon.Gift);
+
+        // After opening: watch an ad to get the coins and hints once more (never the theme).
+        doubleButton = UIKit.Button(card, L.Get("chest_double"), WatchForDouble, "surfaceAlt", "textPrimary",
+            BtnSize.Small, Icon.Video);
+        doubleButton.gameObject.SetActive(false);
+    }
+
+    private void WatchForDouble()
+    {
+        if (doubled || !opened)
+            return;
+        doubleButton.interactable = false;
+        button.interactable = false;
+        RewardedAds.Watch("chest_double", earned =>
+        {
+            if (this == null)
+            {
+                if (earned)
+                    JourneyProgress.ApplyChest(SaveStore.Instance.Data, Chests.Bonus(chest), "chest_double");
+                return;
+            }
+            button.interactable = true;
+            if (!earned)
+            {
+                doubleButton.interactable = RewardedAds.Ready;
+                return;
+            }
+            doubled = true;
+            var bonus = Chests.Bonus(chest);
+            JourneyProgress.ApplyChest(SaveStore.Instance.Data, bonus, "chest_double");
+            SaveStore.Instance.MarkDirty();
+            doubleButton.gameObject.SetActive(false);
+            SetChip(coinChip, chest.Coins + bonus.Coins);
+            if (hintChip != null)
+                SetChip(hintChip, chest.HintTokens + bonus.HintTokens);
+            Effects.CoinFly(coinChip, AppUI.Instance.CoinTarget, Mathf.Clamp(bonus.Coins / 20, 4, 10));
+            SfxPlayer.Instance?.Play(Sfx.Chest);
+            Haptics.Success();
+        });
+    }
+
+    private static void SetChip(RectTransform chip, int amount)
+    {
+        chip.GetComponentInChildren<TMP_Text>().text = L.Get("plus_n", amount);
+        chip.localScale = Vector3.one * 1.25f;
+        Tween.Scale(chip, Vector3.one, 0.3f, Ease.OutBack);
     }
 
     private void BuildStage(RectTransform stage)
@@ -250,6 +296,12 @@ public class ChestPopup : Popup
             hint.text = afterOpen ?? "";
             UIKit.ButtonLabel(button).text = L.Get("collect");
             button.interactable = true;
+            if (Chests.Bonus(chest).Coins > 0 && RewardedAds.Ready)
+            {
+                doubleButton.gameObject.SetActive(true);
+                doubleButton.transform.localScale = Vector3.zero;
+                Tween.Scale(doubleButton.transform, Vector3.one, 0.3f, Ease.OutBack);
+            }
             RewardsRevealed?.Invoke();
         }, delay + 0.1f);
     }

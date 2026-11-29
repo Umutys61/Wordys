@@ -193,12 +193,33 @@ public class HomeScreen : ScreenBase
         AnimateLogo();
         AchievementToast.Check(0.6f);
 
-        // One system prompt per visit at most: the review sheet first (later levels), else notifications.
         int highest = Data.Journey(GameSettings.Language).HighestLevel;
+        var save = SaveStore.Instance;
+
+        // A streak shield saved the daily streak in the last round: say so once.
+        var daily = Data.DailyFor(GameSettings.Language);
+        if (daily.ShieldsJustUsed > 0)
+        {
+            Effects.Toast(L.Get("shield_used", daily.ShieldsJustUsed, daily.Streak));
+            daily.ShieldsJustUsed = 0;
+            save.MarkDirty();
+        }
+
+        // Starter pack: opens by itself once, back on the home screen after the first levels.
+        if (!AppUI.Instance.FirstHomeShow && !AppUI.Instance.Popups.IsOpen &&
+            StarterOffer.ShouldPopUp(Data, EconomyConfig.Default, Services.Now, highest - 1))
+        {
+            Data.StarterOfferShown = true;
+            save.MarkDirty();
+            Services.Analytics?.Log("starter_pack_shown");
+            AppUI.Instance.Popups.Show<StarterPackPopup>();
+            return;
+        }
+
+        // One system prompt per visit at most: the review sheet first (later levels), else notifications.
         if (!ReviewPrompt.MaybeAsk(highest) && highest > 3 && GameSettings.Notifications)
             NotificationScheduler.AskOnce();
 
-        var save = SaveStore.Instance;
         if (AppUI.Instance.FirstHomeShow && (save.WritesBlocked || save.RecoveredBackup || save.DiscardedCorrupt))
         {
             Effects.Toast(L.Get(save.WritesBlocked ? "save_read_only" : save.RecoveredBackup ? "save_recovered" : "save_reset"));

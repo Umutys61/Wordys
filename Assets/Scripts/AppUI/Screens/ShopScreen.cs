@@ -53,6 +53,16 @@ public class ShopScreen : ScreenBase
         var catalog = ThemeManager.Instance.Catalog;
 
         Title(stack, L.Get("shop"));
+
+        // Starter pack: first hours only, on top while it lasts.
+        if (StarterOffer.IsVisible(data, EconomyConfig.Default, Services.Now))
+        {
+            var pack = Product(Icon.Gift, StarterPackPopup.PackColor, L.Get("starter_pack"), Entitlements.StarterPack, false);
+            UIKit.Label(pack, StarterPackPopup.TimeLeft(), UIKit.CaptionSize + 2, "danger", TextAlignmentOptions.Left, FontStyles.Bold);
+            StarterPackPopup.Contents(pack);
+            BuyButton(pack, Entitlements.StarterPack, false);
+        }
+
         CoinPackRow();
 
         UIKit.SectionLabel(stack, L.Get("shop_section_premium"));

@@ -85,6 +85,14 @@ public class AppUI : MonoBehaviour
         GameSettings.OnLanguageChanged += HandleLanguageChanged;
         GameSettings.ApplyFrameRate();
         Services.Init();
+
+        // The starter pack's hours count from the first launch of this version on.
+        var data = SaveStore.Instance.Data;
+        if (data.FirstLaunchUnixSeconds <= 0)
+        {
+            Wordys.Core.StarterOffer.EnsureFirstLaunch(data, Services.Now);
+            SaveStore.Instance.MarkDirty();
+        }
     }
 
     private void OnDestroy()

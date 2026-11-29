@@ -120,6 +120,21 @@ public class ScreenshotTour : MonoBehaviour
         yield return Shot("chest_open");
         ui.Popups.CloseAll();
 
+        // Daily window (shields, archive), unlock offer and the starter pack.
+        ui.Popups.Show<DailyArchivePopup>();
+        yield return Wait(0.6f);
+        yield return Shot("daily_archive");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<UnlockPopup>(p => p.Setup(L.Get("shield_name"), L.Get("shield_offer"), 300, () => false,
+            "streak_shield", null, Icon.Shield, DailyArchivePopup.ShieldColor));
+        yield return Wait(0.6f);
+        yield return Shot("unlock_shield");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<StarterPackPopup>();
+        yield return Wait(0.6f);
+        yield return Shot("starter_pack");
+        ui.Popups.CloseAll();
+
         // Home card in a later chapter (name and colour change per chapter).
         var journey = SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish);
         int savedLevel = journey.Level;
