@@ -25,9 +25,13 @@ _Son güncelleme: 2026-11-29_
 - Paylaşım mesajı dolu hâle geldi (başlık, 🏆 skor, 🔥 seri, kareler, Play bağlantısı) ve kare hızı ayarı eklendi
   (Android varsayılan 30 FPS'ti → artık 60; Ayarlar'da 30 / 60 / ekranın en yüksek Hz'i) — `fead45c`.
 
+- Ayarlar ekranı taslak C (profil başlıklı) ile yenilendi, Türkçe klavye tam Q düzeni (Q W X soluk) — `ff941df`.
+
 ## Şu an
-- Ayarlar ekranı "çok sade" bulundu. Üç taslak hazırlandı (A gruplu liste, B oyunsu kartlar, C profil başlıklı),
-  kullanıcının seçimi bekleniyor. Seçilince Unity'de uygulanacak; aynı profesyonel görünüm diğer ekranlara da taşınabilir.
+- Codex paralel çalışıyor (29 Kas 11:45'ten beri): serbest oyunda yarım turu sürdürme, popup'lar
+  (Chest/ExtraGuess/FreePlay/Result), GameManager, SaveData.FreePlayState. Bunlar commit'lenmedi —
+  Codex bitince gözden geçirilip commit'lenecek. Aynı dosyalara dokunmadan önce Codex'in bitmesini bekle.
+- Ayarlar'daki yeni görünüm (simgeli satırlar, anahtarlar) diğer ekranlara da taşınabilir — kullanıcıya sorulacak.
 
 ## Sıradaki işler
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
