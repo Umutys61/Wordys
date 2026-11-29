@@ -32,7 +32,7 @@ public class SettingsScreen : ScreenBase
     private static readonly Color Slate = new Color32(0x55, 0x66, 0x70, 255);
     private static readonly Color Gold = new Color32(0xE0, 0xA8, 0x1C, 255);
 
-    private Button sound, music, haptics;
+    private Button sound, music, haptics, notifications;
     private Button[] language, frameRate;
     private int[] frameRateValues;
     private TMP_Text profileTitle, profileSub, levelValue, streakValue, coinValue;
@@ -76,6 +76,12 @@ public class SettingsScreen : ScreenBase
             GameSettings.Haptics = !GameSettings.Haptics;
             if (GameSettings.Haptics)
                 Haptics.Success();
+            Refresh();
+        });
+        Divider(prefs);
+        notifications = UIKit.Switch(Row(prefs, Icon.Bell, Purple, L.Get("notifications")), () =>
+        {
+            GameSettings.Notifications = !GameSettings.Notifications;
             Refresh();
         });
         Divider(prefs);
@@ -230,6 +236,7 @@ public class SettingsScreen : ScreenBase
         UIKit.SetSwitch(sound, GameSettings.Sound);
         UIKit.SetSwitch(music, GameSettings.Music);
         UIKit.SetSwitch(haptics, GameSettings.Haptics);
+        UIKit.SetSwitch(notifications, GameSettings.Notifications);
 
         // A saved "max" on a 60 Hz screen behaves as 60.
         int rate = GameSettings.FrameRate;

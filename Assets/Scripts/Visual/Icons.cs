@@ -34,7 +34,8 @@ public enum Icon
     Bolt,
     Mail,
     Document,
-    Star
+    Star,
+    Bell
 }
 
 /// <summary>
@@ -211,6 +212,13 @@ public static class Icons
                     }
                     return d;
                 };
+            case Icon.Bell:
+                // Dome, body, rim, clapper and the little knob on top.
+                return (x, y) => Min(Min(Min(
+                    Mathf.Max(Circle(x, y, 64, 72, 34), 72 - y),
+                    Box(x, y, 30, 36, 98, 76, 2)),
+                    Box(x, y, 16, 26, 112, 42, 8)),
+                    Min(Circle(x, y, 64, 16, 11), Circle(x, y, 64, 108, 8)));
             default:
                 return (x, y) => Circle(x, y, 64, 64, 50);
         }

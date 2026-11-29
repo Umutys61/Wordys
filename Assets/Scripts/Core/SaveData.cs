@@ -78,6 +78,8 @@ namespace Wordys.Core
         public bool Sound = true;
         public bool Music = true;
         public bool Haptics = true;
+        /// <summary>Daily word reminders (local notifications).</summary>
+        public bool Notifications = true;
         /// <summary>Target frames per second: 30, 60, or 0 = the highest the screen supports.</summary>
         public int FrameRate = 60;
         /// <summary>"How to play" was shown once (it opens by itself until then).</summary>

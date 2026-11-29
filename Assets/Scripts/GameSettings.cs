@@ -63,6 +63,18 @@ public static class GameSettings
         set => Set(s => s.Haptics = value);
     }
 
+    public static bool Notifications
+    {
+        get => Settings?.Notifications ?? true;
+        set
+        {
+            Set(s => s.Notifications = value);
+            if (value)
+                NotificationScheduler.Ask();
+            NotificationScheduler.Reschedule();
+        }
+    }
+
     /// <summary>30, 60, or 0 = the highest refresh rate the screen supports.</summary>
     public static int FrameRate
     {

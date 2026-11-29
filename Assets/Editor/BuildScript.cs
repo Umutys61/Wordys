@@ -49,6 +49,7 @@ namespace Wordys.EditorTools
                 Debug.LogWarning($"App icon missing at {IconPath} (run tools/make_store_art.py).");
 
             ApplyAdMobAppId();
+            NotificationSetup.Apply();
             AssetDatabase.SaveAssets();
         }
 

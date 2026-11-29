@@ -191,6 +191,9 @@ public class HomeScreen : ScreenBase
         AnimateLogo();
         AchievementToast.Check(0.6f);
 
+        if (Data.Journey(GameSettings.Language).HighestLevel > 3 && GameSettings.Notifications)
+            NotificationScheduler.AskOnce();
+
         var save = SaveStore.Instance;
         if (AppUI.Instance.FirstHomeShow && (save.WritesBlocked || save.RecoveredBackup || save.DiscardedCorrupt))
         {
