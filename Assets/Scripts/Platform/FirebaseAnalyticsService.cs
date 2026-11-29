@@ -8,8 +8,8 @@ using UnityEngine;
 
 /// <summary>
 /// Gameplay events to Firebase Analytics (Android). Events logged before Firebase is ready wait in a
-/// short queue. Only analytics storage is granted: no ad personalisation or ad user data, and the
-/// events carry no personal data (spec §13).
+/// short queue. Ad storage, ad user data and ad personalisation are always off; analytics storage follows
+/// the player's consent (ApplyConsent). The events carry no personal data (spec §13).
 /// </summary>
 public class FirebaseAnalyticsService : IAnalytics
 {
@@ -31,14 +31,10 @@ public class FirebaseAnalyticsService : IAnalytics
                 return;
             }
 
-            FirebaseAnalytics.SetConsent(new Dictionary<ConsentType, ConsentStatus>
-            {
-                { ConsentType.AnalyticsStorage, ConsentStatus.Granted },
-                { ConsentType.AdStorage, ConsentStatus.Denied },
-                { ConsentType.AdUserData, ConsentStatus.Denied },
-                { ConsentType.AdPersonalization, ConsentStatus.Denied },
-            });
+            ApplyConsent();
             FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
+            if (Services.Ads != null)
+                Services.Ads.OnStateChanged += ApplyConsent; // consent form answered, privacy options changed
             ready = true;
             while (queued.Count > 0)
             {
@@ -46,6 +42,69 @@ public class FirebaseAnalyticsService : IAnalytics
                 Send(name, parameters);
             }
         });
+    }
+
+    private bool? storageGranted;
+
+    /// <summary>
+    /// Ads data stays off for everyone. Analytics storage (the app instance ID on the device) follows
+    /// the AdMob consent form (UMP): granted where no consent is needed, and in the EEA/UK only once the
+    /// player allowed "store and/or access information on a device" (TCF purpose 1). Until then Firebase
+    /// runs in its consent mode without identifiers.
+    /// </summary>
+    private void ApplyConsent()
+    {
+        bool granted = StorageConsent();
+        if (storageGranted == granted)
+            return;
+        storageGranted = granted;
+        var on = Firebase.Analytics.ConsentStatus.Granted;
+        var off = Firebase.Analytics.ConsentStatus.Denied;
+        FirebaseAnalytics.SetConsent(new Dictionary<ConsentType, Firebase.Analytics.ConsentStatus>
+        {
+            { ConsentType.AnalyticsStorage, granted ? on : off },
+            { ConsentType.AdStorage, off },
+            { ConsentType.AdUserData, off },
+            { ConsentType.AdPersonalization, off },
+        });
+    }
+
+    private static bool StorageConsent()
+    {
+#if WORDYS_ADMOB
+        try
+        {
+            switch (GoogleMobileAds.Ump.Api.ConsentInformation.ConsentStatus)
+            {
+                case GoogleMobileAds.Ump.Api.ConsentStatus.NotRequired:
+                    return true;
+                case GoogleMobileAds.Ump.Api.ConsentStatus.Obtained:
+                    return TcfPurposeOneConsent();
+                default:
+                    return false; // not asked yet or refused: no identifiers
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Consent status unavailable: {e.Message}");
+            return false;
+        }
+#else
+        return false;
+#endif
+    }
+
+    /// <summary>UMP stores the TCF answers in the app's default SharedPreferences ("1" first = purpose 1 allowed).</summary>
+    private static bool TcfPurposeOneConsent()
+    {
+        using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+        using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+        using var manager = new AndroidJavaClass("android.preference.PreferenceManager");
+        using var prefs = manager.CallStatic<AndroidJavaObject>("getDefaultSharedPreferences", activity);
+        if (prefs.Call<int>("getInt", "IABTCF_gdprApplies", 0) != 1)
+            return true;
+        string purposes = prefs.Call<string>("getString", "IABTCF_PurposeConsents", "");
+        return !string.IsNullOrEmpty(purposes) && purposes[0] == '1';
     }
 
     public void Log(string eventName, params (string key, object value)[] parameters)
