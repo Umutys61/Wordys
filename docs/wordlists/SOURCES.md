@@ -19,6 +19,8 @@ Answer and accepted-guess lists are produced by `tools/wordlists/build_wordlists
 - Word frequency data: FrequencyWords by Hermit Dave (derived from OpenSubtitles), CC BY-SA 4.0.
 - English dictionary: ENABLE (public domain).
 - Profanity filter list: LDNOOBW contributors, CC BY 4.0.
+- Word meanings (`definitions.txt`): Turkish from Wiktionary (CC BY-SA 4.0), English from Princeton WordNet 3.0.
+  Details and licence texts: `definitions-license.md`; the meanings file is an adaptation shared under CC BY-SA 4.0.
 
 ## Caveats
 - FrequencyWords content is CC-BY-SA-4.0 and is itself derived from OpenSubtitles text. Only the *ordering* of
