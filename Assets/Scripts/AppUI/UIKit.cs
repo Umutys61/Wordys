@@ -387,6 +387,97 @@ public static class UIKit
         label.GetComponent<ThemedGraphic>().Role = on ? "accentText" : "textSecondary";
     }
 
+    // ---- switch & segmented control ---------------------------------------------------
+
+    private const float SwitchW = 116, SwitchH = 66, KnobSize = 52;
+
+    /// <summary>On/off switch (settings rows); show its state with SetSwitch.</summary>
+    public static Button Switch(Transform parent, Action onClick)
+    {
+        var track = Panel(parent, "surfaceAlt", "Switch", Look.Inset, 0.5f);
+        Size(track, height: SwitchH, width: SwitchW);
+        var img = track.GetComponent<Image>();
+        img.raycastTarget = true;
+        var button = track.gameObject.AddComponent<Button>();
+        button.targetGraphic = img;
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(() =>
+        {
+            SfxPlayer.Instance?.Play(Sfx.Button);
+            onClick();
+        });
+
+        var knob = Panel(track, "textSecondary", "Knob", Look.Raised, 0.5f, 4);
+        knob.anchorMin = knob.anchorMax = new Vector2(0, 0.5f);
+        knob.sizeDelta = new Vector2(KnobSize, KnobSize);
+        knob.anchoredPosition = new Vector2(SwitchH / 2, 0);
+        return button;
+    }
+
+    /// <summary>Colours the switch and slides its knob (instantly the first time).</summary>
+    public static void SetSwitch(Button sw, bool on)
+    {
+        sw.GetComponent<ThemedGraphic>().Role = on ? "accent" : "surfaceAlt";
+        var knob = (RectTransform)sw.transform.Find("Knob");
+        knob.GetComponent<ThemedGraphic>().Role = on ? "accentText" : "textSecondary";
+        var target = new Vector2(on ? SwitchW - SwitchH / 2 : SwitchH / 2, 0);
+        Vector2 from = knob.anchoredPosition;
+        if (!sw.gameObject.activeInHierarchy || from == target)
+        {
+            knob.anchoredPosition = target;
+            return;
+        }
+        Tween.Run(0.16f, Ease.OutQuad, () => k => knob.anchoredPosition = Vector2.LerpUnclamped(from, target, k), () => knob != null);
+    }
+
+    /// <summary>Segmented control: options side by side in a sunken slot; the chosen one is lit (SetSegment).</summary>
+    public static Button[] Segmented(Transform parent, string[] labels, Action<int> onPick, float height = 80)
+    {
+        var slot = Panel(parent, "surfaceAlt", "Segmented", Look.Inset, 0.4f);
+        Size(slot, height: height);
+        var h = slot.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = 6;
+        h.padding = new RectOffset(6, 6, 6, 6);
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = h.childForceExpandHeight = true;
+
+        var chips = new Button[labels.Length];
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int index = i;
+            // Transparent hit area; the lit "Fill" underneath the label shows the chosen option.
+            var chip = Rect(slot, "Option");
+            EqualWidth(chip);
+            var img = chip.gameObject.AddComponent<Image>();
+            img.color = Color.clear;
+            var fill = Panel(chip, "accent", "Fill", Look.Raised, 0.4f, 4);
+            Stretch(fill);
+            var b = chip.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            b.transition = Selectable.Transition.None;
+            b.onClick.AddListener(() =>
+            {
+                SfxPlayer.Instance?.Play(Sfx.Button);
+                onPick(index);
+            });
+            var label = FitLabel(chip, labels[i], 32, "textSecondary");
+            Stretch((RectTransform)label.transform, 8, 0, 8, 4);
+            chips[i] = b;
+        }
+        return chips;
+    }
+
+    /// <summary>Lights the chosen option of a Segmented control.</summary>
+    public static void SetSegment(Button[] chips, int chosen)
+    {
+        for (int i = 0; i < chips.Length; i++)
+        {
+            bool on = i == chosen;
+            chips[i].transform.Find("Fill").gameObject.SetActive(on);
+            ButtonLabel(chips[i]).GetComponent<ThemedGraphic>().Role = on ? "accentText" : "textSecondary";
+        }
+    }
+
     // ---- progress -------------------------------------------------------------------
 
     /// <summary>Sunken track with a raised fill; move it with SetProgress(fill, 0..1).</summary>

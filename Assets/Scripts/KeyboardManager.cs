@@ -157,12 +157,16 @@ public class KeyboardManager : MonoBehaviour
             if (key == null)
                 continue;
 
-            // Letters the language does not use (Q W X in Turkish, Ğ Ü Ş İ Ö Ç in English) are hidden,
-            // so the rest of the row gets their width (GameLayoutFitter).
+            // Turkish keeps the full Turkish Q layout players know from their phones: Q W X stay in place
+            // but greyed out and unpressable. English hides Ğ Ü Ş İ Ö Ç, which leaves plain QWERTY.
             bool used = LanguageInfo.IsInAlphabet(key.KeyChar, lang);
-            key.gameObject.SetActive(used);
-            if (used)
-                key.ResetState();
+            bool shown = used || lang == GameLanguage.Turkish;
+            key.gameObject.SetActive(shown);
+            if (!shown)
+                continue;
+            key.ResetState();
+            if (!used)
+                key.DisableKey();
         }
     }
 

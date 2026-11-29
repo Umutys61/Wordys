@@ -25,7 +25,16 @@ public enum Icon
     Backspace,
     Help,
     Swap,
-    Cross
+    Cross,
+    Chevron,
+    Globe,
+    Speaker,
+    Music,
+    Vibrate,
+    Bolt,
+    Mail,
+    Document,
+    Star
 }
 
 /// <summary>
@@ -149,6 +158,59 @@ public static class Icons
                     Segment(x, y, 90, 84, 64, 58, 7.5f)),
                     Segment(x, y, 64, 58, 64, 46, 7.5f)),
                     Circle(x, y, 64, 20, 10));
+            case Icon.Chevron:
+                return (x, y) => Min(Segment(x, y, 48, 108, 88, 64, 11), Segment(x, y, 88, 64, 48, 20, 11));
+            case Icon.Globe:
+                return (x, y) =>
+                {
+                    // Outline, a narrow meridian ellipse and the equator.
+                    float outer = Mathf.Abs(Circle(x, y, 64, 64, 50)) - 6;
+                    float ex = (x - 64) / 0.42f, ey = y - 64;
+                    float meridian = Mathf.Abs(Mathf.Sqrt(ex * ex + ey * ey) - 50) * 0.42f - 5;
+                    return Min(Min(outer, meridian), Segment(x, y, 16, 64, 112, 64, 5));
+                };
+            case Icon.Speaker:
+                return (x, y) =>
+                {
+                    float body = Min(Box(x, y, 14, 46, 46, 82, 5), Tri(x, y, 26, 64, 70, 108, 70, 20));
+                    float wave1 = Mathf.Max(Mathf.Abs(Circle(x, y, 70, 64, 24)) - 5, 84 - x);
+                    float wave2 = Mathf.Max(Mathf.Abs(Circle(x, y, 70, 64, 44)) - 5, 92 - x);
+                    return Min(body, Min(wave1, wave2));
+                };
+            case Icon.Music:
+                // Two beamed eighth notes.
+                return (x, y) => Min(Min(Min(Circle(x, y, 38, 32, 17), Circle(x, y, 92, 42, 17)),
+                    Min(Box(x, y, 47, 32, 55, 104, 0), Box(x, y, 101, 42, 109, 114, 0))),
+                    Segment(x, y, 51, 104, 105, 114, 9));
+            case Icon.Vibrate:
+                return (x, y) => Min(Min(
+                    Sub(Box(x, y, 40, 12, 88, 116, 12), Box(x, y, 50, 24, 78, 104, 4)),
+                    Min(Segment(x, y, 24, 44, 24, 84, 5), Segment(x, y, 104, 44, 104, 84, 5))),
+                    Min(Segment(x, y, 9, 54, 9, 74, 5), Segment(x, y, 119, 54, 119, 74, 5)));
+            case Icon.Bolt:
+                return (x, y) => Min(Min(Segment(x, y, 80, 116, 40, 64, 10), Segment(x, y, 40, 64, 88, 64, 10)),
+                    Segment(x, y, 88, 64, 48, 12, 10));
+            case Icon.Mail:
+                return (x, y) => Min(Sub(Box(x, y, 12, 26, 116, 102, 12), Box(x, y, 23, 37, 105, 91, 5)),
+                    Min(Segment(x, y, 24, 88, 64, 58, 6), Segment(x, y, 64, 58, 104, 88, 6)));
+            case Icon.Document:
+                return (x, y) => Min(Sub(Box(x, y, 24, 8, 104, 120, 12), Box(x, y, 35, 19, 93, 109, 4)),
+                    Min(Min(Box(x, y, 46, 80, 82, 89, 3), Box(x, y, 46, 61, 82, 70, 3)), Box(x, y, 46, 42, 70, 51, 3)));
+            case Icon.Star:
+                return (x, y) =>
+                {
+                    // Five triangles from the inner pentagon out to the tips, plus the pentagon itself.
+                    float d = Circle(x, y, 64, 62, 24);
+                    for (int k = 0; k < 5; k++)
+                    {
+                        float a = Mathf.PI / 2 + k * Mathf.PI * 2 / 5, step = Mathf.PI / 5;
+                        d = Min(d, Tri(x, y,
+                            64 + 58 * Mathf.Cos(a), 62 + 58 * Mathf.Sin(a),
+                            64 + 25 * Mathf.Cos(a + step), 62 + 25 * Mathf.Sin(a + step),
+                            64 + 25 * Mathf.Cos(a - step), 62 + 25 * Mathf.Sin(a - step)));
+                    }
+                    return d;
+                };
             default:
                 return (x, y) => Circle(x, y, 64, 64, 50);
         }
