@@ -23,7 +23,9 @@ public enum Icon
     Check,
     Play,
     Backspace,
-    Help
+    Help,
+    Swap,
+    Cross
 }
 
 /// <summary>
@@ -95,7 +97,12 @@ public static class Icons
             case Icon.Bulb:
                 return (x, y) => Min(Min(Circle(x, y, 64, 76, 38), Box(x, y, 46, 22, 82, 50, 6)), Box(x, y, 52, 6, 76, 18, 5));
             case Icon.Eraser:
+            case Icon.Cross:
                 return (x, y) => Min(Segment(x, y, 30, 30, 98, 98, 12), Segment(x, y, 30, 98, 98, 30, 12));
+            case Icon.Swap:
+                return (x, y) => Min(
+                    Min(Segment(x, y, 26, 85, 97, 85, 9), Tri(x, y, 79, 108, 79, 62, 111, 85)),
+                    Min(Segment(x, y, 31, 43, 102, 43, 9), Tri(x, y, 49, 66, 49, 20, 17, 43)));
             case Icon.Video:
                 return (x, y) => Sub(Box(x, y, 10, 24, 118, 104, 18), Tri(x, y, 52, 86, 52, 42, 88, 64));
             case Icon.Gift:

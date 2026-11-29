@@ -5,6 +5,22 @@ using Wordys.Core;
 /// <summary>Shortcuts from the current theme to Unity colours and sprites.</summary>
 public static class ThemeColors
 {
+    public static Color ScoredInk(Color face)
+    {
+        Color background = Color.Lerp(Get("background"), face, face.a);
+        Color preferred = Get("tileText");
+        float surface = Luminance(background) + 0.05f;
+        float ink = Luminance(preferred) + 0.05f;
+        if (Mathf.Max(surface, ink) / Mathf.Min(surface, ink) >= 4.5f)
+            return preferred;
+        return surface / 0.05f >= 1.05f / surface ? Color.black : Color.white;
+    }
+
+    private static float Luminance(Color color) =>
+        0.2126f * Mathf.GammaToLinearSpace(color.r) +
+        0.7152f * Mathf.GammaToLinearSpace(color.g) +
+        0.0722f * Mathf.GammaToLinearSpace(color.b);
+
     public static ThemeDefinition Theme => ThemeManager.Instance.Current;
 
     public static Color Get(string role) => Theme.Color(role).ToColor();
@@ -15,16 +31,15 @@ public static class ThemeColors
     public static Color Chapter(int chapter) =>
         ColorUtility.TryParseHtmlString(Chapters.Get(chapter).Color, out var c) ? c : Get("accent");
 
-    public static Color ForState(LetterState state, string noneRole)
+    public static Color ForState(LetterState state, string noneRole) => Get(StateRole(state, noneRole));
+
+    public static string StateRole(LetterState state, string noneRole) => state switch
     {
-        switch (state)
-        {
-            case LetterState.Correct: return Get("tileCorrect");
-            case LetterState.WrongPlace: return Get("tileWrongPlace");
-            case LetterState.NotInWord: return Get("tileAbsent");
-            default: return Get(noneRole);
-        }
-    }
+        LetterState.Correct => "tileCorrect",
+        LetterState.WrongPlace => "tileWrongPlace",
+        LetterState.NotInWord => "tileAbsent",
+        _ => noneRole
+    };
 
     /// <summary>
     /// Puts the theme's tile shape on an Image: raised (Kabarık 3D) or flat; circle themes get round tiles.

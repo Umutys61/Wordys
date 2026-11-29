@@ -36,12 +36,23 @@ public class ThemesScreen : ScreenBase
         UIKit.Stretch((RectTransform)scroll.transform, 0, 110, 0, 0);
     }
 
-    public override void OnShow() => Rebuild();
+    public override void OnShow()
+    {
+        Services.Store.OnStateChanged += Rebuild;
+        Rebuild();
+    }
 
     public override void OnHide()
     {
+        Services.Store.OnStateChanged -= Rebuild;
         StopPreview();
         ThemeManager.Instance.EndPreview();
+    }
+
+    private void OnDestroy()
+    {
+        if (Services.Store != null)
+            Services.Store.OnStateChanged -= Rebuild;
     }
 
     private void Rebuild()
@@ -181,17 +192,19 @@ public class ThemesScreen : ScreenBase
     private void StoreButton(Transform parent, ThemeDefinition t)
     {
         string price = PriceText.Display(Services.Store.PriceOf(t.ProductId));
-        ThemedButton(parent, t, price ?? L.Get("store_unavailable"), () => BuyFromStore(t), price != null);
+        bool awaiting = Services.Store.IsAwaitingApproval(t.ProductId);
+        ThemedButton(parent, t, awaiting ? L.Get("purchase_pending_short") : price ?? L.Get("store_unavailable"),
+            () => BuyFromStore(t), price != null && !awaiting);
     }
 
     private void BuyFromStore(ThemeDefinition t)
     {
-        Services.Store.Buy(t.ProductId, ok =>
+        Services.Store.Buy(t.ProductId, result =>
         {
-            Effects.Toast(L.Get(ok ? "purchase_done" : "purchase_failed"));
+            Effects.Toast(L.PurchaseMessage(result));
             if (this == null)
                 return;
-            if (ok && Catalog.IsOwned(Data, t.Id))
+            if (result == PurchaseResult.Completed && Catalog.IsOwned(Data, t.Id))
                 Select(t.Id);
             else
                 Rebuild();

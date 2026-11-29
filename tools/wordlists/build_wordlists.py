@@ -14,9 +14,8 @@ Download them first (public pages only; licenses in docs/wordlists/SOURCES.md):
   sources/enable/enable1.txt     https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
   sources/blocklist/en.txt, tr.txt   https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/{en,tr}
 
-Output is deterministic (fixed seed for the daily list).
+The shipped daily calendars are maintained separately from the generated lists.
 """
-import random
 import re
 import sys
 from pathlib import Path
@@ -28,8 +27,6 @@ DOCS = ROOT / "docs" / "wordlists"
 
 LENGTHS = (4, 5, 6, 7)
 TARGETS = {4: 350, 5: 700, 6: 550, 7: 400}
-DAILY_POOL = 780         # top-N of the 5-letter ranking is shuffled into daily_5
-DAILY_SEED = 20261127
 # Turkish verb infinitives (-mek/-mak) are valid guesses but not answers (see SOURCES/notes).
 TR_VERBS_IN_ANSWERS = False
 
@@ -405,11 +402,6 @@ def emit(lang, ranked, allowed):
         al = sorted(set(allowed[n]) | set(ans))
         write_list(d / ("allowed_%d.txt" % n), al)
         counts[n] = (len(ans), len(al))
-    pool = ranked[5][:max(DAILY_POOL, 730)]
-    daily = pool[:]
-    random.Random(DAILY_SEED).shuffle(daily)
-    write_list(d / "daily_5.txt", daily)
-    counts["daily"] = len(daily)
     return counts
 
 

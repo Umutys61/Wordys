@@ -20,8 +20,11 @@ public class SaveStore : MonoBehaviour
 
     private bool dirty;
     private float nextSaveAttempt;
+    private SaveFile saveFile;
 
-    private static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+    public bool WritesBlocked => saveFile.WritesBlocked;
+    public bool RecoveredBackup => saveFile.RecoveredBackup;
+    public bool DiscardedCorrupt => saveFile.DiscardedCorrupt;
 
     private void Awake()
     {
@@ -31,7 +34,14 @@ public class SaveStore : MonoBehaviour
             return;
         }
         Instance = this;
-        Data = Load();
+        saveFile = new SaveFile(Path.Combine(Application.persistentDataPath, "save.json"));
+        Data = saveFile.Load() ?? LegacyMigration.FromPlayerPrefs();
+        if (WritesBlocked)
+            Debug.LogWarning("Save recovery is required. This session cannot overwrite the existing save.");
+        else if (RecoveredBackup)
+            Debug.LogWarning("Loaded the previous valid save.");
+        else if (DiscardedCorrupt)
+            Debug.LogWarning("Save was corrupt with no backup; kept it as save.json.corrupt and started over.");
     }
 
     public void MarkDirty()
@@ -44,7 +54,7 @@ public class SaveStore : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (dirty && Time.unscaledTime >= nextSaveAttempt)
+        if (dirty && !WritesBlocked && Time.unscaledTime >= nextSaveAttempt)
             Save();
     }
 
@@ -58,24 +68,12 @@ public class SaveStore : MonoBehaviour
 
     public bool Save(bool flushToDisk = false)
     {
-        if (Data == null)
+        if (Data == null || WritesBlocked)
             return false;
 
         try
         {
-            string tmp = FilePath + ".tmp";
-            using (var file = File.Create(tmp))
-            {
-                using var writer = new StreamWriter(file);
-                writer.Write(SaveSerializer.Serialize(Data));
-                writer.Flush();
-                if (flushToDisk)
-                    file.Flush(true);
-            }
-            if (File.Exists(FilePath))
-                File.Replace(tmp, FilePath, null);
-            else
-                File.Move(tmp, FilePath);
+            saveFile.Write(Data, flushToDisk);
             dirty = false;
             return true;
         }
@@ -87,44 +85,4 @@ public class SaveStore : MonoBehaviour
         }
     }
 
-    private static SaveData Load()
-    {
-        if (!File.Exists(FilePath))
-        {
-            var migrated = LegacyMigration.FromPlayerPrefs();
-            Debug.Log("No save file; starting " + (migrated.Coins > 0 ? "from old PlayerPrefs data" : "fresh"));
-            return migrated;
-        }
-
-        // A read error (file locked, storage hiccup) is not corruption: try again before giving up.
-        string text = null;
-        for (int attempt = 0; attempt < 3 && text == null; attempt++)
-        {
-            try
-            {
-                text = File.ReadAllText(FilePath);
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"Could not read save (attempt {attempt + 1}): {e.Message}");
-                System.Threading.Thread.Sleep(50);
-            }
-        }
-
-        var data = SaveSerializer.Deserialize(text);
-        if (data != null)
-            return data;
-
-        // Keep the broken file for inspection; recover what the old PlayerPrefs still hold rather than crash.
-        try
-        {
-            File.Copy(FilePath, FilePath + ".bak", true);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Could not back up broken save: {e.Message}");
-        }
-        Debug.LogWarning("Save file was unreadable; backed up to save.json.bak and rebuilt from old PlayerPrefs data.");
-        return LegacyMigration.FromPlayerPrefs();
-    }
 }

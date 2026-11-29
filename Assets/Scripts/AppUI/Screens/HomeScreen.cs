@@ -13,7 +13,6 @@ public class HomeScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Home;
 
-    private const float AdHeight = 150;
     private static readonly string[] LogoRoles = { "tileCorrect", "tileWrongPlace", "tileCorrect", "tileAbsent", "tileCorrect", "tileWrongPlace" };
 
     private TMP_Text chapterNumber, chapterTitle, chapterCount, chapterChest, hardText;
@@ -25,7 +24,7 @@ public class HomeScreen : ScreenBase
     private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus, achStatus, achSub;
     private ThemedGraphic achSubColor;
     private ThemedGraphic dailyStatusColor, loginStatusColor;
-    private GameObject adArea;
+    private RectTransform adArea, homeStack;
     private float nextRefresh;
     private bool bannerPending;
 
@@ -38,7 +37,8 @@ public class HomeScreen : ScreenBase
         // Centred vertically: on tall phones the spare height is shared above and below.
         var stack = UIKit.VStack(content, UIKit.Gap + 6, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 8, 20), "Stack",
             TextAnchor.MiddleCenter);
-        UIKit.Stretch(stack, 0, 0, 0, AdHeight + 10);
+        UIKit.Stretch(stack);
+        homeStack = stack;
 
         BuildLogo(stack);
         BuildChapterCard(stack);
@@ -62,14 +62,9 @@ public class HomeScreen : ScreenBase
         achSubColor = achSub.GetComponent<ThemedGraphic>();
 
         var ad = UIKit.Rect(content, "AdArea");
-        UIKit.Bottom(ad, AdHeight, 0, UIKit.Margin, UIKit.Margin);
-#if UNITY_EDITOR
-        // Placeholder so the banner's space is visible in the editor; on the device AdMob draws here.
-        var placeholder = UIKit.Panel(ad, "surfaceAlt", "Placeholder", Look.Inset, 0.2f, alpha: 0.6f);
-        UIKit.Stretch(placeholder);
-        UIKit.Stretch((RectTransform)UIKit.Label(placeholder, L.Get("ad_area"), UIKit.CaptionSize, "textSecondary").transform);
-#endif
-        adArea = ad.gameObject;
+        UIKit.Bottom(ad, 0, 0, UIKit.Margin, UIKit.Margin);
+        adArea = ad;
+        adArea.gameObject.SetActive(false);
     }
 
     /// <summary>"WORDYS" spelled in raised letter tiles, coloured like a solved guess.</summary>
@@ -180,9 +175,18 @@ public class HomeScreen : ScreenBase
     {
         AppUI.Instance.Popups.OnClosed += Refresh;
         AppUI.Instance.Popups.OnOpened += UpdateBanner;
+        Services.Ads.OnStateChanged += QueueBannerUpdate;
+        SaveStore.Instance.OnChanged += QueueBannerUpdate;
         Refresh();
         AnimateLogo();
         AchievementToast.Check(0.6f);
+
+        var save = SaveStore.Instance;
+        if (AppUI.Instance.FirstHomeShow && (save.WritesBlocked || save.RecoveredBackup || save.DiscardedCorrupt))
+        {
+            Effects.Toast(L.Get(save.WritesBlocked ? "save_read_only" : save.RecoveredBackup ? "save_recovered" : "save_reset"));
+            return;
+        }
 
         // New players can claim from the card while the first round introduces the rules.
         if (AppUI.Instance.FirstHomeShow && Data.Settings.TutorialSeen &&
@@ -194,11 +198,19 @@ public class HomeScreen : ScreenBase
     {
         AppUI.Instance.Popups.OnClosed -= Refresh;
         AppUI.Instance.Popups.OnOpened -= UpdateBanner;
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged -= QueueBannerUpdate;
+        if (SaveStore.Instance != null)
+            SaveStore.Instance.OnChanged -= QueueBannerUpdate;
         Services.Ads?.SetBanner(false, default);
     }
 
     private void OnDestroy()
     {
+        if (Services.Ads != null)
+            Services.Ads.OnStateChanged -= QueueBannerUpdate;
+        if (SaveStore.Instance != null)
+            SaveStore.Instance.OnChanged -= QueueBannerUpdate;
         if (AppUI.Instance != null && AppUI.Instance.Popups != null)
         {
             AppUI.Instance.Popups.OnClosed -= Refresh;
@@ -221,15 +233,36 @@ public class HomeScreen : ScreenBase
         if (Services.Ads == null)
             return;
         // Native banners draw above the UI, so hide it while a popup is open.
-        bool show = !Data.AdsRemoved && isActiveAndEnabled && !AppUI.Instance.Popups.IsOpen;
-        Services.Ads.SetBanner(show, show ? ScreenRect((RectTransform)adArea.transform) : default);
+        bool request = !Data.AdsRemoved && isActiveAndEnabled && !AppUI.Instance.Popups.IsOpen;
+        bool show = request && Services.Ads.BannerReady;
+        float height = 0;
+        if (show)
+        {
+            var size = Services.Ads.BannerSizePixels;
+            show = size.x <= ScreenRect(adArea).width;
+            if (show)
+                height = Mathf.Ceil(size.y / AppUI.Instance.Canvas.scaleFactor);
+        }
+        if (adArea.rect.height != height)
+        {
+            adArea.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            UIKit.Stretch(homeStack, bottom: show ? height + 10 : 0);
+        }
+        adArea.gameObject.SetActive(show);
+        Services.Ads.SetBanner(request, show ? ScreenRect(adArea) : default);
     }
 
-    private static Rect ScreenRect(RectTransform rt)
+    private void QueueBannerUpdate() => bannerPending = true;
+
+    private void OnRectTransformDimensionsChange() => QueueBannerUpdate();
+
+    private readonly Vector3[] bannerCorners = new Vector3[4];
+
+    private Rect ScreenRect(RectTransform rt)
     {
-        var corners = new Vector3[4];
-        rt.GetWorldCorners(corners); // overlay canvas: world = screen pixels
-        return new Rect(corners[0].x, corners[0].y, corners[2].x - corners[0].x, corners[2].y - corners[0].y);
+        rt.GetWorldCorners(bannerCorners); // overlay canvas: world = screen pixels
+        return new Rect(bannerCorners[0].x, bannerCorners[0].y,
+            bannerCorners[2].x - bannerCorners[0].x, bannerCorners[2].y - bannerCorners[0].y);
     }
 
     private void LateUpdate()
@@ -293,8 +326,7 @@ public class HomeScreen : ScreenBase
         var lengths = LevelRules.UnlockedLengths(journey.HighestLevel);
         freeStatus.text = L.Get("n_letters_list", string.Join(" · ", lengths));
 
-        adArea.SetActive(!Data.AdsRemoved);
-        bannerPending = true;
+        QueueBannerUpdate();
         RefreshCards();
     }
 

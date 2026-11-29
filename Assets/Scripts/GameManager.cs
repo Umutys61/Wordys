@@ -139,32 +139,35 @@ public class GameManager : MonoBehaviour
         if (!LoadWordsOrReturn(wordLength))
             return;
 
-        var dailyList = wordManager.LoadDailyList(language);
-        if (dailyList.Count == 0)
-        {
-            Debug.LogError("Daily word list is empty.");
-            mainMenuController.ShowMenu();
-            return;
-        }
-
+        var daily = Data.DailyFor(language);
         dailyDay = DailyWord.DayNumber(DateTime.Now);
-        string word = DailyWord.WordFor(dailyDay, dailyList);
+        string word = DailyProgress.SavedAnswer(daily, dailyDay);
+        if (string.IsNullOrEmpty(word))
+        {
+            var dailyList = wordManager.LoadDailyList(language);
+            if (dailyList.Count == 0)
+            {
+                mainMenuController.ShowMenu();
+                Effects.Toast(L.Get("daily_unavailable"));
+                return;
+            }
+            word = DailyWord.WordFor(dailyDay, dailyList);
+        }
         wordManager.SetTarget(word);
 
-        var daily = Data.DailyFor(language);
         if (DailyProgress.HasPlayed(daily, dailyDay))
         {
-            ShowStoredDailyResult(daily, word);
+            if (string.IsNullOrEmpty(daily.LastWord))
+            {
+                daily.LastWord = wordManager.TargetWord;
+                SaveStore.Instance.MarkDirty();
+            }
+            ShowStoredDailyResult(daily, wordManager.TargetWord);
             return;
         }
 
-        if (daily.InProgressDay != dailyDay)
-        {
-            daily.InProgressDay = dailyDay;
-            daily.InProgressGuesses.Clear(); // an unfinished attempt from another day no longer counts
-            daily.Hints = new RoundHints();
+        if (DailyProgress.BeginAttempt(daily, dailyDay, wordManager.TargetWord))
             SaveStore.Instance.MarkDirty();
-        }
 
         BeginRound(LevelRules.NormalGuesses, daily.Hints);
         ResumeRound(daily.InProgressGuesses);

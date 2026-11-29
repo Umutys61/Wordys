@@ -34,6 +34,8 @@ public static class Services
 #endif
 #endif
         Analytics = new LogAnalytics();
+        if (SaveStore.Instance.WritesBlocked)
+            Store = new FakeStoreService(unavailable: true);
 
         Store.DeliverOrder += HandleOrder;
 

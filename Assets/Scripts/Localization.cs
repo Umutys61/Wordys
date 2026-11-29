@@ -127,6 +127,12 @@ public static class L
         { "owned",            new[] { "SAHİPSİN",              "OWNED" } },
         { "purchase_done",    new[] { "Satın alma tamamlandı", "Purchase complete" } },
         { "purchase_failed",  new[] { "Satın alma tamamlanmadı", "Purchase not completed" } },
+        { "purchase_pending", new[] { "Ödeme onayı bekleniyor", "Waiting for payment approval" } },
+        { "purchase_pending_short", new[] { "Bekliyor", "Pending" } },
+        { "save_read_only",   new[] { "Kayıt açılamadı. Bu oturum kaydedilmeyecek. Oyunu yeniden başlat.", "Could not open your save. This session will not be saved. Restart the game." } },
+        { "save_reset",       new[] { "Kayıt bozuktu, oyun baştan başlıyor.", "Your save was damaged, so the game starts over." } },
+        { "save_recovered",   new[] { "Son sağlam kayıt geri yüklendi.", "Your last valid backup was restored." } },
+        { "daily_unavailable", new[] { "Günün Kelimesi şu anda açılamıyor.", "The daily puzzle is unavailable." } },
         { "restore_done",     new[] { "Satın almalar kontrol edildi", "Purchases checked" } },
         { "restore_failed",   new[] { "Geri yükleme yapılamadı", "Could not restore" } },
         { "privacy_options",  new[] { "Gizlilik seçenekleri (reklam izni)", "Privacy options (ad consent)" } },
@@ -134,8 +140,8 @@ public static class L
 
         // How to play
         { "how_to_play",      new[] { "NASIL OYNANIR?",        "HOW TO PLAY" } },
-        { "htp_intro",        new[] { "Gizli kelimeyi {0} denemede bul. Her tahmin sözlükte olan bir kelime olmalı. Tahminden sonra kutuların rengi ipucu verir:",
-                                      "Find the hidden word in {0} tries. Every guess must be a real word. After each guess the tile colours give you clues:" } },
+        { "htp_intro",        new[] { "Gizli kelimeyi {0} denemede bul. Her tahmin sözlükte olan bir kelime olmalı. Kutuların renkleri ve simgeleri ipucu verir:",
+                                      "Find the hidden word in {0} tries. Every guess must be a real word. Tile colours and symbols give you clues:" } },
         { "htp_correct",      new[] { "<b>{0}</b> kelimede var ve doğru yerde.", "<b>{0}</b> is in the word, in the right spot." } },
         { "htp_wrong_place",  new[] { "<b>{0}</b> kelimede var ama başka yerde.", "<b>{0}</b> is in the word, but in another spot." } },
         { "htp_absent",       new[] { "<b>{0}</b> kelimede yok.",  "<b>{0}</b> is not in the word." } },
@@ -206,4 +212,11 @@ public static class L
 
     public static string Get(string key, params object[] args) =>
         string.Format(Get(key), args);
+
+    public static string PurchaseMessage(PurchaseResult result) => Get(result switch
+    {
+        PurchaseResult.Completed => "purchase_done",
+        PurchaseResult.AwaitingApproval => "purchase_pending",
+        _ => "purchase_failed"
+    });
 }

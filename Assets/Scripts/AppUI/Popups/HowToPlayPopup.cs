@@ -5,8 +5,7 @@ using Wordys.Core;
 
 /// <summary>
 /// "How to play": opens by itself the first time a round starts, and again from the game screen's
-/// "?" button. The example tiles use the current theme's colours, so the player learns the real
-/// colours of the game (they are not Wordle's).
+/// "?" button. The example tiles teach the colours and symbols used on the board.
 /// </summary>
 public class HowToPlayPopup : Popup
 {
@@ -14,28 +13,28 @@ public class HowToPlayPopup : Popup
     {
         public string Word;
         public int Index;
-        public string Role;
+        public LetterState State;
         public string Key;
     }
 
     private static readonly Example[] Turkish =
     {
-        new Example { Word = "KALEM", Index = 0, Role = "tileCorrect", Key = "htp_correct" },
-        new Example { Word = "MASAL", Index = 2, Role = "tileWrongPlace", Key = "htp_wrong_place" },
-        new Example { Word = "DOLAP", Index = 4, Role = "tileAbsent", Key = "htp_absent" },
+        new Example { Word = "KALEM", Index = 0, State = LetterState.Correct, Key = "htp_correct" },
+        new Example { Word = "MASAL", Index = 2, State = LetterState.WrongPlace, Key = "htp_wrong_place" },
+        new Example { Word = "DOLAP", Index = 4, State = LetterState.NotInWord, Key = "htp_absent" },
     };
 
     private static readonly Example[] English =
     {
-        new Example { Word = "CRANE", Index = 0, Role = "tileCorrect", Key = "htp_correct" },
-        new Example { Word = "PLUMB", Index = 2, Role = "tileWrongPlace", Key = "htp_wrong_place" },
-        new Example { Word = "STORY", Index = 3, Role = "tileAbsent", Key = "htp_absent" },
+        new Example { Word = "CRANE", Index = 0, State = LetterState.Correct, Key = "htp_correct" },
+        new Example { Word = "PLUMB", Index = 2, State = LetterState.WrongPlace, Key = "htp_wrong_place" },
+        new Example { Word = "STORY", Index = 3, State = LetterState.NotInWord, Key = "htp_absent" },
     };
 
     private const float TileSize = 100;
 
     private readonly RectTransform[] reveal = new RectTransform[3];
-    private readonly string[] revealRole = new string[3];
+    private readonly LetterState[] revealState = new LetterState[3];
 
     public override void OnBack() => Done();
 
@@ -57,7 +56,7 @@ public class HowToPlayPopup : Popup
                 if (c == ex.Index)
                 {
                     reveal[i] = tile;
-                    revealRole[i] = ex.Role;
+                    revealState[i] = ex.State;
                 }
             }
             UIKit.Label(block, L.Get(ex.Key, ex.Word[ex.Index]), UIKit.BodySize - 4, "textPrimary");
@@ -93,14 +92,17 @@ public class HowToPlayPopup : Popup
         for (int i = 0; i < reveal.Length; i++)
         {
             var tile = reveal[i];
-            string role = revealRole[i];
+            LetterState state = revealState[i];
             if (tile == null)
                 continue;
             float delay = 0.45f + i * 0.4f;
             Tween.Run(0.14f, Ease.Linear, () => k => tile.localScale = new Vector3(1, 1 - k, 1), () => tile != null, () =>
             {
-                tile.GetComponent<ThemedGraphic>().Role = role;
-                tile.GetComponentInChildren<TMP_Text>().GetComponent<ThemedGraphic>().Role = "tileText";
+                tile.GetComponent<ThemedGraphic>().Role = ThemeColors.StateRole(state, "tileEmpty");
+                Color ink = ThemeColors.ScoredInk(tile.GetComponent<Image>().color);
+                tile.GetComponentInChildren<TMP_Text>().GetComponent<ThemedGraphic>().FixedColor = ink;
+                Image marker = null;
+                LetterCell.ShowStateMarker(tile, ref marker, state, ink);
                 SfxPlayer.Instance?.Play(Sfx.Flip);
                 Tween.Run(0.14f, Ease.Linear, () => k => tile.localScale = new Vector3(1, k, 1), () => tile != null);
             }, delay);

@@ -36,7 +36,7 @@ public class WordManager : MonoBehaviour
 
     /// <summary>
     /// Daily word list (Resources/Words/{lang}/daily_5.txt), fixed order.
-    /// Falls back to the 5-letter answers if the file is missing.
+    /// The dated schedule is independent of the generated answer and guess lists.
     /// </summary>
     public List<string> LoadDailyList(GameLanguage lang)
     {
@@ -47,9 +47,8 @@ public class WordManager : MonoBehaviour
             if (words.Count > 0)
                 return words;
         }
-        Debug.LogWarning("daily_5.txt missing or empty; using answers_5 for the daily word");
-        var fallback = Resources.Load<TextAsset>($"Words/{LanguageInfo.Code(lang)}/answers_5");
-        return fallback != null ? WordListParser.Parse(fallback.text, lang, 5).Words : new List<string>();
+        Debug.LogError($"Daily calendar missing or empty for {lang}.");
+        return new List<string>();
     }
 
     public void LoadWords(GameLanguage lang, int wordLength)
@@ -120,7 +119,8 @@ public class WordManager : MonoBehaviour
 
     public bool IsValidWord(string guess)
     {
-        return validGuesses.Contains(LanguageInfo.ToUpper(guess, language));
+        string normalized = LanguageInfo.ToUpper(guess, language);
+        return (targetWord != null && normalized == targetWord) || validGuesses.Contains(normalized);
     }
 
     public LetterState[] CheckGuess(string guess)

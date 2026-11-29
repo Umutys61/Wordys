@@ -17,7 +17,8 @@ public class UnityStoreService : IStoreService
     private const float ReconnectSeconds = 30f;
 
     private Store controller;
-    private readonly Dictionary<string, Action<bool>> pendingBuys = new Dictionary<string, Action<bool>>();
+    private readonly Dictionary<string, Action<PurchaseResult>> pendingBuys = new Dictionary<string, Action<PurchaseResult>>();
+    private readonly HashSet<string> awaitingApproval = new HashSet<string>();
     private readonly HashSet<string> deliveryRetries = new HashSet<string>();
     private Action<bool> pendingRestore;
     private bool connecting;
@@ -51,6 +52,11 @@ public class UnityStoreService : IStoreService
         });
         controller.OnPurchasesFetched += orders => MainThread.Post(() =>
         {
+            awaitingApproval.Clear();
+            foreach (var order in orders.DeferredOrders)
+                TrackAwaitingApproval(order);
+            foreach (var order in orders.PendingOrders)
+                TrackAwaitingApproval(order);
             // Old purchases come back as entitlements; coin packs were already paid out (and consumed).
             bool restored = true;
             foreach (var order in orders.ConfirmedOrders)
@@ -62,21 +68,33 @@ public class UnityStoreService : IStoreService
             Debug.LogWarning($"IAP purchases fetch failed: {failure}");
             FinishRestore(false);
         });
+        controller.OnPurchaseDeferred += order => MainThread.Post(() =>
+        {
+            TrackAwaitingApproval(order);
+            FinishBuys(order, PurchaseResult.AwaitingApproval);
+        });
         controller.OnPurchasePending += order => MainThread.Post(() => DeliverPending(order));
         controller.OnPurchaseConfirmed += order => MainThread.Post(() =>
         {
             bool ok = order is ConfirmedOrder;
             if (!ok)
                 Debug.LogWarning($"IAP confirmation failed: {(order as FailedOrder)?.Details}");
-            FinishBuys(order, ok);
+            FinishBuys(order, ok ? PurchaseResult.Completed : PurchaseResult.Failed);
         });
         controller.OnPurchaseFailed += order => MainThread.Post(() =>
         {
             Debug.LogWarning($"IAP purchase failed: {order.FailureReason} {order.Details}");
-            FinishBuys(order, false);
+            FinishBuys(order, PurchaseResult.Failed);
         });
 
+        Application.focusChanged += RefreshAwaitingPurchases;
         Connect();
+    }
+
+    private void RefreshAwaitingPurchases(bool focused)
+    {
+        if (focused && Ready && pendingRestore == null && awaitingApproval.Count > 0)
+            controller.FetchPurchases();
     }
 
     private async void Connect()
@@ -118,12 +136,19 @@ public class UnityStoreService : IStoreService
         return product != null && product.availableToPurchase ? product.metadata.localizedPriceString : null;
     }
 
-    public void Buy(string productId, Action<bool> onDone)
+    public bool IsAwaitingApproval(string productId) => awaitingApproval.Contains(productId);
+
+    public void Buy(string productId, Action<PurchaseResult> onDone)
     {
+        if (IsAwaitingApproval(productId))
+        {
+            onDone?.Invoke(PurchaseResult.AwaitingApproval);
+            return;
+        }
         var product = Ready && productId != null ? controller.GetProductById(productId) : null;
         if (product == null || !product.availableToPurchase || pendingBuys.ContainsKey(productId))
         {
-            onDone?.Invoke(false);
+            onDone?.Invoke(PurchaseResult.Failed);
             return;
         }
         pendingBuys[productId] = onDone;
@@ -147,7 +172,7 @@ public class UnityStoreService : IStoreService
         if (string.IsNullOrWhiteSpace(transactionId))
         {
             Debug.LogWarning("IAP pending order is missing its transaction ID.");
-            FinishBuys(order, false);
+            FinishBuys(order, PurchaseResult.Failed);
             return;
         }
 
@@ -177,15 +202,23 @@ public class UnityStoreService : IStoreService
         return DeliverOrder?.Invoke(products, transactionId) == true;
     }
 
-    private void FinishBuys(Order order, bool ok)
+    private void TrackAwaitingApproval(Order order)
+    {
+        foreach (var item in order.CartOrdered.Items())
+            awaitingApproval.Add(item.Product.definition.id);
+    }
+
+    private void FinishBuys(Order order, PurchaseResult result)
     {
         foreach (var item in order.CartOrdered.Items())
         {
             string id = item.Product.definition.id;
+            if (result != PurchaseResult.AwaitingApproval)
+                awaitingApproval.Remove(id);
             if (pendingBuys.TryGetValue(id, out var callback))
             {
                 pendingBuys.Remove(id);
-                callback?.Invoke(ok);
+                callback?.Invoke(result);
             }
         }
         Changed();

@@ -16,8 +16,11 @@ public interface IAdService
     bool InterstitialReady { get; }
     void ShowInterstitial(Action onClosed);
 
-    /// <summary>Shows the banner centred in this screen-pixel area (home screen only), or hides it.</summary>
-    void SetBanner(bool visible, Rect screenArea);
+    bool BannerReady { get; }
+    Vector2 BannerSizePixels { get; }
+
+    /// <summary>Requests a banner while eligible. An empty area keeps it hidden until layout is ready.</summary>
+    void SetBanner(bool requested, Rect screenArea);
 
     /// <summary>The consent (UMP) form says a "privacy options" entry point is required.</summary>
     bool PrivacyOptionsRequired { get; }

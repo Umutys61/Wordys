@@ -6,6 +6,34 @@ namespace Wordys.Core.Tests
 {
     public class DailyProgressTests
     {
+        [Test]
+        public void AnswerSurvivesSaveAndResult_EvenIfNewCalendarSuggestsAnotherWord()
+        {
+            var save = new SaveData();
+            var daily = save.DailyFor(GameLanguage.Turkish);
+            Assert.That(DailyProgress.BeginAttempt(daily, 15, "KALEM"), Is.True);
+            daily.InProgressGuesses.Add("ARMUT");
+
+            var restored = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            daily = restored.DailyFor(GameLanguage.Turkish);
+            Assert.That(DailyProgress.BeginAttempt(daily, 15, "ŞEHİR"), Is.False);
+            Assert.That(DailyProgress.SavedAnswer(daily, 15), Is.EqualTo("KALEM"));
+            Assert.That(daily.InProgressGuesses, Is.EqualTo(new[] { "ARMUT" }));
+
+            DailyProgress.ApplyResult(daily, 15, false, 1, daily.InProgressGuesses);
+            daily = SaveSerializer.Deserialize(SaveSerializer.Serialize(restored)).DailyFor(GameLanguage.Turkish);
+            Assert.That(DailyProgress.SavedAnswer(daily, 15), Is.EqualTo("KALEM"));
+            Assert.That(DailyProgress.SavedAnswer(daily, 16), Is.Null);
+            Assert.That(daily.InProgressWord, Is.Null);
+        }
+
+        [Test]
+        public void SavedAnswer_LegacyWinUsesLastGuess()
+        {
+            var daily = new DailyState { LastPlayedDay = 4, LastWon = true };
+            daily.LastGuesses.AddRange(new[] { "ARMUT", "KALEM" });
+            Assert.That(DailyProgress.SavedAnswer(daily, 4), Is.EqualTo("KALEM"));
+        }
         private static readonly List<string> Guesses = new List<string> { "KALEM" };
 
         [Test]

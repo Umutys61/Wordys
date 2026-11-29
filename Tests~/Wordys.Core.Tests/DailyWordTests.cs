@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using NUnit.Framework;
 using Wordys.Core;
 
@@ -24,6 +27,15 @@ namespace Wordys.Core.Tests
             Assert.That(DailyWord.WordFor(4, list), Is.EqualTo("KALEM"));
             Assert.That(DailyWord.WordFor(0, list), Is.EqualTo("KÖPEK"));
             Assert.That(DailyWord.WordFor(-3, list), Is.EqualTo("KÖPEK"));
+        }
+
+        [TestCase("en", "2C82BD7277312DD096BAF1DDD2EA1547A01525F8A05F9890292ED36DEAB8A159")]
+        [TestCase("tr", "8603568B80B1C41B14D457F9378EBA8B8C5CBE19D35ECBFD698D5BEA2023AAD2")]
+        public void ShippedCalendar_PreservesEveryDateAssignment(string language, string expectedHash)
+        {
+            string text = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "DailyCalendars",
+                language, "daily_5.txt")).Replace("\r\n", "\n").Trim();
+            Assert.That(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))), Is.EqualTo(expectedHash));
         }
     }
 

@@ -15,6 +15,7 @@ public class LetterCell : MonoBehaviour
     private RectTransform rectTransform;
     private Outline outline;
     private Coroutine shakeRoutine;
+    private Image stateMarker;
 
     private bool locked;
     public bool IsLocked => locked;
@@ -124,6 +125,7 @@ public class LetterCell : MonoBehaviour
             var skin = ButtonSkin.Get(backgroundImage, SkinKind.Tile, theme.Tile.Radius, TileEdge, letterText);
             skin.Apply(ThemeColors.ForState(scoredState, "tileEmpty"), false,
                 scoredState == LetterState.None || scoredState == LetterState.NotInWord);
+            letterText.color = ThemeColors.ScoredInk(backgroundImage.color);
             SetLetterLift(skin.EffectiveEdge);
             SetOutline(theme.Tile.Glow && theme.Buttons.Style == "raised" && scoredState != LetterState.None,
                 backgroundImage.color, new Vector2(3, 3));
@@ -143,6 +145,33 @@ public class LetterCell : MonoBehaviour
             SetLetterLift(0);
             SetOutline(true, ThemeColors.Get("tileBorder"), new Vector2(2, -2));
         }
+
+        if (scored && scoredState != LetterState.None)
+            ShowStateMarker(rectTransform, ref stateMarker, scoredState, letterText.color);
+        else if (stateMarker != null)
+            stateMarker.enabled = false;
+    }
+
+    public static void ShowStateMarker(RectTransform tile, ref Image marker, LetterState state, Color ink)
+    {
+        if (marker == null)
+        {
+            var rect = UIKit.Rect(tile, "LetterState");
+            rect.anchorMin = new Vector2(0.71f, 0.73f);
+            rect.anchorMax = new Vector2(0.88f, 0.90f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            marker = rect.gameObject.AddComponent<Image>();
+            marker.raycastTarget = false;
+            marker.preserveAspect = true;
+        }
+        marker.sprite = Icons.Get(state switch
+        {
+            LetterState.Correct => Icon.Check,
+            LetterState.WrongPlace => Icon.Swap,
+            _ => Icon.Cross
+        });
+        marker.color = ink;
+        marker.enabled = true;
     }
 
     /// <summary>Keeps the letter centred on the tile face (above the raised bottom edge).</summary>

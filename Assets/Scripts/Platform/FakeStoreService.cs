@@ -34,14 +34,17 @@ public class FakeStoreService : IStoreService
     public string PriceOf(string productId) =>
         !unavailable && productId != null && SamplePrices.TryGetValue(productId, out var price) ? price : null;
 
-    public void Buy(string productId, Action<bool> onDone)
+    public bool IsAwaitingApproval(string productId) => false;
+
+    public void Buy(string productId, Action<PurchaseResult> onDone)
     {
         if (unavailable || PriceOf(productId) == null)
         {
-            onDone?.Invoke(false);
+            onDone?.Invoke(PurchaseResult.Failed);
             return;
         }
-        onDone?.Invoke(DeliverOrder?.Invoke(new[] { productId }, Guid.NewGuid().ToString("N")) == true);
+        bool delivered = DeliverOrder?.Invoke(new[] { productId }, Guid.NewGuid().ToString("N")) == true;
+        onDone?.Invoke(delivered ? PurchaseResult.Completed : PurchaseResult.Failed);
     }
 
     public void Restore(Action<bool> onDone) => onDone?.Invoke(!unavailable);

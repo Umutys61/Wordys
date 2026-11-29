@@ -114,13 +114,14 @@ public class ShopScreen : ScreenBase
     private void BuyButton(Transform card, string productId, bool owned)
     {
         string price = PriceText.Display(Services.Store.PriceOf(productId));
-        string text = owned ? L.Get("owned") : price ?? L.Get("store_unavailable");
+        bool awaiting = Services.Store.IsAwaitingApproval(productId);
+        string text = owned ? L.Get("owned") : awaiting ? L.Get("purchase_pending_short") : price ?? L.Get("store_unavailable");
         // No price yet (store offline): a quiet grey button instead of a dimmed big green one.
-        bool unavailable = !owned && price == null;
+        bool unavailable = !owned && (awaiting || price == null);
         var buy = UIKit.Button(card, text, () => Buy(productId), unavailable ? "surfaceAlt" : "accent",
             unavailable ? "textSecondary" : "accentText", unavailable ? BtnSize.Medium : BtnSize.Large,
             owned ? Icon.Check : (Icon?)null);
-        buy.interactable = !owned && price != null && !busy;
+        buy.interactable = !owned && !unavailable && !busy;
     }
 
     /// <summary>Three coin packs side by side: coin pile, amount, ribbon, store price.</summary>
@@ -162,9 +163,12 @@ public class ShopScreen : ScreenBase
             UIKit.Size(amount, height: 56);
 
             string price = PriceText.Display(Services.Store.PriceOf(pack.ProductId));
-            var buy = UIKit.Button(card, price ?? "—", () => Buy(pack.ProductId), price != null ? "accent" : "surfaceAlt",
-                price != null ? "accentText" : "textSecondary", BtnSize.Small);
-            buy.interactable = price != null && !busy;
+            bool awaiting = Services.Store.IsAwaitingApproval(pack.ProductId);
+            bool available = price != null && !awaiting;
+            var buy = UIKit.Button(card, awaiting ? L.Get("purchase_pending_short") : price ?? "—",
+                () => Buy(pack.ProductId), available ? "accent" : "surfaceAlt",
+                available ? "accentText" : "textSecondary", BtnSize.Small);
+            buy.interactable = available && !busy;
         }
     }
 
@@ -172,11 +176,11 @@ public class ShopScreen : ScreenBase
     {
         busy = true;
         Rebuild();
-        Services.Store.Buy(productId, ok =>
+        Services.Store.Buy(productId, result =>
         {
             busy = false;
-            Effects.Toast(L.Get(ok ? "purchase_done" : "purchase_failed"));
-            if (ok)
+            Effects.Toast(L.PurchaseMessage(result));
+            if (result == PurchaseResult.Completed)
             {
                 SfxPlayer.Instance?.Play(Sfx.Chest);
                 // Coins: fly from the pack's place in the list to the counter.

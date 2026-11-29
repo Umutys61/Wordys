@@ -18,11 +18,15 @@ public class AdMobAdService : IAdService
 
     private AdsConfig config;
     private bool started;
+    private bool initialized;
     private RewardedAd rewarded;
     private InterstitialAd interstitial;
     private BannerView banner;
     private bool bannerWanted;
-    private Rect bannerArea;
+    private bool bannerLoaded;
+    private bool bannerLoading;
+    private bool bannerRetryPending;
+    private float bannerRetry = FirstRetry;
     private float rewardedRetry = FirstRetry;
     private float interstitialRetry = FirstRetry;
 
@@ -30,6 +34,8 @@ public class AdMobAdService : IAdService
 
     public bool RewardedReady => rewarded != null && rewarded.CanShowAd();
     public bool InterstitialReady => interstitial != null && interstitial.CanShowAd();
+    public bool BannerReady => bannerLoaded && ConsentInformation.CanRequestAds();
+    public Vector2 BannerSizePixels => new Vector2(BannerWidthDp, BannerHeightDp) * BannerScale;
 
     public bool PrivacyOptionsRequired =>
         ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
@@ -65,10 +71,10 @@ public class AdMobAdService : IAdService
 
         MobileAds.Initialize(_ => MainThread.Post(() =>
         {
+            initialized = true;
             LoadRewarded();
             LoadInterstitial();
-            if (bannerWanted)
-                ShowBanner();
+            LoadBannerIfNeeded();
         }));
     }
 
@@ -180,42 +186,76 @@ public class AdMobAdService : IAdService
 
     #region Banner
 
-    public void SetBanner(bool visible, Rect screenArea)
+    public void SetBanner(bool requested, Rect screenArea)
     {
-        bannerWanted = visible;
-        if (visible)
-            bannerArea = screenArea;
-
-        if (!started)
-            return;
-        if (visible)
-            ShowBanner();
+        bannerWanted = requested;
+        if (requested && BannerReady && screenArea.width > 0 && screenArea.height > 0)
+            ShowBanner(screenArea);
         else
             banner?.Hide();
+        LoadBannerIfNeeded();
+    }
+
+    private void LoadBannerIfNeeded()
+    {
+        if (!initialized || !bannerWanted || bannerLoaded || bannerLoading || bannerRetryPending ||
+            !ConsentInformation.CanRequestAds())
+            return;
+
+        if (banner == null)
+        {
+            banner = new BannerView(config.banner, AdSize.Banner, AdPosition.Bottom);
+            banner.OnBannerAdLoaded += () => MainThread.Post(() =>
+            {
+                bannerLoading = false;
+                bannerRetry = FirstRetry;
+                if (bannerLoaded)
+                    return;
+                banner.Hide();
+                bannerLoaded = true;
+                Changed();
+            });
+            banner.OnBannerAdLoadFailed += error => MainThread.Post(() =>
+            {
+                Debug.LogWarning($"Banner load failed: {error}");
+                bannerLoading = false;
+                bannerLoaded = false;
+                banner.Hide();
+                bannerRetryPending = true;
+                MainThread.Delay(bannerRetry, () =>
+                {
+                    bannerRetryPending = false;
+                    LoadBannerIfNeeded();
+                });
+                bannerRetry = Mathf.Min(MaxRetry, bannerRetry * 2);
+                Changed();
+            });
+        }
+        bannerLoading = true;
+        banner.Hide();
+        banner.LoadAd(new AdRequest());
+    }
+
+    private static float BannerScale
+    {
+        get
+        {
+            float scale = MobileAds.Utils.GetDeviceScale();
+            return scale > 0 ? scale : 1;
+        }
     }
 
     /// <summary>Standard 320x50 banner centred in the home screen's reserved area.</summary>
-    private void ShowBanner()
+    private void ShowBanner(Rect bannerArea)
     {
-        float scale = MobileAds.Utils.GetDeviceScale();
-        if (scale <= 0)
-            scale = 1;
+        float scale = BannerScale;
         // Unity screen y grows upwards; AdMob positions are in dp from the top-left corner.
         int x = Mathf.RoundToInt(bannerArea.center.x / scale - BannerWidthDp / 2f);
         int y = Mathf.RoundToInt((Screen.height - bannerArea.center.y) / scale - BannerHeightDp / 2f);
         x = Mathf.Max(0, x);
         y = Mathf.Max(0, y);
 
-        if (banner == null)
-        {
-            banner = new BannerView(config.banner, AdSize.Banner, x, y);
-            banner.OnBannerAdLoadFailed += e => Debug.LogWarning($"Banner load failed: {e}");
-            banner.LoadAd(new AdRequest());
-        }
-        else
-        {
-            banner.SetPosition(x, y);
-        }
+        banner.SetPosition(x, y);
         banner.Show();
     }
 

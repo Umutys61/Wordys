@@ -10,7 +10,7 @@ namespace Wordys.Core
         public int Streak;
         public int BestStreak;
         /// <summary>Wins by number of guesses used (index 0 = solved in 1).</summary>
-        public int[] GuessDistribution = new int[6];
+        public int[] GuessDistribution = new int[LevelRules.NormalGuesses];
     }
 
     public class RoundHints
@@ -29,6 +29,8 @@ namespace Wordys.Core
 
     public class JourneyState : ModeStats
     {
+        public JourneyState() => GuessDistribution = new int[LevelRules.NormalGuesses + 1];
+
         public int Level = 1;
         public int HighestLevel = 1;
         /// <summary>Words already played per word length, oldest first.</summary>
@@ -53,10 +55,12 @@ namespace Wordys.Core
     {
         /// <summary>Day number of the last finished daily word; int.MinValue = never.</summary>
         public int LastPlayedDay = int.MinValue;
+        public string LastWord;
         public bool LastWon;
         public List<string> LastGuesses = new List<string>();
         /// <summary>Day of the unfinished attempt in InProgressGuesses.</summary>
         public int InProgressDay = int.MinValue;
+        public string InProgressWord;
         public List<string> InProgressGuesses = new List<string>();
         public RoundHints Hints = new RoundHints();
     }
@@ -133,7 +137,7 @@ namespace Wordys.Core
             foreach (var key in new List<string>(Journeys.Keys))
             {
                 var j = Journeys[key] ??= new JourneyState();
-                RepairStats(j);
+                RepairStats(j, LevelRules.NormalGuesses + 1);
                 j.UsedWords ??= new Dictionary<int, List<string>>();
                 foreach (var len in new List<int>(j.UsedWords.Keys))
                     j.UsedWords[len] ??= new List<string>();
@@ -162,9 +166,8 @@ namespace Wordys.Core
             return this;
         }
 
-        private static void RepairStats(ModeStats s)
+        private static void RepairStats(ModeStats s, int slots = LevelRules.NormalGuesses)
         {
-            const int slots = 6;
             if (s.GuessDistribution == null)
             {
                 s.GuessDistribution = new int[slots];

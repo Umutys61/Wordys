@@ -80,7 +80,7 @@ public class StatsScreen : ScreenBase
         }
     }
 
-    /// <summary>Six bars: wins solved in 1..6 guesses.</summary>
+    /// <summary>Wins by guess count, including the additional Journey row.</summary>
     private static void Distribution(Transform parent, int[] counts)
     {
         UIKit.Label(parent, L.Get("guess_dist"), 32, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);

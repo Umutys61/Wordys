@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System;
+using System.IO;
 using NUnit.Framework;
 using Wordys.Core;
 
@@ -6,6 +8,80 @@ namespace Wordys.Core.Tests
 {
     public class SaveSerializerTests
     {
+        [Test]
+        public void SaveFile_UnreadablePrimaryCannotBeOverwrittenEvenAfterUnlock()
+        {
+            InSaveDirectory(path =>
+            {
+                string valid = SaveSerializer.Serialize(new SaveData { Coins = 500 });
+                File.WriteAllText(path, valid);
+                File.WriteAllText(path + ".bak", SaveSerializer.Serialize(new SaveData { Coins = 450 }));
+                var file = new SaveFile(path);
+                using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                    Assert.That(file.Load().Coins, Is.EqualTo(450));
+                Assert.That(file.WritesBlocked, Is.True);
+                Assert.Throws<InvalidOperationException>(() => file.Write(new SaveData(), true));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(valid));
+                Assert.That(new SaveFile(path).Load().Coins, Is.EqualTo(500));
+            });
+        }
+
+        [Test]
+        public void SaveFile_CorruptPrimaryRestoresBackupWithoutReplacingItWithCorruption()
+        {
+            InSaveDirectory(path =>
+            {
+                var file = new SaveFile(path);
+                Assert.That(file.Load(), Is.Null);
+                file.Write(new SaveData { Coins = 150 }, true);
+                file.Write(new SaveData { Coins = 200 }, true);
+                file.Write(new SaveData { Coins = 300 }, true);
+                File.WriteAllText(path, "{");
+
+                var recovered = new SaveFile(path);
+                var data = recovered.Load();
+                Assert.That(recovered.RecoveredBackup, Is.True);
+                Assert.That(recovered.WritesBlocked, Is.False);
+                Assert.That(data.Coins, Is.EqualTo(200));
+                recovered.Write(data, true);
+                Assert.That(File.ReadAllText(path + ".corrupt"), Is.EqualTo("{"));
+                Assert.That(SaveSerializer.Deserialize(File.ReadAllText(path + ".bak")).Coins, Is.EqualTo(200));
+                Assert.That(new SaveFile(path).Load().Coins, Is.EqualTo(200));
+            });
+        }
+
+        [Test]
+        public void SaveFile_CorruptPrimaryWithoutBackup_StartsOverAndKeepsCorruptCopy()
+        {
+            InSaveDirectory(path =>
+            {
+                File.WriteAllText(path, "{");
+                var file = new SaveFile(path);
+                Assert.That(file.Load(), Is.Null);
+                Assert.That(file.WritesBlocked, Is.False);
+                Assert.That(file.DiscardedCorrupt, Is.True);
+                file.Write(new SaveData { Coins = 70 }, true);
+                Assert.That(new SaveFile(path).Load().Coins, Is.EqualTo(70));
+                Assert.That(File.ReadAllText(path + ".corrupt"), Is.EqualTo("{"));
+            });
+        }
+
+        private static void InSaveDirectory(Action<string> run)
+        {
+            var directory = Directory.CreateTempSubdirectory("wordys-save-");
+            string path = Path.Combine(directory.FullName, "save.json");
+            try
+            {
+                run(path);
+            }
+            finally
+            {
+                foreach (var file in directory.EnumerateFiles())
+                    file.Delete();
+                directory.Delete();
+            }
+        }
+
         [Test]
         public void RoundTrip_PreservesEverything()
         {
@@ -125,7 +201,7 @@ namespace Wordys.Core.Tests
             Assert.That(tr.HighestLevel, Is.EqualTo(1));
             Assert.That(tr.Used(4), Is.Empty);
             Assert.That(tr.CurrentGuesses, Is.Empty);
-            Assert.That(tr.GuessDistribution.Length, Is.EqualTo(6));
+            Assert.That(tr.GuessDistribution.Length, Is.EqualTo(7));
             Assert.That(tr.GuessDistribution[1], Is.EqualTo(2), "known values are kept");
             Assert.That(d.Journey(GameLanguage.English).Level, Is.EqualTo(1));
             Assert.That(d.FreePlayStats(GameLanguage.Turkish, 4).GuessDistribution.Length, Is.EqualTo(6));
@@ -134,6 +210,18 @@ namespace Wordys.Core.Tests
             Assert.That(daily.LastGuesses, Is.Empty);
             Assert.That(daily.InProgressGuesses, Is.Empty);
             Assert.That(daily.GuessDistribution.Length, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void Deserialize_LegacySixGuessCountsRemainInTheirOriginalSlots()
+        {
+            var data = SaveSerializer.Deserialize(@"{""Journeys"":{""tr"":{""GuessDistribution"":[1,2,3,4,5,6]}}}");
+            var journey = data.Journey(GameLanguage.Turkish);
+            Assert.That(journey.GuessDistribution, Is.EqualTo(new[] { 1, 2, 3, 4, 5, 6, 0 }));
+
+            JourneyProgress.RecordWin(journey, 7);
+            var reloaded = SaveSerializer.Deserialize(SaveSerializer.Serialize(data));
+            Assert.That(reloaded.Journey(GameLanguage.Turkish).GuessDistribution, Is.EqualTo(new[] { 1, 2, 3, 4, 5, 6, 1 }));
         }
 
         [Test]

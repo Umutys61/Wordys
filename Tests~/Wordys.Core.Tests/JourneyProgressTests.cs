@@ -122,12 +122,12 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
-        public void ApplyWin_ExtraGuessRow_CountsAsLastSlot()
+        public void ApplyWin_ExtraGuessRow_CountsAsSeventhGuess()
         {
-            // A bought extra row means 7 guesses on a 6-row level: no crash, counts in the last slot, base reward.
             var d = AtLevel(2);
             var outcome = JourneyProgress.ApplyWin(d, Tr, LevelRules.Get(2), "KEDİ", 7, C);
-            Assert.That(d.Journey(Tr).GuessDistribution[5], Is.EqualTo(1));
+            Assert.That(d.Journey(Tr).GuessDistribution[5], Is.Zero);
+            Assert.That(d.Journey(Tr).GuessDistribution[6], Is.EqualTo(1));
             Assert.That(outcome.Coins, Is.EqualTo(10));
         }
     }

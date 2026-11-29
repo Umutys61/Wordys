@@ -20,6 +20,8 @@ public class FakeAdService : IAdService
 
     public bool RewardedReady => !unavailable;
     public bool InterstitialReady => !unavailable;
+    public bool BannerReady => false;
+    public Vector2 BannerSizePixels => Vector2.zero;
     public bool PrivacyOptionsRequired => false;
 
     public void ShowRewarded(Action<bool> onDone)
@@ -44,7 +46,7 @@ public class FakeAdService : IAdService
         After(1f, () => onClosed?.Invoke());
     }
 
-    public void SetBanner(bool visible, Rect screenArea)
+    public void SetBanner(bool requested, Rect screenArea)
     {
     }
 
