@@ -13,6 +13,9 @@ public class FreePlayPopup : Popup
         (7, LevelRules.SevenLetterUnlock),
     };
 
+    public override Color? Accent => (Color)new Color32(0x2F, 0x6F, 0xD8, 255);
+    public override Icon? Badge => Icon.Grid;
+
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("free_play"), 58, "textPrimary", style: FontStyles.Bold);

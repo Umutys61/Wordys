@@ -15,6 +15,9 @@ public sealed class WordReportPopup : Popup
         report = L.Get("word_report_body", word, LanguageInfo.Code(language), Application.version);
     }
 
+    public override Color? Accent => (Color)new Color32(0x14, 0x9C, 0xB8, 255);
+    public override Icon? Badge => Icon.Mail;
+
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("report_word"), UIKit.TitleSize, "textPrimary", style: FontStyles.Bold);

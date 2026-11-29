@@ -26,6 +26,9 @@ public class ExtraGuessPopup : Popup
 
     public override void OnBack() => Decline();
 
+    public override Color? Accent => (Color)new Color32(0xE8, 0x83, 0x1E, 255);
+    public override Icon? Badge => Icon.Grid;
+
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("extra_guess_title"), 62, "danger", style: FontStyles.Bold);

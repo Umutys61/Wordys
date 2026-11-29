@@ -38,6 +38,9 @@ public class HowToPlayPopup : Popup
 
     public override void OnBack() => Done();
 
+    public override Color? Accent => (Color)new Color32(0x7A, 0x4F, 0xD6, 255);
+    public override Icon? Badge => Icon.Help;
+
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("how_to_play"), UIKit.TitleSize, "textPrimary", style: FontStyles.Bold);

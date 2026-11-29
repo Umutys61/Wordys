@@ -17,6 +17,9 @@ public class CreditsPopup : Popup
         "Newtonsoft Json.NET, MIT License, (c) James Newton-King.\n\n" +
         "Unity In-App Purchasing and Unity engine, Unity Companion / Unity Terms of Service, (c) Unity Technologies.";
 
+    public override Color? Accent => (Color)new Color32(0xE0, 0xA0, 0x1A, 255);
+    public override Icon? Badge => Icon.Star;
+
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("credits"), 56, "textPrimary", style: FontStyles.Bold);

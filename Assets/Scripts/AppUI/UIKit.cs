@@ -177,7 +177,7 @@ public static class UIKit
         img.raycastTarget = false;
         ThemedGraphic.Attach(rt.gameObject, role, look, radius, edge, alpha);
         if (look == Look.Flat || look == Look.Inset)
-            rt.gameObject.AddComponent<RoundFit>();
+            rt.gameObject.AddComponent<RoundFit>().Pill = radius >= 0.5f;
         return rt;
     }
 

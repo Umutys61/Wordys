@@ -50,6 +50,9 @@ public class ChestPopup : Popup
             Close();
     }
 
+    public override Color? Accent => color;
+    public override Icon? Badge => null;
+
     public override void Build(RectTransform card)
     {
         var lang = GameSettings.Language;

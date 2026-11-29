@@ -25,6 +25,9 @@ public class ResultPopup : Popup
 
     public override void OnBack() => GoHome();
 
+    public override Color? Accent => result != null && !result.Won ? (Color)new Color32(0xD8, 0x3A, 0x4E, 255) : (Color)new Color32(0x12, 0xA8, 0x6B, 255);
+    public override Icon? Badge => result != null && !result.Won ? Icon.Cross : Icon.Trophy;
+
     public override void Build(RectTransform card)
     {
         var r = result;

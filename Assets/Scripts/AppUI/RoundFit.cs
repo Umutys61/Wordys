@@ -10,6 +10,9 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class RoundFit : MonoBehaviour
 {
+    /// <summary>Fully round ends (pills, circles): the corner radius is always half the short side.</summary>
+    public bool Pill;
+
     private Image image;
 
     private void OnEnable() => Fit();
@@ -28,6 +31,9 @@ public class RoundFit : MonoBehaviour
         float needH = rect.height > 0 ? (border.y + border.w) / rect.height : 1;
         // Canvas and sprites both use 100 pixels per unit, so the multiplier maps sprite pixels to UI units.
         float m = Mathf.Max(1f, needW, needH);
+        float shortSide = Mathf.Min(rect.width, rect.height);
+        if (Pill && shortSide > 0 && border.x > 0)
+            m = Mathf.Max(border.x / (shortSide / 2), needW, needH); // still never overflowing
         if (!Mathf.Approximately(image.pixelsPerUnitMultiplier, m))
             image.pixelsPerUnitMultiplier = m;
     }
