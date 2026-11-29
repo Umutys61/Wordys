@@ -181,14 +181,17 @@ public static class UIKit
         return rt;
     }
 
-    /// <summary>Raised card in the theme's surface colour, laid out vertically.</summary>
+    /// <summary>
+    /// Card "A · Düz": a flat surface in the theme's card colour with a faint hairline, laid out
+    /// vertically. Every card, list group and popup uses it, so they all read as one family.
+    /// </summary>
     public static RectTransform Card(Transform parent, string name = "Card", string role = "surface", float spacing = 16,
         int padding = CardPadding, TextAnchor align = TextAnchor.MiddleCenter)
     {
-        var rt = Panel(parent, role, name, Look.Raised, CardRadius, CardEdge);
+        var rt = FlatCard(parent, role, name);
         var v = rt.gameObject.AddComponent<VerticalLayoutGroup>();
         v.spacing = spacing;
-        v.padding = new RectOffset(padding, padding, padding, padding + CardEdge);
+        v.padding = new RectOffset(padding, padding, padding, padding);
         v.childAlignment = align;
         v.childControlWidth = v.childControlHeight = true;
         v.childForceExpandWidth = true;
@@ -196,12 +199,61 @@ public static class UIKit
         return rt;
     }
 
+    /// <summary>The bare card surface (no layout): flat fill plus hairline.</summary>
+    public static RectTransform FlatCard(Transform parent, string role = "surface", string name = "Card",
+        float radius = CardRadius, float alpha = 1f)
+    {
+        var rt = Panel(parent, role, name, Look.Flat, radius, 0, alpha);
+        Hairline(rt, radius);
+        return rt;
+    }
+
     /// <summary>
-    /// Washes a card's face with a colour (chapter colour, hub card colour) so cards are not all the
-    /// same grey. The wash sits behind the content and skips the raised bottom edge; recolour it via
-    /// the returned ThemedGraphic's FixedColor.
+    /// Thin light line just inside a rounded rect's outline, so flat cards separate from the
+    /// background without a heavy shadow. Ignores layout and draws above the fill.
     /// </summary>
-    public static ThemedGraphic Tint(RectTransform card, Color color, float alpha = 0.16f, int edge = CardEdge,
+    public static Image Hairline(RectTransform target, float radius = CardRadius, float alpha = 0.07f)
+    {
+        var rt = Rect(target, "Hairline");
+        rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        Stretch(rt);
+        var img = rt.gameObject.AddComponent<Image>();
+        img.sprite = SkinSprites.Ring("rounded", radius, 2.5f);
+        img.type = Image.Type.Sliced;
+        img.raycastTarget = false;
+        // Text colour at low strength: a light line on dark themes, a dark one on light themes.
+        ThemedGraphic.Attach(rt.gameObject, "textPrimary", Look.Plain, alpha: alpha);
+        rt.gameObject.AddComponent<RoundFit>();
+        return img;
+    }
+
+    /// <summary>
+    /// Shortcut tile "B · Köşeden renk sızan": the colour seeps in from the top-left corner and fades
+    /// out across the tile. The tile's own image masks the glow, so the rounded corners stay clean.
+    /// </summary>
+    public static Image CornerGlow(RectTransform tile, Color color, float alpha = 0.34f)
+    {
+        var mask = tile.gameObject.GetComponent<Mask>() ?? tile.gameObject.AddComponent<Mask>();
+        mask.showMaskGraphic = true;
+        var rt = Rect(tile, "CornerGlow");
+        rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        rt.SetAsFirstSibling();
+        // A large soft disc centred on the corner: strongest there, gone by about two thirds across.
+        rt.anchorMin = new Vector2(-1.15f, -0.5f);
+        rt.anchorMax = new Vector2(1.15f, 2.5f);
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        var img = rt.gameObject.AddComponent<Image>();
+        img.sprite = SpriteFactory.Glow();
+        img.raycastTarget = false;
+        img.color = new Color(color.r, color.g, color.b, alpha);
+        return img;
+    }
+
+    /// <summary>
+    /// Washes a card's face with a colour (theme previews, highlighted rows). The wash sits behind the
+    /// content (skipping a raised bottom edge when given); recolour it via the returned FixedColor.
+    /// </summary>
+    public static ThemedGraphic Tint(RectTransform card, Color color, float alpha = 0.16f, int edge = 0,
         float radius = CardRadius)
     {
         var wash = Panel(card, "surface", "Tint", Look.Flat, radius);

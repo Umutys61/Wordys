@@ -35,7 +35,15 @@ _Son güncelleme: 2026-11-29_
   penceresini açar; benim düzeltmem: 1 Aralık öncesi günler listelenmez), kelime anlamı altyapısı (~130 kelime, YZ metni —
   6. adımda doğrulanmış kaynakla değişecek). Codex'in Ana Sayfa yeniden tasarımı ALINMADI (kullanıcı kararı).
 - Tasarım parçaları SEÇİLDİ: Düğme A · Işıklı kenar, Kart A · Düz, Kısayol B · Köşeden renk sızan, Zemin B · Hafif ışıma
-  (zemini bana bıraktı). Sıradaki: 2. adım tasarım sistemi + tüm ekranlar + geçiş animasyonları.
+  (zemini bana bıraktı).
+- 2. adım kodu yazıldı (commit'li, GÖRSEL KONTROL BEKLİYOR — takılı Unity yüzünden ekran görüntüsü alınamadı):
+  UIKit.Card/FlatCard = düz yüzey + ince kenar çizgisi (yazı renginde %7, açık temalarda koyu çizgi);
+  UIKit.CornerGlow = sol üst köşeden renk sızan ışıma (Mask ile yuvarlak köşeye kırpılır) → Ana Sayfa kısayolları
+  ve Mağaza ürün/altın kartları (kendi rengi olan kutular); bilgi kartları ve pencereler tamamen düz (renk = rozet).
+  Düz kutu basılınca %97'ye küçülür (PressSink). ThemeBackground: sol üstte ana renk, sağ altta "glow" rengi
+  ışıması (tema JSON'da background.glow / glowStrength; Klasik glow #5D95F5; Aydınlık/Defter/Çini 0.5).
+  Ekran geçişi: yeni ekran 0,2 sn solarak 36 birim yükselir (oyun ekranı hariç).
+  Sıradaki: Unity'de ekran turu (Assets/Scripts/DevTools/ScreenshotTour.cs) ile bakıp ayar → kullanıcıya göster.
 - Firebase: kullanıcı henüz projeyi açmadı (sırası gelince adımları yazacağım).
 - Not: Codex'in 13:54'te başlattığı batchmode Unity (PID 31452) takılı kaldı ve Library/ScriptAssemblies'i yarım bıraktı
   (TextMeshPro DLL'i yok). Kapatma izni verilmedi; kullanıcı kapatıp Unity'de projeyi bir kez açmalı. Derleme kontrolü

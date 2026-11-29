@@ -126,9 +126,9 @@ public class AchievementsScreen : ScreenBase
         bool claimable = Achievements.CanClaim(d, a);
         bool claimed = Achievements.IsClaimed(d, a);
 
-        var card = UIKit.Panel(list, "surface", a.Id, Look.Raised, UIKit.CardRadius, UIKit.CardEdge, claimed ? 0.55f : 1f);
+        var card = UIKit.FlatCard(list, "surface", a.Id, alpha: claimed ? 0.55f : 1f);
         var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
-        row.padding = new RectOffset(24, 24, 22, 22 + UIKit.CardEdge);
+        row.padding = new RectOffset(24, 24, 22, 22);
         row.spacing = 22;
         row.childAlignment = TextAnchor.MiddleLeft;
         row.childControlWidth = row.childControlHeight = true;

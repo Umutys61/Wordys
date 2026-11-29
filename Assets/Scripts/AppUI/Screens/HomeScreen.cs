@@ -36,7 +36,6 @@ public class HomeScreen : ScreenBase
     private static readonly Color FreeColor = new Color32(0x2F, 0x6F, 0xD8, 255);
     private static readonly Color AchievementColor = new Color32(0x7A, 0x4F, 0xD6, 255);
 
-    private ThemedGraphic chapterTint;
 
     protected override void Build(RectTransform root)
     {
@@ -116,8 +115,8 @@ public class HomeScreen : ScreenBase
 
     private void BuildChapterCard(Transform parent)
     {
+        // Card "A · Düz": the chapter colour lives in the badge, the chapter number and the bar.
         var card = UIKit.Card(parent, "ChapterCard", spacing: 16, padding: 28);
-        chapterTint = UIKit.Tint(card, Color.white, 0.18f);
 
         var header = UIKit.HStack(card, 20, null, "Header", TextAnchor.MiddleLeft, expandWidth: false);
         header.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
@@ -139,13 +138,16 @@ public class HomeScreen : ScreenBase
         chapterFillColor = chapterFill.GetComponent<ThemedGraphic>();
     }
 
-    /// <summary>Raised, pressable card: icon badge, title, status line and a small line under it.</summary>
+    /// <summary>
+    /// Shortcut tile "B · Köşeden renk sızan": flat card whose own colour seeps in from the top-left
+    /// corner; icon badge, title, status line and a small line under it. Shrinks a little while held.
+    /// </summary>
     private static Button CardButton(Transform parent, Icon icon, Color color, string title, Action onClick,
         out TMP_Text status, out TMP_Text sub)
     {
-        var rt = UIKit.Rect(parent, title);
-        var img = rt.gameObject.AddComponent<Image>();
-        ThemedGraphic.Attach(rt.gameObject, "surface", Look.Raised, UIKit.CardRadius, UIKit.CardEdge);
+        var rt = UIKit.FlatCard(parent, "surface", title);
+        var img = rt.GetComponent<Image>();
+        img.raycastTarget = true;
         var button = rt.gameObject.AddComponent<Button>();
         button.targetGraphic = img;
         var colors = button.colors;
@@ -159,10 +161,10 @@ public class HomeScreen : ScreenBase
                 onClick();
             });
         UIKit.EqualWidth(rt);
-        UIKit.Tint(rt, color, 0.15f);
+        UIKit.CornerGlow(rt, color);
 
         var content = UIKit.VStack(rt, 10, new RectOffset(24, 20, 20, 20), "Content", TextAnchor.MiddleLeft);
-        UIKit.Stretch(content, 0, 0, 0, UIKit.CardEdge);
+        UIKit.Stretch(content);
 
         // Badge and title on one row; status lines span the card width.
         var head = UIKit.HStack(content, 14, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
@@ -329,7 +331,6 @@ public class HomeScreen : ScreenBase
         chapterBadge.FixedColor = color;
         chapterBadgeIcon.FixedColor = Color.white;
         chapterFillColor.FixedColor = color;
-        chapterTint.FixedColor = new Color(color.r, color.g, color.b, 0.18f);
         chapterCount.text = $"{chapter.Done}/{chapter.Total}";
         UIKit.SetProgress(chapterFill, chapter.Done / (float)chapter.Total);
         chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);

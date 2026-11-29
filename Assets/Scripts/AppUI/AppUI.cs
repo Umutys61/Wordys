@@ -265,7 +265,8 @@ public class AppUI : MonoBehaviour
 
     private void SwitchTo(AppScreen id)
     {
-        if (Current != id)
+        bool changed = Current != id;
+        if (changed)
             DismissToastAction();
         var old = Get(Current);
         if (old != null && old.gameObject.activeSelf)
@@ -285,7 +286,26 @@ public class AppUI : MonoBehaviour
         {
             screen.gameObject.SetActive(true);
             screen.OnShow();
+            // The game screen's grid lives on the scene's own canvas and would not move with the HUD.
+            if (changed && !inGame)
+                PlayEnter(screen);
         }
+    }
+
+    private const float EnterTime = 0.2f, EnterRise = 36f;
+    private int enterToken;
+
+    /// <summary>Screen change: the new screen fades in while rising a little. A newer change stops it.</summary>
+    private void PlayEnter(ScreenBase screen)
+    {
+        var rt = (RectTransform)screen.transform;
+        var group = screen.GetComponent<CanvasGroup>() ?? screen.gameObject.AddComponent<CanvasGroup>();
+        int token = ++enterToken;
+        Tween.Run(EnterTime, Ease.OutQuad, () => k =>
+        {
+            group.alpha = k;
+            rt.anchoredPosition = new Vector2(0, -EnterRise * (1f - k));
+        }, () => screen != null && token == enterToken);
     }
 
     /// <summary>Android back (Escape): popup → sub screen → game → home; nothing on home.</summary>

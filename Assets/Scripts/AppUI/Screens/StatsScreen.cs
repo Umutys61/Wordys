@@ -84,10 +84,10 @@ public class StatsScreen : ScreenBase
         UIKit.Size(row, height: 170);
         foreach (var (value, key, icon, role) in cells)
         {
-            var tile = UIKit.Panel(row, "surface", key, Look.Raised, UIKit.CardRadius, UIKit.CardEdge);
+            var tile = UIKit.FlatCard(row, "surface", key);
             UIKit.EqualWidth(tile);
             var v = tile.gameObject.AddComponent<VerticalLayoutGroup>();
-            v.padding = new RectOffset(12, 12, 14, 14 + UIKit.CardEdge);
+            v.padding = new RectOffset(12, 12, 14, 14);
             v.childAlignment = TextAnchor.MiddleCenter;
             v.childControlWidth = v.childControlHeight = true;
             v.childForceExpandWidth = true;

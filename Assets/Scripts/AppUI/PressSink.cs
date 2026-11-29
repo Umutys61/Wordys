@@ -11,7 +11,10 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
     private RectTransform content;
     private ThemedGraphic face;
     private Selectable selectable;
+    private const float FlatPressScale = 0.97f;
+
     private float sunk;
+    private bool squeezed;
     private ButtonSkin skin;
 
     public static void Add(GameObject go, RectTransform content)
@@ -25,8 +28,15 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
 
     public void OnPointerDown(PointerEventData e)
     {
-        if (sunk > 0 || face == null || (selectable != null && !selectable.IsInteractable()))
+        if (sunk > 0 || squeezed || face == null || (selectable != null && !selectable.IsInteractable()))
             return;
+        // Flat cards have no edge to sink into: they shrink a touch instead.
+        if (face.Edge == 0)
+        {
+            squeezed = true;
+            Tween.Scale(transform, Vector3.one * FlatPressScale, 0.08f, Ease.OutQuad);
+            return;
+        }
         sunk = Mathf.Round(face.Edge * 0.7f);
         face.Pressed = true;
         // A ButtonSkin places the content itself when the face is pressed.
@@ -40,6 +50,14 @@ public class PressSink : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
 
     private void Release()
     {
+        if (squeezed)
+        {
+            squeezed = false;
+            if (isActiveAndEnabled)
+                Tween.Scale(transform, Vector3.one, 0.12f, Ease.OutBack);
+            else
+                transform.localScale = Vector3.one;
+        }
         if (sunk <= 0)
             return;
         if (skin == null)

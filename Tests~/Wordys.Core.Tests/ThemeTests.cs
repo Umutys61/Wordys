@@ -37,6 +37,27 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void Parse_BackgroundGlow_DefaultsToAccentAndClampsStrength()
+        {
+            var klasik = ThemeParser.Parse(ThemeJson("klasik"));
+            Assert.That(klasik.Background.Glow, Is.EqualTo(Rgba.Parse("#5D95F5")));
+
+            var json = ThemeJson("klasik").Replace(",\n    \"glow\": \"#5D95F5\"", "").Replace(",\r\n    \"glow\": \"#5D95F5\"", "");
+            var t = ThemeParser.Parse(json);
+            Assert.That(t.Background.Glow, Is.EqualTo(t.Colors["accent"]));
+            Assert.That(t.Background.GlowStrength, Is.EqualTo(1f));
+
+            var custom = ThemeParser.Parse(json.Replace("\"type\": \"gradient\",",
+                "\"type\": \"gradient\", \"glow\": \"#102030\", \"glowStrength\": 4,"));
+            Assert.That(custom.Background.Glow, Is.EqualTo(Rgba.Parse("#102030")));
+            Assert.That(custom.Background.GlowStrength, Is.EqualTo(1f));
+
+            var off = ThemeParser.Parse(json.Replace("\"type\": \"gradient\",",
+                "\"type\": \"gradient\", \"glowStrength\": -1,"));
+            Assert.That(off.Background.GlowStrength, Is.Zero);
+        }
+
+        [Test]
         public void Parse_AllShippedThemes_AreValid()
         {
             var orman = ThemeParser.Parse(ThemeJson("orman"));

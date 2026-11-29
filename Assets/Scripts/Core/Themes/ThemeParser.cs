@@ -71,11 +71,15 @@ namespace Wordys.Core
             var bg = t.Colors["background"];
             t.Background.Top = bg;
             t.Background.Bottom = bg;
+            t.Background.Glow = t.Colors["accent"];
             if (root["background"] is JObject background)
             {
                 t.Background.Type = (string)background["type"] ?? "solid";
                 if (background["top"] != null) t.Background.Top = ParseColor(t.Id, "background.top", (string)background["top"]);
                 if (background["bottom"] != null) t.Background.Bottom = ParseColor(t.Id, "background.bottom", (string)background["bottom"]);
+                if (background["glow"] != null) t.Background.Glow = ParseColor(t.Id, "background.glow", (string)background["glow"]);
+                float strength = (float?)background["glowStrength"] ?? 1f;
+                t.Background.GlowStrength = strength < 0f ? 0f : strength > 1f ? 1f : strength;
             }
 
             t.Decor = (string)root["decor"] ?? "none";

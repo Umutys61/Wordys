@@ -73,10 +73,8 @@ public class PopupHost : MonoBehaviour
 
     private static void Decorate(RectTransform card, Color? accent, Icon? icon)
     {
-        if (!accent.HasValue)
-            return;
-        UIKit.Tint(card, accent.Value, 0.12f);
-        if (!icon.HasValue)
+        // Card "A · Düz": the window stays plain; its colour is the badge on the top edge.
+        if (!accent.HasValue || !icon.HasValue)
             return;
 
         // Room for the lower half of the badge above the title.

@@ -36,7 +36,8 @@
     "glow": false
   },
   "background": {
-    "type": "solid"
+    "type": "solid",
+    "glowStrength": 0.5
   },
   "decor": "cini",
   "winEffect": "petals",
