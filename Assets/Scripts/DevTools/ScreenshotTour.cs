@@ -139,12 +139,28 @@ public class ScreenshotTour : MonoBehaviour
             yield return Wait(1f);
             yield return Shot("home_" + theme);
         }
-        foreach (var theme in new[] { "defter", "okyanus", "neon", "cini", "uzay" })
+        foreach (var theme in new[] { "aydinlik", "defter", "harf", "orman", "okyanus", "gece", "gunbatimi", "uzay", "neon", "cini" })
         {
             ThemeManager.Instance.Preview(theme);
+            // A fresh board each time (the tour's own save), so guesses never pile up into a lost round.
+            SaveStore.Instance.Data.Journey(GameSettings.Language).CurrentGuesses.Clear();
             ui.Menu.OnPlayJourney();
             yield return Wait(1f);
+            // One scored row (green, yellow and grey tiles) and two typed letters, so each theme's
+            // tiles show in every state.
+            var round = ui.Game;
+            string guess = MixedGuess(round);
+            if (guess != null)
+            {
+                yield return Type(round.Grid, guess);
+                yield return Wait(2.6f);
+                round.Grid.AddLetter(guess[0]);
+                round.Grid.AddLetter(guess[1]);
+                yield return Wait(0.3f);
+            }
             yield return Shot("game_" + theme);
+            round.Grid.RemoveLetter();
+            round.Grid.RemoveLetter();
             ui.Show(AppScreen.Home);
             yield return Wait(0.3f);
         }
@@ -160,6 +176,31 @@ public class ScreenshotTour : MonoBehaviour
         File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
         yield return Wait(0.5f);
         Application.Quit();
+    }
+
+    /// <summary>An answer word that scores at least one correct, one misplaced and one absent letter.</summary>
+    private static string MixedGuess(GameManager game)
+    {
+        string target = game.Words.TargetWord;
+        string fallback = null;
+        foreach (var w in game.Words.Answers)
+        {
+            string upper = Wordys.Core.LanguageInfo.ToUpper(w, game.RoundLanguage);
+            if (upper == target || upper.Length != target.Length)
+                continue;
+            fallback ??= upper;
+            var states = Wordys.Core.GuessScorer.Score(upper, target);
+            bool c = false, p = false, a = false;
+            foreach (var s in states)
+            {
+                c |= s == Wordys.Core.LetterState.Correct;
+                p |= s == Wordys.Core.LetterState.WrongPlace;
+                a |= s == Wordys.Core.LetterState.NotInWord;
+            }
+            if (c && p && a)
+                return upper;
+        }
+        return fallback;
     }
 
     private static IEnumerator Type(GridManager grid, string word)

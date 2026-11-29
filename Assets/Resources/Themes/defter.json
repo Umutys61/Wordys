@@ -1,46 +1,21 @@
 {
   "id": "defter",
-  "names": {
-    "tr": "Defter",
-    "en": "Notebook"
-  },
-  "unlock": {
-    "type": "coins",
-    "coins": 1500
-  },
+  "names": { "tr": "Defter", "en": "Notebook" },
+  "unlock": { "type": "coins", "coins": 1500 },
   "colors": {
-    "background": "#F7F3E8",
-    "surface": "#FFFFFF",
-    "surfaceAlt": "#E9E4D6",
-    "textPrimary": "#24365C",
-    "textSecondary": "#66728F",
-    "accent": "#2F6FD6",
-    "accentText": "#FFFFFF",
-    "coin": "#D9981A",
-    "danger": "#D6453A",
-    "tileEmpty": "#FFFFFF",
-    "tileBorder": "#B8C4DC",
-    "tileFilledBorder": "#56688F",
-    "tileText": "#FFFFFF",
-    "tileCorrect": "#36A15A",
-    "tileWrongPlace": "#E2951B",
-    "tileAbsent": "#8A93A8",
-    "keyDefault": "#E3E9F4",
-    "keyText": "#24365C",
-    "keyDisabled": "#C7CEDB"
+    "background": "#FBF8EF", "surface": "#FFFFFF", "surfaceAlt": "#EEF2F8",
+    "textPrimary": "#1D3A75", "textSecondary": "#5A6B8C",
+    "accent": "#FFDC4F", "accentText": "#1D3A75", "coin": "#E9A21C", "danger": "#E5484D",
+    "tileEmpty": "#FFFFFFD0", "tileBorder": "#22407A", "tileFilledBorder": "#22407A", "tileText": "#1D3A75",
+    "tileCorrect": "#8DE892", "tileWrongPlace": "#FFE15A", "tileAbsent": "#F1F2F5",
+    "keyDefault": "#FFFFFF", "keyText": "#22407A", "keyDisabled": "#F1EEE4"
   },
-  "tile": {
-    "shape": "square",
-    "radius": 0.1,
-    "glow": false
-  },
-  "background": {
-    "type": "solid"
-  },
+  "tile": { "shape": "square", "radius": 0.08, "empty": "outline", "reveal": "highlighter", "strike": true, "wobble": true },
+  "background": { "type": "solid" },
   "decor": "paper",
   "winEffect": "confetti",
   "sounds": "wood",
-  "buttons": {
-    "style": "sticker"
-  }
+  "buttons": { "style": "sticker" },
+  "keys": { "style": "sticker", "shadow": "none", "rimWidth": 2, "radius": 0.16 },
+  "tiles": { "style": "sticker", "shadow": "none", "rimWidth": 2.5 }
 }

@@ -31,6 +31,30 @@ public static class SpriteFactory
         Cached("circle", () => Make(Draw((x, y) => Disc(x, y, Size / 2f - 1f))));
 
     /// <summary>Two-colour vertical gradient for screen backgrounds.</summary>
+    /// <summary>Three-stop vertical gradient (sunset sky): top → middle at half height → bottom.</summary>
+    public static Sprite VerticalGradient(Color top, Color middle, Color bottom)
+    {
+        string key = $"grad3{ColorUtility.ToHtmlStringRGBA(top)}{ColorUtility.ToHtmlStringRGBA(middle)}{ColorUtility.ToHtmlStringRGBA(bottom)}";
+        return Cached(key, () =>
+        {
+            const int h = 128;
+            var tex = new Texture2D(4, h, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            for (int y = 0; y < h; y++)
+            {
+                float t = y / (h - 1f); // 0 bottom, 1 top
+                var c = t < 0.5f ? Color.Lerp(bottom, middle, t * 2f) : Color.Lerp(middle, top, (t - 0.5f) * 2f);
+                for (int x = 0; x < 4; x++)
+                    tex.SetPixel(x, y, c);
+            }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, 4, h), new Vector2(0.5f, 0.5f), 100f);
+        });
+    }
+
     public static Sprite VerticalGradient(Color top, Color bottom)
     {
         string key = $"grad{ColorUtility.ToHtmlStringRGBA(top)}{ColorUtility.ToHtmlStringRGBA(bottom)}";

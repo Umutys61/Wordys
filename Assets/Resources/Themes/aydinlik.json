@@ -1,48 +1,22 @@
 {
   "id": "aydinlik",
-  "names": {
-    "tr": "Aydınlık",
-    "en": "Daylight"
-  },
-  "unlock": {
-    "type": "coins",
-    "coins": 1000
-  },
+  "names": { "tr": "Aydınlık", "en": "Daylight" },
+  "unlock": { "type": "coins", "coins": 1000 },
   "colors": {
-    "background": "#FBF6EC",
-    "surface": "#FFFFFF",
-    "surfaceAlt": "#EFE8DA",
-    "textPrimary": "#24304A",
-    "textSecondary": "#6D7690",
-    "accent": "#1FA874",
-    "accentText": "#FFFFFF",
-    "coin": "#E0A21B",
-    "danger": "#E0524E",
-    "tileEmpty": "#FFFFFF",
-    "tileBorder": "#D6CFC0",
-    "tileFilledBorder": "#8E96A8",
-    "tileText": "#FFFFFF",
-    "tileCorrect": "#1FA874",
-    "tileWrongPlace": "#E8961C",
-    "tileAbsent": "#8A92A6",
-    "keyDefault": "#E6E0D2",
-    "keyText": "#24304A",
-    "keyDisabled": "#CDC6B6"
+    "background": "#FBF4E6", "surface": "#FFFFFF", "surfaceAlt": "#F1E8D8",
+    "textPrimary": "#2D2A24", "textSecondary": "#7A705E",
+    "accent": "#2BB37C", "accentText": "#FFFFFF", "coin": "#E9A21C", "danger": "#E5484D",
+    "tileEmpty": "#FFFFFF", "tileBorder": "#E6D9C0", "tileFilledBorder": "#A8987A", "tileText": "#2D2A24",
+    "tileCorrect": "#2BB37C", "tileWrongPlace": "#F2A531", "tileAbsent": "#B9B1A3",
+    "keyDefault": "#FFFFFF", "keyText": "#3D372D", "keyDisabled": "#E7DDCB"
   },
-  "tile": {
-    "shape": "rounded",
-    "radius": 0.22,
-    "glow": false
-  },
-  "background": {
-    "type": "gradient",
-    "top": "#FFF9EE",
-    "bottom": "#F0E4CF"
-  },
-  "decor": "letters",
+  "tile": { "shape": "rounded", "radius": 0.24, "empty": "outline" },
+  "background": { "type": "gradient", "top": "#FFFAF0", "bottom": "#F3E7D2" },
+  "decor": "none",
+  "backdrop": "sunlight",
   "winEffect": "confetti",
   "sounds": "soft",
-  "buttons": {
-    "style": "flat"
-  }
+  "buttons": { "style": "flat" },
+  "keys": { "style": "flat", "radius": 0.24 },
+  "tiles": { "style": "flat" }
 }

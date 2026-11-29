@@ -128,6 +128,11 @@ namespace Wordys.Core
 
         public static IEnumerable<string> PresetNames => Presets.Keys;
 
+        public static bool IsPreset(string style) => style != null && Presets.ContainsKey(style);
+
+        /// <summary>An independent copy (the theme's keys and tiles start from its buttons).</summary>
+        public ButtonLook Clone() => (ButtonLook)MemberwiseClone();
+
         /// <summary>A fresh copy of a preset (unknown names fall back to "raised").</summary>
         public static ButtonLook Preset(string style) =>
             style != null && Presets.TryGetValue(style, out var make) ? make() : Presets["raised"]();

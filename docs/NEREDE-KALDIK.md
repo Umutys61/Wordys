@@ -103,3 +103,8 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   Plan: tema JSON'da "keys" ve "tiles" için ayrı stil, boş kutucuk "outline" görünümü, açılma efektleri
   (highlighter/flicker/shine/scan), Defter çizik + eğri kutucuk, yeni süsler (neon ızgara, gün batımı, su ışığı,
   çini gül deseni, güneş), renkler taslağa göre.
+- ✅ Tema yenileme uygulandı (10 tema, Klasik hariç). Tema JSON'da yeni alanlar: "keys"/"tiles" (düğmeden ayrı stil),
+  tile.empty "outline", tile.reveal (highlighter/flicker/shine/scan), tile.strike, tile.wobble, background.middle,
+  "backdrop" (sunlight/neonGrid/sunset/caustics/rosette/warp → Visual/ThemeBackdrop.cs). Ekran turu artık her temada
+  bir tahmin yapıp kutucukları gösteriyor (tour6). Kontrast testleri koyu dolgulu stilleri gerçek dolguya göre ölçüyor.
+  Sıradaki: kullanıcı telefonda/ekran görüntülerinde temalara baksın; sonra 4. adım cihaz testi.

@@ -1,48 +1,22 @@
 {
   "id": "okyanus",
-  "names": {
-    "tr": "Okyanus",
-    "en": "Ocean"
-  },
-  "unlock": {
-    "type": "chapter",
-    "chapter": 8
-  },
+  "names": { "tr": "Okyanus", "en": "Ocean" },
+  "unlock": { "type": "chapter", "chapter": 8 },
   "colors": {
-    "background": "#0B4470",
-    "surface": "#0F4C7A",
-    "surfaceAlt": "#17639A",
-    "textPrimary": "#FFFFFF",
-    "textSecondary": "#BFE3F5",
-    "accent": "#1FC4B3",
-    "accentText": "#06283D",
-    "coin": "#FFC94A",
-    "danger": "#FF6B6B",
-    "tileEmpty": "#0C416A",
-    "tileBorder": "#2B7AB0",
-    "tileFilledBorder": "#6FB8E0",
-    "tileText": "#FFFFFF",
-    "tileCorrect": "#17A88C",
-    "tileWrongPlace": "#F09A2E",
-    "tileAbsent": "#3E5F7D",
-    "keyDefault": "#2A6E9E",
-    "keyText": "#FFFFFF",
-    "keyDisabled": "#0A3354"
+    "background": "#0A4677", "surface": "#0B4A7A", "surfaceAlt": "#0F5A90",
+    "textPrimary": "#F1FBFF", "textSecondary": "#A9D3EC",
+    "accent": "#F2A23A", "accentText": "#4A2A00", "coin": "#FFD27A", "danger": "#FF6B6B",
+    "tileEmpty": "#FFFFFF14", "tileBorder": "#FFFFFF2E", "tileFilledBorder": "#BFEFFF", "tileText": "#FFFFFF",
+    "tileCorrect": "#1FBFA2", "tileWrongPlace": "#E89A2E", "tileAbsent": "#0A3A62",
+    "keyDefault": "#1E6A9E", "keyText": "#F1FBFF", "keyDisabled": "#FFFFFF0A"
   },
-  "tile": {
-    "shape": "rounded",
-    "radius": 0.34,
-    "glow": false
-  },
-  "background": {
-    "type": "gradient",
-    "top": "#1E8FCB",
-    "bottom": "#08325A"
-  },
+  "tile": { "shape": "rounded", "radius": 0.28, "empty": "outline" },
+  "background": { "type": "gradient", "top": "#0F6AA0", "middle": "#0A4677", "bottom": "#062B4F" },
   "decor": "bubbles",
+  "backdrop": "caustics",
   "winEffect": "bubbles",
   "sounds": "soft",
-  "buttons": {
-    "style": "bubble"
-  }
+  "buttons": { "style": "bubble", "shape": "rounded", "radius": 0.35 },
+  "keys": { "style": "glass", "radius": 0.22, "glow": 0 },
+  "tiles": { "style": "glass", "faceAlpha": 0.85, "gloss": 0.3 }
 }

@@ -25,7 +25,10 @@ public class ThemeBackground : MonoBehaviour
     {
         if (theme.Background.Type == "gradient")
         {
-            image.sprite = SpriteFactory.VerticalGradient(theme.Background.Top.ToColor(), theme.Background.Bottom.ToColor());
+            var bg = theme.Background;
+            image.sprite = bg.Middle.HasValue
+                ? SpriteFactory.VerticalGradient(bg.Top.ToColor(), bg.Middle.Value.ToColor(), bg.Bottom.ToColor())
+                : SpriteFactory.VerticalGradient(bg.Top.ToColor(), bg.Bottom.ToColor());
             image.type = Image.Type.Simple;
             image.color = Color.white;
         }

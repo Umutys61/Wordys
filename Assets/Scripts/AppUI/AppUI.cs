@@ -130,6 +130,7 @@ public class AppUI : MonoBehaviour
         UIKit.Stretch(bg);
         bg.gameObject.AddComponent<Image>().raycastTarget = false;
         bg.gameObject.AddComponent<ThemeBackground>();
+        ThemeBackdrop.Create(canvas.transform);
         DecorLayer.Create(canvas.transform);
     }
 

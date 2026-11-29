@@ -1,47 +1,21 @@
 {
   "id": "orman",
-  "names": {
-    "tr": "Orman",
-    "en": "Forest"
-  },
-  "unlock": {
-    "type": "chapter",
-    "chapter": 4
-  },
+  "names": { "tr": "Orman", "en": "Forest" },
+  "unlock": { "type": "chapter", "chapter": 4 },
   "colors": {
-    "background": "#A9D39C",
-    "surface": "#F3EAD7",
-    "surfaceAlt": "#E4D6B8",
-    "textPrimary": "#2D3B22",
-    "textSecondary": "#5E6B4F",
-    "accent": "#3F8A35",
-    "accentText": "#FFFFFF",
-    "coin": "#D48C1E",
-    "danger": "#B5452F",
-    "tileEmpty": "#B98A5A",
-    "tileBorder": "#6E8F5E",
-    "tileFilledBorder": "#4B6B3E",
-    "tileText": "#FFF8EA",
-    "tileCorrect": "#3F8A35",
-    "tileWrongPlace": "#D48C1E",
-    "tileAbsent": "#6B6B5C",
-    "keyDefault": "#F3EAD7",
-    "keyText": "#4B3A22",
-    "keyDisabled": "#B8B09A"
+    "background": "#EFE3C8", "surface": "#FFFAF0", "surfaceAlt": "#EFE3C8",
+    "textPrimary": "#3B2A14", "textSecondary": "#7D6A4C",
+    "accent": "#3F8F31", "accentText": "#FFFFFF", "coin": "#E9A21C", "danger": "#D9503F",
+    "tileEmpty": "#FFFAF0", "tileBorder": "#D1BC94", "tileFilledBorder": "#8A6A3A", "tileText": "#3B2A14",
+    "tileCorrect": "#4FA83F", "tileWrongPlace": "#E39A26", "tileAbsent": "#8D8574",
+    "keyDefault": "#AD7D43", "keyText": "#FFF8EA", "keyDisabled": "#D8C7A6"
   },
-  "tile": {
-    "shape": "circle",
-    "glow": false
-  },
-  "background": {
-    "type": "gradient",
-    "top": "#CFE8C6",
-    "bottom": "#86B97A"
-  },
+  "tile": { "shape": "circle", "radius": 0.5, "empty": "outline" },
+  "background": { "type": "gradient", "top": "#F3EAD6", "bottom": "#E7D7B6" },
   "decor": "leaves",
   "winEffect": "leaves",
   "sounds": "wood",
-  "buttons": {
-    "style": "wood"
-  }
+  "buttons": { "style": "wood", "shape": "rounded", "radius": 0.3 },
+  "keys": { "style": "wood", "shape": "rounded", "radius": 0.22, "rimWidth": 0 },
+  "tiles": { "style": "raised", "gloss": 0.3 }
 }

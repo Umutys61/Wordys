@@ -37,6 +37,43 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void Parse_KeysAndTiles_StartFromButtonsUnlessGiven()
+        {
+            var klasik = ThemeParser.Parse(ThemeJson("klasik"));
+            Assert.That(klasik.Keys.Style, Is.EqualTo("rim"));
+            Assert.That(klasik.Tiles.Style, Is.EqualTo("rim"));
+            Assert.That(klasik.Keys, Is.Not.SameAs(klasik.Buttons));
+
+            var uzay = ThemeParser.Parse(ThemeJson("uzay"));
+            Assert.That(uzay.Buttons.Shape, Is.EqualTo("chamfer"));
+            Assert.That(uzay.Keys.Shape, Is.EqualTo("rounded"));
+            Assert.That(uzay.Keys.Glow, Is.Zero);
+            Assert.That(uzay.Tile.Reveal, Is.EqualTo("scan"));
+            Assert.That(uzay.Backdrop, Is.EqualTo("warp"));
+
+            var defter = ThemeParser.Parse(ThemeJson("defter"));
+            Assert.That(defter.Tile.Empty, Is.EqualTo("outline"));
+            Assert.That(defter.Tile.Strike && defter.Tile.Wobble, Is.True);
+            Assert.That(defter.Keys.Shadow, Is.EqualTo("none"));
+            Assert.That(defter.Buttons.Shadow, Is.EqualTo("hard"));
+
+            var sunset = ThemeParser.Parse(ThemeJson("gunbatimi"));
+            Assert.That(sunset.Background.Middle, Is.EqualTo(Rgba.Parse("#A8436F")));
+            Assert.That(klasik.Background.Middle, Is.Null);
+        }
+
+        [TestCase("\"tile\": { \"reveal\": \"sparkle\" }")]
+        [TestCase("\"tile\": { \"empty\": \"dotted\" }")]
+        [TestCase("\"backdrop\": \"fog\"")]
+        [TestCase("\"keys\": { \"style\": \"marble\" }")]
+        [TestCase("\"tiles\": { \"face\": \"metal\" }")]
+        public void Parse_UnknownLookValues_AreRejected(string field)
+        {
+            var json = ThemeJson("klasik").TrimEnd().TrimEnd('}') + ", " + field + " }";
+            Assert.Throws<ThemeFormatException>(() => ThemeParser.Parse(json));
+        }
+
+        [Test]
         public void Parse_AllShippedThemes_AreValid()
         {
             var orman = ThemeParser.Parse(ThemeJson("orman"));

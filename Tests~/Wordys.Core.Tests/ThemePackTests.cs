@@ -102,9 +102,23 @@ namespace Wordys.Core.Tests
         {
             foreach (var t in All())
             {
-                double ratio = Contrast(t.Color(fg), t.Color(bg));
+                double ratio = Contrast(t.Color(fg), Face(t, bg));
                 Assert.That(ratio, Is.GreaterThanOrEqualTo(min), $"{t.Id}: {fg} on {bg} = {ratio:0.00}");
             }
+        }
+
+        /// <summary>
+        /// The colour a scored tile is actually filled with: "dark" tile faces (neon tubes, rims, cockpit
+        /// panels) show the state colour only in their line and fill with a darkened shade of it
+        /// (ButtonSkin: role towards black by half the look's Darken).
+        /// </summary>
+        private static Rgba Face(ThemeDefinition t, string role)
+        {
+            var c = t.Color(role);
+            if (!role.StartsWith("tile") || role == "tileAbsent" || t.Tiles.Face != "dark")
+                return c;
+            double k = 1 - t.Tiles.Darken * 0.5;
+            return new Rgba((byte)(c.R * k), (byte)(c.G * k), (byte)(c.B * k));
         }
 
         private static double Luminance(Rgba c)

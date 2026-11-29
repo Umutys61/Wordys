@@ -1,48 +1,22 @@
 {
   "id": "uzay",
-  "names": {
-    "tr": "Uzay",
-    "en": "Space"
-  },
-  "unlock": {
-    "type": "coins",
-    "coins": 3500
-  },
+  "names": { "tr": "Uzay", "en": "Space" },
+  "unlock": { "type": "coins", "coins": 3500 },
   "colors": {
-    "background": "#0A0618",
-    "surface": "#1A1238",
-    "surfaceAlt": "#2B1E57",
-    "textPrimary": "#FFFFFF",
-    "textSecondary": "#B7A9E8",
-    "accent": "#8C5CFF",
-    "accentText": "#FFFFFF",
-    "coin": "#FFD25A",
-    "danger": "#FF5C8A",
-    "tileEmpty": "#140C2C",
-    "tileBorder": "#3A2A70",
-    "tileFilledBorder": "#7A66C9",
-    "tileText": "#FFFFFF",
-    "tileCorrect": "#17A67D",
-    "tileWrongPlace": "#F5A63A",
-    "tileAbsent": "#4A3F73",
-    "keyDefault": "#3A2C6E",
-    "keyText": "#FFFFFF",
-    "keyDisabled": "#120B26"
+    "background": "#05060F", "surface": "#0B1024", "surfaceAlt": "#121A36",
+    "textPrimary": "#E8FBFF", "textSecondary": "#8FB3C9",
+    "accent": "#2EC7FF", "accentText": "#04121C", "coin": "#FFC83D", "danger": "#FF4F6D",
+    "tileEmpty": "#0A0F22", "tileBorder": "#1D3B5C", "tileFilledBorder": "#2EC7FF", "tileText": "#E8FBFF",
+    "tileCorrect": "#3DFFC0", "tileWrongPlace": "#FFC83D", "tileAbsent": "#1A2238",
+    "keyDefault": "#0B1024", "keyText": "#CFEFFF", "keyDisabled": "#070A16"
   },
-  "tile": {
-    "shape": "rounded",
-    "radius": 0.3,
-    "glow": false
-  },
-  "background": {
-    "type": "gradient",
-    "top": "#2A1050",
-    "bottom": "#05030F"
-  },
+  "tile": { "shape": "rounded", "radius": 0.12, "empty": "outline", "reveal": "scan" },
+  "background": { "type": "gradient", "top": "#0D0B26", "bottom": "#05060F" },
   "decor": "space",
+  "backdrop": "warp",
   "winEffect": "sparks",
   "sounds": "synth",
-  "buttons": {
-    "style": "scifi"
-  }
+  "buttons": { "style": "scifi" },
+  "keys": { "style": "scifi", "shape": "rounded", "radius": 0.14, "rimWidth": 1.5, "glow": 0, "neutralRim": "#23406A" },
+  "tiles": { "style": "scifi", "shape": "rounded" }
 }

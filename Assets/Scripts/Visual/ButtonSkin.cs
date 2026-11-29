@@ -73,7 +73,7 @@ public class ButtonSkin : MonoBehaviour
     {
         body = body != null ? body : GetComponent<Image>();
         var theme = ThemeColors.Theme;
-        var look = theme.Buttons;
+        var look = Kind == SkinKind.Key ? theme.Keys : Kind == SkinKind.Tile ? theme.Tiles : theme.Buttons;
 
         // ---- shape and edge
         string shape = look.Shape;
@@ -162,7 +162,7 @@ public class ButtonSkin : MonoBehaviour
     {
         if (neutral)
         {
-            if (look.NeutralRim.HasValue && Kind == SkinKind.Button)
+            if (look.NeutralRim.HasValue)
                 return look.NeutralRim.Value.ToColor();
             if (look.RimColor == "ink")
                 return InkColor(theme);

@@ -98,7 +98,8 @@ public class DecorLayer : MonoBehaviour
                 break;
             case "bubbles":
                 sprite = SpriteFactory.Bubble();
-                color = theme.Color("accent").ToColor();
+                // Light bubbles (the text colour): the accent can be a warm gold that looks muddy on blue.
+                color = theme.Color("textPrimary").ToColor();
                 break;
             default:
                 particles = new Particle[0];
@@ -220,8 +221,9 @@ public class DecorLayer : MonoBehaviour
     private void BuildPaper(ThemeDefinition theme)
     {
         particles = new Particle[0];
-        var line = theme.Color("accent").ToColor();
-        line.a = 0.16f;
+        // Ruled lines in the ink colour (the cells' line), not the accent (a highlighter yellow).
+        var line = theme.Color("tileBorder").ToColor();
+        line.a = 0.14f;
         const int lines = 40;
         for (int i = 1; i <= lines; i++)
         {

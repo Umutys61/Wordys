@@ -39,6 +39,20 @@ namespace Wordys.Core
         public float Radius = 0.18f;
         /// <summary>Coloured glow around scored tiles (neon look).</summary>
         public bool Glow;
+        /// <summary>
+        /// Empty and typed cells: inset (a slot sunk into the board) | outline (a flat cell with a line
+        /// in tileBorder, the line turns tileFilledBorder once a letter is typed).
+        /// </summary>
+        public string Empty = "inset";
+        /// <summary>
+        /// Played once when a correct letter is revealed: none | highlighter (marker sweeps across) |
+        /// flicker (neon sign switching on) | shine (glaze glint) | scan (a scan line runs down).
+        /// </summary>
+        public string Reveal = "none";
+        /// <summary>A letter that is not in the word gets a line through it (notebook look).</summary>
+        public bool Strike;
+        /// <summary>Cells sit at slightly different angles, like hand-drawn boxes.</summary>
+        public bool Wobble;
     }
 
     public class BackgroundStyle
@@ -46,6 +60,8 @@ namespace Wordys.Core
         /// <summary>solid | gradient</summary>
         public string Type = "solid";
         public Rgba Top;
+        /// <summary>Optional middle stop of a gradient (sunset); null = straight from top to bottom.</summary>
+        public Rgba? Middle;
         public Rgba Bottom;
     }
 
@@ -65,10 +81,19 @@ namespace Wordys.Core
         public Dictionary<string, Rgba> Colors = new Dictionary<string, Rgba>();
         public TileStyle Tile = new TileStyle();
         public BackgroundStyle Background = new BackgroundStyle();
-        /// <summary>How buttons, keys and tiles are drawn ("buttons" in the theme file).</summary>
+        /// <summary>How buttons are drawn ("buttons" in the theme file).</summary>
         public ButtonLook Buttons = ButtonLook.Preset("raised");
-        /// <summary>none | leaves | stars | bubbles</summary>
+        /// <summary>Keyboard keys ("keys"); the button look unless the theme gives its own.</summary>
+        public ButtonLook Keys = ButtonLook.Preset("raised");
+        /// <summary>Scored and typed letter tiles ("tiles"); the button look unless the theme gives its own.</summary>
+        public ButtonLook Tiles = ButtonLook.Preset("raised");
+        /// <summary>none | leaves | stars | bubbles | night | space | paper | cini | letters | bokeh</summary>
         public string Decor = "none";
+        /// <summary>
+        /// A second background layer under the decor: none | sunlight | neonGrid | sunset | caustics |
+        /// rosette | warp.
+        /// </summary>
+        public string Backdrop = "none";
         /// <summary>confetti | leaves | sparks</summary>
         public string WinEffect = "confetti";
         /// <summary>soft | wood | synth</summary>
