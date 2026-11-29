@@ -60,7 +60,8 @@ public static class ReviewPrompt
         public OnComplete(Action<AndroidJavaObject> done) : base("com.google.android.gms.tasks.OnCompleteListener") =>
             this.done = done;
 
-        // Called by Java with the finished Task.
+        // Called by Java with the finished Task (only by name, so it must survive code stripping).
+        [UnityEngine.Scripting.Preserve]
         public void onComplete(AndroidJavaObject task)
         {
             try

@@ -36,6 +36,18 @@ namespace Wordys.EditorTools
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
 
+            // Smaller download: strip unused engine/.NET code (Medium is safe with the link.xml files of
+            // Wordys.Core, AdMob and Newtonsoft) and let IL2CPP generate size-optimised native code.
+            PlayerSettings.SetManagedStrippingLevel(android, ManagedStrippingLevel.Medium);
+            PlayerSettings.stripEngineCode = true;
+            PlayerSettings.SetIl2CppCodeGeneration(android, Il2CppCodeGeneration.OptimizeSize);
+            PlayerSettings.SetIl2CppCompilerConfiguration(android, Il2CppCompilerConfiguration.Release);
+
+            // No "Made with Unity" splash: the game opens straight onto its own home screen
+            // (Android 12+ still shows the system's icon splash for a moment, as for every app).
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+
             var defines = PlayerSettings.GetScriptingDefineSymbols(android)
                 .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
                 .Union(AndroidDefines)
@@ -88,6 +100,10 @@ namespace Wordys.EditorTools
                 PlayerSettings.bundleVersion = versionName;
                 PlayerSettings.Android.bundleVersionCode = versionCode;
                 EditorUserBuildSettings.buildAppBundle = true;
+                // Native crash symbols inside the bundle: Play Console's Android vitals then shows
+                // readable stack traces for crashes and ANRs, with no crash SDK in the game.
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.SymbolTable;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.format = Unity.Android.Types.DebugSymbolFormat.IncludeInBundle;
 
                 if (!ApplySigning())
                 {
@@ -144,6 +160,7 @@ namespace Wordys.EditorTools
                 PlayerSettings.productName = "Wordys Test";
                 PlayerSettings.Android.useCustomKeystore = false;
                 EditorUserBuildSettings.buildAppBundle = false;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.None;
 
                 var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
                 Directory.CreateDirectory("Builds");
