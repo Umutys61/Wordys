@@ -3,16 +3,22 @@ using System.Text;
 
 namespace Wordys.Core
 {
-    /// <summary>Wordle-style emoji result for sharing the daily word.</summary>
+    /// <summary>The daily word result to share: title, score, streak, the emoji grid and a store link.</summary>
     public static class ShareText
     {
-        public static string Build(GameLanguage lang, int dayNumber, IReadOnlyList<LetterState[]> rows, bool won, int maxGuesses)
-        {
-            string title = lang == GameLanguage.Turkish ? "Wordys Günün Kelimesi" : "Wordys Daily";
-            string score = won ? rows.Count.ToString() : "X";
+        public const string StoreUrl = "https://play.google.com/store/apps/details?id=com.umutys.wordys";
 
+        public static string Build(GameLanguage lang, int dayNumber, IReadOnlyList<LetterState[]> rows, bool won,
+            int maxGuesses, int streak = 0)
+        {
+            bool tr = lang == GameLanguage.Turkish;
             var sb = new StringBuilder();
-            sb.Append(title).Append(" #").Append(dayNumber).Append(' ').Append(score).Append('/').Append(maxGuesses);
+            sb.Append(tr ? "Wordys · Günün Kelimesi #" : "Wordys · Daily Word #").Append(dayNumber).Append('\n');
+
+            sb.Append(won ? "🏆 " : "❌ ").Append(won ? rows.Count.ToString() : "X").Append('/').Append(maxGuesses);
+            if (streak >= 2)
+                sb.Append(" · 🔥 ").Append(streak).Append(tr ? " günlük seri" : "-day streak");
+            sb.Append('\n');
 
             foreach (var row in rows)
             {
@@ -21,6 +27,7 @@ namespace Wordys.Core
                     sb.Append(Emoji(state));
             }
 
+            sb.Append("\n\n").Append(tr ? "Sen de dene 👉 " : "Can you beat it? 👉 ").Append(StoreUrl);
             return sb.ToString();
         }
 

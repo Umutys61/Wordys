@@ -63,6 +63,41 @@ public static class GameSettings
         set => Set(s => s.Haptics = value);
     }
 
+    /// <summary>30, 60, or 0 = the highest refresh rate the screen supports.</summary>
+    public static int FrameRate
+    {
+        get => Settings?.FrameRate ?? 60;
+        set
+        {
+            Set(s => s.FrameRate = value);
+            ApplyFrameRate();
+        }
+    }
+
+    /// <summary>Highest refresh rate of this screen in Hz (60 when unknown).</summary>
+    public static int MaxRefreshRate
+    {
+        get
+        {
+            double best = Screen.currentResolution.refreshRateRatio.value;
+            foreach (var r in Screen.resolutions)
+                best = Math.Max(best, r.refreshRateRatio.value);
+            int hz = (int)Math.Round(best);
+            return hz >= 30 ? Math.Min(hz, 165) : 60;
+        }
+    }
+
+    /// <summary>
+    /// Without this Unity draws only 30 frames per second on Android, which feels laggy.
+    /// VSync stays off so targetFrameRate decides (Android paces frames to the display itself).
+    /// </summary>
+    public static void ApplyFrameRate()
+    {
+        int rate = FrameRate;
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = rate == 0 ? MaxRefreshRate : Math.Min(rate, MaxRefreshRate);
+    }
+
     private static void Set(Action<SettingsState> change)
     {
         var s = Settings;

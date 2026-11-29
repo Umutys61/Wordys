@@ -278,7 +278,7 @@ public class GameManager : MonoBehaviour
                 Data.Coins += economy.DailyWordWin;
                 result.CoinsEarned = economy.DailyWordWin;
                 result.Streak = daily.Streak;
-                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, true, LevelRules.NormalGuesses);
+                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, true, LevelRules.NormalGuesses, daily.Streak);
                 break;
         }
 
@@ -347,7 +347,7 @@ public class GameManager : MonoBehaviour
             case PlayMode.Daily:
                 var daily = Data.DailyFor(language);
                 DailyProgress.ApplyResult(daily, dailyDay, false, gridManager.CurrentRow, gridManager.Guesses);
-                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, false, LevelRules.NormalGuesses);
+                result.ShareText = ShareText.Build(language, dailyDay, gridManager.RowStates, false, LevelRules.NormalGuesses, daily.Streak);
                 break;
         }
 
@@ -369,7 +369,7 @@ public class GameManager : MonoBehaviour
             MaxGuesses = LevelRules.NormalGuesses,
             Streak = daily.Streak,
             AlreadyPlayed = true,
-            ShareText = ShareText.Build(language, dailyDay, rows, daily.LastWon, LevelRules.NormalGuesses)
+            ShareText = ShareText.Build(language, dailyDay, rows, daily.LastWon, LevelRules.NormalGuesses, daily.Streak)
         };
 
         mainMenuController.ShowGame();

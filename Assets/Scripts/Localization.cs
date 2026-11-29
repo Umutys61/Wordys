@@ -189,6 +189,11 @@ public static class L
         // Settings
         { "sound",            new[] { "Ses",                   "Sound" } },
         { "haptics",          new[] { "Titreşim",              "Vibration" } },
+        { "frame_rate",       new[] { "Görüntü akıcılığı",     "Smoothness" } },
+        { "frame_rate_note",  new[] { "Yüksek değer daha akıcıdır, düşük değer pili korur.", "Higher is smoother, lower saves battery." } },
+        { "fps_saver",        new[] { "30 · Tasarruf",         "30 · Saver" } },
+        { "fps_smooth",       new[] { "60 · Akıcı",            "60 · Smooth" } },
+        { "fps_max",          new[] { "{0} Hz · En yüksek",    "{0} Hz · Max" } },
         { "music",            new[] { "Müzik",                 "Music" } },
         { "on",               new[] { "AÇIK",                  "ON" } },
         { "off",              new[] { "KAPALI",                "OFF" } },

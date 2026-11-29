@@ -14,7 +14,7 @@ public class SettingsScreen : ScreenBase
     public const string TermsUrl = "https://umutys61.github.io/Wordys/terms/";
     public const string ContactEmail = "umutys.games@gmail.com";
 
-    private Button turkish, english, sound, music, haptics;
+    private Button turkish, english, sound, music, haptics, fps30, fps60, fpsMax;
 
     protected override void Build(RectTransform root)
     {
@@ -56,6 +56,17 @@ public class SettingsScreen : ScreenBase
             Refresh();
         });
 
+        // Frame rate: the top option only when the screen is faster than 60 Hz.
+        var fpsCard = UIKit.Card(stack, "FrameRate", spacing: 18, padding: 30);
+        UIKit.Label(fpsCard, L.Get("frame_rate"), 40, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var fpsRow = UIKit.HStack(fpsCard, 16, null, "Rates");
+        UIKit.Size(fpsRow, height: 100);
+        fps30 = UIKit.Button(fpsRow, "", () => SetFrameRate(30), size: BtnSize.Small);
+        fps60 = UIKit.Button(fpsRow, "", () => SetFrameRate(60), size: BtnSize.Small);
+        if (GameSettings.MaxRefreshRate > 60)
+            fpsMax = UIKit.Button(fpsRow, "", () => SetFrameRate(0), size: BtnSize.Small);
+        UIKit.Label(fpsCard, L.Get("frame_rate_note"), 30, "textSecondary", TextAlignmentOptions.Left);
+
         UIKit.Button(stack, L.Get("how_to_play_card"), () => AppUI.Instance.Popups.Show<HowToPlayPopup>(), "surfaceAlt", "textPrimary",
             BtnSize.Small, Icon.Help);
         UIKit.Button(stack, L.Get("privacy"), () => Application.OpenURL(PrivacyUrl), "surfaceAlt", "textPrimary", BtnSize.Small);
@@ -84,6 +95,12 @@ public class SettingsScreen : ScreenBase
         return UIKit.Button(column, "", toggle, size: BtnSize.Small);
     }
 
+    private void SetFrameRate(int rate)
+    {
+        GameSettings.FrameRate = rate;
+        Refresh();
+    }
+
     public override void OnShow() => Refresh();
 
     private void Refresh()
@@ -94,5 +111,16 @@ public class SettingsScreen : ScreenBase
         UIKit.SetToggle(sound, GameSettings.Sound, L.Get("on"), L.Get("off"));
         UIKit.SetToggle(music, GameSettings.Music, L.Get("on"), L.Get("off"));
         UIKit.SetToggle(haptics, GameSettings.Haptics, L.Get("on"), L.Get("off"));
+
+        int rate = GameSettings.FrameRate;
+        // Without a "max" button (60 Hz screen) the saved max behaves as 60.
+        bool max = rate == 0 && fpsMax != null;
+        UIKit.SetToggle(fps30, rate == 30, L.Get("fps_saver"), L.Get("fps_saver"));
+        UIKit.SetToggle(fps60, rate == 60 || (rate == 0 && !max), L.Get("fps_smooth"), L.Get("fps_smooth"));
+        if (fpsMax != null)
+        {
+            string label = L.Get("fps_max", GameSettings.MaxRefreshRate);
+            UIKit.SetToggle(fpsMax, max, label, label);
+        }
     }
 }

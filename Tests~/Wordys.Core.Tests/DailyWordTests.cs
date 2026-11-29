@@ -53,8 +53,9 @@ namespace Wordys.Core.Tests
         public void Build_Turkish_Win()
         {
             var rows = new List<LetterState[]> { Row("NWNNN"), Row("CCCCC") };
-            string text = ShareText.Build(GameLanguage.Turkish, 128, rows, true, 6);
-            Assert.That(text, Is.EqualTo("Wordys Günün Kelimesi #128 2/6\n⬛🟨⬛⬛⬛\n🟩🟩🟩🟩🟩"));
+            string text = ShareText.Build(GameLanguage.Turkish, 128, rows, true, 6, streak: 5);
+            Assert.That(text, Is.EqualTo("Wordys · Günün Kelimesi #128\n🏆 2/6 · 🔥 5 günlük seri\n\n⬛🟨⬛⬛⬛\n🟩🟩🟩🟩🟩\n\n" +
+                                         "Sen de dene 👉 " + ShareText.StoreUrl));
         }
 
         [Test]
@@ -63,8 +64,11 @@ namespace Wordys.Core.Tests
             var rows = new List<LetterState[]>();
             for (int i = 0; i < 6; i++) rows.Add(Row("NNNNN"));
             string text = ShareText.Build(GameLanguage.English, 3, rows, false, 6);
-            Assert.That(text.Split('\n')[0], Is.EqualTo("Wordys Daily #3 X/6"));
-            Assert.That(text.Split('\n').Length, Is.EqualTo(7));
+            var lines = text.Split('\n');
+            Assert.That(lines[0], Is.EqualTo("Wordys · Daily Word #3"));
+            Assert.That(lines[1], Is.EqualTo("❌ X/6"), "a streak under 2 is not mentioned");
+            Assert.That(lines[lines.Length - 1], Does.EndWith(ShareText.StoreUrl));
+            Assert.That(lines.Length, Is.EqualTo(11));
         }
     }
 }

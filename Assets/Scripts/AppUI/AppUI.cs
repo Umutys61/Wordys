@@ -83,6 +83,7 @@ public class AppUI : MonoBehaviour
         BuildUI();
 
         GameSettings.OnLanguageChanged += HandleLanguageChanged;
+        GameSettings.ApplyFrameRate();
         Services.Init();
     }
 

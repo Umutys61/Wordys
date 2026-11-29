@@ -78,6 +78,8 @@ namespace Wordys.Core
         public bool Sound = true;
         public bool Music = true;
         public bool Haptics = true;
+        /// <summary>Target frames per second: 30, 60, or 0 = the highest the screen supports.</summary>
+        public int FrameRate = 60;
         /// <summary>"How to play" was shown once (it opens by itself until then).</summary>
         public bool TutorialSeen;
     }
@@ -120,6 +122,8 @@ namespace Wordys.Core
             if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
                 Themes.Selected = "klasik";
             Settings ??= new SettingsState();
+            if (Settings.FrameRate != 0 && Settings.FrameRate != 30 && Settings.FrameRate != 60)
+                Settings.FrameRate = 60;
             Achievements ??= new AchievementState();
             if (!Achievements.Seeded)
             {
