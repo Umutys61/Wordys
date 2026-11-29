@@ -37,7 +37,16 @@ _Son güncelleme: 2026-11-29_
 - Henüz yeni dile geçmeyenler: popup'lar (Sonuç, Sandık, Günlük Ödül, Ekstra Tahmin, Serbest Oyun) —
   Codex bu dosyalarda çalıştığı için bekletiliyor. Temalar ekranı zaten tema renkleriyle zengin, dokunulmadı.
 
-## Sıradaki işler
+- Gerçek AdMob kimlikleri bağlandı (`a30718c`); editör/geliştirme derlemeleri otomatik test reklamı gösterir.
+  Kullanıcıda kalan: AdMob GDPR rıza mesajı, kendi telefonunu test cihazı yapmak, app-ads.txt.
+
+## Sıradaki işler (kullanıcıyla anlaşılan sıra)
+A. Codex'in yarım işi (Serbest Oyun'da yarım turu sürdürme) gözden geçir + commit.
+B. Popup'ları yeni tasarıma çevir (Sonuç, Sandık, Günlük Ödül, Ekstra Tahmin, Serbest Oyun).
+C. Günlük yerel bildirim ("Bugünün kelimesi hazır", seri hatırlatma).
+D. Uygulama içi puan isteme (Google In-App Review).
+E. Ses/dokunma cilası. Bulut kayıt 1.1'e. APK/AAB en son.
+
 1. `Builds/Wordys-Android-Test.apk`'yı telefona kurup oyna (oyun hiç cihazda denenmedi).
 2. Denemede çıkan sorunları düzelt.
 3. Yeni AAB derle (`tools/build_android.ps1`), Play Console dahili test.
