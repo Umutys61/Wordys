@@ -76,7 +76,7 @@ public class AchievementsScreen : ScreenBase
             var defs = Achievements.All.Where(a => cat.Metrics.Contains(a.Metric)).ToList();
             if (defs.Count == 0)
                 continue;
-            Section(L.Get(cat.Key));
+            UIKit.SectionLabel(list, L.Get(cat.Key));
             foreach (var a in defs)
                 Row(a, cat);
         }
@@ -115,13 +115,6 @@ public class AchievementsScreen : ScreenBase
             card.GetComponent<VerticalLayoutGroup>().spacing = 22;
             Tween.Punch(all.transform, 0.06f, 0.5f, 0.2f);
         }
-    }
-
-    private void Section(string text)
-    {
-        var label = UIKit.Label(list, text.ToUpperInvariant(), UIKit.CaptionSize, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
-        label.characterSpacing = 8;
-        label.margin = new Vector4(10, 18, 0, 0);
     }
 
     // ---- rows --------------------------------------------------------------------

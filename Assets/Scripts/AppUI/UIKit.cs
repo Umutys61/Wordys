@@ -213,6 +213,15 @@ public static class UIKit
         return g;
     }
 
+    /// <summary>Small spaced capitals above a group of cards ("KELİMELER", "ALTIN PAKETLERİ").</summary>
+    public static TMP_Text SectionLabel(Transform parent, string text)
+    {
+        var label = Label(parent, Wordys.Core.LanguageInfo.ToUpper(text, GameSettings.Language), CaptionSize, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
+        label.characterSpacing = 8;
+        label.margin = new Vector4(10, 18, 0, 0);
+        return label;
+    }
+
     /// <summary>Gives an icon badge a fixed colour with a white icon (category colours).</summary>
     public static void TintBadge(RectTransform badge, Color color)
     {

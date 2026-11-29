@@ -12,6 +12,11 @@ public class ShopScreen : ScreenBase
     public override AppScreen Id => AppScreen.Shop;
 
     private RectTransform stack;
+
+    // Card colours (fixed, like the achievement categories): red no-ads, purple premium, gold coins.
+    private static readonly Color AdsColor = new Color32(0xD8, 0x3A, 0x4E, 255);
+    private static readonly Color PremiumColor = new Color32(0x7A, 0x4F, 0xD6, 255);
+    private static readonly Color CoinColor = new Color32(0xE0, 0xA0, 0x1A, 255);
     private bool busy;
 
     protected override void Build(RectTransform root)
@@ -50,7 +55,8 @@ public class ShopScreen : ScreenBase
         Title(stack, L.Get("shop"));
         CoinPackRow();
 
-        var ads = Product(Icon.Video, "danger", L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved, crossed: true);
+        UIKit.SectionLabel(stack, L.Get("shop_section_premium"));
+        var ads = Product(Icon.Video, AdsColor, L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved, crossed: true);
         foreach (var key in new[] { "no_banner", "no_interstitial", "rewarded_optional" })
             Benefit(ads, L.Get(key));
         BuyButton(ads, Entitlements.RemoveAds, data.AdsRemoved);
@@ -61,7 +67,7 @@ public class ShopScreen : ScreenBase
             if (theme.UnlockType != "premium" || string.IsNullOrEmpty(theme.ProductId))
                 continue;
             bool owned = catalog.IsOwned(data, theme.Id);
-            var card = Product(Icon.Palette, "tileWrongPlace", L.Get("theme_named", theme.Name(GameSettings.Language)), theme.ProductId, owned);
+            var card = Product(Icon.Palette, PremiumColor, L.Get("theme_named", theme.Name(GameSettings.Language)), theme.ProductId, owned);
             ThemesScreen.MiniBoard(card, theme);
             string descKey = "theme_desc_" + theme.Id;
             string desc = L.Get(descKey);
@@ -71,7 +77,8 @@ public class ShopScreen : ScreenBase
         }
 
         // Themes for coins live on the Themes screen; point there instead of repeating them.
-        var more = Product(Icon.Palette, "coin", L.Get("coin_themes"), null, false);
+        UIKit.SectionLabel(stack, L.Get("shop_section_more"));
+        var more = Product(Icon.Palette, CoinColor, L.Get("coin_themes"), null, false);
         UIKit.Label(more, L.Get("coin_themes_desc"), 32, "textSecondary", TextAlignmentOptions.Left);
         UIKit.Button(more, L.Get("go_to_themes"), () => AppUI.Instance.Show(AppScreen.Themes), "surfaceAlt", "textPrimary",
             icon: Icon.Palette);
@@ -81,16 +88,19 @@ public class ShopScreen : ScreenBase
     }
 
     /// <summary>Card with an icon badge and title; crossed draws a red slash over the icon ("no ads").</summary>
-    private RectTransform Product(Icon icon, string badgeRole, string title, string productId, bool owned, bool crossed = false)
+    private RectTransform Product(Icon icon, Color color, string title, string productId, bool owned, bool crossed = false)
     {
         var card = UIKit.Card(stack, title, spacing: 18, padding: 30);
+        UIKit.Tint(card, color, 0.14f);
         var head = UIKit.HStack(card, 18, null, "Head", TextAnchor.MiddleLeft, expandWidth: false);
         UIKit.Size(head, height: 88);
         head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        var badge = UIKit.IconBadge(head, icon, badgeRole, badgeRole == "coin" ? "background" : "textPrimary", 84);
+        var badge = UIKit.IconBadge(head, icon, "accent", "accentText", 84);
+        UIKit.TintBadge(badge, color);
         if (crossed)
         {
             var slash = UIKit.Panel(badge, "textPrimary", "Slash", Look.Flat, 0.5f);
+            slash.GetComponent<ThemedGraphic>().FixedColor = Color.white;
             slash.sizeDelta = new Vector2(70, 9);
             slash.anchoredPosition = new Vector2(0, 4);
             slash.localEulerAngles = new Vector3(0, 0, 40);
@@ -127,13 +137,14 @@ public class ShopScreen : ScreenBase
     /// <summary>Three coin packs side by side: coin pile, amount, ribbon, store price.</summary>
     private void CoinPackRow()
     {
-        UIKit.Label(stack, L.Get("coin_packs"), UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        UIKit.SectionLabel(stack, L.Get("coin_packs"));
         var row = UIKit.HStack(stack, 18, null, "CoinPacks");
         row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = true;
         for (int i = 0; i < CoinPacks.All.Count; i++)
         {
             var pack = CoinPacks.All[i];
             var card = UIKit.Card(row, pack.ProductId, spacing: 10, padding: 18);
+            UIKit.Tint(card, CoinColor, 0.12f);
             UIKit.EqualWidth(card);
 
             // Ribbon (or an empty line of the same height, so the three cards line up).

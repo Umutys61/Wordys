@@ -69,6 +69,8 @@ public static class L
         { "hard_level_sticker", new[] { "ZOR · {0} hak · 2×",  "HARD · {0} tries · 2×" } },
         { "ach_progress",     new[] { "{0}/{1} tamamlandı",    "{0}/{1} done" } },
         { "ach_claimable",    new[] { "{0} ödül seni bekliyor", "{0} rewards waiting" } },
+        { "shop_section_premium", new[] { "Premium",             "Premium" } },
+        { "shop_section_more", new[] { "Daha fazlası",         "More" } },
         { "tab_journey",      new[] { "Yolculuk",              "Journey" } },
         { "tab_daily",        new[] { "Günlük",                "Daily" } },
         { "tab_free",         new[] { "Serbest",               "Free play" } },
