@@ -149,6 +149,7 @@ namespace Wordys.Core
         public ThemeState Themes = new ThemeState();
         public SettingsState Settings = new SettingsState();
         public AchievementState Achievements = new AchievementState();
+        public WeeklyQuestState Quests = new WeeklyQuestState();
 
         /// <summary>Solved words per language code, oldest first (Sözlüğüm; see Vocabulary).</summary>
         public Dictionary<string, List<string>> FoundWords = new Dictionary<string, List<string>>();
@@ -176,6 +177,7 @@ namespace Wordys.Core
             if (Settings.FrameRate != 0 && Settings.FrameRate != 30 && Settings.FrameRate != 60)
                 Settings.FrameRate = 60;
             Achievements ??= new AchievementState();
+            Quests ??= new WeeklyQuestState();
             if (!Achievements.Seeded)
             {
                 // Save from before achievements: count the words already found so progress is not lost.
