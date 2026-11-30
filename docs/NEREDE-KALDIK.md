@@ -10,7 +10,7 @@ _Son güncelleme: 2026-11-30_
 ## 30 Kas akşamı
 - Play Console'da uygulama oluşturuldu ("Wordys: Kelime Bulmaca", tr-TR). Uygulama içeriği: gizlilik politikası, oturum açma (Hayır), reklam (Evet), içerik derecelendirmesi (PEGI 3; Brezilya 14+), veri güvenliği (gönderildi) TAMAM. Kalan: hedef kitle, resmi kurum/finans/sağlık, tüccar durumu, kategori+iletişim, mağaza girişi.
 - AAB 1.0.0 (kod 1) derlendi (`Builds/Wordys-1.0.0-1.aab`, sürüm günlüğü `Builds/release-log.md`), Umut dahili teste yükleyecek. Codex 11, 12b, 13 alındı. İkon: şerit W kalıyor.
-- Mağaza görselleri: `tools/store/compose_store.py` (AI arka plan `docs/store/ai/` + gerçek ekran turu `Builds/StoreShots`) → `Builds/StoreDraft/` taslak; Umut onayı bekliyor, onaysız Play'e yüklenmez. Sonraki sürüme giren düzeltme: EN ipucu düğmesi "1 tokens" → "Reveal ×1" (EN 1. görsel o sürümden yeniden çekilecek).
+- Mağaza görselleri: `tools/store/compose_store.py` (AI arka plan `docs/store/ai/` + gerçek ekran turu `Builds/StoreShots`) → Umut 30 Kas'ta ONAYLADI; onaylı kopyalar `docs/store/final/` (Play'e yüklenecekler). Sonraki sürüme giren düzeltme: EN ipucu düğmesi "1 tokens" → "Reveal ×1" (EN 1. görsel o sürümden yeniden çekilecek).
 - Bulut kaydı 1.1'e planlandı (`PROJE-PLANI.md` §8). Sıradaki: Umut "Dahili test › Yeni sürüm" ekranına gelince yayın AAB'si derlenecek. Tüccar durumu kararı Umut'ta.
 
 ## Bitenler (commit'li)
