@@ -36,7 +36,9 @@ public enum Icon
     Document,
     Star,
     Bell,
-    Shield
+    Shield,
+    Target,
+    Clock
 }
 
 /// <summary>
@@ -225,6 +227,18 @@ public static class Icons
                 return (x, y) => Sub(
                     Min(Box(x, y, 22, 58, 106, 114, 12), Tri(x, y, 22, 66, 106, 66, 64, 8)),
                     Min(Segment(x, y, 44, 66, 58, 52, 7), Segment(x, y, 58, 52, 86, 82, 7)));
+            case Icon.Target:
+                // Weekly quests: two rings and a centre dot.
+                return (x, y) => Min(Min(
+                    Mathf.Abs(Circle(x, y, 64, 64, 50)) - 8,
+                    Mathf.Abs(Circle(x, y, 64, 64, 27)) - 8),
+                    Circle(x, y, 64, 64, 9));
+            case Icon.Clock:
+                // Ring with the hands at three o'clock.
+                return (x, y) => Min(Min(
+                    Mathf.Abs(Circle(x, y, 64, 64, 50)) - 8,
+                    Segment(x, y, 64, 64, 64, 96, 8)),
+                    Segment(x, y, 64, 64, 88, 64, 8));
             default:
                 return (x, y) => Circle(x, y, 64, 64, 50);
         }
