@@ -16,7 +16,7 @@ ADAM	İnsan.
 ADAPTE	Uyarlanmış.
 ADAY	Bir görev, bir iş için kendini ileri süren veya başkaları tarafından ileri sürülen kimse.
 ADET	Herhangi bir sayıda olan şey.
-ADETA	Bir işin, hareketin, olayın gerçekleşmesi anının yaklaştığını anlatan bir söz.
+ADETA	Sanki, neredeyse; olağan biçimde.
 ADİL	Adaletle iş gören, adaletten, doğruluktan ayrılmayan, hakkı yerine getiren, adaletli.
 ADLİ	Adaletle ilgili olan.
 ADRES	Bir kişinin oturduğu yer, bulunak.
@@ -105,7 +105,7 @@ ASPİRİN	Ağrı kesici ve ateş düşürücü olarak kullanılan beyaz renkli, 
 AŞAĞI	Bir şeyin alt bölümü.
 AŞAMA	Kendi içinde derecelendirilmiş bir bütünün basamaklarından her biri.
 AŞÇI	Yemek pişirmeyi meslek edinen kimse.
-AŞIK	Çift tırnaklı hayvanların ön dizlerinde bulunan bir eklem kemiği.
+AŞIK	Birini çok seven, ona tutkun olan kimse.
 AŞIRI	Bir şeye gereğinden çok fazla bağlanan, önem veren; müfrit, ekstrem.
 AŞİKAR	Açık, apaçık, belli, meydanda.
 AŞİNA	Bildik, tanıdık.
@@ -277,7 +277,7 @@ CEZA	Uygunsuz davranışlarda bulunanlara uygulanan üzüntü, sıkıntı, acı 
 CİCİ	Sevimli, cana yakın, hoş, güzel, hoşa giden.
 CİDDEN	Gerçek olarak.
 CİDDİ	Şaka olmayan.
-CİHAZ	Birçok parçadan yapılmış alet, cihaz.
+CİHAZ	Birçok parçadan yapılmış alet; aygıt.
 CİLT	Bir eserin ayrı ayrı basılan bölümlerinden her biri.
 CİMRİ	Elindeki parayı harcamaya kıyamayan, parasını hiçbir şekilde harcamak istemeyen kimse.
 CİPS	İnce, yuvarlak kesilerek kızartılmış patates.
@@ -345,7 +345,7 @@ DAİMA	Her vakit, sürekli olarak, daim.
 DAİMİ	Kesintisiz olarak süren, devamlı.
 DAİRE	Konut olarak kullanılan bir yapının bölümlerinden her biri.
 DAKİKA	Saatlik zamanın altmışta biri, birine eşit olan zaman birimi.
-DAKTİLO	Yazı makinesi ile yazı yazan kimse.
+DAKTİLO	Yazı makinesi; bu makineyle yazı yazan kimse.
 DALGA	Deniz veya göl gibi geniş su yüzeylerinde genellikle rüzgâr, deprem vb.nin etkisiyle oluşan kıvrımlı hareket.
 DAMAR	Canlı varlıklarda kanın veya besleyici sıvıların dolaştığı kanal.
 DAMAT	Evlenmekte olan bir erkeğe, evlenme töreni sırasında verilen ad; güvey, güveyi, eloğlu.
@@ -665,8 +665,8 @@ HANIM	Toplumsal durumu, varlığı iyi olan, hizmetinde bulunulan kadın.
 HAPİS	Bir yere kapatıp salıvermeme.
 HARAP	Bayındırlığı kalmamış, yıkılacak duruma gelmiş, yıkkın, viran.
 HARBİ	Ateşli silahların içini temizlemekte kullanılan çubuk.
-HARDAL	Kirli sarı renk.
-HAREKAT	Davranışlar, işler.
+HARDAL	Tohumundan acı, sarı bir sos yapılan bitki; bu sos.
+HAREKAT	Askerî birliklerin bir amaçla yaptığı hareket; davranışlar.
 HAREKET	Bir cismin durumunun ve yerinin değişmesi, devinim, aksiyon.
 HARF	Dildeki bir sesi gösteren ve alfabeyi oluşturan işaretlerden her biri.
 HARİÇ	Yabancı ülke.
@@ -840,7 +840,7 @@ KAÇINCI	Kaç soru sıfatının sıra biçimi.
 KADİFE	Üzeyi belirli uzunlukta bırakılmış ham madde lifleriyle kaplı, parlak, yumuşak kumaş; velur.
 KAFA	Hayvanlarda genellikle ağız, göz, burun, kulak vb. organların bulunduğu vücudun en ön bölümü.
 KAFES	Hayvanlar için aralıklı tel, metal veya ağaç çubuklardan yapılmış taşınabilir bölme.
-KAĞIT	Belge ve doküman.
+KAĞIT	Yazı yazmak, basmak ya da sarmak için kullanılan ince yaprak.
 KAHİN	Kâhin.
 KAHKAHA	Yüksek sesle gülme.
 KAHVE	Sıcak iklimlerde yetişen, kök boyasıgillerden ağaç.
@@ -885,7 +885,7 @@ KASA	Para veya değerli eşya saklamaya yarayan çelik dolap.
 KASAP	Sığır, koyun gibi eti yenecek hayvanları kesen veya dükkânında perakende olarak satan kimse; etçi.
 KASE	Cam, çini, toprak v.s.'den yapılmış derince çanak.
 KASIRGA	Rüzgâr çizelgesinde hızı 64 veya daha fazla deniz mili olan ve kuvveti 12 ile gösterilen rüzgâr.
-KAST	Sinema ya da tiyatro oyununda oynayan kişiler.
+KAST	Kasıt, amaç; Hindistan'da doğuştan belirlenen toplumsal sınıf.
 KAŞIK	Sulu veya ufak taneli yiyecekleri ağza götürmeye yarayan saplı sofra aracı.
 KATI	Hoşgörüsüz, acımasız, merhametsiz, zalim olan.
 KATİL	İnsan öldüren kimse.
@@ -1422,7 +1422,7 @@ RESMEN	Devlet adına, devletçe, resmî olarak.
 RESMİ	Devletin olan, devlete ait, devletle ilgili.
 RESSAM	Resim yapan sanatçı.
 REŞİT	Ergin.
-REZALET	Alçaklık,utanacak ve gülünecek iş,ayıp.
+REZALET	Alçaklık; utanılacak ve gülünecek iş, ayıp.
 REZİL	Alçak, aşağılık.
 RİCA	Leyiş, dileme, dilek.
 RİSK	Zarara uğrama tehlikesi, riziko.

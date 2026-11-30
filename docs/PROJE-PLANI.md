@@ -84,9 +84,9 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | Kart | Kime | Durum |
 |---|---|---|
 | [`gorevler/codex-01-vikisozluk.md`](gorevler/codex-01-vikisozluk.md) | Codex | ✅ Alındı (30 Kas) |
-| [`gorevler/codex-02-haftalik-gorevler.md`](gorevler/codex-02-haftalik-gorevler.md) | Codex | Verildi (30 Kas) |
-| [`gorevler/codex-03-metin-denetimi.md`](gorevler/codex-03-metin-denetimi.md) | Codex | Sırada (02'den sonra) |
-| [`gorevler/codex-04-analitik-sozlugu.md`](gorevler/codex-04-analitik-sozlugu.md) | Codex | Sırada (03'ten sonra) |
-| [`gorevler/codex-05-anlam-kapsami.md`](gorevler/codex-05-anlam-kapsami.md) | Codex | Sırada (04'ten sonra) |
-| [`gorevler/codex-06-ekonomi-simulasyonu.md`](gorevler/codex-06-ekonomi-simulasyonu.md) | Codex | Sırada (05'ten sonra) |
+| [`gorevler/codex-02-haftalik-gorevler.md`](gorevler/codex-02-haftalik-gorevler.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-03-metin-denetimi.md`](gorevler/codex-03-metin-denetimi.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-04-analitik-sozlugu.md`](gorevler/codex-04-analitik-sozlugu.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-05-anlam-kapsami.md`](gorevler/codex-05-anlam-kapsami.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-06-ekonomi-simulasyonu.md`](gorevler/codex-06-ekonomi-simulasyonu.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |

@@ -209,6 +209,7 @@ public class HomeScreen : ScreenBase
         if (daily.ShieldsJustUsed > 0)
         {
             Effects.Toast(L.Get("shield_used", daily.ShieldsJustUsed, daily.Streak));
+            Services.Analytics?.Log("streak_freeze_used", ("shields", daily.ShieldsJustUsed), ("streak", daily.Streak));
             daily.ShieldsJustUsed = 0;
             save.MarkDirty();
         }

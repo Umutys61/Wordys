@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORDS = ROOT / "Assets/Resources/Words"
 DOCS = ROOT / "docs/wordlists"
 CACHE = Path(__file__).resolve().parent / "cache"
+OVERRIDES = Path(__file__).resolve().parent / "overrides_tr.txt"
 TR_UPPER = str.maketrans("iı", "İI")
 TR_LOWER = str.maketrans("İI", "iı")
 TR_ALPHABET = {letter: index for index, letter in enumerate("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ")}
@@ -491,6 +492,21 @@ def write_coverage(targets, definitions, turkish, new, unresolved, dump, wordnet
     write_text(DOCS / "definitions-coverage.md", "\n".join(lines) + "\n")
 
 
+def apply_overrides(entries, words):
+    """Hand-picked meanings (overrides_tr.txt) replace the source's choice for listed words."""
+    if not OVERRIDES.exists():
+        return 0
+    count = 0
+    for line in OVERRIDES.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        word, meaning = line.split("	", 1)
+        if word in words:
+            entries[word] = meaning.strip()
+            count += 1
+    return count
+
+
 def main():
     dump = download(DUMP_URL)
     wordnet = download(WORDNET_URL)
@@ -502,6 +518,7 @@ def main():
         "tr": {word: entry.meaning for word, entry in turkish.items()},
         "en": english_definitions(wordnet, targets["en"]),
     }
+    print(f"tr: {apply_overrides(definitions['tr'], targets['tr'])} elle düzeltilmiş anlam", flush=True)
     if not all(definitions.values()):
         raise SystemExit("Kaynaklardan en az biri hiç anlam üretmedi.")
     for language, entries in definitions.items():

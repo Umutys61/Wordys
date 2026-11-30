@@ -153,3 +153,13 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   (UIKit.Button'ın kendi genişliği yok; içeriğe göre boyutlanan yatay toast ona 0 veriyordu → yazı taşıyor, dokunma alanı
   minicik). Artık yazısının genişliğini alıyor. Ekran turuna adım eklendi (13_word_report_toast, 14_word_report_popup):
   düğme genişliği ve üstünü örten bir şey var mı kontrol ediliyor. E-posta taslağı (Android SENDTO) cihazda denenecek.
+- ✅ Codex görevleri 02-06 gözden geçirilip main'e alındı:
+  02 haftalık görevler çekirdeği (dal `oyun-icerigi`, 27 yeni test → toplam 259) · 03 `tools/check_localization.py` (254 anahtar,
+  0 hata) · 04 `docs/analitik-olaylar.md` + `tools/check_analytics.py` (Sprint 2 olaylarıyla güncellendi; 17 olay, 0 hata) ·
+  05 TR anlam kapsamı %94,2 (+68), Günün Kelimesi denetimi (ilk yıl tekrar yok; anlamı eksik gün TR 19, EN 1) ·
+  06 ekonomi simülasyonu (`dotnet run --project Tests~/Wordys.EconomySim -- --days 30 --seed 1`).
+  Benim eklerim: `streak_freeze_used` olayı (planda vardı, gönderilmiyordu); 9 Türkçe anlam elle düzeltildi
+  (AŞIK, HARDAL, KAST, ADETA, CİHAZ…) → `tools/definitions/overrides_tr.txt`, üretici betik her seferinde uygular.
+- Sprint 3 notu (haftalık görev ekranı): `long_word` (6+ harf) görevi 6 harf kilidi açılmamış oyuncuya gelmemeli.
+- Ekonomi notu: simülasyonda reklamsız hafif oyuncu ilk altın temasını 4. gün, üçüncüsünü 22. gün alıyor —
+  altın paketlerine ihtiyaç düşük olabilir; kapalı test verisiyle karar verilecek (şimdilik değişiklik yok).

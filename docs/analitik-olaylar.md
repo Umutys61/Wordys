@@ -1,6 +1,6 @@
 # Firebase Analytics olay sözlüğü
 
-Kod sürümü `3076618`. `python tools/check_analytics.py` sonucu **12 olay adı, 16 çağrı, 17 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
+İlk yazım `3076618` (Codex görev 04); Sprint 2 olaylarıyla güncellendi (30 Kas). `python tools/check_analytics.py` sonucu **17 olay adı, 23 çağrı, 18 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
 
 Denetim, Firebase Android ad ve parametre sınırlarını, Google Analytics mobil ayrılmış adlarını ve görev kartındaki `app_open`, `ad_impression`, `screen_view` adlarını uygular. Son üçü Firebase'in tanımladığı kullanım biçimlerinde ayrıca desteklenir. [Firebase Android sınırları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics#logEvent(java.lang.String,android.os.Bundle)) · [Firebase Android olay adları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) · [Google Analytics adlandırma](https://support.google.com/analytics/answer/13316687?hl=en)
 
@@ -17,13 +17,18 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `archive_unlock` | Geçmiş Günün Kelimesi altın veya reklamla açıldığında. | `method=coins` veya `ad` | `AppUI/Popups/DailyArchivePopup.cs:139,146` |
 | `daily_archive_end` | Arşiv turu kazanıldığında veya kaybedildiğinde. | `won=true`, `guesses=4` | `GameManager.cs:498` |
 | `daily_end` | Bugünün kelimesinin turu bitince. | `won=false`, `guesses=6` | `GameManager.cs:500` |
+| `dictionary_open` | İstatistik'te Sözlüğüm sekmesi açıldığında. | `lang=tr`, `words=42` | `AppUI/Screens/StatsScreen.cs:213` |
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
+| `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |
 | `purchase` | İşlem kimliği bulunan mağaza siparişi yeni hak teslim ettiğinde, ürün başına bir kez. | `product=coins_1000` | `Platform/Services.cs:86` |
 | `spend_virtual_currency` | Başarılı bir altın harcaması kaydedildiğinde. | `virtual_currency_name=coins`, `value=80`, `item_name=hint_reveal` | `Platform/Services.cs:47` |
 | `starter_pack_shown` | Başlangıç paketi teklifi ilk kez açıldığında. | Parametresiz | `AppUI/Screens/HomeScreen.cs:214` |
 | `starter_pack_tap` | Başlangıç paketi penceresindeki satın alma düğmesine dokunulduğunda. | `place=popup` | `AppUI/Popups/StarterPackPopup.cs:81` |
+| `streak_freeze_used` | Seri Kalkanı kaçırılan günde seriyi kurtardığında (Ana Sayfa'da bildirimle birlikte). | `shields=1`, `streak=12` | `AppUI/Screens/HomeScreen.cs:212` |
 | `streak_shield_get` | Seri Kalkanı altın veya reklam karşılığında kazanıldığında. | `method=coins` veya `ad` | `AppUI/Popups/DailyArchivePopup.cs:77,84` |
+| `tutorial_done` | İlk Yolculuk turu (rehberli) bittiğinde, bir kez. | `won=true`, `guesses=4` | `GameManager.cs:479` |
+| `tutorial_step` | İlk açılışın her adımında. | `step`: `language_shown` (+`suggested=tr`), `language` (+`lang=tr`, `suggested=true`), `type`, `colors`, `keepgoing` | `AppUI/Popups/LanguagePopup.cs:26,43`, `AppUI/FirstRoundGuide.cs:141` |
 
 ## Altın kaynakları ve harcamaları
 
@@ -40,6 +45,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | Giriş | `login` | Giriş takviminin 1–6. gün ödülü alındığında | `AppUI/Popups/DailyRewardPopup.cs:82` |
 | Giriş | `other` | Geliştirme ekran görüntüsü turu altın eklediğinde | `DevTools/ScreenshotTour.cs:100`, varsayılanı `CoinManager.cs:41` |
 | Giriş | `starter_pack` | Başlangıç paketi altını teslim edildiğinde | `Core/Entitlements.cs:111` |
+| Giriş | `welcome` | Rehberli ilk tur bitince hoş geldin hediyesi (bir kez) | `Core/Onboarding.cs:39` |
 | Çıkış | `archive_day` | Arşiv günü altınla açıldığında | `AppUI/Popups/DailyArchivePopup.cs:137` |
 | Çıkış | `extra_guess` | Ek tahmin altınla alındığında | `GameManager.cs:358` |
 | Çıkış | `hint_eliminate` | Harf eleme ipucu altınla alındığında | `HintManager.cs:55,93` |
@@ -55,8 +61,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 
 | Alan | Planda olup bu adla gönderilmeyen olaylar | Kodda görülen karşılık |
 | --- | --- | --- |
-| İlk açılış | `tutorial_step`, `tutorial_done` | — |
-| Seri koruma | `streak_freeze_used` | `streak_shield_get` kalkanın edinilmesini ölçüyor. |
 | Sandık ve başlangıç teklifi | `chest_double`, `starter_offer_view`, `starter_offer_buy` | Sandık için `ad_rewarded.kind` ve `earn_virtual_currency.source` değerleri `chest_double`. Teklif için `starter_pack_shown`, `starter_pack_tap` ve `purchase.product=starter_pack` var. |
-| Haftalık görevler | `quest_complete`, `quest_week_done` | — |
-| Kelime anlamları ve Sözlüğüm | `meaning_shown`, `dictionary_open` | — |
+| Haftalık görevler | `quest_complete`, `quest_week_done` | — (ekran Sprint 3'te bağlanacak) |
+
+İlk açılış, seri koruma ve Sözlüğüm olayları Sprint 2'de plandaki adlarla eklendi.

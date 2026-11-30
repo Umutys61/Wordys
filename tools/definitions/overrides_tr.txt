@@ -1,0 +1,12 @@
+# Elle düzeltilen Türkçe anlamlar: build_definitions.py bunları kaynaktan gelenin yerine yazar.
+# Kaynak seçimi oyunda kastedilen anlamı değil, az kullanılanı ya da kendini tekrar edeni seçtiğinde eklenir.
+# Biçim: KELİME<TAB>anlam  (# ile başlayan satırlar yok sayılır)
+ADETA	Sanki, neredeyse; olağan biçimde.
+AŞIK	Birini çok seven, ona tutkun olan kimse.
+CİHAZ	Birçok parçadan yapılmış alet; aygıt.
+DAKTİLO	Yazı makinesi; bu makineyle yazı yazan kimse.
+HARDAL	Tohumundan acı, sarı bir sos yapılan bitki; bu sos.
+HAREKAT	Askerî birliklerin bir amaçla yaptığı hareket; davranışlar.
+KAĞIT	Yazı yazmak, basmak ya da sarmak için kullanılan ince yaprak.
+KAST	Kasıt, amaç; Hindistan'da doğuştan belirlenen toplumsal sınıf.
+REZALET	Alçaklık; utanılacak ve gülünecek iş, ayıp.
