@@ -19,7 +19,7 @@ Formdaki veriler iki SDK'dan gelir: **Google AdMob** (reklam; Google'ın AdMob i
 | Uygulama etkinliği › Uygulama etkileşimleri | Reklam veya pazarlama, Analiz |
 | Uygulama bilgileri ve performans › Kilitlenme günlükleri, Tanılama | Analiz, Dolandırıcılığı önleme |
 | Cihaz veya diğer kimlikler (reklam kimliği, Firebase uygulama örneği kimliği) | Reklam veya pazarlama, Dolandırıcılığı önleme, Analiz |
-| Finansal bilgiler › Satın alma geçmişi (yalnızca Toplanır; Firebase uygulama içi satın alma olayını otomatik kaydeder) | Analiz |
+| Finansal bilgiler › İşlem geçmişi (purchase history) (yalnızca Toplanır; Firebase uygulama içi satın alma olayını otomatik kaydeder) | Analiz |
 
 ## Toplanmayanlar
 Kişisel bilgiler (ad, e-posta…), ödeme bilgileri (kart vb.; ödemeyi Google Play işler), sağlık, mesajlar, fotoğraf/video, ses, dosyalar, takvim, kişiler, web geçmişi: **toplanmaz**.
