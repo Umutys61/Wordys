@@ -12,7 +12,8 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ☐ **`%USERPROFILE%\.wordys` klasörünü yedekle** (USB/bulut). Depoya girmez. Kaybolursa Play App Signing sayesinde Play Console desteğinden yükleme anahtarı sıfırlanabilir ama zaman alır.
 
 ## 2. Play Console — uygulama ve dahili test
-- ☐ Play Console › Uygulama oluştur: ad "Wordys", varsayılan dil Türkçe, Oyun, Ücretsiz.
+- ☐ Play Console › Uygulama oluştur: ad "Wordys: Kelime Bulmaca", varsayılan dil Türkçe (tr-TR, Umut kararı 30 Kas), Oyun, Ücretsiz.
+- ☐ Mağazadaki varlık › Ana mağaza girişi › Çevirileri yönet › İngilizce (en-US) ekle: "Wordys: Word Puzzle" (metinler `docs/store/listing.md`).
 - ☐ Play App Signing: varsayılanı kabul et (Google uygulama imza anahtarını tutar).
 - ☐ Test › Dahili test › Yeni sürüm › `Builds/Wordys-1.0.0-1.aab` yükle. Kendini test kullanıcısı olarak ekle, katılım bağlantısıyla telefona kur.
 - ☐ Telefonda kontrol: açılış, rıza formu (AB dışında çıkmaz), test reklamları (banner Ana Sayfa'da, ödüllü düğmeler), oyun döngüsü.
