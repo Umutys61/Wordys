@@ -224,3 +224,6 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Paylaşım mesajı: kullanıcı "kareler paylaşılıyor ama renk olarak sadece…" dedi (cümle yarım). Kod 🟩/🟨/⬛ üretiyor;
   ne gördüğü soruldu.
 - Saati ileri alma: 1.0'da dokunulmuyor (öneri). Sıralama tablosu: 1.1 fikri, kullanıcıya nasıl olacağı anlatıldı.
+- Paylaşım: kullanıcının itirazı "kareler var ama kelimeler/harfler görünmüyor". Açıklandı (Günün Kelimesi'nde harf = arkadaşa spoiler);
+  öneri: Günün Kelimesi harfsiz kalsın, Yolculuk/Serbest Oyun'a (kelimeler oyuncuya göre rastgele) harfli paylaşım eklensin. Cevap bekleniyor.
+- Sıralama (1.1, kullanıcı fikri): en yüksek Yolculuk seviyesine göre sıralama (Play Games liderlik tablosu).
