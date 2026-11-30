@@ -46,7 +46,7 @@ oyuncu başına günde ≥ 1,5 ödüllü reklam.
 |---|---|---|---|---|---|
 | **1** | 30 Kas – 3 Ara | B: seri koruma, sandıkta 2×, başlangıç paketi · yeni test APK | Görev 01: Vikisözlük anlam verisi | Görev S1: mağaza metinleri + test davet mesajı | Test APK'sını oyna · Play Console uygulaması + ürünler · AdMob GDPR mesajı · 12 test kişisini topla |
 | **2** | 4 – 8 Ara | ✅ A: ilk açılış deneyimi · ✅ D: anlamları oyuna bağla + Sözlüğüm ekranı · ✅ Görev 01'i al | Görev 02: haftalık görevler çekirdeği | — | Telefonda dene, geri bildirim |
-| **3** | 9 – 11 Ara | ✅ C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | Görev 07 görev kuralları → 08 kayıt uyumluluğu → 09 yayın denetimi → 10 anlam boşlukları | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
+| **3** | 9 – 11 Ara | ✅ C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | ✅ 07 → 08 → 09 → 10 · sırada 11 görev ekonomisi → 12 İngilizce anlamlar → 13 yayın derlemesi | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
 | Test | ~12 – 26 Ara | Test geri bildirimleri, Firebase verisiyle ekonomi ayarı | gerekirse yeni kart | — | Testçileri hatırlat |
 | Yayın | ~27 Ara | Üretim sürümü | | | Yayına al |
 
@@ -81,6 +81,22 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 - [x] Başlangıç paketi: Reklamsız + 2000 altın + Yıldızlı Gece, ≈ 2,99 USD, ilk 72 saat (Umut onayladı, 30 Kas). TR fiyat önerileri `release-checklist.md`de.
 - [x] Seri Kalkanı: günde 1 reklam ya da 300 altın, en fazla 2 (Umut onayladı, 30 Kas).
 - [x] Sözlüğüm: İstatistik ekranında 4. sekme (Umut bana bıraktı, 30 Kas).
+- [ ] Hafta sandığında da "reklam izle: 2×" kalsın mı? (şu an var, diğer sandıklar gibi; 600 altın + 2 ipucuna çıkıyor)
+- [ ] Altın temaları ucuz mu? (reklamsız hafif oyuncu ilk temayı 4. gün alıyor) → Codex 11'in üç seçeneğiyle karar.
+- [ ] Hedef Android API'yi 36'ya sabitleyelim mi? (şu an "kurulu en yüksek", bu makinede 36; öneri: sabitle)
+
+## 6b · Kalan işler (30 Kas itibarıyla, sırayla)
+
+| # | İş | Kim | Bekleyen |
+|---|---|---|---|
+| 1 | Test APK'sını (30 Kas 11:20) telefonda dene: ilk açılış, haftalık görevler, Sözlüğüm, kelime bildirme, kısa ekran | Umut | — |
+| 2 | Telefondan gelen hataları düzelt (tek seferde, sonra tek APK) | Claude | 1 |
+| 3 | Açık kararlar (§6) | Umut | 11 için Codex raporu |
+| 4 | Görev 11 → 12 → 13 | Codex | — |
+| 5 | S1 mağaza metinleri (yapılmadıysa) ve S2 ekran görüntüsü yazıları | Sohbet YZ → Claude | — |
+| 6 | Mağaza ekran görüntüleri (8 adet, TR + EN, ekran turundan) | Claude | 2, 5 |
+| 7 | Play Console: uygulama, ürünler (`coins_*`, `remove_ads`, `starter_pack`), veri güvenliği, AdMob GDPR mesajı | Umut | — |
+| 8 | Yayın AAB'si (`build_android.ps1`, denetimli) → dahili test → kapalı test (12 kişi × 14 gün) | Claude → Umut | 2, 6, 7, 13 |
 
 ## 7 · Görev kartları
 
@@ -96,4 +112,8 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-08-kayit-uyumlulugu.md`](gorevler/codex-08-kayit-uyumlulugu.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-09-yayin-denetimi.md`](gorevler/codex-09-yayin-denetimi.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-10-anlam-bosluklari.md`](gorevler/codex-10-anlam-bosluklari.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-11-gorev-ekonomisi.md`](gorevler/codex-11-gorev-ekonomisi.md) | Codex | Verildi (30 Kas) |
+| [`gorevler/codex-12-ingilizce-anlamlar.md`](gorevler/codex-12-ingilizce-anlamlar.md) | Codex | Sırada (11'den sonra) |
+| [`gorevler/codex-13-yayin-derlemesi.md`](gorevler/codex-13-yayin-derlemesi.md) | Codex | Sırada (12'den sonra) |
+| [`gorevler/sohbet-02-ekran-goruntusu-yazilari.md`](gorevler/sohbet-02-ekran-goruntusu-yazilari.md) | ChatGPT / Gemini | Hazır |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |

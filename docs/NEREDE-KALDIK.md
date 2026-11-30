@@ -197,3 +197,4 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - ✅ Ana klasör yeniden `main`'de (geçici worktree kaldırıldı). Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 11:20) —
   haftalık görevler, gece yarısı düzeltmesi, Codex 07-10. Kullanıcı telefonda deneyecek.
 - Sıradaki: telefondan gelen geri bildirim → düzeltmeler; mağaza ekran görüntüleri; yayın AAB'si (önce `python tools/check_release.py --last-code N`).
+- Yeni görev listesi (30 Kas): PROJE-PLANI §6b kalan işler + §6 üç açık karar; Codex kartları 11 (görev ekonomisi) → 12 (İngilizce anlamlar) → 13 (denetimli yayın derlemesi); Sohbet S2 (ekran görüntüsü yazıları). APK artık yalnızca istenince ya da toplu düzeltmeden sonra.
