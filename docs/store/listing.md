@@ -22,7 +22,9 @@ NELER VAR?
 • Günün Kelimesi: herkes için aynı kelime. Sonucunu arkadaşlarınla paylaş!
 • Serbest Oyun: açtığın kelime uzunluklarında sınırsız oyun.
 • İki ipucu: harf göster veya yanlış harfleri ele.
-• Temalar: Klasik, Orman, Yıldızlı Gece ve parlayan Neon.
+• 11 tema: Klasik'ten parlayan Neon'a, Çini'den Uzay'a. Oyunun görünümünü sen seç.
+• Haftalık görevler: her hafta yeni görevler ve hafta sandığı.
+• Sözlüğüm: bulduğun kelimeler anlamlarıyla birlikte kendi sözlüğünde.
 • Türkçe ve İngilizce: her dilin kendi yolculuğu.
 • Günlük ödül, seriler ve ayrıntılı istatistikler.
 
@@ -47,7 +49,9 @@ WHAT'S INSIDE
 • Daily Word: the same word for everyone. Share your result with friends!
 • Free Play: unlimited games in the word lengths you have unlocked.
 • Two hints: reveal a letter or eliminate wrong letters.
-• Themes: Classic, Forest, Starry Night and glowing Neon.
+• 11 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
+• Weekly quests: new goals every week and a weekly chest.
+• My Words: every word you find, with its meaning, in your own dictionary.
 • English and Turkish: each language has its own journey.
 • Daily rewards, streaks and detailed statistics.
 
