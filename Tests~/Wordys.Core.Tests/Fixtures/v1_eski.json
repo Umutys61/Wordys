@@ -1,0 +1,26 @@
+{
+  "Version": 1,
+  "Coins": 275,
+  "HintTokens": 2,
+  "AdsRemoved": true,
+  "Journeys": {
+    "tr": {
+      "Level": 8, "HighestLevel": 8, "UsedWords": { "4": ["KALE"] },
+      "CurrentWord": "KAYA", "Played": 9, "Wins": 7, "Streak": 2, "BestStreak": 4,
+      "GuessDistribution": [0, 1, 4, 1, 1, 0]
+    }
+  },
+  "FreePlay": {
+    "tr": { "5": { "Played": 4, "Wins": 3, "Streak": 1, "BestStreak": 2, "GuessDistribution": [0, 0, 3, 0, 0, 0] } }
+  },
+  "Daily": {
+    "tr": {
+      "LastPlayedDay": 311, "LastWon": true, "LastGuesses": ["KAVUN", "KALEM"],
+      "Played": 3, "Wins": 2, "Streak": 2, "BestStreak": 2, "GuessDistribution": [0, 1, 0, 1, 0, 0]
+    }
+  },
+  "Login": { "LastClaimDate": "2026-11-10", "LastClaimedDay": 2 },
+  "Ads": { "LevelsSinceInterstitial": 1 },
+  "Themes": { "Owned": ["klasik", "gece"], "Selected": "gece" },
+  "Settings": { "Language": 0, "Sound": false, "Music": true, "Haptics": false }
+}

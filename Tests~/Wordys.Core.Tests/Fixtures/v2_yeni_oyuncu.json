@@ -1,0 +1,28 @@
+{
+  "Version": 2,
+  "Coins": 0,
+  "HintTokens": 0,
+  "AdsRemoved": false,
+  "DeliveredPurchases": [],
+  "FirstLaunchUnixSeconds": 1795737600,
+  "StarterPackDelivered": false,
+  "StarterOfferShown": false,
+  "Journeys": {},
+  "FreePlay": {},
+  "Daily": {},
+  "Login": { "LastClaimDate": null, "LastClaimedDay": 0 },
+  "Ads": { "LevelsSinceInterstitial": 0, "LastRewardedUnixSeconds": 0, "FreeHintAdsDate": null, "FreeHintAdsToday": 0 },
+  "Themes": { "Owned": ["klasik"], "Selected": "klasik" },
+  "Settings": {
+    "Language": null, "Sound": true, "Music": true, "Haptics": true, "Notifications": true,
+    "FrameRate": 60, "TutorialSeen": false
+  },
+  "Achievements": {
+    "WordsFound": 0, "SolvedInOne": 0, "SolvedInTwo": 0, "HardLevelsWon": 0,
+    "NoHintWins": 0, "Seeded": true, "Claimed": [], "Announced": []
+  },
+  "Quests": { "Week": 0, "Entries": [], "PlayedDays": 0, "ChestClaimed": false },
+  "FoundWords": {},
+  "FoundWordsSeeded": true,
+  "Onboarding": { "LanguageChosen": false, "GuideDone": false, "WelcomeGiven": false }
+}
