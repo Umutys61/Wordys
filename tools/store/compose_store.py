@@ -111,8 +111,8 @@ CAPTIONS = [
      "Weekly Challenges", "Three new tasks every Monday, plus rewards"),
     ("6_themes", "Tarzını sen seç", "11 farklı temayla oyununu kişiselleştir",
      "Play Your Way", "Make the game yours with 11 themes"),
-    ("7_free_play", "Zorluğunu sen seç", "4, 5, 6 veya 7 harfle oyna",
-     "Choose Your Challenge", "Play with four, five, six or seven letters"),
+    ("7_free_play", "Zorluğunu sen seç", "Açtığın uzunluklarda sınırsız oyun",
+     "Choose Your Challenge", "Unlimited games in every length you unlock"),
     ("8_hints", "Takıldığında ipucu al", "Harf göster, harf ele, tahminini güçlendir",
      "A Little Help", "Reveal or eliminate letters to keep going"),
 ]
