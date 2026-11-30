@@ -58,8 +58,10 @@ namespace Wordys.Core
                 foreach (int day in days)
                     if (daily.Archive[day]?.Won == true)
                         Add(d, lang, daily.Archive[day].Word);
+                // The first save format had no LastWord: a won round's final guess is the answer.
                 if (daily.LastWon)
-                    Add(d, lang, daily.LastWord);
+                    Add(d, lang, !string.IsNullOrEmpty(daily.LastWord) ? daily.LastWord
+                        : daily.LastGuesses?.Count > 0 ? daily.LastGuesses[daily.LastGuesses.Count - 1] : null);
             }
         }
 

@@ -171,3 +171,13 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   09 `tools/check_release.py` yayın öncesi denetim → 10 Türkçe anlam boşlukları (Günün Kelimesi önce).
   Codex'e verilecek mesaj: "docs/gorevler/codex-07-gorev-kurallari.md kartını oku ve uygula; bitince 08, 09, 10."
 - ✅ main GitHub'a push edildi (30 Kas, `c2ffc85`): Sprint 2, Codex 02-06, kartlar 07-10 uzakta. Codex'e 07 verilebilir.
+
+## 30 Kas: Sprint 3 başladı
+- Haftalık görevler tasarımı: Umut **A1 · Detaylı kart**ı seçti (Ana Sayfa'da 2×2'nin altında tam genişlik, pembe #E2568F,
+  3 görev satırı + hafta sandığı çentikleri; dokununca pencere). Belge: `docs/superpowers/specs/2026-11-30-haftalik-gorevler-ekrani-design.md`
+  (+ taslak html yanında). Umut'un belge onayı bekleniyor; sonra plan + uygulama.
+- ✅ Codex 07 (görev kuralları: `MinLevel`, `RecordRound`, `ClaimableCount`, `TimeLeft`) ve 08 (eski kayıt uyumluluğu, 4 fixture)
+  alındı. 08'in bulduğu hata düzeltildi: v1 kayıtta `LastWord` yok → kazanılan son tahmin Sözlüğüm'e alınıyor. 288 test geçiyor.
+- DİKKAT: Codex 08'i ana proje klasöründe yaptı (klasör `codex/kayit-uyumlulugu` dalında kaldı). Ben main'i
+  `C:/Users/Umut/AppData/Local/Temp/Wordys-claude-main` worktree'sinde tutuyorum. Codex'ten kendi worktree'sini kullanması istenecek;
+  Unity derlemesi/ekran turu ana klasörde yapıldığı için ana klasör main'e dönmeli.

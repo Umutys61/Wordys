@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordys · Haftalık Görevler taslağı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090C; --surface:#141419; --surfaceAlt:#1C1C23; --line:rgba(255,255,255,.07);
+    --text:#F2F2F5; --muted:#8C8C97; --accent:#1FBF7E; --accentDeep:#0B3B27;
+    --gold:#EFA63A; --blue:#3E7BE2; --purple:#8B5CF0; --orange:#E07B3A; --quest:#E2568F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1b1b22;color:var(--text);font-family:"Baloo 2",system-ui,sans-serif;padding:32px 24px 60px}
+  h1{font-size:28px;font-weight:800;margin-bottom:4px}
+  .lead{color:#a9a9b5;max-width:1100px;margin-bottom:28px;font-size:16px;line-height:1.45}
+  .row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:12px;width:360px}
+  .tag{font-weight:800;font-size:20px}
+  .tag small{display:block;font-weight:500;color:#a9a9b5;font-size:14px;line-height:1.4}
+
+  /* phone */
+  .phone{width:360px;height:780px;border-radius:44px;background:var(--bg);border:10px solid #2a2a33;
+         position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .screen{position:absolute;inset:0;padding:18px 14px 0;display:flex;flex-direction:column;gap:10px}
+  .topbar{display:flex;align-items:center;gap:8px}
+  .pill{display:flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px}
+  .coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd067,#d98b14);box-shadow:inset 0 0 0 2px #b87410}
+  .gear{margin-left:auto;width:34px;height:34px;border-radius:10px;background:var(--surfaceAlt);display:grid;place-items:center}
+  .logo{display:flex;justify-content:center;gap:5px;margin:14px 0 6px}
+  .logo span{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#e8fff3}
+  .lg{background:#0E5E3C;box-shadow:0 0 0 1px #1FBF7E66}.ly{background:#8a5a12;box-shadow:0 0 0 1px #EFA63A77;color:#ffe9c4!important}.ln{background:#2b2b33}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
+  .chapter .k{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:.06em}
+  .chapter .t{font-size:16px;font-weight:700;display:flex;justify-content:space-between}
+  .chapter .s{font-size:11px;color:var(--muted)}
+  .bar{height:7px;border-radius:99px;background:#0a0a0d;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .play{border-radius:14px;padding:13px;text-align:center;font-weight:800;font-size:19px;color:#c9ffe5;
+        background:#03150d;border:1.5px solid var(--accent);box-shadow:0 0 18px #1FBF7E55, inset 0 -4px 0 #0a3b26}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sc{padding:9px 10px 8px}
+  .sc .h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px;letter-spacing:.01em}
+  .sc .v{font-size:11.5px;font-weight:700;margin-top:4px}
+  .sc .d{font-size:10.5px;color:var(--muted)}
+  .badge{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .glow::before{content:"";position:absolute;inset:-40% 40% 40% -40%;background:radial-gradient(circle at 30% 30%,var(--c) 0,transparent 62%);opacity:.22;pointer-events:none}
+  .nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#0d0d11;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);font-weight:700}
+  .nav .on{color:var(--text)} .nav .on svg{background:#0F3F2A;border-radius:8px;padding:3px 10px;width:42px}
+
+  /* weekly card – A1 detailed */
+  .wk{--c:var(--quest)}
+  .wk .head{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}
+  .wk .left{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:4px}
+  .q{display:grid;grid-template-columns:1fr 92px 44px;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:600}
+  .q .bar{margin-top:0;height:6px}
+  .q .n{font-size:11px;color:var(--muted);text-align:right;font-weight:700}
+  .q.done{color:var(--text)}
+  .al{justify-self:end;background:var(--gold);color:#2b1800;font-weight:800;font-size:10.5px;border-radius:7px;padding:1px 8px;box-shadow:inset 0 -2px 0 #b06c10}
+  .q.claimed{color:var(--muted);text-decoration:line-through}
+  .chestline{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed #ffffff14;font-size:11px;color:var(--muted);font-weight:700}
+  .pips{display:flex;gap:3px;margin-left:auto}.pips b{width:14px;height:6px;border-radius:3px;background:#2a2a33}.pips b.on{background:var(--quest)}
+  .dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #EFA63A33}
+
+  /* A2 compact */
+  .cmp{display:flex;align-items:center;gap:10px}
+  .ring{width:44px;height:44px;flex:none;position:relative}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .cmp .txt{flex:1}
+  .cmp .txt .t{font-weight:800;font-size:13px}
+  .cmp .txt .s{font-size:11px;color:var(--muted);font-weight:600}
+  .segs{display:flex;gap:4px;margin-top:5px}.segs i{flex:1;height:6px;border-radius:3px;background:#2a2a33;position:relative;overflow:hidden}
+  .segs i span{position:absolute;inset:0;background:var(--quest);border-radius:3px}
+  .cta{background:var(--gold);color:#2b1800;font-weight:800;font-size:11px;border-radius:9px;padding:5px 10px;box-shadow:inset 0 -3px 0 #b06c10;white-space:nowrap}
+
+  /* popup */
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+  .pop{position:absolute;left:14px;right:14px;top:120px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:52px 16px 16px;display:flex;flex-direction:column;gap:10px}
+  .pbadge{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:var(--quest);display:grid;place-items:center;box-shadow:0 0 0 7px var(--surface)}
+  .pbadge::after{content:"";position:absolute;left:12%;right:12%;top:8%;height:38%;border-radius:50% 50% 40% 40%;background:#ffffff2e}
+  .pop h2{text-align:center;font-size:22px;font-weight:800;line-height:1}
+  .pop .sub{text-align:center;color:var(--muted);font-size:12px;font-weight:700;margin-top:-4px}
+  .qi{background:var(--surfaceAlt);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center}
+  .qi .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#E2568F22}
+  .qi .t{font-size:13px;font-weight:700}
+  .qi .bar{height:6px;margin-top:4px}
+  .qi .r{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:var(--gold)}
+  .qi .btn{background:var(--gold);color:#2b1800;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:800;box-shadow:inset 0 -3px 0 #b06c10;display:flex;gap:4px;align-items:center}
+  .qi.claimed{opacity:.55}
+  .check{width:26px;height:26px;border-radius:50%;background:#1FBF7E33;display:grid;place-items:center}
+  .chest{border:1.5px dashed #E2568F66;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:12px}
+  .chest .t{font-weight:800;font-size:13px}.chest .s{font-size:11.5px;color:var(--muted);font-weight:600}
+  .bigbtn{border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:15px;background:var(--surfaceAlt);box-shadow:inset 0 -3px 0 #0006}
+  .note{font-size:13px;color:#a9a9b5;line-height:1.45}
+  .note b{color:#fff}
+</style>
+</head>
+<body>
+<h1>Haftalık Görevler · taslak</h1>
+<p class="lead">Klasik tema, gerçek Ana Sayfa düzeni. Görevlerin rengi yeni: <b style="color:#E2568F">pembe</b>
+(diğer kartların rengi dolu: yeşil Günün Kelimesi, sarı ödül, mavi Serbest Oyun, mor Başarımlar, turuncu bölüm).
+Solda iki kart seçeneği, sağda karta dokununca açılan pencere. Değerler örnek: bir görev bitmiş ve alınmayı bekliyor.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2" fill="currentColor"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="currentColor"/><path d="M12 7v13" stroke="#000" stroke-opacity=".35" stroke-width="2"/><path d="M12 7c-1-3-5-4-5-1.5S10.5 7 12 7c1.5 0 5 1 5-1.5S13 4 12 7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 14v3M8.5 20h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-nohint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="currentColor"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z" fill="currentColor"/><circle cx="7.5" cy="11" r="1.5" fill="#0d0d11"/><circle cx="10.5" cy="7.5" r="1.5" fill="#0d0d11"/><circle cx="15" cy="7.5" r="1.5" fill="#0d0d11"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8 5-1.8.6-.6 1.4.9 1.7-1.7 1.7-1.7-.9-1.4.6-.6 1.8h-2.4l-.6-1.8-1.4-.6-1.7.9-1.7-1.7.9-1.7-.6-1.4L4 13.2v-2.4l1.8-.6.6-1.4-.9-1.7 1.7-1.7 1.7.9 1.4-.6.6-1.8h2.4l.6 1.8 1.4.6 1.7-.9 1.7 1.7-.9 1.7.6 1.4 1.8.6z" fill="currentColor"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 2.5-1-3 0-6 1-8z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<template id="home-top">
+  <div class="topbar">
+    <div class="pill"><span class="coin"></span>11 672</div>
+    <div class="pill" style="color:var(--gold)"><svg width="16" height="16" style="color:#ff9a2e"><use href="#i-flame"/></svg><span style="color:var(--text)">47</span></div>
+    <div class="gear"><svg width="18" height="18" style="color:#ddd"><use href="#i-gear"/></svg></div>
+  </div>
+  <div class="logo"><span class="lg">W</span><span class="ly">O</span><span class="lg">R</span><span class="ln">D</span><span class="lg">Y</span><span class="ly">S</span></div>
+  <div class="card chapter">
+    <div class="k">BÖLÜM 2</div>
+    <div class="t">Sessiz Köy <span style="color:var(--muted);font-size:14px">5/25</span></div>
+    <div class="s">Sandığa 20 seviye</div>
+    <div class="bar"><i style="width:20%;background:var(--orange)"></i></div>
+  </div>
+  <div class="play">▶&nbsp; OYNA · Seviye 31</div>
+  <div class="grid">
+    <div class="card sc glow" style="--c:var(--accent)"><div class="h"><span class="badge" style="background:var(--accent)"><svg width="12" height="12" style="color:#03150d"><use href="#i-cal"/></svg></span>GÜNÜN KELİMESİ</div><div class="v" style="color:var(--accent)">Bugünkü kelime hazır</div><div class="d">Oynamak için dokun</div></div>
+    <div class="card sc glow" style="--c:var(--gold)"><div class="h"><span class="badge" style="background:var(--gold)"><svg width="12" height="12" style="color:#2b1800"><use href="#i-gift"/></svg></span>GÜNLÜK ÖDÜL</div><div class="v" style="color:var(--gold)">1. gün ödülü hazır</div><div class="d">Almak için dokun</div></div>
+    <div class="card sc glow" style="--c:var(--blue)"><div class="h"><span class="badge" style="background:var(--blue)"><svg width="12" height="12" style="color:#fff"><use href="#i-grid"/></svg></span>SERBEST OYUN</div><div class="v" style="color:#b9cdf5">4 · 5 harf</div><div class="d">Oynamak için dokun</div></div>
+    <div class="card sc glow" style="--c:var(--purple)"><div class="h"><span class="badge" style="background:var(--purple)"><svg width="12" height="12" style="color:#fff"><use href="#i-trophy"/></svg></span>BAŞARIMLAR</div><div class="v" style="color:#cdbcf8">9/21 tamamlandı</div><div class="d" style="color:var(--gold)">9 ödül seni bekliyor</div></div>
+  </div>
+</template>
+
+<template id="nav">
+  <div class="nav">
+    <div class="on"><svg width="20" height="20" style="color:var(--accent)"><use href="#i-home"/></svg>Ana Sayfa</div>
+    <div><svg width="20" height="20"><use href="#i-bag"/></svg>Mağaza</div>
+    <div><svg width="20" height="20"><use href="#i-pal"/></svg>Temalar</div>
+    <div><svg width="20" height="20"><use href="#i-stats"/></svg>İstatistik</div>
+  </div>
+</template>
+
+<div class="row">
+
+  <!-- A1 -->
+  <div class="col">
+    <div class="tag">A1 · Detaylı kart<small>Üç görev satır satır, bar ve sayıyla. Biten görevde "AL". Altında sandık için 3 çentik.</small></div>
+    <div class="phone"><div class="screen" data-home>
+      <div class="card wk glow">
+        <span class="dot"></span>
+        <div class="head"><span class="badge" style="background:var(--quest)"><svg width="12" height="12" style="color:#fff"><use href="#i-target"/></svg></span>HAFTALIK GÖREVLER
+          <span class="left" style="margin-right:12px"><svg width="12" height="12"><use href="#i-clock"/></svg>3 gün kaldı</span></div>
+        <div class="q"><span>15 seviye geç</span><div class="bar"><i style="width:60%;background:var(--quest)"></i></div><span class="n">9/15</span></div>
+        <div class="q done"><span>5 Günün Kelimesi çöz</span><div class="bar"><i style="width:100%;background:var(--gold)"></i></div><span class="al">AL</span></div>
+        <div class="q"><span>İpucusuz 8 seviye</span><div class="bar"><i style="width:25%;background:var(--quest)"></i></div><span class="n">2/8</span></div>
+        <div class="chestline"><svg width="14" height="14" style="color:var(--quest)"><use href="#i-gift"/></svg>Hafta sandığı: üçünü de al<div class="pips"><b></b><b></b><b></b></div></div>
+      </div>
+    </div></div>
+    <p class="note"><b>Artı:</b> her şey bir bakışta. <b>Eksi:</b> Ana Sayfa'nın en uzun kartı olur; küçük ekranlarda sayfa hafifçe kaydırılır.</p>
+  </div>
+
+  <!-- A2 -->
+  <div class="col">
+    <div class="tag">A2 · Kompakt kart<small>Diğer kartlar kadar sade: halka (alınan/3), üç ilerleme çubuğu, hazır ödül varsa "AL".</small></div>
+    <div class="phone"><div class="screen" data-home>
+      <div class="card wk glow">
+        <div class="cmp">
+          <div class="ring">
+            <svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="18" fill="none" stroke="#2a2a33" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="#E2568F" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="75" transform="rotate(-90 22 22)"/></svg>
+            <b>1/3</b>
+          </div>
+          <div class="txt">
+            <div class="t">HAFTALIK GÖREVLER</div>
+            <div class="s">1 ödül hazır · 3 gün kaldı</div>
+            <div class="segs"><i><span style="width:60%"></span></i><i><span style="width:100%;background:var(--gold)"></span></i><i><span style="width:25%"></span></i></div>
+          </div>
+          <div class="cta">AL</div>
+        </div>
+      </div>
+    </div></div>
+    <p class="note"><b>Artı:</b> Ana Sayfa kısa ve dengeli kalır. <b>Eksi:</b> görevlerin ne olduğu ancak dokununca görünür.</p>
+  </div>
+
+  <!-- popup -->
+  <div class="col">
+    <div class="tag">Karta dokununca: pencere<small>Diğer pencerelerle aynı dil (üstte renkli rozet). Görev başına altın, üçü alınınca sandık.</small></div>
+    <div class="phone"><div class="screen" data-home>
+      <div class="card wk glow" style="opacity:.5"><div class="head"><span class="badge" style="background:var(--quest)"></span>HAFTALIK GÖREVLER</div><div style="height:58px"></div></div>
+    </div>
+      <div class="dim"></div>
+      <div class="pop">
+        <div class="pbadge"><svg width="34" height="34" style="color:#fff;position:relative;z-index:1"><use href="#i-target"/></svg></div>
+        <h2>Haftalık Görevler</h2>
+        <div class="sub">Yeni görevler pazartesi · 3 gün 5 sa kaldı</div>
+
+        <div class="qi">
+          <div class="ic"><svg width="18" height="18" style="color:var(--quest)"><use href="#i-bolt"/></svg></div>
+          <div><div class="t">15 seviye geç</div><div class="bar"><i style="width:60%;background:var(--quest)"></i></div></div>
+          <div class="r"><span class="coin"></span>150</div>
+        </div>
+        <div class="qi" style="box-shadow:0 0 0 1.5px #EFA63A88">
+          <div class="ic" style="background:#EFA63A22"><svg width="18" height="18" style="color:var(--gold)"><use href="#i-cal"/></svg></div>
+          <div><div class="t">5 Günün Kelimesi çöz</div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
+          <div class="btn"><span class="coin" style="width:14px;height:14px"></span>200 AL</div>
+        </div>
+        <div class="qi">
+          <div class="ic"><svg width="18" height="18" style="color:var(--quest)"><use href="#i-nohint"/></svg></div>
+          <div><div class="t">İpucusuz 8 seviye geç</div><div class="bar"><i style="width:25%;background:var(--quest)"></i></div></div>
+          <div class="r"><span class="coin"></span>200</div>
+        </div>
+
+        <div class="chest">
+          <svg width="38" height="38" style="color:var(--quest);flex:none"><use href="#i-gift"/></svg>
+          <div style="flex:1"><div class="t">Hafta sandığı</div><div class="s">Üç görevi de al: 300 altın + 1 ipucu</div></div>
+          <div class="pips"><b></b><b></b><b></b></div>
+        </div>
+        <div class="bigbtn">KAPAT</div>
+      </div>
+    </div>
+    <p class="note">Alınmamış ödüller hafta bitince kaybolur; son gün kartta ve pencerede <b>"Son gün!"</b> yazar.</p>
+  </div>
+
+</div>
+
+<script>
+  // Same home layout under each phone, weekly card last (above the bottom nav).
+  const homeTop = document.getElementById('home-top').content;
+  const navBar = document.getElementById('nav').content;
+  document.querySelectorAll('[data-home]').forEach(s => {
+    const weekly = s.firstElementChild;
+    s.prepend(homeTop.cloneNode(true));
+    s.appendChild(weekly);
+    s.parentElement.appendChild(navBar.cloneNode(true));
+  });
+</script>
+</body>
+</html>

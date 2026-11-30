@@ -111,7 +111,6 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
-        [Ignore("HATA: v1 kaydında LastWord yokken kazanılan son tahmin Sözlüğüm'e aktarılmıyor.")]
         public void VersionOneRecoversDailyWinFromTheFinalGuess()
         {
             var save = Load("v1_eski");
