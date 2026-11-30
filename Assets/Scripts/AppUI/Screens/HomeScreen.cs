@@ -396,6 +396,7 @@ public class HomeScreen : ScreenBase
             return;
 
         var now = DateTime.Now;
+        weeklyCard.RefreshIfDayChanged(Data, now);
         var daily = HubSummary.Daily(Data.DailyFor(GameSettings.Language), now);
         if (daily.PlayedToday)
         {

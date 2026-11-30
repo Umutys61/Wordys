@@ -15,6 +15,7 @@ public class WeeklyQuestCard : MonoBehaviour
 
     private RectTransform content, dot;
     private Color color;
+    private DateTime shownDate;
 
     public static WeeklyQuestCard Create(Transform parent, Color color, Action onTap)
     {
@@ -47,9 +48,20 @@ public class WeeklyQuestCard : MonoBehaviour
         return card;
     }
 
+    /// <summary>
+    /// Called every second while Home is open: redraws only when the date changed since the last draw
+    /// (days left, "Son gün!" on Sunday, a new week on Monday).
+    /// </summary>
+    public void RefreshIfDayChanged(SaveData d, DateTime localNow)
+    {
+        if (localNow.Date != shownDate)
+            Refresh(d, localNow);
+    }
+
     /// <summary>Starts the week if needed (new Monday) and redraws the card.</summary>
     public void Refresh(SaveData d, DateTime localNow)
     {
+        shownDate = localNow.Date;
         var state = d.Quests;
         WeeklyQuests.EnsureWeek(state, localNow, QuestRewards.HighestLevel(d));
         dot.gameObject.SetActive(WeeklyQuests.ClaimableCount(state, localNow) > 0);

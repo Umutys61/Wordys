@@ -411,6 +411,17 @@ public class ScreenshotTour : MonoBehaviour
         FindFirstObjectByType<WeeklyQuestCard>().Refresh(data, sunday);
         yield return Wait(0.5f);
         yield return Shot("weekly_home_last_day");
+
+        // Home left open past midnight into Monday: the once-a-second check rolls the card to the new week.
+        var card = FindFirstObjectByType<WeeklyQuestCard>();
+        var monday = sunday.Date.AddDays(1).AddMinutes(1);
+        card.RefreshIfDayChanged(data, sunday);
+        int week = quests.Week;
+        card.RefreshIfDayChanged(data, monday);
+        if (quests.Week != week + 1 || quests.Entries.Exists(e => e.Progress > 0 || e.Claimed))
+            Debug.LogError($"Tour: weekly card did not roll over at midnight (week {week} -> {quests.Week})");
+        yield return Wait(0.5f);
+        yield return Shot("weekly_home_next_week");
     }
 
     /// <summary>Taps the first visible button under root whose label contains the text (raycast-checked like a finger).</summary>

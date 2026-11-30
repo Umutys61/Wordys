@@ -186,7 +186,7 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   (300 altın + 1 ipucu, sandık animasyonu), biten turlar `GameManager.EndRound`'da görevlere işleniyor (arşiv sayılmaz),
   olaylar `quest_complete`/`quest_week_done`, altın etiketleri `quest`/`quest_chest`. Ana Sayfa artık kaydırılabilir
   (16:9'da kart sığıyor, uzun telefonda ortalı ve sabit). Ekran turu tour15 (32-41 haftalık, 64-65 kısa ekran), 293 test.
-  Ertelenen küçük şey: Ana Sayfa gece yarısı açık kalırsa kart yeni haftayı bir sonraki ekran değişiminde gösterir.
+  Gece yarısı düzeltmesi: Ana Sayfa açık kalsa da kart gün değişince (Son gün!, yeni hafta) kendini yeniler (tour16 42_weekly_home_next_week).
 - Unity derlemesi/turu şimdilik `C:/Users/Umut/AppData/Local/Temp/Wordys-claude-main` worktree'sinde (kendi Library'si var,
   git'e girmeyen Firebase/StreamingAssets dosyaları kopyalandı). Ana klasör Codex'te (`codex/anlam-bosluklari`).
 - Sıradaki: Codex 09 (`codex/yayin-denetimi`, bitti) ve 10'u gözden geçir; yeni test APK; mağaza görselleri; yayın AAB'si.
