@@ -113,9 +113,10 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-08-kayit-uyumlulugu.md`](gorevler/codex-08-kayit-uyumlulugu.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-09-yayin-denetimi.md`](gorevler/codex-09-yayin-denetimi.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-10-anlam-bosluklari.md`](gorevler/codex-10-anlam-bosluklari.md) | Codex | ✅ Alındı (30 Kas) |
-| [`gorevler/codex-11-gorev-ekonomisi.md`](gorevler/codex-11-gorev-ekonomisi.md) | Codex | Verildi (30 Kas) |
-| [`gorevler/codex-12-ingilizce-anlamlar.md`](gorevler/codex-12-ingilizce-anlamlar.md) | Codex | Sırada (11'den sonra) |
-| [`gorevler/codex-13-yayin-derlemesi.md`](gorevler/codex-13-yayin-derlemesi.md) | Codex | Sırada (12'den sonra) |
+| [`gorevler/codex-11-gorev-ekonomisi.md`](gorevler/codex-11-gorev-ekonomisi.md) | Codex | ✅ Alındı (30 Kas) — öneri A |
+| [`gorevler/codex-12-ingilizce-anlamlar.md`](gorevler/codex-12-ingilizce-anlamlar.md) | Codex | ❌ Alınmadı (genel sıralama anlamları bozdu) → 12b |
+| [`gorevler/codex-12b-ingilizce-anlamlar-duzeltme.md`](gorevler/codex-12b-ingilizce-anlamlar-duzeltme.md) | Codex | Verildi (30 Kas) |
+| [`gorevler/codex-13-yayin-derlemesi.md`](gorevler/codex-13-yayin-derlemesi.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/sohbet-02-ekran-goruntusu-yazilari.md`](gorevler/sohbet-02-ekran-goruntusu-yazilari.md) | ChatGPT / Gemini | Hazır |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |
 
