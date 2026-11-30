@@ -29,7 +29,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
   - Ülke fiyatlarını **elle** düşür (Türkiye ve düşük alım gücü olan ülkeler); otomatik kura bırakma.
     Türkiye başlangıç önerisi (30 Kas 2026, veriyle sonra ayarlanacak): `remove_ads` 79,99 TL · `starter_pack` 79,99 TL ·
     `theme_neon` / `theme_cini` 49,99 TL · `coins_1000` 24,99 TL · `coins_3000` 59,99 TL · `coins_8000` 119,99 TL.
-- ☐ Ödeme profili tamamlanınca **%15 hizmet ücreti dilimine kaydol** (kendiliğinden gelmez, yoksa %30): Play Console › Ayarlar › İlişkili geliştirici hesapları › hesap grubu oluştur › İncele ve kaydol.
+- ✅ (1 Ara 2026, kaydolundu) Ödeme profili tamamlanınca **%15 hizmet ücreti dilimine kaydol** (kendiliğinden gelmez, yoksa %30): Play Console › Ayarlar › İlişkili geliştirici hesapları › hesap grubu oluştur › İncele ve kaydol.
 - ☐ Lisans testi: Play Console › Ayarlar › Lisans testi'ne kendi Gmail'ini ekle (test satın almaları ücretsiz olur).
 
 ## 4. AdMob
