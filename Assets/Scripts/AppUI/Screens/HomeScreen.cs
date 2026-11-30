@@ -25,6 +25,7 @@ public class HomeScreen : ScreenBase
     private ThemedGraphic achSubColor;
     private ThemedGraphic dailyStatusColor, loginStatusColor;
     private RectTransform adArea, homeStack;
+    private WeeklyQuestCard weeklyCard;
     private float nextRefresh;
     private bool bannerPending;
 
@@ -35,17 +36,22 @@ public class HomeScreen : ScreenBase
     private static readonly Color RewardColor = new Color32(0xE0, 0xA0, 0x1A, 255);
     private static readonly Color FreeColor = new Color32(0x2F, 0x6F, 0xD8, 255);
     private static readonly Color AchievementColor = new Color32(0x7A, 0x4F, 0xD6, 255);
+    public static readonly Color QuestColor = new Color32(0xE2, 0x56, 0x8F, 255);
 
 
     protected override void Build(RectTransform root)
     {
         var content = ContentArea(root);
 
-        // Centred vertically: on tall phones the spare height is shared above and below.
-        var stack = UIKit.VStack(content, UIKit.Gap + 6, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 8, 20), "Stack",
-            TextAnchor.MiddleCenter);
-        UIKit.Stretch(stack);
-        homeStack = stack;
+        // Centred vertically: on tall phones the spare height is shared above and below; on short ones
+        // (16:9) the page scrolls.
+        var scroll = UIKit.ScrollList(content, out var stack, UIKit.Gap + 6,
+            new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 8, 20));
+        homeStack = (RectTransform)scroll.transform;
+        UIKit.Stretch(homeStack);
+        stack.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+        stack.gameObject.AddComponent<LayoutElement>();
+        stack.gameObject.AddComponent<FillViewport>();
 
         BuildLogo(stack);
         BuildChapterCard(stack);
@@ -67,6 +73,8 @@ public class HomeScreen : ScreenBase
         CardButton(row2, Icon.Trophy, AchievementColor, L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
             out achStatus, out achSub);
         achSubColor = achSub.GetComponent<ThemedGraphic>();
+
+        weeklyCard = WeeklyQuestCard.Create(stack, QuestColor, OpenWeeklyQuests);
 
         var ad = UIKit.Rect(content, "AdArea");
         UIKit.Bottom(ad, 0, 0, UIKit.Margin, UIKit.Margin);
@@ -345,6 +353,10 @@ public class HomeScreen : ScreenBase
         }
     }
 
+    private void OpenWeeklyQuests()
+    {
+    }
+
     private void Refresh()
     {
         if (SaveStore.Instance == null)
@@ -366,6 +378,7 @@ public class HomeScreen : ScreenBase
         chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);
 
         UIKit.ButtonLabel(playButton).text = L.Get("play_level", journey.Level);
+        weeklyCard.Refresh(Data, DateTime.Now);
         var spec = LevelRules.Get(journey.Level);
         hardText.text = L.Get("hard_level_sticker", spec.MaxGuesses);
         hardBadge.SetActive(spec.IsHard);
