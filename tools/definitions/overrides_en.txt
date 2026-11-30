@@ -1,0 +1,136 @@
+# Elle düzeltilen İngilizce anlamlar. Kapsam: Günün Kelimesi'nin ilk 365 günü.
+# WordNet 3.0 ve Kart 12'deki inceleme esas alındı. Tanımlar oyun için sadeleştirildi.
+# Biçim: KELİME<TAB>anlam  (# ile başlayan satırlar yok sayılır)
+ADMIT	To acknowledge that something is true.
+ADOPT	To take on something as your own, such as an idea, practice, or child.
+AISLE	A passage between rows of seats or shelves.
+ALIEN	A living being from another planet.
+ASSET	Something valuable or useful that a person or organization owns or has.
+BADGE	A small emblem worn to show a person's role, rank, or membership.
+BLADE	The flat cutting part of a knife, tool, or machine.
+BLAST	An explosion or the loud sound it makes.
+BLOOD	The red fluid that the heart pumps through the body.
+BOARD	A flat piece of wood or other hard material.
+BOOTH	A small enclosed or partly enclosed space used for a specific purpose.
+BOUND	To move forward in large, energetic jumps.
+BRAVO	An exclamation used to praise a performance.
+BRUSH	A tool with bristles set in a handle, used for cleaning, painting, or grooming.
+BUILD	Make by combining materials and parts.
+BUNNY	An informal word for a rabbit, especially a young one.
+CABLE	A thick wire or group of wires used to carry electricity or signals.
+CANAL	A long, narrow waterway built for boats or to carry water.
+CATCH	To stop and hold something that is moving, usually with your hands.
+CHILL	A noticeable feeling of cold.
+CHOIR	A group of people who sing together.
+CLERK	A person who keeps records, handles paperwork, or serves customers.
+CLOUD	A visible mass of tiny water droplets or ice crystals in the sky.
+CLOWN	A performer who makes people laugh with jokes, tricks, or funny behavior.
+CORPS	An organized group of people, especially a large military unit.
+COVER	To put something over a surface or object to hide or protect it.
+CROWN	A decorative headpiece worn by a king or queen.
+DODGE	To move quickly to one side to avoid someone or something.
+DONOR	A person who gives money, goods, blood, or an organ.
+DOZEN	A group of twelve.
+DRIFT	To move slowly along with a current of air or water.
+DRONE	An aircraft without a pilot on board, often controlled from the ground.
+ENEMY	A person or group that is hostile to someone or actively opposes them.
+EXACT	Completely accurate or precisely matching what was intended.
+EXIST	To be real or present.
+FERRY	A boat that regularly carries people or vehicles across water.
+FIELD	An open area of land, often used to grow crops or play sports.
+FIGHT	To struggle against someone, often by using physical force.
+FLASH	A sudden, brief burst of bright light.
+FLOOD	An overflow of water onto land that is normally dry.
+FLUID	A liquid or gas that can flow and take the shape of its container.
+FRAME	A structure that surrounds and supports a picture, mirror, door, or window.
+GHOST	The spirit of a dead person thought to appear to the living.
+GLOBE	A sphere with a map of Earth on its surface.
+GRACE	Elegance and beauty of movement or expression.
+GRADE	A letter or number that shows how well a student did on a test or assignment.
+GRASS	A plant with narrow green leaves, commonly grown in lawns and fields.
+GROOM	A man who is getting married.
+GROSS	Disgusting or unpleasant.
+GRUNT	To make a short, low sound, especially from effort or discomfort.
+HEART	The muscular organ that pumps blood around the body.
+HORSE	A large animal with hooves and a mane, often ridden or used to pull loads.
+HUMAN	A person.
+IMAGE	A picture or other visual representation of someone or something.
+LABOR	Work, especially hard physical work.
+LAYER	A thickness of material that covers a surface or lies between other materials.
+LEAST	Smallest in amount, degree, or importance.
+LIVER	A large organ that processes nutrients, removes harmful substances from blood, and produces bile.
+LOOSE	Not firmly attached or not fitting tightly.
+MAYBE	Possibly. Used when something might happen or be true.
+MODEL	A representation of something, often made on a smaller scale.
+MOUSE	A small rodent with a pointed nose and a long, thin tail.
+MUMMY	A dead body preserved and wrapped for burial, especially in ancient Egypt.
+NORTH	The direction opposite south, usually at the top of a map.
+OCCUR	To happen or take place.
+OCEAN	One of the vast bodies of salt water that cover most of Earth's surface.
+OLIVE	A small green or black fruit eaten whole or pressed to make oil.
+ORBIT	The curved path one object follows around another in space.
+OWNER	A person who owns something.
+PASTA	Food made from flour dough shaped into pieces such as spaghetti or noodles.
+PEACH	A soft, juicy fruit with fuzzy skin and a hard stone in the center.
+PENNY	A coin worth one cent or one hundredth of a British pound.
+PETTY	Of little importance, especially when given too much attention.
+PHONE	A device used to talk to someone who is far away.
+PHOTO	An image taken with a camera.
+POINT	A unit used to keep score in a game or contest.
+POUND	A unit of weight equal to 16 ounces.
+PRICE	The amount of money needed to buy something.
+PROVE	To show that something is true by giving evidence.
+PULSE	The rhythmic beat felt in an artery as the heart pumps blood.
+QUEST	A long or difficult search for something important.
+RALLY	To come together or encourage others to come together for a common purpose.
+RIDER	A person who rides an animal, bicycle, or motorcycle.
+RIGHT	Correct, true, or in accordance with what is fair.
+SCALE	A device used to weigh people or objects.
+SCOUT	A person sent ahead to explore or gather information.
+SENSE	An ability, such as sight or hearing, that lets you notice what is around you.
+SERVE	To bring food or drink to someone.
+SHADE	An area of relative darkness where direct light is blocked.
+SHARE	To let others use or have part of something.
+SHARP	Having a thin edge or fine point that can cut or pierce.
+SHEEP	A farm animal with a thick wool coat.
+SHEET	A large, thin, flat piece of material such as paper, cloth, or metal.
+SHELL	The hard outer covering of an egg, nut, or animal such as a turtle or clam.
+SHIFT	To move or change from one position or direction to another.
+SHOVE	To push someone or something roughly or forcefully.
+SIREN	A device that makes a loud warning sound, such as on an ambulance.
+SLIDE	To move smoothly along a surface while staying in contact with it.
+SNEAK	To move quietly and secretly so that no one notices.
+SOLID	Firm and holding its own shape, like wood or ice.
+SPACE	The vast area beyond Earth's atmosphere.
+SPARK	A tiny, brief flash of light or a glowing particle thrown off by a fire.
+SPITE	A desire to hurt, annoy, or upset someone.
+SPLIT	To separate or divide into parts.
+SQUAD	A small group of people organized to work or act together.
+STATE	A region with its own government that is part of a larger country.
+STEAM	Water vapor given off when water boils.
+STIFF	Hard to bend or move.
+STING	A sharp pain or small wound caused by an insect's stinger.
+STRAW	The dry stems of grain plants, or a thin tube used to drink through.
+STRAY	To wander away from the place or path where you are meant to be.
+STUDY	To spend time learning about a subject, often by reading or practicing.
+SWEAR	To use offensive words or make a serious promise.
+SWEEP	To clean a floor or other surface by pushing dirt away with a broom.
+SWEPT	Past tense and past participle of sweep, meaning to clear dust or dirt with a broom.
+SWING	To move back and forth or in a curve.
+TASTE	The sense that lets you tell flavors apart.
+TENSE	Nervous and unable to relax, or held tight under strain.
+THING	An object or entity whose name is unknown or unimportant.
+TIGER	A large wild cat with orange fur and black stripes.
+TIGHT	Held firmly in place or fitting closely with little room to move.
+TOUGH	Very difficult to do, deal with, or endure.
+TOXIC	Poisonous or harmful to living things.
+TRACE	A tiny amount or faint sign left by something.
+TRAMP	To walk heavily or for a long distance.
+TRIBE	A community of people who share a culture and often a common ancestry.
+VIDEO	A recording of moving images, usually with sound.
+VILLA	A large house, often in the countryside or used as a vacation home.
+VIRUS	A tiny infectious agent that can reproduce only inside living cells.
+WEIRD	Strikingly odd or unusual.
+WHALE	A large marine mammal that breathes air through a blowhole.
+WHEAT	A grain crop whose seeds are ground to make flour for bread and other foods.
+WHEEL	A round part that turns on an axle, allowing a vehicle or machine to move.

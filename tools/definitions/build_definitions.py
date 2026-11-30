@@ -18,14 +18,14 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-from daily_audit import audit_lines
+from daily_audit import audit_lines, load_calendar
 
 
 ROOT = Path(__file__).resolve().parents[2]
 WORDS = ROOT / "Assets/Resources/Words"
 DOCS = ROOT / "docs/wordlists"
 CACHE = Path(__file__).resolve().parent / "cache"
-OVERRIDES = Path(__file__).resolve().parent / "overrides_tr.txt"
+OVERRIDES = {lang: CACHE.parent / f"overrides_{lang}.txt" for lang in ("tr", "en")}
 TR_UPPER = str.maketrans("iı", "İI")
 TR_LOWER = str.maketrans("İI", "iı")
 TR_ALPHABET = {letter: index for index, letter in enumerate("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ")}
@@ -549,7 +549,12 @@ def english_definitions(path, words):
                         gloss = line.decode("ascii").split("|", 1)[1].split('; "', 1)[0].strip()
                         label = LABELS.match(gloss)
                         if (not label or not UNSUITABLE_LABEL.search(label[0])) and not UNSUITABLE_TEXT.search(gloss):
-                            glosses[pos, line[:8].decode("ascii")] = format_definition(gloss, "en")
+                            offset = line[:8].decode("ascii")
+                            # COMET's only WordNet 3.0 sense exceeds the UI limit.
+                            if (pos, offset) == ("noun", "09251407"):
+                                gloss = gloss.removeprefix("(astronomy) ").replace("relatively ", "", 1)
+                                gloss = gloss.replace("extraterrestrial ", "", 1)
+                            glosses[pos, offset] = format_definition(gloss, "en")
 
     found = {}
     for word in words:
@@ -642,12 +647,12 @@ def write_coverage(targets, definitions, turkish, new, unresolved, dump, wordnet
     write_text(DOCS / "definitions-coverage.md", "\n".join(lines) + "\n")
 
 
-def apply_overrides(entries, words):
-    """Hand-picked meanings (overrides_tr.txt) replace the source's choice for listed words."""
-    if not OVERRIDES.exists():
+def apply_overrides(entries, words, path):
+    """Apply hand-picked definitions for words in the supplied set."""
+    if not path.exists():
         return 0
     count = 0
-    for line in OVERRIDES.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         word, meaning = line.split("	", 1)
@@ -673,11 +678,13 @@ def main():
     else:
         print("WordNet işleniyor…", flush=True)
         english = english_definitions(wordnet, targets["en"])
+        daily = set(load_calendar(WORDS / "en/daily_5.txt", "en"))
+        print(f"en: {apply_overrides(english, daily, OVERRIDES['en'])} elle düzeltilmiş anlam", flush=True)
     definitions = {
         "tr": {word: entry.meaning for word, entry in turkish.items()},
         "en": english,
     }
-    print(f"tr: {apply_overrides(definitions['tr'], targets['tr'])} elle düzeltilmiş anlam", flush=True)
+    print(f"tr: {apply_overrides(definitions['tr'], targets['tr'], OVERRIDES['tr'])} elle düzeltilmiş anlam", flush=True)
     if not all(definitions.values()):
         raise SystemExit("Kaynaklardan en az biri hiç anlam üretmedi.")
     for language, entries in definitions.items():
