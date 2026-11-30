@@ -11,9 +11,13 @@ using System.Linq;
 // quest_long_word | 6+ harfli 5 kelime bul | Find 5 words of 6+ letters
 // quest_streak_days | 4 gün oyna | Play on 4 days
 
+// Operations that can start a week accept the highest level; the badge reads the current board.
+
 namespace Wordys.Core
 {
     public enum QuestEvent { LevelWon, DailySolved, FreePlayWon, DayPlayed }
+
+    public enum QuestRoundKind { Journey, Daily, DailyArchive, FreePlay }
 
     public struct QuestContext
     {
@@ -29,13 +33,16 @@ namespace Wordys.Core
         public string TextKey => "quest_" + Id;
         public int Target { get; }
         public int Reward { get; }
+        public int MinLevel { get; }
         internal Func<QuestEvent, QuestContext, bool> Matches { get; }
 
-        internal QuestDef(string id, int target, int reward, Func<QuestEvent, QuestContext, bool> matches)
+        internal QuestDef(string id, int target, int reward, Func<QuestEvent, QuestContext, bool> matches,
+                          int minLevel = 1)
         {
             Id = id;
             Target = target;
             Reward = reward;
+            MinLevel = minLevel;
             Matches = matches;
         }
     }
@@ -71,7 +78,7 @@ namespace Wordys.Core
             new QuestDef("no_hint", 8, 200, (e, ctx) => e == QuestEvent.LevelWon && !ctx.UsedHint),
             new QuestDef("fast_win", 3, 150, (e, ctx) => IsWin(e) && ctx.Guesses >= 1 && ctx.Guesses <= 3),
             new QuestDef("free_play", 5, 150, (e, _) => e == QuestEvent.FreePlayWon),
-            new QuestDef("long_word", 5, 200, (e, ctx) => IsWin(e) && ctx.WordLength >= 6),
+            new QuestDef("long_word", 5, 200, (e, ctx) => IsWin(e) && ctx.WordLength >= 6, LevelRules.SixLetterUnlock),
             new QuestDef("streak_days", 4, 150, (e, _) => e == QuestEvent.DayPlayed)
         });
 
@@ -86,21 +93,42 @@ namespace Wordys.Core
             return null;
         }
 
-        public static void EnsureWeek(WeeklyQuestState s, DateTime localNow)
+        public static void EnsureWeek(WeeklyQuestState s, DateTime localNow) =>
+            EnsureWeek(s, localNow, int.MaxValue);
+
+        public static void EnsureWeek(WeeklyQuestState s, DateTime localNow, int highestLevel)
         {
             int week = WeekNumber(localNow);
             if (s.Week >= week && s.Week <= LastWeek && HasValidEntries(s.Entries))
                 return;
 
-            s.Entries = SelectEntries(week);
+            s.Entries = SelectEntries(week, Math.Max(1, highestLevel));
             s.Week = week;
             s.PlayedDays = 0;
             s.ChestClaimed = false;
         }
 
-        public static void Record(WeeklyQuestState s, DateTime localNow, QuestEvent e, QuestContext ctx)
+        public static void RecordRound(WeeklyQuestState s, DateTime localNow, QuestRoundKind kind, bool won,
+                                       QuestContext ctx, int highestLevel)
         {
-            if (!IsCurrentWeek(s, localNow))
+            QuestEvent win;
+            switch (kind)
+            {
+                case QuestRoundKind.Journey: win = QuestEvent.LevelWon; break;
+                case QuestRoundKind.Daily: win = QuestEvent.DailySolved; break;
+                case QuestRoundKind.FreePlay: win = QuestEvent.FreePlayWon; break;
+                default: return;
+            }
+
+            Record(s, localNow, QuestEvent.DayPlayed, ctx, highestLevel);
+            if (won)
+                Record(s, localNow, win, ctx, highestLevel);
+        }
+
+        public static void Record(WeeklyQuestState s, DateTime localNow, QuestEvent e, QuestContext ctx,
+                                  int highestLevel = int.MaxValue)
+        {
+            if (!IsCurrentWeek(s, localNow, highestLevel))
                 return;
 
             if (e == QuestEvent.DayPlayed)
@@ -120,13 +148,25 @@ namespace Wordys.Core
             }
         }
 
-        public static bool CanClaim(WeeklyQuestState s, DateTime localNow, string id) =>
-            FindClaimable(s, localNow, id) != null;
+        public static bool CanClaim(WeeklyQuestState s, DateTime localNow, string id, int highestLevel = int.MaxValue) =>
+            FindClaimable(s, localNow, id, highestLevel) != null;
+
+        public static int ClaimableCount(WeeklyQuestState s, DateTime localNow)
+        {
+            if (s.Week != WeekNumber(localNow) || !HasValidEntries(s.Entries))
+                return 0;
+
+            int count = s.Entries.Count(IsClaimable);
+            return IsChestReady(s) ? count + 1 : count;
+        }
+
+        public static TimeSpan TimeLeft(DateTime localNow) =>
+            TimeSpan.FromTicks(TicksPerWeek - localNow.Ticks % TicksPerWeek);
 
         /// <summary>Marks the quest claimed and returns its coin reward, or zero if unavailable.</summary>
-        public static int Claim(WeeklyQuestState s, DateTime localNow, string id)
+        public static int Claim(WeeklyQuestState s, DateTime localNow, string id, int highestLevel = int.MaxValue)
         {
-            var entry = FindClaimable(s, localNow, id);
+            var entry = FindClaimable(s, localNow, id, highestLevel);
             if (entry == null)
                 return 0;
 
@@ -134,13 +174,13 @@ namespace Wordys.Core
             return GetDefinition(entry.Id).Reward;
         }
 
-        public static bool WeekChestReady(WeeklyQuestState s, DateTime localNow) =>
-            IsCurrentWeek(s, localNow) && !s.ChestClaimed && s.Entries.All(entry => entry.Claimed);
+        public static bool WeekChestReady(WeeklyQuestState s, DateTime localNow, int highestLevel = int.MaxValue) =>
+            IsCurrentWeek(s, localNow, highestLevel) && IsChestReady(s);
 
         /// <summary>Marks the chest claimed and returns its rewards, or null if unavailable.</summary>
-        public static ChestContent ClaimWeekChest(WeeklyQuestState s, DateTime localNow)
+        public static ChestContent ClaimWeekChest(WeeklyQuestState s, DateTime localNow, int highestLevel = int.MaxValue)
         {
-            if (!WeekChestReady(s, localNow))
+            if (!WeekChestReady(s, localNow, highestLevel))
                 return null;
 
             s.ChestClaimed = true;
@@ -150,32 +190,39 @@ namespace Wordys.Core
         private static bool IsWin(QuestEvent e) =>
             e == QuestEvent.LevelWon || e == QuestEvent.DailySolved || e == QuestEvent.FreePlayWon;
 
-        private static bool IsCurrentWeek(WeeklyQuestState s, DateTime localNow)
+        private static bool IsCurrentWeek(WeeklyQuestState s, DateTime localNow, int highestLevel)
         {
-            EnsureWeek(s, localNow);
+            EnsureWeek(s, localNow, highestLevel);
             // A clock rollback must not reopen previously claimed rewards.
             return s.Week == WeekNumber(localNow);
         }
 
-        private static WeeklyQuestEntry FindClaimable(WeeklyQuestState s, DateTime localNow, string id)
+        private static WeeklyQuestEntry FindClaimable(WeeklyQuestState s, DateTime localNow, string id, int highestLevel)
         {
-            if (!IsCurrentWeek(s, localNow))
+            if (!IsCurrentWeek(s, localNow, highestLevel))
                 return null;
 
             var entry = s.Entries.Find(item => item.Id == id);
-            return entry != null && !entry.Claimed && entry.Progress >= GetDefinition(id).Target ? entry : null;
+            return entry != null && IsClaimable(entry) ? entry : null;
         }
+
+        private static bool IsClaimable(WeeklyQuestEntry entry) =>
+            !entry.Claimed && entry.Progress >= GetDefinition(entry.Id).Target;
+
+        private static bool IsChestReady(WeeklyQuestState s) =>
+            !s.ChestClaimed && s.Entries.All(entry => entry.Claimed);
 
         private static bool HasValidEntries(List<WeeklyQuestEntry> entries) =>
             entries?.Count == QuestsPerWeek &&
             entries.All(entry => entry != null && GetDefinition(entry.Id) != null) &&
             entries.Select(entry => entry.Id).Distinct().Count() == QuestsPerWeek;
 
-        private static List<WeeklyQuestEntry> SelectEntries(int week)
+        private static List<WeeklyQuestEntry> SelectEntries(int week, int highestLevel)
         {
-            int count = Pool.Count;
+            var eligible = Pool.Where(quest => quest.MinLevel <= highestLevel).ToArray();
+            int count = eligible.Length;
             int combinations = count * (count - 1) * (count - 2) / 6;
-            // Step 17 visits all 56 unordered trios in the current pool, with a new trio each week.
+            // Step 17 visits all trios in either current pool (35 or 56 combinations).
             int index = (week - 1) * 17 % combinations;
 
             for (int first = 0; first < count - 2; first++)
@@ -184,9 +231,9 @@ namespace Wordys.Core
                         if (index-- == 0)
                             return new List<WeeklyQuestEntry>
                             {
-                                new WeeklyQuestEntry { Id = Pool[first].Id },
-                                new WeeklyQuestEntry { Id = Pool[second].Id },
-                                new WeeklyQuestEntry { Id = Pool[third].Id }
+                                new WeeklyQuestEntry { Id = eligible[first].Id },
+                                new WeeklyQuestEntry { Id = eligible[second].Id },
+                                new WeeklyQuestEntry { Id = eligible[third].Id }
                             };
 
             throw new InvalidOperationException("The weekly quest pool did not produce a trio.");

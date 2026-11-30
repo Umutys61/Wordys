@@ -253,6 +253,107 @@ namespace Wordys.Core.Tests
             Assert.That(save.Quests.Entries.All(entry => entry.Progress == 0 && !entry.Claimed), Is.True);
         }
 
+        [Test]
+        public void RestrictedPoolSelectsDeterministicDistinctTriosAcrossWeeks()
+        {
+            var state = new WeeklyQuestState();
+            string[] previous = null;
+            for (int offset = 0; offset < 200; offset++)
+            {
+                DateTime day = Monday.AddDays(offset * 7);
+                var fresh = new WeeklyQuestState();
+                WeeklyQuests.EnsureWeek(state, day, 100);
+                WeeklyQuests.EnsureWeek(fresh, day.AddDays(6), 100);
+                var ids = state.Entries.Select(entry => entry.Id).ToArray();
+                Assert.That(ids, Has.Length.EqualTo(3));
+                Assert.That(ids, Is.Unique);
+                Assert.That(ids, Does.Not.Contain("long_word"));
+                Assert.That(ids, Is.Not.EqualTo(previous));
+                Assert.That(fresh.Entries.Select(entry => entry.Id), Is.EqualTo(ids));
+                previous = ids;
+            }
+        }
+
+        [Test]
+        public void UnlockingLengthOnlyAffectsNewWeeks()
+        {
+            var (day, _) = BoardWithQuest("long_word");
+            var state = new WeeklyQuestState();
+            var unlocked = new WeeklyQuestState();
+            WeeklyQuests.EnsureWeek(unlocked, day, 101);
+            Assert.That(unlocked.Entries.Select(entry => entry.Id), Does.Contain("long_word"));
+
+            WeeklyQuests.EnsureWeek(state, day.AddDays(-7), 100);
+            var previous = state.Entries;
+            WeeklyQuests.EnsureWeek(state, day.AddDays(-1), 101);
+            Assert.That(state.Entries, Is.SameAs(previous));
+            WeeklyQuests.EnsureWeek(state, day, 101);
+            Assert.That(state.Entries.Select(entry => entry.Id), Is.EqualTo(unlocked.Entries.Select(entry => entry.Id)));
+        }
+
+        [TestCase(QuestRoundKind.Journey, true, "win_levels")]
+        [TestCase(QuestRoundKind.Daily, true, "daily_solve")]
+        [TestCase(QuestRoundKind.FreePlay, true, "free_play")]
+        [TestCase(QuestRoundKind.Journey, false, null)]
+        [TestCase(QuestRoundKind.Daily, false, null)]
+        [TestCase(QuestRoundKind.FreePlay, false, null)]
+        [TestCase(QuestRoundKind.DailyArchive, true, null)]
+        [TestCase(QuestRoundKind.DailyArchive, false, null)]
+        public void RoundUpdatesOnlyTheMatchingWinAndPlayDay(QuestRoundKind kind, bool won, string winId)
+        {
+            bool countsDay = kind != QuestRoundKind.DailyArchive;
+            foreach (string id in new[] { "win_levels", "daily_solve", "free_play", "streak_days" })
+            {
+                var (day, state) = BoardWithQuest(id);
+                WeeklyQuests.RecordRound(state, day, kind, won, QualifiedWin, 101);
+                var entry = state.Entries.Single(item => item.Id == id);
+                bool advanced = id == winId || (id == "streak_days" && countsDay);
+                Assert.That(entry.Progress, Is.EqualTo(advanced ? 1 : 0), id);
+                Assert.That(state.PlayedDays, Is.EqualTo(countsDay ? 1 : 0));
+            }
+        }
+
+        [Test]
+        public void RoundAndClaimUseTheSuppliedLevelWhenStartingAWeek()
+        {
+            var (day, _) = BoardWithQuest("long_word");
+            var played = new WeeklyQuestState();
+            WeeklyQuests.RecordRound(played, day, QuestRoundKind.DailyArchive, true, QualifiedWin, 100);
+            Assert.That(played.Entries, Is.Empty);
+            Assert.That(WeeklyQuests.ClaimableCount(played, day), Is.Zero);
+            Assert.That(played.Entries, Is.Empty);
+            WeeklyQuests.RecordRound(played, day, QuestRoundKind.Journey, true, QualifiedWin, 100);
+            Assert.That(played.Entries.Select(entry => entry.Id), Does.Not.Contain("long_word"));
+
+            var viewed = new WeeklyQuestState();
+            Assert.That(WeeklyQuests.CanClaim(viewed, day, "long_word", 100), Is.False);
+            Assert.That(viewed.Entries.Select(entry => entry.Id), Does.Not.Contain("long_word"));
+        }
+
+        [Test]
+        public void BadgeCountsCompletedQuestsAndThenTheReadyChest()
+        {
+            var state = new WeeklyQuestState();
+            DateTime sunday = CompleteWeek(state, Monday);
+            Assert.That(WeeklyQuests.ClaimableCount(state, sunday), Is.EqualTo(3));
+            WeeklyQuests.Claim(state, sunday, state.Entries[0].Id);
+            Assert.That(WeeklyQuests.ClaimableCount(state, sunday), Is.EqualTo(2));
+            foreach (var entry in state.Entries.Skip(1))
+                WeeklyQuests.Claim(state, sunday, entry.Id);
+
+            Assert.That(WeeklyQuests.ClaimableCount(state, sunday), Is.EqualTo(1));
+            Assert.That(WeeklyQuests.ClaimableCount(state, sunday.AddDays(1)), Is.Zero);
+            WeeklyQuests.ClaimWeekChest(state, sunday);
+            Assert.That(WeeklyQuests.ClaimableCount(state, sunday), Is.Zero);
+        }
+
+        [Test]
+        public void TimeLeftUsesTheNextMondayAtMidnight()
+        {
+            Assert.That(WeeklyQuests.TimeLeft(Monday.AddMinutes(-1)), Is.EqualTo(TimeSpan.FromMinutes(1)));
+            Assert.That(WeeklyQuests.TimeLeft(Monday), Is.EqualTo(TimeSpan.FromDays(7)));
+        }
+
         private static (DateTime Day, WeeklyQuestState State) BoardWithQuest(string id)
         {
             var state = new WeeklyQuestState();
