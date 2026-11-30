@@ -9,11 +9,19 @@ namespace Wordys.EconomySim
     internal record Profile(string Name, int LevelAttempts, int DailyInterval, int ArchivesPerDay,
         int RewardedAds, double HintChance, int ShieldStock);
 
+    internal record Scenario(string Name, int ThemePricePercent, int QuestRewardPercent)
+    {
+        public int ThemePrice(ThemeDefinition theme) => theme.CoinPrice * ThemePricePercent / 100;
+    }
+
+    internal record WeekResult(int Number, DateTime FirstDay, int Days, int Quests, bool Chest, bool Doubled);
+
     internal record DayResult(int Number, long Earned, long Spent, int Balance, int Level, string[] Themes);
 
     internal sealed class SimulationResult
     {
         public Profile Profile { get; }
+        public List<WeekResult> Weeks { get; } = new List<WeekResult>();
         public List<DayResult> Days { get; } = new List<DayResult>();
         public Dictionary<(string Direction, string Tag), long> Movements { get; } =
             new Dictionary<(string Direction, string Tag), long>();
@@ -75,6 +83,8 @@ namespace Wordys.EconomySim
         private readonly EconomyConfig economy = EconomyConfig.Default;
         private readonly SaveData save = new SaveData().Repair();
         private readonly SimulationResult result;
+        private readonly Scenario scenario;
+        private Action deferredJourneyBonus;
         private int adsLeft;
         private long earnedToday, spentToday;
 
@@ -82,9 +92,10 @@ namespace Wordys.EconomySim
         private JourneyState Journey => save.Journey(SimulationInputs.Language);
         private DailyState Daily => save.DailyFor(SimulationInputs.Language);
 
-        public EconomySimulation(Profile profile, SimulationInputs inputs, int seed)
+        public EconomySimulation(Profile profile, SimulationInputs inputs, int seed, Scenario scenario)
         {
             this.inputs = inputs;
+            this.scenario = scenario;
             random = new Random(seed);
             result = new SimulationResult(profile);
         }
@@ -112,6 +123,7 @@ namespace Wordys.EconomySim
             var existingThemes = new HashSet<string>(save.Themes.Owned, StringComparer.Ordinal);
             earnedToday = spentToday = 0;
             adsLeft = Profile.RewardedAds;
+            deferredJourneyBonus = null;
 
             var login = LoginCalendar.Claim(save.Login, date);
             if (login.CanClaim && login.Day == 7)
@@ -126,11 +138,13 @@ namespace Wordys.EconomySim
                 // Replenish only up to the stock chosen for the profile.
             }
             if ((number - 1) % Profile.DailyInterval == 0)
-                PlayToday(today);
+                PlayToday(date, today);
 
             PlayArchive(date, today);
             for (int round = 0; round < Profile.LevelAttempts; round++)
                 PlayJourney(date);
+
+            ClaimWeeklyRewards(date);
 
             foreach (var achievement in Achievements.All)
                 Achievements.Claim(save, achievement);
@@ -138,7 +152,7 @@ namespace Wordys.EconomySim
             {
                 if (inputs.Themes.IsOwned(save, theme.Id))
                     continue;
-                if (!inputs.Themes.BuyWithCoins(save, theme.Id))
+                if (!BuyTheme(theme))
                     break;
                 result.ThemeDays.Add(theme.Id, number);
             }
@@ -156,6 +170,7 @@ namespace Wordys.EconomySim
             string word = inputs.JourneyPickers[spec.WordLength].Pick(Journey.Used(spec.WordLength), random);
             bool hintUsed = random.NextDouble() < Profile.HintChance && UseHint();
             var round = PlayRound(spec.WordLength, spec.MaxGuesses, spec.IsHard, hintUsed);
+            RecordQuest(date, QuestRoundKind.Journey, round, spec.WordLength, spec.IsHard, hintUsed);
             result.LevelAttempts++;
             if (spec.IsHard)
                 result.HardAttempts++;
@@ -172,22 +187,23 @@ namespace Wordys.EconomySim
             result.LevelWins++;
             result.WinGuesses += round.Guesses;
 
-            if (outcome.Chest != null && WatchAd(date))
+            if (outcome.Chest != null)
+                OfferJourneyBonus(date, () => JourneyProgress.ApplyChest(save, Chests.Bonus(outcome.Chest), "chest_double"));
+            else
             {
-                JourneyProgress.ApplyChest(save, Chests.Bonus(outcome.Chest), "chest_double");
-                return;
+                var rewards = new RoundRewardState();
+                if (RewardedRules.CanDoubleCoins(outcome.Coins, false, rewards))
+                    OfferJourneyBonus(date, () => RewardedRules.ClaimDoubleCoins(save, outcome.Coins, rewards));
             }
-            var rewards = new RoundRewardState();
-            if (RewardedRules.CanDoubleCoins(outcome.Coins, false, rewards) && WatchAd(date))
-                RewardedRules.ClaimDoubleCoins(save, outcome.Coins, rewards);
         }
 
-        private void PlayToday(int today)
+        private void PlayToday(DateTime date, int today)
         {
             string word = DailyWord.WordFor(today, inputs.DailyCalendar);
             DailyProgress.BeginAttempt(Daily, today, word);
             var round = PlayRound(word.Length, LevelRules.NormalGuesses, hard: false, hintUsed: false);
             DailyProgress.ApplyResult(Daily, today, round.Won, round.Guesses, GuessRows(word, round));
+            RecordQuest(date, QuestRoundKind.Daily, round, word.Length);
             result.DailyAttempts++;
             if (round.Won)
             {
@@ -230,8 +246,77 @@ namespace Wordys.EconomySim
                 var round = PlayRound(archive.Word.Length, LevelRules.NormalGuesses, hard: false, hintUsed: false);
                 archive.Guesses.AddRange(GuessRows(archive.Word, round));
                 archive.Won = round.Won;
+                RecordQuest(date, QuestRoundKind.DailyArchive, round, archive.Word.Length);
                 result.ArchiveRounds++;
             }
+        }
+
+        private void RecordQuest(DateTime date, QuestRoundKind kind, (bool Won, int Guesses) round,
+            int length, bool hard = false, bool hintUsed = false)
+        {
+            var context = new QuestContext
+            {
+                Hard = hard, UsedHint = hintUsed, Guesses = round.Guesses, WordLength = length
+            };
+            WeeklyQuests.RecordRound(save.Quests, date, kind, round.Won, context, QuestRewards.HighestLevel(save));
+        }
+
+        private void ClaimWeeklyRewards(DateTime date)
+        {
+            int weekNumber = WeeklyQuests.WeekNumber(date);
+            if (result.Weeks.Count == 0 || result.Weeks[^1].Number != weekNumber)
+                result.Weeks.Add(new WeekResult(weekNumber, date, 0, 0, false, false));
+
+            int highestLevel = QuestRewards.HighestLevel(save);
+            WeeklyQuests.EnsureWeek(save.Quests, date, highestLevel);
+            foreach (var entry in save.Quests.Entries)
+            {
+                if (scenario.QuestRewardPercent == 100)
+                    QuestRewards.ClaimQuest(save, date, entry.Id);
+                else
+                {
+                    int reward = WeeklyQuests.Claim(save.Quests, date, entry.Id, highestLevel);
+                    if (reward > 0)
+                        CoinFlow.Earn(save, reward * scenario.QuestRewardPercent / 100, "quest");
+                }
+            }
+
+            var chest = QuestRewards.ClaimChest(save, date);
+            bool doubled = chest != null && WatchAd(date);
+            if (doubled)
+                JourneyProgress.ApplyChest(save, Chests.Bonus(chest), "quest_chest");
+            if (deferredJourneyBonus != null && WatchAd(date))
+                deferredJourneyBonus();
+
+            var week = result.Weeks[^1];
+            result.Weeks[^1] = week with
+            {
+                Days = week.Days + 1,
+                Quests = save.Quests.Entries.Count(entry => entry.Claimed),
+                Chest = save.Quests.ChestClaimed,
+                Doubled = week.Doubled || doubled
+            };
+        }
+
+        private void OfferJourneyBonus(DateTime date, Action apply)
+        {
+            // Let the weekly chest use the final ad before falling back to a Journey bonus.
+            if (adsLeft == 1 && !save.Quests.ChestClaimed)
+            {
+                deferredJourneyBonus ??= apply;
+            }
+            else if (WatchAd(date))
+                apply();
+        }
+
+        private bool BuyTheme(ThemeDefinition theme)
+        {
+            if (scenario.ThemePricePercent == 100)
+                return inputs.Themes.BuyWithCoins(save, theme.Id);
+            if (!CoinFlow.Spend(save, scenario.ThemePrice(theme), "theme"))
+                return false;
+            save.Themes.Owned.Add(theme.Id);
+            return true;
         }
 
         private bool UseHint()
