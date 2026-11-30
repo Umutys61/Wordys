@@ -353,9 +353,7 @@ public class HomeScreen : ScreenBase
         }
     }
 
-    private void OpenWeeklyQuests()
-    {
-    }
+    private void OpenWeeklyQuests() => AppUI.Instance.Popups.Show<WeeklyQuestsPopup>();
 
     private void Refresh()
     {

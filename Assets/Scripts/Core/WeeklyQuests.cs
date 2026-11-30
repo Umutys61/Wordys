@@ -67,6 +67,8 @@ namespace Wordys.Core
     public static class WeeklyQuests
     {
         public const int QuestsPerWeek = 3;
+        public const int ChestCoins = 300;
+        public const int ChestHints = 1;
         private const long TicksPerWeek = 7 * TimeSpan.TicksPerDay;
         private static readonly int LastWeek = WeekNumber(DateTime.MaxValue);
 
@@ -184,7 +186,7 @@ namespace Wordys.Core
                 return null;
 
             s.ChestClaimed = true;
-            return new ChestContent { Coins = 300, HintTokens = 1 };
+            return new ChestContent { Coins = ChestCoins, HintTokens = ChestHints };
         }
 
         private static bool IsWin(QuestEvent e) =>
