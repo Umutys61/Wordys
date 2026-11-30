@@ -170,3 +170,4 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   `RecordRound`, rozet sayısı, kalan süre — Sprint 3 ekranı buna bağlı, ÖNCE bu) → 08 eski kayıt uyumluluğu testleri →
   09 `tools/check_release.py` yayın öncesi denetim → 10 Türkçe anlam boşlukları (Günün Kelimesi önce).
   Codex'e verilecek mesaj: "docs/gorevler/codex-07-gorev-kurallari.md kartını oku ve uygula; bitince 08, 09, 10."
+- ✅ main GitHub'a push edildi (30 Kas, `c2ffc85`): Sprint 2, Codex 02-06, kartlar 07-10 uzakta. Codex'e 07 verilebilir.
