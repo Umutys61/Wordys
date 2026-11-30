@@ -233,3 +233,7 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   ayrıca derlendi, 0 hata) + LeaderboardSync (4 tablo kimliği BOŞ), İstatistik > Yolculuk'ta "Sıralama" düğmesi
   (yalnızca editör/Windows turunda görünür; telefonda Play Games açılana kadar gizli), olay `leaderboard_open`.
   Açılması için Umut'un Play Console adımları: `docs/play-games-kurulum.md` (eklenti APP_ID olmadan çökebilir, EDM'siz eklenecek).
+- ✅ Haftalık görev "AL" düğmesi (Umut: şekli garipti; "Dolu altın düğme"yi seçti): `UIKit.ClaimButton` — düz yuvarlak köşeli
+  altın dikdörtgen (hap/kabartma yok), koyu yazı + kehribar altın simgesi, hafif nabız (`ClaimPulse`). Ana Sayfa kartında ve görev
+  penceresinde aynı. Tur bir hata yakaladı: panel zemini dokunma almıyordu (raycastTarget) → düzeltildi. Sıralama düğmesi
+  İstatistik'te turda görüldü.

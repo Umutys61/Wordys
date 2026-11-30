@@ -379,6 +379,50 @@ public static class UIKit
     /// <summary>Coin icon (used in counters and flying coins).</summary>
     public static Image Coin(Transform parent, float size) => IconImage(parent, global::Icon.Coin, "coin", size);
 
+    /// <summary>Dark ink on the gold claim button: readable on gold in light and dark themes alike.</summary>
+    public static readonly Color ClaimInk = new Color32(0x2B, 0x1E, 0x00, 255);
+
+    /// <summary>
+    /// A reward ready to take: solid gold capsule (not the theme's button style, so it always reads as gold),
+    /// dark coin + text, gently pulsing. onClick null: just the look (the whole card is the button).
+    /// </summary>
+    public static RectTransform ClaimButton(Transform parent, string text, float fontSize, float coinSize, Action onClick)
+    {
+        // Flat rounded rectangle like the other buttons (no capsule, no raised lip), content centred.
+        var pill = Panel(parent, "coin", "Claim", Look.Flat, ButtonRadius);
+        var h = pill.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = 6;
+        h.childAlignment = TextAnchor.MiddleCenter;
+        h.padding = new RectOffset(16, 16, 4, 4);
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = h.childForceExpandHeight = false;
+        var coin = IconImage(pill, global::Icon.Coin, "coin", coinSize);
+        Fixed(coin, new Color32(0x9A, 0x62, 0x00, 255)); // deep amber: an embossed coin, not a black dot
+        var label = Label(pill, text, fontSize, "coin", style: FontStyles.Bold);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        Fixed(label, ClaimInk);
+        pill.gameObject.AddComponent<ClaimPulse>();
+
+        if (onClick != null)
+        {
+            var button = pill.gameObject.AddComponent<Button>();
+            var face = pill.GetComponent<Image>();
+            face.raycastTarget = true; // panels ignore touches by default
+            button.targetGraphic = face;
+            var colors = button.colors;
+            colors.highlightedColor = colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f);
+            button.colors = colors;
+            button.onClick.AddListener(() =>
+            {
+                SfxPlayer.Instance?.Play(Sfx.Button);
+                onClick();
+            });
+            // Pressed: darkens. No PressSink: its squeeze is a scale, which the pulse already drives.
+        }
+        return pill;
+    }
+
     // ---- buttons -------------------------------------------------------------------
 
     /// <summary>

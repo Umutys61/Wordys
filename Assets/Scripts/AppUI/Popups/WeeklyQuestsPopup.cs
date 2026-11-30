@@ -87,11 +87,9 @@ public class WeeklyQuestsPopup : Popup
 
         if (claimable)
         {
-            var button = UIKit.Button(row, $"{def.Reward} {L.Get("weekly_claim")}", null, "coin", "background", BtnSize.Small);
-            var label = UIKit.ButtonLabel(button);
-            UIKit.Size(button, button.GetComponent<LayoutElement>().preferredHeight,
-                Mathf.Ceil(label.GetPreferredValues(label.text).x) + 72);
-            button.onClick.AddListener(() => Claim(entry.Id, (RectTransform)button.transform));
+            RectTransform button = null;
+            button = UIKit.ClaimButton(row, $"{def.Reward}  {L.Get("weekly_claim")}", 32, 38, () => Claim(entry.Id, button));
+            UIKit.Size(button, height: 68);
         }
         else if (entry.Claimed)
             UIKit.IconImage(row, Icon.Check, "accent", 44);

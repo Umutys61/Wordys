@@ -116,15 +116,14 @@ public class WeeklyQuestCard : MonoBehaviour
         // Right column, fixed width so the bars line up: count, "AL" or a tick.
         var end = UIKit.HStack(row, 0, null, "End", TextAnchor.MiddleRight, expandWidth: false);
         end.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        UIKit.Size(end, width: 96);
+        UIKit.Size(end, width: 112);
         if (entry.Claimed)
             UIKit.IconImage(end, Icon.Check, "accent", 34);
         else if (done)
         {
-            var pill = UIKit.Pill(end, "coin", "Claim", 4);
-            pill.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(16, 16, 2, 6);
-            var label = UIKit.Label(pill, L.Get("weekly_claim"), 24, "background", style: FontStyles.Bold);
-            label.textWrappingMode = TextWrappingModes.NoWrap;
+            // The whole card opens the quest window, so this is only the look of the button there.
+            var pill = UIKit.ClaimButton(end, L.Get("weekly_claim"), 28, 28, null);
+            UIKit.Size(pill, height: 46);
         }
         else
         {
