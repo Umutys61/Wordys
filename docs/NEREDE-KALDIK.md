@@ -191,3 +191,6 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   git'e girmeyen Firebase/StreamingAssets dosyaları kopyalandı). Ana klasör Codex'te (`codex/anlam-bosluklari`).
 - Sıradaki: Codex 09 (`codex/yayin-denetimi`, bitti) ve 10'u gözden geçir; yeni test APK; mağaza görselleri; yayın AAB'si.
 
+- ✅ Codex 09 (`tools/check_release.py`: 15 TAMAM / 1 UYARI hedef SDK otomatik (API 36) / 0 HATA) ve 10 (TR anlam %98,65,
+  Günün Kelimesi ilk yıl TR 0 eksik; EN'de COMET günü eksik) alındı. 93 yeni anlam okundu; PATATES ve BENZİN elle düzeltildi
+  (`overrides_tr.txt`, toplam 11). Codex 10'u kendi worktree'sinde yaptı (kurala uydu).

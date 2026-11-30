@@ -200,7 +200,7 @@ BELLEK	Bilgisayarda, programı değişmeyen verileri, yapılacak iş için gerek
 BELLİ	Beli olan.
 BENCİL	Yalnız kendini düşünen, kendi çıkarlarını herkesinkinden üstün tutan; kendimci, hodbin, hodkâm, egoist.
 BENZER	Nitelik, görünüş ve yapı bakımından bir başkasına benzeyen veya ona eş olan.
-BENZİN	Ham petrolden elde edilen ve motorda yakıt olarak kullanıla bilen bir hidrokarbon.
+BENZİN	Ham petrolden elde edilen ve motorda yakıt olarak kullanılabilen bir hidrokarbon.
 BERAAT	Aklanma.
 BERBAT	Bakımsız, darmadağın, perişan, viran.
 BERBER	Saç ve sakalın kesilmesi, taranması ve yapılması işiyle uğraşan ya da bunu meslek edinen kişi.
@@ -1405,7 +1405,7 @@ PARLAK	Parlayan, ışıldayan, ışık saçan.
 PARTNER	Takım arkadaşı.
 PASİFİK	Bir okyanus çukuruyla sınırlı, dengesiz ve depremle ilgili kıta kenarı.
 PASTA	Giysilerde dikişli kıvrım.
-PATATES	Patlıcangillerden, yaprakları ve sürgünleri acı bir bitki.
+PATATES	Patlıcangillerden, toprak altındaki yumruları yenen bir bitki; bu bitkinin yumrusu.
 PATEN	Nuz üstünde kaymak için kullanılan, çoğunlukla tabanına, dar uzun bir çelik takılı ayakkabı.
 PATLAK	Patlamış yer.
 PATRON	Sözü geçen paralı kişi.

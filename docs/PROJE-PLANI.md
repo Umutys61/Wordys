@@ -94,6 +94,6 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-06-ekonomi-simulasyonu.md`](gorevler/codex-06-ekonomi-simulasyonu.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-07-gorev-kurallari.md`](gorevler/codex-07-gorev-kurallari.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-08-kayit-uyumlulugu.md`](gorevler/codex-08-kayit-uyumlulugu.md) | Codex | ✅ Alındı (30 Kas) |
-| [`gorevler/codex-09-yayin-denetimi.md`](gorevler/codex-09-yayin-denetimi.md) | Codex | Verildi (30 Kas) |
-| [`gorevler/codex-10-anlam-bosluklari.md`](gorevler/codex-10-anlam-bosluklari.md) | Codex | Sırada (09'dan sonra) |
+| [`gorevler/codex-09-yayin-denetimi.md`](gorevler/codex-09-yayin-denetimi.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-10-anlam-bosluklari.md`](gorevler/codex-10-anlam-bosluklari.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |

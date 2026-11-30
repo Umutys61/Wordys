@@ -10,3 +10,5 @@ HAREKAT	Askerî birliklerin bir amaçla yaptığı hareket; davranışlar.
 KAĞIT	Yazı yazmak, basmak ya da sarmak için kullanılan ince yaprak.
 KAST	Kasıt, amaç; Hindistan'da doğuştan belirlenen toplumsal sınıf.
 REZALET	Alçaklık; utanılacak ve gülünecek iş, ayıp.
+BENZİN	Ham petrolden elde edilen ve motorda yakıt olarak kullanılabilen bir hidrokarbon.
+PATATES	Patlıcangillerden, toprak altındaki yumruları yenen bir bitki; bu bitkinin yumrusu.
