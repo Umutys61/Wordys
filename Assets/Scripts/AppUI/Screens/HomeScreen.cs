@@ -48,6 +48,8 @@ public class HomeScreen : ScreenBase
         var scroll = UIKit.ScrollList(content, out var stack, UIKit.Gap + 6,
             new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 8, 20));
         homeStack = (RectTransform)scroll.transform;
+        // No rubber band: a page that fits stays still under the finger.
+        scroll.movementType = ScrollRect.MovementType.Clamped;
         UIKit.Stretch(homeStack);
         stack.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
         stack.gameObject.AddComponent<LayoutElement>();

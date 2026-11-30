@@ -181,3 +181,13 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - DİKKAT: Codex 08'i ana proje klasöründe yaptı (klasör `codex/kayit-uyumlulugu` dalında kaldı). Ben main'i
   `C:/Users/Umut/AppData/Local/Temp/Wordys-claude-main` worktree'sinde tutuyorum. Codex'ten kendi worktree'sini kullanması istenecek;
   Unity derlemesi/ekran turu ana klasörde yapıldığı için ana klasör main'e dönmeli.
+- ✅ C · Haftalık görevler ekranı (plan `docs/superpowers/plans/2026-11-30-haftalik-gorevler-ekrani.md`, 6 görev):
+  Ana Sayfa'da A1 kartı (2×2'nin altında, pembe), görev penceresi (ödül yalnızca burada, altın sayaca uçar), hafta sandığı
+  (300 altın + 1 ipucu, sandık animasyonu), biten turlar `GameManager.EndRound`'da görevlere işleniyor (arşiv sayılmaz),
+  olaylar `quest_complete`/`quest_week_done`, altın etiketleri `quest`/`quest_chest`. Ana Sayfa artık kaydırılabilir
+  (16:9'da kart sığıyor, uzun telefonda ortalı ve sabit). Ekran turu tour15 (32-41 haftalık, 64-65 kısa ekran), 293 test.
+  Ertelenen küçük şey: Ana Sayfa gece yarısı açık kalırsa kart yeni haftayı bir sonraki ekran değişiminde gösterir.
+- Unity derlemesi/turu şimdilik `C:/Users/Umut/AppData/Local/Temp/Wordys-claude-main` worktree'sinde (kendi Library'si var,
+  git'e girmeyen Firebase/StreamingAssets dosyaları kopyalandı). Ana klasör Codex'te (`codex/anlam-bosluklari`).
+- Sıradaki: Codex 09 (`codex/yayin-denetimi`, bitti) ve 10'u gözden geçir; yeni test APK; mağaza görselleri; yayın AAB'si.
+

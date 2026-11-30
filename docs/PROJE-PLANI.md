@@ -46,7 +46,7 @@ oyuncu başına günde ≥ 1,5 ödüllü reklam.
 |---|---|---|---|---|---|
 | **1** | 30 Kas – 3 Ara | B: seri koruma, sandıkta 2×, başlangıç paketi · yeni test APK | Görev 01: Vikisözlük anlam verisi | Görev S1: mağaza metinleri + test davet mesajı | Test APK'sını oyna · Play Console uygulaması + ürünler · AdMob GDPR mesajı · 12 test kişisini topla |
 | **2** | 4 – 8 Ara | ✅ A: ilk açılış deneyimi · ✅ D: anlamları oyuna bağla + Sözlüğüm ekranı · ✅ Görev 01'i al | Görev 02: haftalık görevler çekirdeği | — | Telefonda dene, geri bildirim |
-| **3** | 9 – 11 Ara | C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | Görev 07 görev kuralları → 08 kayıt uyumluluğu → 09 yayın denetimi → 10 anlam boşlukları | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
+| **3** | 9 – 11 Ara | ✅ C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | Görev 07 görev kuralları → 08 kayıt uyumluluğu → 09 yayın denetimi → 10 anlam boşlukları | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
 | Test | ~12 – 26 Ara | Test geri bildirimleri, Firebase verisiyle ekonomi ayarı | gerekirse yeni kart | — | Testçileri hatırlat |
 | Yayın | ~27 Ara | Üretim sürümü | | | Yayına al |
 
