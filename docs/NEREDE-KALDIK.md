@@ -7,6 +7,10 @@ _Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 30 Kas akşamı
+- Play Console'da uygulama oluşturuldu ("Wordys: Kelime Bulmaca", tr-TR). Uygulama içeriği formları dolduruluyor; cevaplar `docs/store/data-safety.md`'de (Firebase eklendi). Oturum açma bilgileri = Hayır.
+- Bulut kaydı 1.1'e planlandı (`PROJE-PLANI.md` §8). Sıradaki: Umut "Dahili test › Yeni sürüm" ekranına gelince yayın AAB'si derlenecek. Tüccar durumu kararı Umut'ta.
+
 ## Bitenler (commit'li)
 - Oyun çekirdeği, tek yol ilerleme, bölümler + sandıklar, Günün Kelimesi, giriş takvimi.
 - TR + EN kelime listeleri gözden geçirildi; 21 başarım; temalar: Klasik (siyah, zümrüt ışıklı kenar), Aydınlık, Defter, Harf, Orman, Okyanus, Yıldızlı Gece, Gün Batımı, Uzay, Neon, Çini.

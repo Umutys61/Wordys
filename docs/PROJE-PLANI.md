@@ -118,3 +118,11 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-13-yayin-derlemesi.md`](gorevler/codex-13-yayin-derlemesi.md) | Codex | Sırada (12'den sonra) |
 | [`gorevler/sohbet-02-ekran-goruntusu-yazilari.md`](gorevler/sohbet-02-ekran-goruntusu-yazilari.md) | ChatGPT / Gemini | Hazır |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |
+
+## 8 · 1.1 planı (yayından sonra)
+
+| # | İş | Kim | Not |
+|---|---|---|---|
+| 1 | **Bulut kaydı (Play Games Kayıtlı Oyunlar)** — ilerleme (`save.json`) Google hesabına yedeklenir; yeniden kurulumda ve yeni telefonda geri gelir, iki telefon arasında eşleşir | Claude | Umut kararı 30 Kas. Play Games kurulumunun (6b #7b) üstüne gelir. Giriş otomatik ve zorunlu değil → Play "Oturum açma bilgileri" cevabı "Hayır" kalır. Çakışmada (iki cihaz) daha ileri seviyedeki kayıt kazanır, kullanıcıya sorulur. Play Console › Play Games Hizmetleri › Yapılandırma'da "Kayıtlı Oyunlar" açılmalı. |
+
+1.0'da durum: hesap yok; satın alımlar Google Play'den otomatik geri gelir, ilerleme Android otomatik yedeklemesiyle (Google Drive, günde ~1 kez) çoğu zaman geri gelir ama garanti değil.
