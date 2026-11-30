@@ -590,6 +590,9 @@ public static class UIKit
         input.transition = Selectable.Transition.None;
         input.lineType = TMP_InputField.LineType.SingleLine;
         input.characterLimit = 20;
+        // Android: type straight into this box; no extra native text field above the keyboard.
+        input.shouldHideMobileInput = true;
+        input.keyboardType = TouchScreenKeyboardType.Default;
         input.customCaretColor = true;
         input.caretColor = ThemeColors.Get("accent");
         input.caretWidth = 4;
