@@ -49,6 +49,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ✅ Yeni sürüm: `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 2 -LastCode 1` (ilk yükleme için `-LastCode 0`. Sonraki sürümlerde Play Console’da son yüklenen kodu gir ve `VersionCode` değerini artır). Yayın denetimi için Python 3.11+ `python` komutuyla erişilebilir olmalı.
 
 ## 7. Üretim
+- ☐ **Üretimden ÖNCE:** para kazanan geliştiricinin yasal adresi Play'de herkese açık görünür. Ev adresi yerine sanal ofis / şahıs şirketi adresine geç (mali müşavir; GVK 20/B %15 stopaj hesabı aynı görüşmede), Play Console'da yasal adresi ve herkese açık telefonu güncelle.
 - ✅ `ads_config.json` gerçek AdMob kimlikleriyle (29 Kas 2026).
 - ☐ 14 gün dolunca Play Console › Üretime erişim başvurusu → üretim sürümü.
 
