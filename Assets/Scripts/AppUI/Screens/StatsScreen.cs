@@ -74,6 +74,7 @@ public class StatsScreen : ScreenBase
                     (journey.Streak.ToString(), "streak", Icon.Flame, "textPrimary"),
                     (journey.BestStreak.ToString(), "best_streak", Icon.Trophy, "textPrimary"));
                 Distribution(journey.GuessDistribution);
+                LeaderboardButton();
                 break;
 
             case Tab.Daily:
@@ -126,6 +127,22 @@ public class StatsScreen : ScreenBase
     }
 
     /// <summary>Wins by guess count; the most common row is lit in the accent colour.</summary>
+    /// <summary>Opens the Play Games boards (highest level, this week's levels). Hidden without Play Games.</summary>
+    private void LeaderboardButton()
+    {
+        if (Services.Boards == null || !Services.Boards.Available)
+            return;
+        UIKit.Button(list, L.Get("leaderboards"), () =>
+        {
+            Services.Analytics?.Log("leaderboard_open", ("signed_in", Services.Boards.SignedIn));
+            Services.Boards.ShowAll(ok =>
+            {
+                if (!ok)
+                    Effects.Toast(L.Get("leaderboard_failed"));
+            });
+        }, "surfaceAlt", "textPrimary", icon: Icon.Trophy);
+    }
+
     private void Distribution(int[] counts)
     {
         var card = UIKit.Card(list, "Distribution", "surface", 16, 30);

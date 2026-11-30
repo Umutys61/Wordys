@@ -224,6 +224,12 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Paylaşım mesajı: kullanıcı "kareler paylaşılıyor ama renk olarak sadece…" dedi (cümle yarım). Kod 🟩/🟨/⬛ üretiyor;
   ne gördüğü soruldu.
 - Saati ileri alma: 1.0'da dokunulmuyor (öneri). Sıralama tablosu: 1.1 fikri, kullanıcıya nasıl olacağı anlatıldı.
-- Paylaşım: kullanıcının itirazı "kareler var ama kelimeler/harfler görünmüyor". Açıklandı (Günün Kelimesi'nde harf = arkadaşa spoiler);
-  öneri: Günün Kelimesi harfsiz kalsın, Yolculuk/Serbest Oyun'a (kelimeler oyuncuya göre rastgele) harfli paylaşım eklensin. Cevap bekleniyor.
-- Sıralama (1.1, kullanıcı fikri): en yüksek Yolculuk seviyesine göre sıralama (Play Games liderlik tablosu).
+- ✅ Paylaşım (Umut onayladı): Günün Kelimesi harfsiz kalıyor; Yolculuk ve Serbest Oyun sonuç penceresinde harfli paylaşım
+  ("Wordys · Seviye 42", her satır "🟩🟩🟨⬛🟩 → KALEM", kaybedince "Kelime: X"). Paylaş düğmesi Ana Sayfa'nın yanında (pencere uzamıyor).
+  `ShareText.BuildRound` + 2 test. Ekran turunda bakıldı (koyu + açık tema).
+- ✅ Sıralama kodu (Umut "yapalım" dedi): her dilde 2 Play Games tablosu — en yüksek seviye + bu hafta atlanan seviye
+  (Play'in haftalık sıfırlamasıyla aynı: pazar 00:00 Pasifik). Core/Leaderboards.cs (+8 test, 306 toplam), kayıtta `WeeklyClimbs`,
+  Platform/ILeaderboardService + PlayGamesLeaderboardService (`WORDYS_PGS` ile KAPALI; gerçek eklenti v2.3.0 kaynağına karşı
+  ayrıca derlendi, 0 hata) + LeaderboardSync (4 tablo kimliği BOŞ), İstatistik > Yolculuk'ta "Sıralama" düğmesi
+  (yalnızca editör/Windows turunda görünür; telefonda Play Games açılana kadar gizli), olay `leaderboard_open`.
+  Açılması için Umut'un Play Console adımları: `docs/play-games-kurulum.md` (eklenti APP_ID olmadan çökebilir, EDM'siz eklenecek).

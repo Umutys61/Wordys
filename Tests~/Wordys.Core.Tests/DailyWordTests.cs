@@ -70,5 +70,29 @@ namespace Wordys.Core.Tests
             Assert.That(lines[lines.Length - 1], Does.EndWith(ShareText.StoreUrl));
             Assert.That(lines.Length, Is.EqualTo(11));
         }
+
+        [Test]
+        public void BuildRound_Journey_ShowsLevelAndWords()
+        {
+            var rows = new List<LetterState[]> { Row("NWNNN"), Row("CCCCC") };
+            var guesses = new List<string> { "MASAL", "KALEM" };
+            string text = ShareText.BuildRound(GameLanguage.Turkish, 42, 5, guesses, rows, true, 6, "KALEM");
+            Assert.That(text, Is.EqualTo("Wordys · Seviye 42\n🏆 2/6\n\n⬛🟨⬛⬛⬛ → MASAL\n🟩🟩🟩🟩🟩 → KALEM\n\n" +
+                                         "Sen de dene 👉 " + ShareText.StoreUrl));
+        }
+
+        [Test]
+        public void BuildRound_FreePlayLoss_NamesTheWord()
+        {
+            var rows = new List<LetterState[]> { Row("NNNNNN") };
+            var guesses = new List<string> { "ORANGE" };
+            string text = ShareText.BuildRound(GameLanguage.English, 0, 6, guesses, rows, false, 1, "PLANET");
+            var lines = text.Split('\n');
+            Assert.That(lines[0], Is.EqualTo("Wordys · Free Play · 6 letters"));
+            Assert.That(lines[1], Is.EqualTo("❌ X/1"));
+            Assert.That(lines[3], Is.EqualTo("⬛⬛⬛⬛⬛⬛ → ORANGE"));
+            Assert.That(lines[4], Is.EqualTo("The word: PLANET"));
+            Assert.That(lines[lines.Length - 1], Does.EndWith(ShareText.StoreUrl));
+        }
     }
 }

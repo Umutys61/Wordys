@@ -156,6 +156,8 @@ namespace Wordys.Core
         /// <summary>FoundWords was filled from an older save's daily history once.</summary>
         public bool FoundWordsSeeded;
         public OnboardingState Onboarding = new OnboardingState();
+        /// <summary>Levels climbed in the current leaderboard week, per language code (see Leaderboards).</summary>
+        public Dictionary<string, WeeklyClimb> WeeklyClimbs = new Dictionary<string, WeeklyClimb>();
 
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
@@ -178,6 +180,7 @@ namespace Wordys.Core
                 Settings.FrameRate = 60;
             Achievements ??= new AchievementState();
             Quests ??= new WeeklyQuestState();
+            WeeklyClimbs ??= new Dictionary<string, WeeklyClimb>();
             if (!Achievements.Seeded)
             {
                 // Save from before achievements: count the words already found so progress is not lost.

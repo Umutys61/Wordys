@@ -27,7 +27,7 @@ public class RoundResult
     public int Streak;
     public bool ChapterCompleted;
     public ChestContent Chest;
-    /// <summary>Daily mode only: emoji result for sharing.</summary>
+    /// <summary>Emoji result for sharing (daily: squares only; journey / free play: with the words).</summary>
     public string ShareText;
     /// <summary>Daily mode only: today's word was already played; this is the stored result.</summary>
     public bool AlreadyPlayed;
@@ -314,6 +314,7 @@ public class GameManager : MonoBehaviour
         {
             case PlayMode.Journey:
                 var outcome = JourneyProgress.ApplyWin(Data, language, CurrentLevel, wordManager.TargetWord, guesses, economy);
+                LeaderboardSync.OnLevelWon(Data, language);
                 AdPolicy.OnLevelCompleted(Data.Ads);
                 result.CoinsEarned = outcome.Coins;
                 result.ChapterCompleted = outcome.ChapterCompleted;
@@ -509,6 +510,10 @@ public class GameManager : MonoBehaviour
 
     private void EndRound(RoundResult result)
     {
+        // Journey and free play words differ per player: share them with the letters (the daily word stays hidden).
+        if (result.ShareText == null && archiveRound == null && (Mode == PlayMode.Journey || Mode == PlayMode.FreePlay))
+            result.ShareText = ShareText.BuildRound(language, result.Level, wordLength, gridManager.Guesses,
+                gridManager.RowStates, result.Won, result.MaxGuesses, result.Word);
         RecordQuest(result);
         SaveStore.Instance.MarkDirty();
         if (archiveRound != null)

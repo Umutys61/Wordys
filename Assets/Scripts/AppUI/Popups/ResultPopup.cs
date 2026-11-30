@@ -120,15 +120,26 @@ public class ResultPopup : Popup
             RefreshAdButton();
         }
 
-        if (r.ShareText != null)
-            UIKit.Button(card, L.Get("share"), () => ShareService.ShareText(r.ShareText), "tileWrongPlace", "tileText");
-
-        if (r.Mode != PlayMode.Daily)
+        if (r.Mode == PlayMode.Daily)
         {
-            string key = r.Mode == PlayMode.Journey && r.Won ? "next_level" : "new_word";
-            UIKit.Button(card, L.Get(key), Continue, size: BtnSize.Large, icon: Icon.Play);
+            if (r.ShareText != null)
+                UIKit.Button(card, L.Get("share"), () => ShareService.ShareText(r.ShareText), "tileWrongPlace", "tileText");
+            UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Home);
+            return;
         }
-        UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Home);
+
+        string key = r.Mode == PlayMode.Journey && r.Won ? "next_level" : "new_word";
+        UIKit.Button(card, L.Get(key), Continue, size: BtnSize.Large, icon: Icon.Play);
+        if (r.ShareText == null)
+        {
+            UIKit.Button(card, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Home);
+            return;
+        }
+        // Journey / free play: home and share side by side, so the extra button does not make the window taller.
+        var bottom = UIKit.HStack(card, 18, null, "Bottom");
+        bottom.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = true;
+        UIKit.EqualWidth(UIKit.Button(bottom, L.Get("main_menu"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Home));
+        UIKit.EqualWidth(UIKit.Button(bottom, L.Get("share"), () => ShareService.ShareText(r.ShareText), "tileWrongPlace", "tileText"));
     }
 
     private void OnEnable()

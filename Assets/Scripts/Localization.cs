@@ -214,6 +214,8 @@ public static class L
         { "test_ad",          new[] { "TEST REKLAMI",          "TEST AD" } },
         { "store_unavailable", new[] { "Mağaza kullanılamıyor", "Store unavailable" } },
         { "no_internet",      new[] { "İnternet yok",          "No internet" } },
+        { "leaderboards",     new[] { "Sıralama",              "Leaderboards" } },
+        { "leaderboard_failed", new[] { "Play Games'e bağlanılamadı. Sıralama için Play Games hesabı gerekir.", "Could not connect to Play Games. Leaderboards need a Play Games account." } },
         { "store_offline",    new[] { "İnternet bağlantısı yok. Satın almak için internete bağlan.", "No internet connection. Connect to the internet to buy." } },
         { "store_not_ready",  new[] { "Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene.", "Can't reach the store right now. Try again in a moment." } },
         { "ad_offline",       new[] { "İnternet bağlantısı yok, reklam yüklenemiyor.", "No internet connection, so no ad can load." } },

@@ -19,6 +19,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `daily_end` | Bugünün kelimesinin turu bitince. | `won=false`, `guesses=6` | `GameManager.cs:500` |
 | `dictionary_open` | İstatistik'te Sözlüğüm sekmesi açıldığında. | `lang=tr`, `words=42` | `AppUI/Screens/StatsScreen.cs:213` |
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
+| `leaderboard_open` | İstatistik > Yolculuk'ta Sıralama düğmesine basıldığında. | `signed_in=true` | `AppUI/Screens/StatsScreen.cs` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
 | `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |
 | `quest_complete` | Haftalık görevin ödülü pencereden alındığında. | `quest=daily_solve`, `reward=200` | `AppUI/Popups/WeeklyQuestsPopup.cs:146` |

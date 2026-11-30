@@ -96,6 +96,7 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | 5 | S1 mağaza metinleri (yapılmadıysa) ve S2 ekran görüntüsü yazıları | Sohbet YZ → Claude | — |
 | 6 | Mağaza ekran görüntüleri (8 adet, TR + EN, ekran turundan) | Claude | 2, 5 |
 | 7 | Play Console: uygulama, ürünler (`coins_*`, `remove_ads`, `starter_pack`), veri güvenliği, AdMob GDPR mesajı | Umut | — |
+| 7b | Play Games: proje + 4 skor tablosu + kaynak XML (`docs/play-games-kurulum.md`) → Claude eklentiyi ekler ve açar | Umut → Claude | 7 |
 | 8 | Yayın AAB'si (`build_android.ps1`, denetimli) → dahili test → kapalı test (12 kişi × 14 gün) | Claude → Umut | 2, 6, 7, 13 |
 
 ## 7 · Görev kartları

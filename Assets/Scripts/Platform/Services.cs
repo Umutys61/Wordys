@@ -11,6 +11,7 @@ public static class Services
     public static IAdService Ads { get; private set; }
     public static IStoreService Store { get; private set; }
     public static IAnalytics Analytics { get; private set; }
+    public static ILeaderboardService Boards { get; private set; }
 
     public static void Init()
     {
@@ -32,6 +33,11 @@ public static class Services
 #else
         Store = new FakeStoreService(unavailable: true);
 #endif
+#endif
+#if WORDYS_PGS && UNITY_ANDROID && !UNITY_EDITOR
+        Boards = new PlayGamesLeaderboardService();
+#else
+        Boards = new NoLeaderboardService(pretend: Application.isEditor || (Debug.isDebugBuild && !Application.isMobilePlatform));
 #endif
 #if UNITY_ANDROID && !UNITY_EDITOR
         Analytics = new FirebaseAnalyticsService();
@@ -67,6 +73,15 @@ public static class Services
         catch (System.Exception e)
         {
             Debug.LogError($"Store init failed: {e}");
+        }
+        LeaderboardSync.Attach(Boards);
+        try
+        {
+            Boards.Initialize();
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Leaderboards init failed: {e}");
         }
     }
 
