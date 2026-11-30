@@ -36,6 +36,9 @@ oyuncu başına günde ≥ 1,5 ödüllü reklam.
    Doğrulama: `dotnet test Tests~/Wordys.Core.Tests` (çekirdek mantık) ve görev kartındaki betikler.
 4. Commit mesajları **Türkçe**. Biten görev için Umut'a "bitti" denir; Claude gözden geçirip alır.
 5. Gizli dosyalar depoya girmez: `google-services.json`, keystore, `Packages/firebase/*.tgz`.
+6. **Ana proje klasöründe (`Desktop/Unity Projeleri/Wordys`) dal değiştirilmez**: orası Claude'un `main` klasörüdür, Unity
+   derlemesi ve ekran turu orada çalışır. Her görev ayrı bir worktree'de yapılır:
+   `git worktree add ../Wordys-codex-<görev> -b codex/<görev> main` (ya da `%TEMP%` altında).
 
 ## 3 · Takvim
 
