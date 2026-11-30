@@ -18,6 +18,13 @@ namespace Wordys.EconomySim
                 RewardedAds: 5, HintChance: 0.35, ShieldStock: 2)
         };
 
+        private static readonly Scenario[] Scenarios =
+        {
+            new Scenario("A · Mevcut değerler", ThemePricePercent: 100, QuestRewardPercent: 100),
+            new Scenario("B · Tema fiyatları ×1,5", ThemePricePercent: 150, QuestRewardPercent: 100),
+            new Scenario("C · Görev ödülleri −%25", ThemePricePercent: 100, QuestRewardPercent: 75)
+        };
+
         public static int Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -31,8 +38,22 @@ namespace Wordys.EconomySim
 
             var inputs = new SimulationInputs();
             Console.WriteLine($"Wordys ekonomi simülasyonu | {days} gün | tohum {seed} | başlangıç {EconomySimulation.Start:yyyy-MM-dd}");
-            foreach (var profile in Profiles)
-                Print(new EconomySimulation(profile, inputs, seed).Run(days), inputs);
+            var results = Scenarios.Select(scenario => Profiles
+                .Select(profile => new EconomySimulation(profile, inputs, seed, scenario).Run(days)).ToArray()).ToArray();
+            foreach (var result in results[0])
+                Print(result, inputs);
+
+            Console.WriteLine();
+            Console.WriteLine("| Seçenek | Profil | İlk altın teması | Üçüncü altın teması |");
+            Console.WriteLine("| --- | --- | ---: | ---: |");
+            for (int index = 0; index < Scenarios.Length; index++)
+                foreach (var result in results[index])
+                {
+                    var purchaseDays = result.ThemeDays.Values.OrderBy(day => day).ToArray();
+                    string first = purchaseDays.Length > 0 ? purchaseDays[0].ToString() : "—";
+                    string third = purchaseDays.Length > 2 ? purchaseDays[2].ToString() : "—";
+                    Console.WriteLine($"| {Scenarios[index].Name} | {result.Profile.Name} | {first} | {third} |");
+                }
 
             return 0;
         }
@@ -73,8 +94,24 @@ namespace Wordys.EconomySim
             Console.WriteLine();
             Console.WriteLine("| Altın hareketi | Etiket | Toplam |");
             Console.WriteLine("| --- | --- | ---: |");
+            long totalEarned = result.Days.Sum(day => day.Earned);
             foreach (var entry in result.Movements.OrderBy(item => item.Key.Direction).ThenBy(item => item.Key.Tag, StringComparer.Ordinal))
                 Console.WriteLine($"| {entry.Key.Direction} | {entry.Key.Tag} | {entry.Value} |");
+            foreach (string tag in new[] { "quest", "quest_chest" })
+                if (!result.Movements.ContainsKey(("Gelir", tag)))
+                    Console.WriteLine($"| Gelir | {tag} | 0 |");
+            Console.WriteLine($"| Gelir | Toplam | {totalEarned} |");
+
+            Console.WriteLine();
+            Console.WriteLine("| İlk koşu günü (tarih) | Oynanan gün | Tamamlanan görev | Sandık |");
+            Console.WriteLine("| --- | ---: | ---: | --- |");
+            foreach (var week in result.Weeks)
+            {
+                string chest = week.Doubled ? "2×" : week.Chest ? "1×" : "—";
+                Console.WriteLine($"| {week.FirstDay:yyyy-MM-dd} | {week.Days} | {week.Quests} | {chest} |");
+            }
+            int opened = result.Weeks.Count(week => week.Chest);
+            Console.WriteLine($"Sandık açılan hafta: {opened}/{result.Weeks.Count} ({(double)opened / result.Weeks.Count:P1}).");
 
             Console.WriteLine();
             Console.WriteLine($"Yolculuk galibiyeti {result.LevelWins}/{result.LevelAttempts}, "
