@@ -21,8 +21,8 @@ ACTUAL	Presently existing in fact and not merely potential or possible.
 ADDRESS	(Computer science) the code that identifies where a piece of information is stored.
 ADMIRAL	The supreme commander of a fleet; ranks above a vice admiral and below a fleet admiral.
 ADMIRE	Feel admiration for.
-ADMIT	Declare to be true or admit the existence or reality or truth of.
-ADOPT	Choose and follow; as of theories, ideas, policies, strategies or plans.
+ADMIT	To acknowledge that something is true.
+ADOPT	To take on something as your own, such as an idea, practice, or child.
 ADORE	Love intensely.
 ADULT	A fully developed person from maturity onward.
 ADVANCE	A movement forward.
@@ -38,12 +38,12 @@ AGONY	Intense feelings of suffering; acute mental or physical pain.
 AGREE	Be in accord; be in agreement.
 AHEAD	At or in the front.
 AIRPORT	An airfield equipped with control tower and hangars as well as accommodations for passengers and cargo.
-AISLE	A long narrow passage (as in a cave or woods).
+AISLE	A passage between rows of seats or shelves.
 ALARM	Fear resulting from the awareness of danger.
 ALBUM	One or more recordings issued together.
 ALERT	Warn or arouse to a sense of danger or call to a state of preparedness.
 ALIBI	Exonerate by means of an alibi.
-ALIEN	Not contained in or deriving from the essential nature of something.
+ALIEN	A living being from another planet.
 ALIKE	Having the same or similar characteristics.
 ALIVE	Possessing life.
 ALLEY	A narrow street with walls on both sides.
@@ -90,7 +90,7 @@ ARTIST	A person whose creative work shows sensitivity and imagination.
 ASHAMED	Feeling shame or guilt or embarrassment or remorse.
 ASIDE	On or to one side.
 ASLEEP	In a state of sleep.
-ASSET	A useful or valuable quality.
+ASSET	Something valuable or useful that a person or organization owns or has.
 ASSIST	Give help or assistance; be of service.
 ASSUME	Take to be the case or to be true; accept without verification or proof.
 ASSURE	Make certain of.
@@ -122,7 +122,7 @@ BABY	A very young child (birth to 1 year) who has not yet begun to walk or talk.
 BACK	In or to or toward a former location.
 BACKUP	An accumulation caused by clogging or a stoppage.
 BACON	Back and sides of a hog salted and dried or smoked; usually sliced thin and fried.
-BADGE	Any feature that is regarded as a sign of status (a particular power or quality or rank).
+BADGE	A small emblem worn to show a person's role, rank, or membership.
 BADLY	To a severe or serious degree.
 BAKER	Someone who bakes commercially.
 BALANCE	A state of equilibrium.
@@ -178,11 +178,11 @@ BISHOP	A senior member of the Christian clergy having spiritual and administrati
 BITE	To grip, cut off, or tear with or as if with the teeth or jaws.
 BITTER	Marked by strong resentment or cynicism.
 BLACK	Being of the achromatic color of maximum darkness.
-BLADE	Especially a leaf of grass or the broad portion of a leaf as distinct from the petiole.
+BLADE	The flat cutting part of a knife, tool, or machine.
 BLAME	Put or pin the blame on.
 BLANK	(Of a surface) not written or printed on.
 BLANKET	Bedding that keeps a person warm in bed.
-BLAST	Make a strident sound.
+BLAST	An explosion or the loud sound it makes.
 BLEED	Lose blood from one's body.
 BLEND	Combine into one.
 BLESS	Give a benediction to.
@@ -192,12 +192,12 @@ BLISS	A state of extreme happiness.
 BLOCK	A solid piece of something (usually having flat rectangular sides).
 BLOND	Being or having light colored skin and hair and usually blue or grey eyes.
 BLONDE	A person with fair skin and hair.
-BLOOD	Temperament or disposition.
+BLOOD	The red fluid that the heart pumps through the body.
 BLOOM	Produce or yield flowers.
 BLOW	A powerful stroke with the fist or a weapon.
 BLUE	Of the color intermediate between green and violet; having a color similar to that of a clear unclouded sky.
 BLUNT	Make less intense.
-BOARD	A committee having supervisory powers.
+BOARD	A flat piece of wood or other hard material.
 BOAT	A small vessel for travel on water.
 BODY	The entire structure of an organism (an animal, plant, or human being).
 BOMB	An explosive device fused to explode under specific conditions.
@@ -206,7 +206,7 @@ BONUS	Anything that tends to arouse.
 BOOK	A written work or composition that has been published (printed on pages bound together).
 BOOM	Make a resonant sound, like artillery.
 BOOST	The act of giving hope or support to someone.
-BOOTH	A table (in a restaurant or bar) surrounded by two high-backed benches.
+BOOTH	A small enclosed or partly enclosed space used for a specific purpose.
 BORDER	A line that indicates a boundary.
 BORROW	Get temporarily.
 BOSS	A person who exercises control over workers.
@@ -214,7 +214,7 @@ BOTHER	Take the trouble to do something; concern oneself.
 BOTTLE	A glass or plastic vessel used for storing drinks or other liquids.
 BOTTOM	The lower side of anything.
 BOUNCE	Spring back; spring away from an impact.
-BOUND	Move forward by leaps and bounds.
+BOUND	To move forward in large, energetic jumps.
 BOXER	Someone who fights with his fists for sport.
 BRAIN	That part of the central nervous system that includes all the higher nervous centers.
 BRAKE	A restraint used to slow or stop a vehicle.
@@ -222,7 +222,7 @@ BRANCH	A division of some larger or more complex organization.
 BRAND	A name given to a product or service.
 BRASS	An alloy of copper and zinc.
 BRAVE	Possessing or displaying courage; able to face and deal with danger or fear without flinching.
-BRAVO	Applaud with shouts of `bravo' or `brava'.
+BRAVO	An exclamation used to praise a performance.
 BREAD	Food made from dough of flour or meal and usually raised with yeast or baking powder and then baked.
 BREAK	Terminate.
 BREATH	The process of taking in and expelling air during breathing.
@@ -239,7 +239,7 @@ BRING	Take something or somebody with oneself somewhere.
 BROAD	Having great (or a certain) extent from one side to the other.
 BROTHER	A male with the same parents as someone else.
 BROWN	Of a color similar to that of wood or earth.
-BRUSH	A dense growth of bushes.
+BRUSH	A tool with bristles set in a handle, used for cleaning, painting, or grooming.
 BRUTAL	(Of persons or their actions) able or disposed to inflict pain or suffering.
 BUBBLE	A hollow globule of gas (e.g., air or carbon dioxide).
 BUCKET	A roughly cylindrical vessel that is open at the top.
@@ -249,7 +249,7 @@ BUILD	Make by combining materials and parts.
 BULLET	A projectile that is fired from a gun.
 BULLY	A cruel and brutal fellow.
 BUNCH	A grouping of a number of similar things.
-BUNNY	A young waitress in a nightclub whose costume includes the tail and ears of a rabbit.
+BUNNY	An informal word for a rabbit, especially a young one.
 BURDEN	An onerous or difficult concern.
 BUREAU	An administrative unit of government.
 BURGER	United States jurist appointed chief justice of the United States Supreme Court by Richard Nixon (1907-1995).
@@ -263,14 +263,14 @@ BUTTON	A round fastener sewn to shirts and coats etc to fit through buttonholes.
 BUYER	A person who buys.
 CABIN	Small room on a ship or boat where people sleep.
 CABINET	A piece of furniture resembling a cupboard with doors and shelves and drawers; for storage or display.
-CABLE	A telegram sent abroad.
+CABLE	A thick wire or group of wires used to carry electricity or signals.
 CAKE	A block of solid substance (such as soap or wax).
 CALL	Assign a specified (usually proper) proper name to.
 CALM	Not agitated; without losing self-possession.
 CAMEL	Cud-chewing mammal used as a draft or saddle animal in desert regions.
 CAMP	Temporary living quarters specially built by the army for soldiers.
 CAMPUS	A field on which the buildings of a university are situated.
-CANAL	(Astronomy) an indistinct surface feature of Mars once thought to be a system of channels.
+CANAL	A long, narrow waterway built for boats or to carry water.
 CANCEL	Postpone indefinitely or annul something that was scheduled.
 CANDLE	Stick of wax with a wick in the middle.
 CANDY	A rich sweet made of flavored sugar and often combined with fruit or nuts.
@@ -290,7 +290,7 @@ CASE	An occurrence of something.
 CASH	Money in the form of bills or coins.
 CAST	Put or send forth.
 CASTLE	A large and stately mansion.
-CATCH	Discover or come upon accidentally, suddenly, or unexpectedly.
+CATCH	To stop and hold something that is moving, usually with your hands.
 CATTLE	Domesticated bovine animals as a group regardless of sex or age.
 CAUSE	Give rise to; cause to happen or occur, not always intentionally.
 CEASE	Put an end to a state or an activity.
@@ -328,9 +328,9 @@ CHICKEN	The flesh of a chicken used for food.
 CHIEF	Most important element.
 CHILD	A young person of either sex.
 CHILI	Ground beef and chili peppers or chili powder often with tomatoes and kidney beans.
-CHILL	Coldness due to a cold environment.
+CHILL	A noticeable feeling of cold.
 CHOICE	The person or thing chosen or selected.
-CHOIR	A chorus that sings as part of a religious ceremony.
+CHOIR	A group of people who sing together.
 CHOKE	Breathe with great difficulty, as when experiencing a strong emotion.
 CHOOSE	Pick out, select, or choose from a number of alternatives.
 CHUCK	Throw carelessly.
@@ -348,7 +348,7 @@ CLASSIC	Of recognized authority or excellence.
 CLEAN	Free from dirt or impurities; or having clean habits.
 CLEAR	Readily apparent to the mind.
 CLEARLY	Without doubt or question.
-CLERK	An employee who performs clerical work (e.g., keeps records or accounts).
+CLERK	A person who keeps records, handles paperwork, or serves customers.
 CLEVER	Showing self-interest and shrewdness in dealing with others.
 CLICK	Move or strike with a noise.
 CLIENT	A person who seeks the advice of a lawyer.
@@ -360,8 +360,8 @@ CLOSE	At or within a short distance in space or time or having elements near eac
 CLOSELY	In a close relation or position in time or space.
 CLOSET	A small room (or recess) or cabinet used for storage space.
 CLOTH	Artifact made by weaving or felting or knitting or crocheting natural or synthetic fibers.
-CLOUD	Any collection of particles (e.g., smoke or dust) or gases that is visible.
-CLOWN	A rude or vulgar fool.
+CLOUD	A visible mass of tiny water droplets or ice crystals in the sky.
+CLOWN	A performer who makes people laugh with jokes, tricks, or funny behavior.
 CLUB	A team of professional baseball players who play and travel together.
 CLUE	A slight indication.
 COACH	(Sports) someone in charge of training an athlete or a team.
@@ -380,6 +380,7 @@ COLUMN	A line of units following one after another.
 COMBAT	An engagement fought between two military forces.
 COME	Move toward, travel toward something or somebody or approach something or somebody.
 COMEDY	Light and humorous drama with a happy ending.
+COMET	A small body consisting of a frozen mass that travels around the sun in a highly elliptical orbit.
 COMFORT	A state of being relaxed and feeling no pain.
 COMIC	Arousing or provoking laughter.
 COMMAND	An authoritative direction or instruction to do something.
@@ -409,7 +410,7 @@ COOL	Neither warm nor very cold; giving relief from heat.
 COPPER	A ductile malleable reddish-brown corrosion-resistant diamagnetic metallic element.
 COPY	A reproduction of a written record (e.g. of a legal or school record).
 CORNER	A place off to the side of an area.
-CORPS	An army unit usually consisting of two or more divisions and their support.
+CORPS	An organized group of people, especially a large military unit.
 CORRECT	Make right or correct.
 COST	The total spent for goods or services including money and time and labor.
 COSTUME	The attire worn in a play or at a fancy dress ball.
@@ -427,7 +428,7 @@ COURAGE	A quality of spirit that enables you to face danger or pain without show
 COURSE	Education imparted in a series of lessons or meetings.
 COURT	An assembly (including one or more judges) to conduct judicial business.
 COUSIN	The child of your aunt or uncle.
-COVER	Provide with a covering or cause to be covered.
+COVER	To put something over a surface or object to hide or protect it.
 COWARD	A person who shows fear or timidity.
 COWBOY	A hired hand who tends cattle and performs other duties on horseback.
 CRACK	Become fractured; break or crack on the surface only.
@@ -448,7 +449,7 @@ CRISIS	An unstable situation of extreme danger or difficulty.
 CROOK	Someone who has committed a crime or has been legally convicted of a crime.
 CROSS	Travel across or pass over.
 CROWD	A large number of things or people considered together.
-CROWN	Invest with regal power; enthrone.
+CROWN	A decorative headpiece worn by a king or queen.
 CRUEL	(Of persons or their actions) able or disposed to inflict pain or suffering.
 CRUISE	Drive around aimlessly but ostentatiously and at leisure.
 CRUSH	Come down on or keep down by unjust use of one's authority.
@@ -531,17 +532,17 @@ DIVINE	Emanating from God.
 DIVORCE	The legal dissolution of a marriage.
 DIZZY	Having or causing a whirling sensation; liable to falling.
 DOCTOR	A licensed medical practitioner.
-DODGE	Make a sudden movement in a new direction so as to avoid.
+DODGE	To move quickly to one side to avoid someone or something.
 DOLLAR	The basic monetary unit in many countries; equal to 100 cents.
 DOLLY	Conveyance consisting of a wheeled support on which a camera can be mounted.
 DONKEY	The symbol of the Democratic Party; introduced in cartoons by Thomas Nast in 1874.
-DONOR	Person who makes a gift of property.
+DONOR	A person who gives money, goods, blood, or an organ.
 DOOR	A swinging or sliding barrier that will close the entrance to a room or building or vehicle.
 DOUBLE	A base hit on which the batter stops safely at second base.
 DOUBT	The state of being unsure of something.
 DOUGH	A flour mixture stiff enough to knead or roll.
 DOWN	Spatially or metaphorically from a higher to a lower level or position.
-DOZEN	The cardinal number that is the sum of eleven and one.
+DOZEN	A group of twelve.
 DRAFT	Draw up an outline or sketch for something.
 DRAG	Pull, as against a resistance.
 DRAGON	A creature of Teutonic mythology.
@@ -551,12 +552,12 @@ DRAW	Cause to move by pulling.
 DRAWER	A boxlike container in a piece of furniture; made so as to slide in and out.
 DREAM	A series of mental images and emotions occurring during sleep.
 DRESS	A one-piece garment for a woman; has skirt and bodice.
-DRIFT	Be in motion due to some air or water current.
+DRIFT	To move slowly along with a current of air or water.
 DRILL	Make a hole, especially with a pointed power or hand tool.
 DRINK	Take in liquids.
 DRIVE	Operate or control a vehicle.
 DRIVER	The operator of a motor vehicle.
-DRONE	An unchanging intonation.
+DRONE	An aircraft without a pilot on board, often controlled from the ground.
 DROP	Let fall to the ground.
 DROWN	Cover completely or make imperceptible.
 DUMMY	A person who does not talk.
@@ -592,7 +593,7 @@ EMPEROR	The male ruler of an empire.
 EMPIRE	The domain ruled by an emperor or empress; the region over which imperial dominion is exercised.
 EMPTY	Holding or containing nothing.
 ENDLESS	Tiresomely long; seemingly without end.
-ENEMY	An opposing military force.
+ENEMY	A person or group that is hostile to someone or actively opposes them.
 ENERGY	(Physics) a thermodynamic quantity equivalent to the capacity of a physical system to do work.
 ENGAGE	Carry out or participate in an activity; be involved in.
 ENGINE	Motor that converts thermal energy to mechanical work.
@@ -610,13 +611,13 @@ ESTATE	Everything you own; all of your assets (whether real property or personal
 ETERNAL	Continuing forever or indefinitely.
 EVENT	Something that happens at a given place and time.
 EVIL	Morally bad or wrong.
-EXACT	Marked by strict and particular and complete accordance with fact.
+EXACT	Completely accurate or precisely matching what was intended.
 EXACTLY	Indicating exactness or preciseness.
 EXAMINE	Consider in detail and subject to an analysis in order to discover essential features or meaning.
 EXAMPLE	An item of information that is typical of a class or group.
 EXCUSE	A defense of some offensive behavior or some failure to keep a promise etc.
 EXILE	Expel from a country.
-EXIST	Have an existence, be extant.
+EXIST	To be real or present.
 EXPECT	Regard something as probable or likely.
 EXPERT	A person with special knowledge or ability who performs skillfully.
 EXPLAIN	Make plain and comprehensible.
@@ -659,14 +660,14 @@ FEEL	Undergo an emotional sensation or be in a particular state of mind.
 FELLOW	A boy or man.
 FEMALE	An animal that produces gametes (ova) that can be fertilized by male gametes (spermatozoa).
 FENCE	A barrier that serves to enclose an area.
-FERRY	Transport from one place to another.
+FERRY	A boat that regularly carries people or vehicles across water.
 FETCH	Go or come after and bring or take back.
 FEVER	A rise in the temperature of the body; frequently a symptom of infection.
-FIELD	A piece of land cleared of trees and usually enclosed.
+FIELD	An open area of land, often used to grow crops or play sports.
 FIFTEEN	Being one more than fourteen.
 FIFTH	Coming next after the fourth and just before the sixth in position.
 FIFTY	Being ten more than forty.
-FIGHT	Be engaged in a fight; carry on a fight.
+FIGHT	To struggle against someone, often by using physical force.
 FIGHTER	Someone who fights (or is fighting).
 FIGURE	A diagram or picture illustrating textual material.
 FILE	Record in a public office or in a court of law.
@@ -687,18 +688,18 @@ FIRST	Preceding all others in time or space or degree.
 FISH	Any of various mostly cold-blooded aquatic vertebrates usually having scales and breathing through gills.
 FIVE	Being one more than four.
 FLAME	The process of combustion of inflammable materials producing heat and light and (often) smoke.
-FLASH	Gleam or glow intermittently.
+FLASH	A sudden, brief burst of bright light.
 FLAT	Having a surface without slope, tilt in which no part is higher or lower than another.
 FLEET	Moving very fast.
 FLESH	The soft tissue of the body of a vertebrate: mainly muscle tissue and fat.
 FLIGHT	A formation of aircraft in flight.
 FLIRT	Talk or behave amorously, without serious intentions.
 FLOAT	Be in motion due to some air or water current.
-FLOOD	Fill quickly beyond capacity; as with a liquid.
+FLOOD	An overflow of water onto land that is normally dry.
 FLOOR	The inside lower horizontal surface (as of a room, hallway, tent, or other structure).
 FLOUR	Fine powdery foodstuff obtained by grinding and sifting the meal of a cereal grain.
 FLOWER	A plant cultivated for its blooms or blossoms.
-FLUID	A substance that is fluid at room temperature and pressure.
+FLUID	A liquid or gas that can flow and take the shape of its container.
 FLUSH	Turn red, as if in embarrassment or shame.
 FOCUS	The concentration of attention or energy on something.
 FOLLOW	To travel behind, go after, come after.
@@ -724,7 +725,7 @@ FORTY	Being ten more than thirty.
 FORWARD	At or to or toward the front.
 FOUR	Being one more than three.
 FOURTH	Coming next after the third and just before the fifth in position or time or degree or magnitude.
-FRAME	The framework for a pair of eyeglasses.
+FRAME	A structure that surrounds and supports a picture, mirror, door, or window.
 FRANKLY	(Used as intensives reflecting the speaker's attitude) it is sincerely the case that.
 FRAUD	Intentional deception resulting in injury to another person.
 FREE	Able to act at will; not hampered; not under compulsion or restraint.
@@ -759,7 +760,7 @@ GENIUS	Someone who has exceptional intellectual ability and originality.
 GENTLE	Soft and mild; not harsh or stern or severe.
 GENTLY	In a gradual manner.
 GENUINE	Not fake or counterfeit.
-GHOST	A mental representation of some haunting experience.
+GHOST	The spirit of a dead person thought to appear to the living.
 GIANT	Of great mass; huge and bulky.
 GIFT	Something acquired without compensation.
 GINGER	Perennial plants having thick branching aromatic rhizomes and leafy reedlike stems.
@@ -768,7 +769,7 @@ GIVE	Cause to have, in the abstract sense or physical sense.
 GLAD	Showing or causing joy and pleasure; especially made happy.
 GLASS	A brittle transparent solid with irregular atomic structure.
 GLOBAL	Involving the entire earth; not limited or provincial in scope.
-GLOBE	The 3rd planet from the sun; the planet we live on.
+GLOBE	A sphere with a map of Earth on its surface.
 GLORY	A state of high honor.
 GLOVE	The handwear used by fielders in playing baseball.
 GOAL	The place designated as the end (as of a race or journey).
@@ -780,15 +781,15 @@ GOODBYE	A farewell remark.
 GOOSE	Pinch in the buttocks.
 GOSSIP	Light informal conversation for social occasions.
 GRAB	Take hold of so as to seize or restrain or stop the motion of.
-GRACE	(Christian theology) a state of sanctification by God; the state of one who is under such divine influence.
-GRADE	A body of students who are taught together.
+GRACE	Elegance and beauty of movement or expression.
+GRADE	A letter or number that shows how well a student did on a test or assignment.
 GRAIN	A relatively small granular particle of a substance.
 GRAND	Of behavior that is impressive and ambitious in scale or scope.
 GRANDMA	The mother of your father or mother.
 GRANDPA	The father of your father or mother.
 GRANNY	The mother of your father or mother.
 GRASP	Hold firmly.
-GRASS	Narrow-leaved green herbage: grown as lawns; used as pasture for grazing animals; cut and dried as hay.
+GRASS	A plant with narrow green leaves, commonly grown in lawns and fields.
 GRAVE	Death of a person.
 GRAVITY	(Physics) the force of attraction between all masses in the universe.
 GREAT	Relatively large in size or number or extent; larger than others of its kind.
@@ -798,14 +799,14 @@ GREEN	Of the color between blue and yellow in the color spectrum; similar to the
 GREET	Express greetings upon meeting someone.
 GRIEF	Intense sorrow caused by loss of a loved one (especially by death).
 GRILL	A restaurant where food is cooked on a grill.
-GROOM	A man participant in his own marriage ceremony.
-GROSS	Before any deductions.
+GROOM	A man who is getting married.
+GROSS	Disgusting or unpleasant.
 GROUND	The solid part of the earth's surface.
 GROUP	Any number of entities (members) considered as a unit.
 GROVE	A small growth of trees without underbrush.
 GROW	Pass into a condition gradually, take on a specific property or attribute; become.
 GROWTH	(Biology) the process of an individual organism growing organically.
-GRUNT	Issue a grunting, low, animal-like noise.
+GRUNT	To make a short, low sound, especially from effort or discomfort.
 GUARD	A person who keeps watch over something or someone.
 GUESS	Expect, believe, or suppose.
 GUEST	A visitor to whom hospitality is extended.
@@ -841,7 +842,7 @@ HEAD	The upper part of the human body or the front part of the body in animals; 
 HEALTH	A healthy state of wellbeing free from disease.
 HEALTHY	Having or indicating good health in body or mind; free from infirmity or disease.
 HEAR	Perceive (sound) via the auditory sense.
-HEART	The locus of feelings and intuitions.
+HEART	The muscular organ that pumps blood around the body.
 HEAT	A form of energy that is transferred by a difference in temperature.
 HEAVEN	Any place of complete bliss and delight and peace.
 HEAVILY	To a considerable degree.
@@ -874,7 +875,7 @@ HOOK	Fasten with a hook.
 HOPE	Expect and wish.
 HORN	A noisemaker (as at parties or games) that makes a loud noise when you blow through it.
 HORROR	Intense and profound fear.
-HORSE	Solid-hoofed herbivorous quadruped domesticated since prehistoric times.
+HORSE	A large animal with hooves and a mane, often ridden or used to pull loads.
 HOSTAGE	A prisoner who is held by one party to insure that another party will meet specified terms.
 HOTEL	A building where travelers can pay for lodging and meals and other services.
 HOUR	A period of time equal to 1/24th of a day.
@@ -882,7 +883,7 @@ HOUSE	A dwelling that serves as living quarters for one or more families.
 HOWDY	An expression of greeting.
 HOWEVER	Despite anything to the contrary (usually following a concession).
 HUGE	Unusually great in size or amount or degree or especially extent or scope.
-HUMAN	Characteristic of humanity.
+HUMAN	A person.
 HUMBLE	Low or inferior in station or quality.
 HUMOR	A message whose ingenuity or verbal skill or incongruity has the power to evoke laughter.
 HUNCH	An impression that something might be the case.
@@ -899,7 +900,7 @@ IDEAL	Conforming to an ultimate standard of perfection or excellence; embodying 
 IGNORE	Refuse to acknowledge.
 ILLEGAL	Prohibited by law or by official or accepted rules.
 ILLNESS	Impairment of normal physiological function affecting part or all of an organism.
-IMAGE	An iconic mental representation.
+IMAGE	A picture or other visual representation of someone or something.
 IMAGINE	Form a mental image of something that is not present or that is not the case.
 IMPACT	The striking of one body against another.
 IMPRESS	Have an emotional or cognitive impact upon.
@@ -958,7 +959,7 @@ KNIGHT	Originally a person of noble birth trained to arms and chivalry.
 KNOCK	Deliver a sharp blow or push :"He knocked the glass clear across the room".
 KNOW	Be cognizant or aware of a fact or a specific piece of information; possess knowledge or information about.
 LABEL	Assign a label to; designate with a label.
-LABOR	A social class comprising those who do manual labor or work for wages.
+LABOR	Work, especially hard physical work.
 LADDER	Steps consisting of two parallel members connected by rungs; for climbing up or down.
 LADY	A polite name for any woman.
 LAKE	A body of (usually fresh) water surrounded by land.
@@ -976,13 +977,13 @@ LAUGH	Produce laughter.
 LAUNCH	Set up or found.
 LAUNDRY	Garments or white goods that can be cleaned by laundering.
 LAWYER	A professional person authorized to practice law; conducts lawsuits or gives legal advice.
-LAYER	Single thickness of usually some homogeneous substance.
+LAYER	A thickness of material that covers a surface or lies between other materials.
 LEAD	Take somebody somewhere.
 LEADER	A person who rules or guides or inspires others.
 LEAGUE	An association of sports teams that organizes matches for its members.
 LEARN	Gain knowledge or skills.
 LEASE	Let for money.
-LEAST	Used to form the superlative.
+LEAST	Smallest in amount, degree, or importance.
 LEATHER	An animal skin made smooth and flexible by removing the hair and then tanning.
 LEAVE	Go away from a place.
 LECTURE	A speech that is open to the public.
@@ -1010,7 +1011,7 @@ LIST	A database containing an ordered array of items (names or topics).
 LISTEN	Hear with intention.
 LITTLE	Limited or below average in number or quantity or magnitude or extent.
 LIVE	Inhabit or live in; be an inhabitant of.
-LIVER	Liver of an animal used as meat.
+LIVER	A large organ that processes nutrients, removes harmful substances from blood, and produces bile.
 LOAD	Weight to be borne or conveyed.
 LOBBY	A large entrance or reception room or area.
 LOCAL	Of or belonging to or characteristic of a particular locality or neighborhood.
@@ -1022,7 +1023,7 @@ LOGIC	The branch of philosophy that analyzes inference.
 LONELY	Lacking companions or companionship.
 LONG	Primarily temporal sense.
 LOOK	Perceive with attention; direct one's gaze towards.
-LOOSE	Not compact or dense in structure or arrangement.
+LOOSE	Not firmly attached or not fitting tightly.
 LORD	Terms referring to the Judeo-Christian God.
 LOSE	Fail to keep or to maintain; cease to have, either physically or in an abstract sense.
 LOSER	A contestant who loses the contest.
@@ -1074,7 +1075,7 @@ MATE	The officer below the master on a commercial ship.
 MATTER	A vaguely specified concern.
 MATURE	Develop and reach maturity; undergo maturation.
 MAXIMUM	The greatest or most complete or best possible.
-MAYBE	By chance.
+MAYBE	Possibly. Used when something might happen or be true.
 MAYOR	The head of a city government.
 MEAL	The food served and eaten at one time.
 MEAN	Mean or intend to express or convey.
@@ -1116,7 +1117,7 @@ MISSILE	A rocket carrying a warhead of conventional or nuclear explosives.
 MISSION	An organization of missionaries in a foreign land sent to carry on religious work.
 MISTAKE	A wrong action attributable to bad judgment or ignorance or inattention.
 MOBILE	Migratory.
-MODEL	A hypothetical description of a complex entity or process.
+MODEL	A representation of something, often made on a smaller scale.
 MODERN	Belonging to the modern era; since the Middle Ages.
 MOMENT	A particular point in time.
 MONEY	The most common medium of exchange; functions as legal tender.
@@ -1135,10 +1136,10 @@ MOTION	The use of movements (especially of the hands) to communicate familiar or
 MOTIVE	The psychological feature that arouses an organism to action toward a desired goal.
 MOTOR	Machine that converts other forms of energy into mechanical energy and so imparts motion.
 MOUNT	Attach to a support.
-MOUSE	To go stealthily or furtively.
+MOUSE	A small rodent with a pointed nose and a long, thin tail.
 MOUTH	The opening through which food is taken in and vocalizations emerge.
 MOVE	Change location; move, travel, or proceed, also metaphorically.
-MUMMY	Informal terms for a mother.
+MUMMY	A dead body preserved and wrapped for burial, especially in ancient Egypt.
 MUSCLE	One of the contractile organs of the body.
 MUSEUM	A depository for collecting and displaying objects having scientific or historical or artistic value.
 MUSIC	Any agreeable (pleasing and harmonious) sounds.
@@ -1178,7 +1179,7 @@ NOBLE	Impressive in appearance.
 NOISE	Sound of any kind (especially unintelligible or dissonant sound).
 NOISY	Full of or characterized by loud and nonmusical sounds.
 NORMAL	Conforming with or constituting a norm or standard or level or type or social norm; not abnormal.
-NORTH	The region of the United States lying to the north of the Mason-Dixon line.
+NORTH	The direction opposite south, usually at the top of a map.
 NOSE	The organ of smell and entrance to the respiratory tract.
 NOTE	Make mention of.
 NOTICE	Discover or determine the existence, presence, or fact of.
@@ -1190,14 +1191,14 @@ NURSE	One skilled in caring for young children or the sick (usually under the su
 OBJECT	A tangible and visible entity; an entity that can cast a shadow.
 OBSERVE	Discover or determine the existence, presence, or fact of.
 OBVIOUS	Easily perceived by the senses or grasped by the mind.
-OCCUR	Come to pass.
-OCEAN	A large body of water constituting a principal part of the hydrosphere.
+OCCUR	To happen or take place.
+OCEAN	One of the vast bodies of salt water that cover most of Earth's surface.
 OFFENSE	A lack of politeness; a failure to show regard for others; wounding the feelings or others.
 OFFER	Make available or accessible, provide or furnish.
 OFFICE	Place of business where professional or clerical duties are performed.
 OFFICER	Any person in the armed services who holds a position of authority or command.
 OFTEN	Many times at short intervals.
-OLIVE	Of a yellow-green color similar to that of an unripe olive.
+OLIVE	A small green or black fruit eaten whole or pressed to make oil.
 ONION	The bulb of an onion plant.
 OPEN	Cause to open or to become open.
 OPERA	A drama set to music.
@@ -1205,12 +1206,12 @@ OPERATE	Direct or control; projects, businesses, etc.
 OPINION	A personal belief or judgment that is not founded on proof or certainty.
 OPTION	The right to buy or sell property at an agreed price.
 ORANGE	Of the color between red and yellow; similar to the color of a ripe orange.
-ORBIT	The (usually elliptical) path described by one celestial body in its revolution about another.
+ORBIT	The curved path one object follows around another in space.
 ORDER	Give instructions to or direct somebody to do something with authority.
 ORGAN	A government agency or instrument devoted to the performance of some specific function.
 OUTER	Being on the outside or further from a center.
 OUTFIT	Any cohesive unit such as a military company.
-OWNER	(Law) someone who owns (is legal possessor of) a business.
+OWNER	A person who owns something.
 OXYGEN	A nonmetallic bivalent element that is normally a colorless odorless tasteless nonflammable diatomic gas.
 PACIFIC	The largest ocean in the world.
 PACK	Arrange in a container.
@@ -1236,7 +1237,7 @@ PASS	Go across or through.
 PASSAGE	The act of passing from one state or place to the next.
 PASSION	A strong feeling or emotion.
 PAST	The time that has elapsed.
-PASTA	A dish that contains pasta as its main ingredient.
+PASTA	Food made from flour dough shaped into pieces such as spaghetti or noodles.
 PATCH	A small contrasting part of something.
 PATH	A course of conduct.
 PATIENT	A person who requires medical care.
@@ -1246,11 +1247,11 @@ PATTY	Small flat mass of chopped food.
 PAUSE	Interrupt temporarily an activity before continuing.
 PAYMENT	A sum of money paid or a claim discharged.
 PEACE	The state prevailing during the absence of war.
-PEACH	Cultivated in temperate regions.
+PEACH	A soft, juicy fruit with fuzzy skin and a hard stone in the center.
 PEANUT	Underground pod of the peanut vine.
 PEARL	A smooth lustrous round structure inside the shell of a clam or oyster; much valued as a jewel.
 PENALTY	The act of punishing.
-PENNY	A fractional monetary unit of Ireland and the United Kingdom; equal to one hundredth of a pound.
+PENNY	A coin worth one cent or one hundredth of a British pound.
 PEOPLE	(Plural) any group of human beings (men or women or children) collectively.
 PEPPER	Add pepper to.
 PERCENT	A proportion in relation to a whole (which is usually the amount per hundred).
@@ -1260,12 +1261,12 @@ PERFUME	A distinctive odor that is pleasant.
 PERIOD	An amount of time.
 PERMIT	Consent to, give permission.
 PERSON	A human being.
-PETTY	Larceny of property having a value less than some amount (the amount varies by locale).
+PETTY	Of little importance, especially when given too much attention.
 PHASE	Any distinct time period in a sequence of events.
 PHOENIX	The state capital and largest city located in south central Arizona.
-PHONE	Get or try to get into communication (with someone) by telephone.
+PHONE	A device used to talk to someone who is far away.
 PHONY	Fraudulent; having a misleading appearance.
-PHOTO	A representation of a person or scene in the form of a print or transparent slide.
+PHOTO	An image taken with a camera.
 PHRASE	An expression consisting of one or more words forming a grammatical constituent of a sentence.
 PIANO	Used chiefly as a direction or description in music.
 PICK	Select carefully from a group.
@@ -1299,7 +1300,7 @@ PLENTY	A full supply.
 PLUS	A useful or valuable quality.
 POCKET	A small pouch inside a garment for carrying small articles.
 POETRY	Literature in metrical form.
-POINT	A geometric element that has position but no extension.
+POINT	A unit used to keep score in a game or contest.
 POISON	Any substance that causes injury or illness or death of a living organism.
 POLICE	The force of policemen and officers.
 POLICY	A plan of action adopted by an individual or social group.
@@ -1313,7 +1314,7 @@ PORCH	A structure attached to the exterior of a building often forming a covered
 PORTER	A person employed to carry luggage and supplies.
 POST	The position where someone (as a guard or sentry) stands or is assigned to stand.
 POTATO	An edible tuber native to South America; a staple food of Ireland.
-POUND	16 Ounces avoirdupois.
+POUND	A unit of weight equal to 16 ounces.
 POWDER	A solid substance in the form of tiny loose particles; a solid that has been pulverized.
 POWER	Possession of controlling influence.
 PRAISE	Express approval of.
@@ -1327,7 +1328,7 @@ PRESS	Exert pressure or force to or upon.
 PRETEND	Make believe with the intent to deceive.
 PRETTY	To a moderately sufficient extent or degree.
 PREVENT	Keep from happening or arising; make impossible.
-PRICE	The property of having material worth (often indicated by the amount of money something would bring if sold).
+PRICE	The amount of money needed to buy something.
 PRIDE	A feeling of self-respect and personal worth.
 PRIEST	A clergyman in Christian churches who has the authority to perform or administer various religious rites.
 PRIMARY	Of first rank or importance or value; direct and immediate rather than secondary.
@@ -1356,13 +1357,13 @@ PROPOSE	Make a proposal, declare a plan for something.
 PROTECT	Shield from danger, injury, destruction, or damage.
 PROTEST	Utter words of protest.
 PROUD	Feeling self-respect or pleasure in something by which you measure your self-worth.
-PROVE	Be shown or be found to be.
+PROVE	To show that something is true by giving evidence.
 PROVEN	Established beyond doubt.
 PROVIDE	Give something useful or necessary to.
 PSYCHIC	A person apparently sensitive to things beyond the natural range of perception.
 PUBLIC	Not private; open to or concerning the people as a whole.
 PULL	Cause to move by pulling.
-PULSE	(Electronics) a sharp transient wave in the normal electrical state (or a series of such transients).
+PULSE	The rhythmic beat felt in an artery as the heart pumps blood.
 PUNCH	Deliver a quick blow to.
 PUNISH	Impose a penalty on; inflict punishment on.
 PUPPY	A young dog.
@@ -1375,7 +1376,7 @@ PUZZLE	Be a mystery or bewildering to.
 QUALITY	An essential and distinguishing attribute of something or someone.
 QUARTER	One of four equal parts.
 QUEEN	The only fertile female in a colony of social insects such as bees and ants and termites.
-QUEST	A search for an alternative that meets cognitive criteria.
+QUEST	A long or difficult search for something important.
 QUICK	Accomplished rapidly and without delay.
 QUICKLY	With rapid movements.
 QUIET	Characterized by an absence or near absence of agitation or activity.
@@ -1390,7 +1391,7 @@ RADIO	Medium for communication.
 RAIN	Water falling in drops from vapor condensed in the atmosphere.
 RAINBOW	An arc of colored light in the sky caused by refraction of the sun's rays by rain.
 RAISE	Raise the level or amount of something.
-RALLY	Gather.
+RALLY	To come together or encourage others to come together for a common purpose.
 RANCH	Farm consisting of a large tract of land along with facilities needed to raise livestock (especially cattle).
 RANDOM	Lacking any definite plan or order or purpose; governed by or depending on chance.
 RANGE	An area in which something acts or operates or has power or control: "the range of a supersonic jet".
@@ -1462,10 +1463,10 @@ RHYTHM	The basic rhythmic unit in a piece of music.
 RICE	Grains used as food either unpolished or more often polished.
 RICH	Possessing material wealth.
 RIDE	Sit and travel on the back of animal, usually while controlling its motions.
-RIDER	A traveler who actively rides an animal (as a horse or camel).
+RIDER	A person who rides an animal, bicycle, or motorcycle.
 RIDGE	A long narrow natural elevation or striation.
 RIFLE	A shoulder firearm with a long barrel and a rifled bore.
-RIGHT	An abstract idea of that which is due to a person or governmental body by law or tradition or nature.
+RIGHT	Correct, true, or in accordance with what is fair.
 RING	Sound loudly and sonorously.
 RISE	Move upward.
 RISK	Expose to a chance of loss or damage.
@@ -1519,7 +1520,7 @@ SAUCE	Flavorful relish or dressing or topping served as an accompaniment to food
 SAUSAGE	Highly seasoned minced meat stuffed in casings.
 SAVAGE	(Of persons or their actions) able or disposed to inflict pain or suffering.
 SAVE	Save from ruin, destruction, or harm.
-SCALE	An ordered reference standard.
+SCALE	A device used to weigh people or objects.
 SCANDAL	Disgraceful gossip about the private lives of other people.
 SCARE	Cause fear in.
 SCARF	A garment worn around the head or neck or shoulders for warmth or decoration.
@@ -1531,7 +1532,7 @@ SCHOOL	An educational institution.
 SCIENCE	A particular branch of scientific knowledge.
 SCOOP	The quantity a scoop will hold.
 SCORE	A number or letter indicating quality (especially of a student's performance).
-SCOUT	Explore, often with the goal of finding something or somebody.
+SCOUT	A person sent ahead to explore or gather information.
 SCRAP	A small fragment of something broken off from the whole.
 SCRATCH	Cause friction.
 SCREAM	Utter a sudden loud cry.
@@ -1554,12 +1555,12 @@ SELL	Exchange or deliver for money or its equivalent.
 SENATOR	A member of a senate.
 SEND	Cause to go somewhere.
 SENIOR	An undergraduate student during the year preceding graduation.
-SENSE	A general conscious awareness.
+SENSE	An ability, such as sight or hearing, that lets you notice what is around you.
 SERIAL	In regular succession without gaps.
 SERIES	Similar things placed in order or happening one after another.
 SERIOUS	Concerned with work or important matters rather than play or trivialities.
 SERVANT	A person working in the service of another (especially in the household).
-SERVE	Serve a purpose, role, or function.
+SERVE	To bring food or drink to someone.
 SERVICE	Work done by one person or group that benefits another.
 SESSION	A meeting for execution of a group's functions.
 SETTLE	Settle into a position, usually on a surface or ground.
@@ -1568,25 +1569,25 @@ SEVEN	Being one more than six.
 SEVERAL	(Used with count nouns) of an indefinite number more than 2 or 3 but not many.
 SEVERE	Intensely or extremely bad or unpleasant in degree or quality.
 SHACK	Small crude shelter used as a dwelling.
-SHADE	Relative darkness caused by light rays being intercepted by an opaque body.
+SHADE	An area of relative darkness where direct light is blocked.
 SHADOW	Shade within clear boundaries.
 SHAFT	A line that forms the length of an arrow pointer.
 SHAKE	Move or cause to move back and forth.
 SHAME	A painful emotion resulting from an awareness of inadequacy or guilt.
 SHAPE	Any spatial attributes (especially as defined by outline).
-SHARE	Assets belonging to or due to or contributed by an individual person or group.
+SHARE	To let others use or have part of something.
 SHARK	Play the shark; act with trickery.
-SHARP	(Of something seen or heard) clearly defined.
+SHARP	Having a thin edge or fine point that can cut or pierce.
 SHAVE	Remove body hair with a razor.
-SHEEP	Woolly usually horned ruminant mammal related to the goat.
+SHEEP	A farm animal with a thick wool coat.
 SHEER	Complete and without restriction or qualification; sometimes used informally as intensifiers.
-SHEET	Any broad thin expanse or surface.
+SHEET	A large, thin, flat piece of material such as paper, cloth, or metal.
 SHELF	A support that consists of a horizontal surface for holding objects.
-SHELL	Ammunition consisting of a cylindrical metal casing containing an explosive charge and a projectile.
+SHELL	The hard outer covering of an egg, nut, or animal such as a turtle or clam.
 SHELTER	A structure that provides privacy and protection from danger.
 SHERIFF	The principal law-enforcement officer in a county.
 SHIELD	Protect, hide, or conceal from danger or harm.
-SHIFT	Make a shift in or exchange of.
+SHIFT	To move or change from one position or direction to another.
 SHINE	Be bright by reflecting or casting light.
 SHINY	Reflecting light.
 SHIP	A vessel that carries passengers or freight.
@@ -1601,7 +1602,7 @@ SHORTLY	For a short time.
 SHOT	The act of firing a projectile.
 SHOTGUN	Firearm that is a double-barreled smoothbore shoulder weapon for firing shot at short ranges.
 SHOUT	Utter in a loud voice; talk in a loud voice (usually denoting characteristic manner of speaking).
-SHOVE	Come into rough contact with while moving.
+SHOVE	To push someone or something roughly or forcefully.
 SHOW	Give an exhibition of to an interested audience.
 SHOWER	A plumbing fixture that sprays water over you.
 SHRIMP	Disparaging terms for small people.
@@ -1622,7 +1623,7 @@ SIMPLY	And nothing more.
 SING	Deliver by singing.
 SINGER	A person who sings.
 SINGLE	Being or characteristic of a single thing or person.
-SIREN	A woman who is considered to be dangerously seductive.
+SIREN	A device that makes a loud warning sound, such as on an ambulance.
 SISTER	A female person who has the same parents as another person.
 SITE	The piece of land on which something is located (or is to be located).
 SIXTH	Coming next after the fifth and just before the seventh in position.
@@ -1636,7 +1637,7 @@ SLAVE	A person who is owned by someone.
 SLEEP	Be asleep.
 SLEEPY	Ready to fall asleep.
 SLICE	A share of something.
-SLIDE	Move obliquely or sideways, usually in an uncontrolled manner.
+SLIDE	To move smoothly along a surface while staying in contact with it.
 SLIGHT	A deliberate discourteous act (usually as an expression of anger or disapproval).
 SLOW	Not moving quickly; taking a comparatively long time.
 SLOWLY	Without speed (`slow' is sometimes used informally for `slowly').
@@ -1650,7 +1651,7 @@ SMOKE	A cloud of fine particles suspended in a gas.
 SMOOTH	Having a surface free from roughness or bumps or ridges or irregularities.
 SNACK	A light informal meal.
 SNAKE	Limbless scaly elongate reptile; some are venomous.
-SNEAK	To go stealthily or furtively.
+SNEAK	To move quietly and secretly so that no one notices.
 SNOW	Precipitation falling from clouds in the form of ice crystals.
 SNUCK	To go stealthily or furtively.
 SOBER	Not affected by a chemical substance (especially alcohol).
@@ -1661,7 +1662,7 @@ SOFT	Yielding readily to pressure or weight.
 SOFTLY	With low volume.
 SOLAR	Relating to or derived from the sun or utilizing the energies of the sun.
 SOLDIER	An enlisted man or woman who serves in an army.
-SOLID	Matter that is solid at room temperature and pressure.
+SOLID	Firm and holding its own shape, like wood or ice.
 SOLVE	Find the solution to (a problem or question) or understand the meaning of.
 SOMEDAY	Some unspecified time in the future.
 SOMEHOW	In some unspecified way or manner; or by some unspecified means.
@@ -1675,9 +1676,9 @@ SOUND	Appear in a certain way.
 SOUP	Liquid food especially of meat or fish or vegetable stock often containing pieces of solid food.
 SOURCE	The place where something begins, where it springs into being.
 SOUTH	The region of the United States lying to the south of the Mason-Dixon line.
-SPACE	The unlimited expanse in which everything is located.
+SPACE	The vast area beyond Earth's atmosphere.
 SPARE	Refrain from harming.
-SPARK	Put in motion or move to act.
+SPARK	A tiny, brief flash of light or a glowing particle thrown off by a fire.
 SPEAK	Express in speech.
 SPEAKER	Someone who expresses in language.
 SPEAR	Pierce with a spear.
@@ -1693,8 +1694,8 @@ SPIKE	A transient variation in voltage or current.
 SPILL	Cause or allow (a liquid substance) to run or flow from a container.
 SPINE	The series of vertebrae forming the axis of the skeleton and protecting the spinal cord.
 SPIRIT	The vital principle or animating force within living things.
-SPITE	Feeling a need to see others suffer.
-SPLIT	Extending the legs at right angles to the trunk (one in front and the other in back).
+SPITE	A desire to hurt, annoy, or upset someone.
+SPLIT	To separate or divide into parts.
 SPOIL	Make a mess of, destroy or ruin.
 SPOON	A piece of cutlery with a shallow bowl-shaped container and a handle; used to stir or serve or take up food.
 SPORT	An active diversion requiring physical exertion and competition.
@@ -1702,7 +1703,7 @@ SPOT	A point located with respect to surface features of some region.
 SPRAY	A pesticide in suspension or solution; intended for spraying.
 SPREAD	Distribute or disperse widely.
 SPRING	The season of growth.
-SQUAD	A smallest army unit.
+SQUAD	A small group of people organized to work or act together.
 SQUARE	(Geometry) a plane rectangle with four equal sides and four right angles; a four-sided regular polygon.
 SQUEEZE	To compress with violence, out of natural shape or condition.
 STABLE	Resistant to change of position or condition.
@@ -1719,7 +1720,7 @@ STARE	Look at with fixed eyes.
 STARK	Devoid of any qualifications or disguise or adornment.
 START	Take the first step or steps in carrying out an action.
 STASH	A secret store of valuables or money.
-STATE	The territory occupied by one of the constituent administrative districts of a nation.
+STATE	A region with its own government that is part of a larger country.
 STATIC	Not in physical motion.
 STATION	A facility equipped with special equipment and personnel for a particular purpose.
 STATUE	A sculpture representing a human or animal.
@@ -1728,15 +1729,15 @@ STAY	Stay the same; remain in a certain state.
 STEADY	Not subject to change or variation especially in behavior.
 STEAK	A slice of meat cut from the fleshy part of an animal or large fish.
 STEAL	Take without the owner's consent.
-STEAM	Travel by means of steam power.
+STEAM	Water vapor given off when water boils.
 STEED	(Literary) a spirited horse for state or war.
 STEEL	An alloy of iron with small amounts of carbon.
 STEER	Direct the course; determine the direction of travelling.
 STEP	Any maneuver made as part of progress toward a goal.
 STICK	An implement consisting of a length of wood.
-STIFF	An ordinary man.
+STIFF	Hard to bend or move.
 STILL	With reference to action or condition; without change, interruption, or cessation.
-STING	A kind of pain; something as sudden and painful as being stung.
+STING	A sharp pain or small wound caused by an insect's stinger.
 STINK	Be extremely bad in quality or in one's performance.
 STOCK	The merchandise that a shop has on hand.
 STOMACH	An enlarged and muscular saclike organ of the alimentary canal; the principal organ of digestion.
@@ -1748,8 +1749,8 @@ STORM	A violent commotion or disturbance.
 STORY	A message that tells the particulars of an act or occurrence or course of events.
 STOVE	A kitchen appliance used for cooking food.
 STRANGE	Being definitely out of the ordinary and unexpected; slightly odd or even a bit weird.
-STRAW	Plant fiber used e.g. for making baskets and hats or as fodder.
-STRAY	Move about aimlessly or without any destination, often in search of food or employment.
+STRAW	The dry stems of grain plants, or a thin tube used to drink through.
+STRAY	To wander away from the place or path where you are meant to be.
 STREAM	A natural body of running water flowing on or under the earth.
 STREET	A thoroughfare (usually including sidewalks) that is lined with buildings.
 STRESS	The relative prominence of a syllable or musical note (especially with regard to stress or pitch).
@@ -1762,7 +1763,7 @@ STROKE	Touch lightly and repeatedly, as with brushing motions.
 STRONG	Having strength or power greater than average or expected.
 STUDENT	A learner who is enrolled in an educational institution.
 STUDIO	Workplace for the teaching or practice of an art.
-STUDY	A detailed critical inspection.
+STUDY	To spend time learning about a subject, often by reading or practicing.
 STUFF	The tangible substance that goes into the makeup of a physical object.
 STUNT	A difficult or unusual or dangerous feat; usually done to gain attention.
 STYLE	How something is done or how it happens.
@@ -1795,17 +1796,17 @@ SUSHI	Rice (with raw fish) wrapped in seaweed.
 SUSPECT	Imagine to be the case or true or probable.
 SWALLOW	Pass through the esophagus as part of eating or drinking.
 SWAMP	Low land that is seasonally flooded; has more woody plants than a marsh and better drainage than a bog.
-SWEAR	Utter obscenities or profanities.
+SWEAR	To use offensive words or make a serious promise.
 SWEAT	Salty fluid secreted by sweat glands.
 SWEATER	A crocheted or knitted garment covering the upper part of the body.
-SWEEP	Sweep across or over.
+SWEEP	To clean a floor or other surface by pushing dirt away with a broom.
 SWEET	Having or denoting the characteristic taste of sugar.
 SWEETIE	A person loved by another person.
 SWELL	Increase in size, magnitude, number, or intensity.
-SWEPT	Possessing sweep.
+SWEPT	Past tense and past participle of sweep, meaning to clear dust or dirt with a broom.
 SWIFT	Moving very fast.
 SWIM	Travel through water.
-SWING	Move in a curve or arc, usually with the intent of hitting.
+SWING	To move back and forth or in a curve.
 SWITCH	Change over, change around, as to a new order or sequence.
 SWORD	A cutting or thrusting weapon that has a long metal blade and a hilt with a hand guard.
 SYMBOL	An arbitrary sign (written or printed) that has acquired a conventional significance.
@@ -1817,7 +1818,7 @@ TALK	Exchange thoughts; talk with.
 TALL	Great in vertical dimension; high in stature.
 TAPE	A long thin piece of cloth or paper as used for binding or fastening.
 TARGET	A reference point to shoot at.
-TASTE	Have flavor; taste of something.
+TASTE	The sense that lets you tell flavors apart.
 TASTY	Pleasing to the sense of taste.
 TATTOO	A drumbeat or bugle call that signals the military to return to their quarters.
 TAXI	A car driven by a person whose job is to take passengers where they want to go in exchange for money.
@@ -1831,7 +1832,7 @@ TELL	Express in words.
 TEMPER	A sudden outburst of anger.
 TEMPLE	Place of worship consisting of an edifice for the worship of a deity.
 TENDER	Given to sympathy or gentleness or sentimentality.
-TENSE	A grammatical category of verbs used to express distinctions of time.
+TENSE	Nervous and unable to relax, or held tight under strain.
 TENSION	(Psychology) a state of mental or emotional strain or suspense.
 TEST	Put to the test, as for its quality, or give experimental use to.
 TESTIFY	Give testimony in a court of law.
@@ -1844,7 +1845,7 @@ THEORY	A well-substantiated explanation of some aspect of the natural world.
 THERAPY	(Medicine) the act of caring for someone (as by medication or remedial training etc.).
 THICK	Not thin.
 THIEF	A criminal who takes property belonging to someone else with the intention of keeping it or selling it.
-THING	A special situation.
+THING	An object or entity whose name is unknown or unimportant.
 THINK	Judge or regard; look upon; judge.
 THIRD	Coming next after the second and just before the fourth in position.
 THIRSTY	Needing moisture.
@@ -1857,8 +1858,8 @@ THROW	Propel through the air.
 THUMB	The thick short innermost digit of the forelimb.
 THUNDER	A deep prolonged loud noise.
 TICKET	Issue a ticket or a fine to as a penalty.
-TIGER	A fierce or audacious person.
-TIGHT	Closely constrained or constricted or constricting.
+TIGER	A large wild cat with orange fur and black stripes.
+TIGHT	Held firmly in place or fitting closely with little room to move.
 TILL	Unstratified soil deposited by a glacier; consists of sand and clay and gravel and boulders mixed together.
 TIME	An instance or single occasion for some event.
 TIMER	A timepiece that measures a time interval and signals its end.
@@ -1877,13 +1878,13 @@ TORCH	A light usually carried in the hand; consists of some flammable substance.
 TOTAL	Constituting the full quantity or extent; complete.
 TOTALLY	To a complete degree or to the full or entire extent (`whole' is often used informally for `wholly').
 TOUCH	Make physical contact with, come in contact with.
-TOUGH	Not given to gentleness or sentimentality.
+TOUGH	Very difficult to do, deal with, or endure.
 TOUR	A journey or route all the way around a particular place or area.
 TOWEL	A rectangular piece of absorbent cloth (or paper) for drying or wiping.
 TOWER	A structure taller than its diameter; can stand alone or be attached to a larger building.
 TOWN	An urban area with a fixed boundary that is smaller than a city.
-TOXIC	Of or relating to or caused by a toxin or poison.
-TRACE	Follow, discover, or ascertain the course of development of something.
+TOXIC	Poisonous or harmful to living things.
+TRACE	A tiny amount or faint sign left by something.
 TRACK	A line or route along which something travels or moves.
 TRADE	The commercial exchange (buying and selling on domestic or international markets) of goods and services.
 TRAFFIC	Buying and selling; especially illicit trade.
@@ -1892,7 +1893,7 @@ TRAGIC	Very sad; especially involving grief or death or destruction.
 TRAIL	To lag or linger behind.
 TRAILER	Someone who takes more time than necessary; someone who lags behind.
 TRAIN	Public transport provided by a line of railway cars coupled together and drawn by a locomotive.
-TRAMP	Travel on foot, especially on a walking expedition.
+TRAMP	To walk heavily or for a long distance.
 TRAP	A device in which something (usually an animal) can be caught and penned.
 TRASH	Worthless material that is to be disposed of.
 TRAUMA	Any physical damage to the body caused by violence or accident or fracture etc.
@@ -1900,7 +1901,7 @@ TRAVEL	Change location; move, travel, or proceed, also metaphorically.
 TREAT	Interact in a certain way.
 TREE	A tall perennial woody plant having a main trunk and branches forming a distinct elevated crown.
 TRIAL	The act of testing something.
-TRIBE	A social division of (usually preliterate) people.
+TRIBE	A community of people who share a culture and often a common ancestry.
 TRICK	A cunning or deceitful action or device.
 TRICKY	Not to be trusted.
 TRIGGER	Lever that activates the firing mechanism of a gun.
@@ -1959,13 +1960,13 @@ VERSION	An interpretation of a matter from a particular viewpoint.
 VESSEL	A tube in which a body fluid circulates.
 VICTIM	An unfortunate person who suffers from some adverse circumstance.
 VICTORY	A successful ending of a struggle or contest.
-VIDEO	The visible part of a television transmission.
+VIDEO	A recording of moving images, usually with sound.
 VIEW	A way of regarding situations or topics etc.
-VILLA	Mexican revolutionary leader (1877-1923).
+VILLA	A large house, often in the countryside or used as a vacation home.
 VILLAGE	A community of people smaller than a town.
 VIOLENT	Acting with or marked by or resulting from great force or energy or emotional intensity.
 VIOLET	Any of numerous low-growing violas with small flowers.
-VIRUS	(Virology) ultramicroscopic infectious agent that replicates itself only within cells of living hosts.
+VIRUS	A tiny infectious agent that can reproduce only inside living cells.
 VISION	A vivid mental image.
 VISIT	Go to see a place, as for entertainment.
 VISITOR	Someone who visits.
@@ -2004,15 +2005,15 @@ WEEK	Any period of seven consecutive days.
 WEEKEND	A time period usually extending from Friday night through Sunday.
 WEIGH	Have a certain weight.
 WEIGHT	The vertical force exerted by a mass as a result of gravity.
-WEIRD	Suggesting the operation of supernatural influences.
+WEIRD	Strikingly odd or unusual.
 WELCOME	Accept gladly.
 WELL	Thoroughly or completely; fully; often used as a combining form.
 WEST	The countries of (originally) Europe and (now including) North America and South America.
 WESTERN	Of or characteristic of regions of the United States west of the Mississippi River.
 WHACK	Hit hard.
-WHALE	A very large person; impressive in size or qualities.
-WHEAT	Annual or biennial grass having erect flower spikes and light brown grains.
-WHEEL	Change directions as if revolving on a pivot.
+WHALE	A large marine mammal that breathes air through a blowhole.
+WHEAT	A grain crop whose seeds are ground to make flour for bread and other foods.
+WHEEL	A round part that turns on an axle, allowing a vehicle or machine to move.
 WHISTLE	Make whistling sounds.
 WHITE	Being of the achromatic color of maximum lightness.
 WHOLE	Including all components without exception.

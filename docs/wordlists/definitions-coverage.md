@@ -6,7 +6,7 @@ Aynı kaynak arşivleriyle rapor ve veri dosyaları yeniden üretilebilir.
 | Dil | Hedef | Bulunan | Bulunamayan | Kapsama |
 | --- | ---: | ---: | ---: | ---: |
 | Türkçe | 2080 | 2052 | 28 | %98,65 |
-| İngilizce | 2080 | 2062 | 18 | %99,13 |
+| İngilizce | 2080 | 2063 | 17 | %99,18 |
 
 ## Türkçe kapsamındaki artış
 
@@ -38,7 +38,6 @@ ANYTIME
 BECAUSE
 CAMERA
 COLONEL
-COMET
 JEWELRY
 KIDDO
 KIDNEY
@@ -120,7 +119,7 @@ Yerel takvim 1 Aralık 2026–30 Kasım 2027. Gün 1 listenin ilk kelimesidir. O
 | Dil | Takvimdeki tekil kelime | İncelenen gün | Anlamı eksik gün | Tekrarlanan kelime |
 | --- | ---: | ---: | ---: | ---: |
 | Türkçe | 780 | 365 | 0 | 0 |
-| İngilizce | 780 | 365 | 1 | 0 |
+| İngilizce | 780 | 365 | 0 | 0 |
 
 ### Türkçe · anlamı bulunmayan günler
 
@@ -132,7 +131,7 @@ Yok.
 
 ### İngilizce · anlamı bulunmayan günler
 
-- 2027-04-11 · **COMET**
+Yok.
 
 ### İngilizce · tekrarlanan kelimeler
 
