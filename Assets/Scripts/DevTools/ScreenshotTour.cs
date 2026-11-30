@@ -1,4 +1,4 @@
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if DEVELOPMENT_BUILD || UNITY_EDITOR || WORDYS_STORE_SHOTS
 using System;
 using System.Collections;
 using System.IO;
@@ -9,10 +9,13 @@ using UnityEngine;
 /// Automated visual check (development builds only). Started with the command-line flag
 /// "-wordysTour <folder>": walks through every screen, plays one round, saves a screenshot
 /// of each step and every logged error/exception to errors.txt, then quits.
+/// "-wordysStore <folder>" instead takes the Play Store screenshots (8 scenes, Turkish then English,
+/// 1080x2340) from a non-development build (BuildScript.BuildWindowsStore), so no watermark shows.
 /// </summary>
 public class ScreenshotTour : MonoBehaviour
 {
     private string folder;
+    private bool store;
     private readonly StringBuilder errors = new StringBuilder();
     private int shot;
 
@@ -21,11 +24,16 @@ public class ScreenshotTour : MonoBehaviour
     {
         var args = Environment.GetCommandLineArgs();
         int i = Array.IndexOf(args, "-wordysTour");
-        if (i < 0 || i + 1 >= args.Length)
+        int j = Array.IndexOf(args, "-wordysStore");
+        bool store = j >= 0 && j + 1 < args.Length;
+        if (!store && (i < 0 || i + 1 >= args.Length))
             return;
 
+        // Keep going when another window takes the focus (the player pauses by default).
+        Application.runInBackground = true;
         var tour = new GameObject("ScreenshotTour").AddComponent<ScreenshotTour>();
-        tour.folder = args[i + 1];
+        tour.store = store;
+        tour.folder = store ? args[j + 1] : args[i + 1];
         Directory.CreateDirectory(tour.folder);
     }
 
@@ -40,6 +48,11 @@ public class ScreenshotTour : MonoBehaviour
 
     private IEnumerator Start()
     {
+        if (store)
+        {
+            yield return StoreShots();
+            yield break;
+        }
         yield return Wait(2f);
         var ui = AppUI.Instance;
         var data = SaveStore.Instance.Data;
@@ -340,6 +353,183 @@ public class ScreenshotTour : MonoBehaviour
     }
 
     /// <summary>
+    /// Play Store screenshots, the eight scenes of docs/gorevler/sohbet-02 in order, in Turkish then English,
+    /// Klasik theme, from a tidy save (no first-launch guide, no pop-ups opening by themselves).
+    /// </summary>
+    private IEnumerator StoreShots()
+    {
+        yield return Wait(2.5f);
+        var ui = AppUI.Instance;
+        var data = SaveStore.Instance.Data;
+        data.Onboarding.LanguageChosen = data.Onboarding.GuideDone = data.Onboarding.WelcomeGiven = true;
+        data.Settings.TutorialSeen = true;
+        data.StarterOfferShown = true;
+        data.Coins = 2450;
+        data.HintTokens = 3;
+        ThemeManager.Instance.Preview("klasik");
+
+        foreach (var lang in new[] { Wordys.Core.GameLanguage.Turkish, Wordys.Core.GameLanguage.English })
+        {
+            GameSettings.Language = lang;
+            yield return Wait(1.2f);
+            ui = AppUI.Instance;
+            string code = Wordys.Core.LanguageInfo.Code(lang);
+            var journey = data.Journey(lang);
+            journey.Level = 31;
+            journey.HighestLevel = Math.Max(journey.HighestLevel, 120); // 6-letter free play unlocked
+            journey.CurrentWord = null;
+            journey.CurrentGuesses.Clear();
+            journey.Hints = new Wordys.Core.RoundHints();
+            data.DailyFor(lang).Streak = 12;
+            journey.Streak = 12;
+            data.FoundWords[code] = new System.Collections.Generic.List<string>(); // only the showcase words
+            // Some found words with clear meanings, so My words looks lived in (English saves often have only a few).
+            foreach (var w in lang == Wordys.Core.GameLanguage.English
+                         ? new[] { "OCEAN", "BRAVE", "DREAM", "SMILE", "RIVER", "HONEY" }
+                         : new[] { "ÇİÇEK", "BAHAR", "UMUT", "ORMAN", "DOST", "NEHİR" })
+                Wordys.Core.Vocabulary.Add(data, lang, w);
+            ui.Popups.CloseAll();
+
+            // 1 · The game: two scored rows and a word being typed.
+            ui.Show(AppScreen.Home);
+            ui.Menu.OnPlayJourney();
+            yield return Wait(1.2f);
+            ui.Popups.CloseAll();
+            var round = ui.Game;
+            string target = round.Words.TargetWord;
+            string first = MixedGuess(round);
+            if (first != null)
+            {
+                yield return Type(round.Grid, first);
+                yield return Wait(2.6f);
+            }
+            string second = CloserGuess(round, first);
+            if (second != null)
+            {
+                yield return Type(round.Grid, second);
+                yield return Wait(2.6f);
+            }
+            round.Grid.AddLetter(target[0]);
+            round.Grid.AddLetter(target[1]);
+            yield return Wait(0.4f);
+            yield return Shot(code + "_1_game");
+
+            // 4 · Meanings: win the round; the result shows the meaning and "added to My words".
+            round.Grid.RemoveLetter();
+            round.Grid.RemoveLetter();
+            yield return Type(round.Grid, target);
+            yield return Wait(target.Length * 0.25f + 2.5f);
+            yield return Shot(code + "_4_meaning");
+            ui.Popups.CloseAll();
+
+            // 8 · Hints: the next level, one scored row, letters ruled out and one revealed.
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.4f);
+            ui.Popups.CloseAll();
+            ui.Menu.OnPlayJourney();
+            yield return Wait(1.2f);
+            ui.Popups.CloseAll();
+            round = ui.Game;
+            string opener = MixedGuess(round);
+            if (opener != null)
+            {
+                yield return Type(round.Grid, opener);
+                yield return Wait(2.6f);
+            }
+            var hints = FindFirstObjectByType<HintManager>();
+            hints.UseEliminate();
+            yield return Wait(0.6f);
+            hints.UseHint();
+            yield return Wait(0.8f);
+            yield return Shot(code + "_8_hints");
+            data.Coins = 2450;
+
+            // 2 · Daily word with the streak.
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.6f);
+            ui.Popups.CloseAll();
+            ui.Popups.Show<DailyArchivePopup>();
+            yield return Wait(0.8f);
+            yield return Shot(code + "_2_daily");
+            ui.Popups.CloseAll();
+
+            // 3 · Journey: the chapter chest opening.
+            ui.Popups.Show<ChestPopup>(p => p.Setup(Wordys.Core.Chests.ForChapter(2), 2));
+            yield return Wait(0.8f);
+            FindFirstObjectByType<ChestPopup>().OnBack();
+            yield return Wait(2.6f);
+            yield return Shot(code + "_3_journey");
+            ui.Popups.CloseAll();
+
+            // 5 · Weekly quests: one quest ready, one half way.
+            var quests = data.Quests;
+            quests.Week = 0;
+            Wordys.Core.WeeklyQuests.EnsureWeek(quests, DateTime.Now, Wordys.Core.QuestRewards.HighestLevel(data));
+            quests.Entries[0].Progress = Wordys.Core.WeeklyQuests.GetDefinition(quests.Entries[0].Id).Target;
+            quests.Entries[1].Progress = Wordys.Core.WeeklyQuests.GetDefinition(quests.Entries[1].Id).Target / 2;
+            ui.Show(AppScreen.Settings);
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.6f);
+            ui.Popups.CloseAll();
+            ui.Popups.Show<WeeklyQuestsPopup>();
+            yield return Wait(0.8f);
+            yield return Shot(code + "_5_weekly");
+            ui.Popups.CloseAll();
+
+            // 6 · Themes.
+            ui.Show(AppScreen.Themes);
+            yield return Wait(0.8f);
+            yield return Shot(code + "_6_themes");
+
+            // 7 · Free play.
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.6f);
+            ui.Popups.CloseAll();
+            ui.Popups.Show<FreePlayPopup>();
+            yield return Wait(0.8f);
+            yield return Shot(code + "_7_free_play");
+            ui.Popups.CloseAll();
+
+            // My words (alternative for 4 if the result shot is too busy).
+            ui.Show(AppScreen.Stats);
+            yield return Wait(0.4f);
+            PressSegment(3);
+            yield return Wait(0.6f);
+            yield return Shot(code + "_4b_my_words");
+            PressSegment(0);
+        }
+
+        ThemeManager.Instance.EndPreview();
+        GameSettings.Language = Wordys.Core.GameLanguage.Turkish;
+        File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
+        yield return Wait(0.5f);
+        Application.Quit();
+    }
+
+    /// <summary>A second guess sharing more letters with the answer than the first (a board getting close).</summary>
+    private static string CloserGuess(GameManager game, string first)
+    {
+        string target = game.Words.TargetWord;
+        string best = null;
+        int bestScore = -1;
+        foreach (var w in game.Words.Answers)
+        {
+            string upper = Wordys.Core.LanguageInfo.ToUpper(w, game.RoundLanguage);
+            if (upper == target || upper == first || upper.Length != target.Length)
+                continue;
+            int score = 0;
+            foreach (var st in Wordys.Core.GuessScorer.Score(upper, target))
+                score += st == Wordys.Core.LetterState.Correct ? 3 : st == Wordys.Core.LetterState.WrongPlace ? 1 : 0;
+            if (score > bestScore && score < 3 * target.Length - 3)
+            {
+                best = upper;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>
     /// Weekly quests: a fresh week, one quest ready to claim (three themes), the window, all claimed with the
     /// chest ready, the chest opening, and the card on the week's last day.
     /// </summary>
@@ -495,7 +685,8 @@ public class ScreenshotTour : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
         shot++;
-        ScreenCapture.CaptureScreenshot(Path.Combine(folder, $"{shot:00}_{name}.png"));
+        // Store shots: the 540x1170 window rendered at twice the size, 1080x2340.
+        ScreenCapture.CaptureScreenshot(Path.Combine(folder, $"{shot:00}_{name}.png"), store ? 2 : 1);
         yield return null;
         yield return null;
     }

@@ -220,6 +220,35 @@ namespace Wordys.EditorTools
             }
         }
 
+        /// <summary>
+        /// Windows build for the Play Store screenshots (ScreenshotTour "-wordysStore"): not a development build,
+        /// so no watermark; the tour code is compiled in through the WORDYS_STORE_SHOTS define.
+        /// </summary>
+        public static void BuildWindowsStore()
+        {
+            try
+            {
+                var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = "Builds/WinStore/Wordys.exe",
+                    target = BuildTarget.StandaloneWindows64,
+                    targetGroup = BuildTargetGroup.Standalone,
+                    extraScriptingDefines = new[] { "WORDYS_STORE_SHOTS" },
+                    options = BuildOptions.None
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    Fail($"Windows store build {report.summary.result}");
+                else
+                    Debug.Log("Build succeeded: Builds/WinStore/Wordys.exe");
+            }
+            catch (Exception e)
+            {
+                Fail(e.ToString());
+            }
+        }
+
         private static bool ApplySigning()
         {
             string keystore = Environment.GetEnvironmentVariable("WORDYS_KEYSTORE");

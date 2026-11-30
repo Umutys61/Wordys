@@ -198,3 +198,9 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   haftalık görevler, gece yarısı düzeltmesi, Codex 07-10. Kullanıcı telefonda deneyecek.
 - Sıradaki: telefondan gelen geri bildirim → düzeltmeler; mağaza ekran görüntüleri; yayın AAB'si (önce `python tools/check_release.py --last-code N`).
 - Yeni görev listesi (30 Kas): PROJE-PLANI §6b kalan işler + §6 üç açık karar; Codex kartları 11 (görev ekonomisi) → 12 (İngilizce anlamlar) → 13 (denetimli yayın derlemesi); Sohbet S2 (ekran görüntüsü yazıları). APK artık yalnızca istenince ya da toplu düzeltmeden sonra.
+- ✅ Android ön taraması: Sözlüğüm arama kutusu Android'de klavye üstünde ikinci yazı kutusu açmıyor (`shouldHideMobileInput`).
+- ✅ Mağaza ekran görüntüsü modu: `BuildScript.BuildWindowsStore` (geliştirme derlemesi değil → filigran yok, `WORDYS_STORE_SHOTS`)
+  + `Builds/WinStore/Wordys.exe -screen-width 540 -screen-height 1170 -screen-fullscreen 0 -wordysStore <klasör>` →
+  TR + EN 8 sahne (+ Sözlüğüm alternatifi), 1080×2160 (Play sınırı 2:1). Son çekim: `Builds/StoreShots/` (git'te yok).
+  Yazılar (S2) gelince üstlerine eklenecek. Tur artık odak kaybında durmuyor (`runInBackground`).
+  Not: İngilizce anlamlarda PLANT = "fabrika binaları", LIGHT = fizik tanımı → Codex 12 bunu çözecek.
