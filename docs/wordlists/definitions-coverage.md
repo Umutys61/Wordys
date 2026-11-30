@@ -5,29 +5,29 @@ Aynı kaynak arşivleriyle rapor ve veri dosyaları yeniden üretilebilir.
 
 | Dil | Hedef | Bulunan | Bulunamayan | Kapsama |
 | --- | ---: | ---: | ---: | ---: |
-| Türkçe | 2080 | 1959 | 121 | %94,18 |
+| Türkçe | 2080 | 2052 | 28 | %98,65 |
 | İngilizce | 2080 | 2062 | 18 | %99,13 |
 
 ## Türkçe kapsamındaki artış
 
-Birebir başlıklardaki önceki üretim 1891 anlam veriyordu. 68 anlam eklendi.
+Birebir başlıklardaki önceki üretim 1891 anlam veriyordu. 161 anlam eklendi.
 
 | Yöntem | Eklenen |
 | --- | ---: |
+| Türkçe madde onarımı veya kısaltması | 92 |
+| Vikisözlük maddesindeki açık eş anlam | 1 |
 | boşluksuz Viki anlam satırı | 18 |
 | tek adımlı Vikisözlük göndermesi | 24 |
 | şapka farkı | 26 |
-
-%95 eşiği için 17 ek anlam gerekiyor. Aşağıdaki maddelerde doğrudan veya tek adımlı başvuru ile uygun kısa anlam bulunamadı. 110 karaktere sığmayan anlamlar ortadan kesilmedi. Anlamı değiştiren mecaz veya eşsesli göndermeler elendi.
 
 ## Türkçe listesinde anlamı bulunamayan kelimeler
 
 | Neden | Sayı | Kelimeler |
 | --- | ---: | --- |
-| Gönderme var, hedefte uygun doğrudan anlam yok | 5 | DÜNYEVİ, FENER, METAL, TARİKAT, ZEKA |
-| Küçük harfli anlam uygun değil, büyük harfli eşsesli atlandı | 32 | BALE, BENZİN, BİBER, BİLMECE, BORSA, BUĞDAY, ÇETİN, DRAMA, ERİK, GARSON, GENERAL, GOLF, HALAT, KASABA, KÖPEK, KUNDUZ, KURBAĞA, LİMAN, MAKALE, MANGAL, MARİNA, MARKET, MERCAN, MOTEL, OKSİJEN, PİZZA, SALATA, SAVCI, SİNCAP, ŞAHİN, TİTAN, TUĞLA |
-| Türkçe anlam 110 karakter, biçim veya içerik filtresini geçmedi | 78 | ACELECİ, AKTÖR, ALTYAZI, ASANSÖR, ASTIM, BAKTERİ, BARMEN, BEKÇİ, BEZELYE, BİLET, BİTKİ, BOVLİNG, BÖBREK, BÜTÇE, BÜYÜ, CEZAEVİ, DEPREM, DOKTORA, EYALET, FABRİKA, FİNANSE, FUTBOL, GELENEK, GEZEGEN, HALI, HARİTA, HAVUÇ, HEYKEL, ISTAKOZ, KARAOKE, KASET, KEFALET, KRİKET, KURUL, MADALYA, MAKYAJ, MASAJ, MAYIN, MEKTUP, METEOR, MEYVE, MİNİBÜS, MOTİVE, MÜZİK, NANE, OMLET, OYSA, ÖRTBAS, PALYAÇO, PARAŞÜT, PATATES, PENGUEN, PETROL, SANAYİ, SENDİKA, SİLİKON, SMOKİN, SORUMLU, SOSİS, SÜREÇ, ŞANTAJ, ŞEHİR, ŞEMSİYE, TAHIL, TARIM, TENİS, TESTERE, TUTUKLU, TÜNEL, UTANGAÇ, VAFTİZ, VİCDAN, VİRÜS, VİTAMİN, YARASA, YARGIÇ, YAZILIM, YULAF |
-| Türkçe dil bölümü yok | 2 | BURGER, GÜVERTE |
+| Gönderme var, hedefte uygun doğrudan anlam yok | 2 | DÜNYEVİ, ZEKA |
+| Küçük harfli anlam uzun veya yetersiz; büyük harfli eşsesli ayrı | 1 | BİLMECE |
+| Türkçe anlam 110 karakter, biçim veya içerik filtresini geçmedi | 20 | ASTIM, BÜYÜ, FİNANSE, ISTAKOZ, KARAOKE, KRİKET, KURUL, MAKYAJ, METEOR, MOTİVE, NANE, OYSA, ÖRTBAS, SİLİKON, TARIM, TENİS, TUTUKLU, VAFTİZ, YAZILIM, YULAF |
+| Türkçe dil bölümü yok | 1 | BURGER |
 | Vikisözlük maddesi yok | 4 | ALAŞAĞI, AYLARCA, ÇITIR, ZIVIR |
 
 ## İngilizce listesinde anlamı bulunamayan kelimeler
@@ -72,6 +72,7 @@ WHOEVER
 - **DAİMİ** — [daimî](https://tr.wiktionary.org/wiki/daim%C3%AE?oldid=6074079#Türkçe) → [sürekli](https://tr.wiktionary.org/wiki/s%C3%BCrekli?oldid=6074029#Türkçe)
 - **DAKTİLO** — [daktilo](https://tr.wiktionary.org/wiki/daktilo?oldid=5905147#Türkçe) → [daktilograf](https://tr.wiktionary.org/wiki/daktilograf?oldid=5905146#Türkçe)
 - **DİNİ** — [dinî](https://tr.wiktionary.org/wiki/din%C3%AE?oldid=5959194#Türkçe)
+- **DRAMA** — [drama](https://tr.wiktionary.org/wiki/drama?oldid=5960024#Türkçe) → [dram](https://tr.wiktionary.org/wiki/dram?oldid=5953771#Türkçe)
 - **DÜKKAN** — [dükkân](https://tr.wiktionary.org/wiki/d%C3%BCkk%C3%A2n?oldid=6022476#Türkçe)
 - **EKİPMAN** — [ekipman](https://tr.wiktionary.org/wiki/ekipman?oldid=5905234#Türkçe) → [takım](https://tr.wiktionary.org/wiki/tak%C4%B1m?oldid=5905235#Türkçe)
 - **GİTGİDE** — [gitgide](https://tr.wiktionary.org/wiki/gitgide?oldid=6090974#Türkçe) → [gittikçe](https://tr.wiktionary.org/wiki/gittik%C3%A7e?oldid=5718610#Türkçe)
@@ -118,30 +119,12 @@ Yerel takvim 1 Aralık 2026–30 Kasım 2027. Gün 1 listenin ilk kelimesidir. O
 
 | Dil | Takvimdeki tekil kelime | İncelenen gün | Anlamı eksik gün | Tekrarlanan kelime |
 | --- | ---: | ---: | ---: | ---: |
-| Türkçe | 780 | 365 | 19 | 0 |
+| Türkçe | 780 | 365 | 0 | 0 |
 | İngilizce | 780 | 365 | 1 | 0 |
 
 ### Türkçe · anlamı bulunmayan günler
 
-- 2026-12-13 · **BEKÇİ**
-- 2027-01-02 · **LİMAN**
-- 2027-01-08 · **MOTEL**
-- 2027-01-11 · **SAVCI**
-- 2027-02-26 · **AKTÖR**
-- 2027-03-07 · **SOSİS**
-- 2027-03-08 · **PİZZA**
-- 2027-03-12 · **BORSA**
-- 2027-06-14 · **DRAMA**
-- 2027-06-17 · **MASAJ**
-- 2027-07-06 · **KASET**
-- 2027-07-07 · **MAYIN**
-- 2027-08-16 · **TAHIL**
-- 2027-08-20 · **ÇETİN**
-- 2027-08-30 · **BİTKİ**
-- 2027-09-20 · **MEYVE**
-- 2027-10-05 · **MÜZİK**
-- 2027-11-12 · **METAL**
-- 2027-11-23 · **BİBER**
+Yok.
 
 ### Türkçe · tekrarlanan kelimeler
 
@@ -160,32 +143,32 @@ Yok.
 Yalnızca bu üretimde eklenen anlamlar arasından seçim yapıldı. Rastgelelik tohumu `61`.
 
 - **ACİLEN** — Çok çabuk olarak, kısa sürede. [çabucak](https://tr.wiktionary.org/wiki/%C3%A7abucak?oldid=5904477#Türkçe)
-- **ADET** — Herhangi bir sayıda olan şey. [tane](https://tr.wiktionary.org/wiki/tane?oldid=6016393#Türkçe)
-- **AŞIK** — Çift tırnaklı hayvanların ön dizlerinde bulunan bir eklem kemiği. [aşık kemiği](https://tr.wiktionary.org/wiki/a%C5%9F%C4%B1k%20kemi%C4%9Fi?oldid=5905250#Türkçe)
-- **AŞİKAR** — Açık, apaçık, belli, meydanda. [aşikâr](https://tr.wiktionary.org/wiki/a%C5%9Fik%C3%A2r?oldid=4714974#Türkçe)
-- **CİHAZ** — Birçok parçadan yapılmış alet, cihaz. [aygıt](https://tr.wiktionary.org/wiki/ayg%C4%B1t?oldid=5957886#Türkçe)
-- **ÇEŞİTLİ** — Çeşidi çok olan; muhtelif, mütenevvi. [çeşitli](https://tr.wiktionary.org/wiki/%C3%A7e%C5%9Fitli?oldid=5967201#Türkçe)
-- **DAHİLİ** — İç. [dahilî](https://tr.wiktionary.org/wiki/dahil%C3%AE?oldid=4336714#Türkçe)
-- **DAİMİ** — Kesintisiz olarak süren, devamlı. [sürekli](https://tr.wiktionary.org/wiki/s%C3%BCrekli?oldid=6074029#Türkçe)
-- **DAKTİLO** — Yazı makinesi ile yazı yazan kimse. [daktilograf](https://tr.wiktionary.org/wiki/daktilograf?oldid=5905146#Türkçe)
-- **HAKİKAT** — Yalan olmayan, doğru olan şey. [gerçek](https://tr.wiktionary.org/wiki/ger%C3%A7ek?oldid=6016503#Türkçe)
+- **ASANSÖR** — İnsanları, yükleri bir yapının bir katından ötekine çıkarıp indiren, elektrikle işleyen araç. [asansör](https://tr.wiktionary.org/wiki/asans%C3%B6r?oldid=5953422#Türkçe)
+- **ASKERİ** — Askerlikle ilgili, askere özgü. [askerî](https://tr.wiktionary.org/wiki/asker%C3%AE?oldid=6022612#Türkçe)
+- **BİLİNEN** — Değeri belli olan bilindik, malum. [bilinen](https://tr.wiktionary.org/wiki/bilinen?oldid=4100089#Türkçe)
+- **BORSA** — Bazı tüccarların değerli kâğıt ve tahvil alışverişiyle devlet denetimi altında iş yaptıkları yer. [borsa](https://tr.wiktionary.org/wiki/borsa?oldid=5344805#Türkçe)
+- **ÇETİN** — Amaçlanan duruma getirilmesi, elde edilmesi, çözümlenmesi, işlenmesi güç veya engeli çok olan. [çetin](https://tr.wiktionary.org/wiki/%C3%A7etin?oldid=5960813#Türkçe)
+- **DİNİ** — Dinle alakalı, din üzerine, dinsel. [dinî](https://tr.wiktionary.org/wiki/din%C3%AE?oldid=5959194#Türkçe)
+- **DOKTORA** — Bir fakülte veya yüksekokulu bitirdikten sonra o bilim dalında sınav ve bilimsel bir eserle erişilen derece. [doktora](https://tr.wiktionary.org/wiki/doktora?oldid=5962233#Türkçe)
+- **FABRİKA** — Maddelerin makine, araç vb. ile işlenerek tüketime hazır duruma getirildiği sanayi kuruluşu. [fabrika](https://tr.wiktionary.org/wiki/fabrika?oldid=5953971#Türkçe)
+- **FUTBOL** — Topu, kafa veya ayak vuruşları ile karşı kaleye sokma kuralına dayanan top oyunu, ayak topu. [futbol](https://tr.wiktionary.org/wiki/futbol?oldid=5954078#Türkçe)
+- **GELENEK** — Bir toplumda kuşaktan kuşağa iletilen kültürel kalıntılar, alışkanlıklar, bilgi, töre ve davranışlar. [gelenek](https://tr.wiktionary.org/wiki/gelenek?oldid=5959508#Türkçe)
 - **HALEN** — Şimdi, şu anda, bugünkü günde. [hâlen](https://tr.wiktionary.org/wiki/h%C3%A2len?oldid=5954193#Türkçe)
-- **HARDAL** — Kirli sarı renk. [hardal rengi](https://tr.wiktionary.org/wiki/hardal%20rengi?oldid=5946806#Türkçe)
-- **HAREKAT** — Davranışlar, işler. [harekât](https://tr.wiktionary.org/wiki/harek%C3%A2t?oldid=5954198#Türkçe)
-- **HEDİYE** — Birini sevindirmek, mutlu etmek, onurlandırmak, kutlamak için veya anı olarak verilen şey. [armağan](https://tr.wiktionary.org/wiki/arma%C4%9Fan?oldid=5905015#Türkçe)
-- **HİKAYE** — Bir olayın sözlü veya yazılı olarak anlatılması; boy. [hikâye](https://tr.wiktionary.org/wiki/hik%C3%A2ye?oldid=5954264#Türkçe)
-- **İNKAR** — Kabul etmeme, tanımama. [inkâr](https://tr.wiktionary.org/wiki/ink%C3%A2r?oldid=5245350#Türkçe)
-- **KAĞIT** — Belge ve doküman. [kâğıt](https://tr.wiktionary.org/wiki/k%C3%A2%C4%9F%C4%B1t?oldid=5905152#Türkçe)
-- **KALİBRE** — Mermilerde, ateşli silâhlarda çap. [kalibre](https://tr.wiktionary.org/wiki/kalibre?oldid=4103744#Türkçe)
-- **KAST** — Sinema ya da tiyatro oyununda oynayan kişiler. [kast](https://tr.wiktionary.org/wiki/kast?oldid=5634551#Türkçe)
-- **MAHKUM** — Hükümlü. [mahkûm](https://tr.wiktionary.org/wiki/mahk%C3%BBm?oldid=5941345#Türkçe)
-- **MEKİK** — Genellikle karın kaslarının güçlendirilmesi için yapılan beden hareketi. [mekik](https://tr.wiktionary.org/wiki/mekik?oldid=4180563#Türkçe)
-- **MERKEZİ** — Merkezde olan, merkezi oluşturan. [merkezî](https://tr.wiktionary.org/wiki/merkez%C3%AE?oldid=5345874#Türkçe)
+- **KETÇAP** — Temel maddesi baharat katılmış domates olan İngiliz sosu. [ketçap](https://tr.wiktionary.org/wiki/ket%C3%A7ap?oldid=4209537#Türkçe)
+- **KUNDUZ** — Kemirgenlerden, su kıyılarında yaşayan, yuvalar ve su setleri kuran bir hayvan (Castor fiber). [kunduz](https://tr.wiktionary.org/wiki/kunduz?oldid=5964595#Türkçe)
+- **MAHALLİ** — Yöresel. [mahallî](https://tr.wiktionary.org/wiki/mahall%C3%AE?oldid=5245502#Türkçe)
+- **MAKALE** — Siyasal, ekonomik ve toplumsal konuları açıklayıcı veya yorumlayıcı niteliği olan gazete veya dergi yazısı. [makale](https://tr.wiktionary.org/wiki/makale?oldid=5919919#Türkçe)
+- **MAKİNA** — Bir alet veya taşıtın hareket etmesini sağlayan mekanizma. [makine](https://tr.wiktionary.org/wiki/makine?oldid=5905144#Türkçe)
+- **MANGAL** — İçine kor konulan, ısınmaya ya da yemek pişirmeye yarayan, üstü açık ve ayaklı kap. [mangal](https://tr.wiktionary.org/wiki/mangal?oldid=5962651#Türkçe)
+- **MARKET** — Her türlü yiyecek maddesi, temizlik malzemesi ile gereçlerin satıldığı dükkân. [market](https://tr.wiktionary.org/wiki/market?oldid=5960041#Türkçe)
+- **MEKAN** — Bulunulan yer. [mekân](https://tr.wiktionary.org/wiki/mek%C3%A2n?oldid=4715235#Türkçe)
 - **NİKAH** — Bir erkekle bir kadının evlilik birliği kurmasını sağlayacak yasal işlem, evlilik akdi, akit. [nikâh](https://tr.wiktionary.org/wiki/nik%C3%A2h?oldid=5962975#Türkçe)
-- **RESMİ** — Devletin olan, devlete ait, devletle ilgili. [resmî](https://tr.wiktionary.org/wiki/resm%C3%AE?oldid=5905966#Türkçe)
-- **REZALET** — Alçaklık,utanacak ve gülünecek iş,ayıp. [rezalet](https://tr.wiktionary.org/wiki/rezalet?oldid=5962898#Türkçe)
+- **PEDER** — Çocuğu olan erkek. [baba](https://tr.wiktionary.org/wiki/baba?oldid=5904933#Türkçe)
 - **RÜZGAR** — Havanın yer değiştirmesiyle oluşan esinti. [rüzgâr](https://tr.wiktionary.org/wiki/r%C3%BCzg%C3%A2r?oldid=6016264#Türkçe)
+- **SİNCAP** — Sincapgillerden, ağaç kovuklarında yaşayan, meyveyle beslenen, kuyruğu uzun bir tür memeli. [sincap](https://tr.wiktionary.org/wiki/sincap?oldid=5918518#Türkçe)
 - **SOMON** — Kemikli balıklardan, hem denizde hem tatlı sularda yaşayan, irice bir balık. [somon balığı](https://tr.wiktionary.org/wiki/somon%20bal%C4%B1%C4%9F%C4%B1?oldid=5905922#Türkçe)
-- **TORPİDO** — Otomobillerde, içinde sürücü için gerekli şeylerin bulunduğu kapaklı küçük bölme. [torpido gözü](https://tr.wiktionary.org/wiki/torpido%20g%C3%B6z%C3%BC?oldid=4847865#Türkçe)
+- **SOSİS** — Etin baharatla yoğurulduktan sonra hayvan bağırsağı içine doldurulmasıyla hazırlanan bir yiyecek türü. [sosis](https://tr.wiktionary.org/wiki/sosis?oldid=4213284#Türkçe)
+- **ŞAHIS** — Kadın veya erkeğe verilen genel ad. [kişi](https://tr.wiktionary.org/wiki/ki%C5%9Fi?oldid=5905062#Türkçe)
+- **ŞAHİN** — Atmacagillerden, Avrupa ve Asya'nın çalılık, dağ ve ormanlarında yaşayan yırtıcı kuş. [şahin](https://tr.wiktionary.org/wiki/%C5%9Fahin?oldid=5964930#Türkçe)
 - **VERİCİ** — Veren, verme yanlısı olan kimse. [verici](https://tr.wiktionary.org/wiki/verici?oldid=5658287#Türkçe)
 - **YEGANE** — Biricik, tek. [yegâne](https://tr.wiktionary.org/wiki/yeg%C3%A2ne?oldid=5952863#Türkçe)
