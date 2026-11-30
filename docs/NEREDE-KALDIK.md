@@ -149,3 +149,7 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Ekran turu tour9 (01_first_language, 23-26 rehber + hoş geldin, 27-29 Sözlüğüm Klasik/Gece), hata yok. 232 test geçiyor.
 - Sıradaki: Codex dallarını (metin-denetimi, analitik, anlam-kapsami, ekonomi-sim, oyun-icerigi) gözden geçirip almak;
   Codex 02 haftalık görevler dalı henüz yok; yeni test APK'sı (Sprint 2 cihazda denensin).
+- ✅ Kelime bildirme düzeltildi: "Sözlükte yok" toast'ındaki "Kelimeyi Bildir" düğmesi ezilip daireye dönüyordu
+  (UIKit.Button'ın kendi genişliği yok; içeriğe göre boyutlanan yatay toast ona 0 veriyordu → yazı taşıyor, dokunma alanı
+  minicik). Artık yazısının genişliğini alıyor. Ekran turuna adım eklendi (13_word_report_toast, 14_word_report_popup):
+  düğme genişliği ve üstünü örten bir şey var mı kontrol ediliyor. E-posta taslağı (Android SENDTO) cihazda denenecek.

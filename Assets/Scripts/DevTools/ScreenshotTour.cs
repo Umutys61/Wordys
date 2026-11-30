@@ -92,6 +92,18 @@ public class ScreenshotTour : MonoBehaviour
 
         var game = ui.Game;
         string target = game.Words.TargetWord;
+
+        // A word not in the list: the toast offers to report it, which opens the report window.
+        yield return Type(game.Grid, new string('Ğ', target.Length));
+        yield return Wait(0.4f);
+        yield return Shot("word_report_toast");
+        yield return PressToastAction();
+        yield return Wait(0.6f);
+        yield return Shot("word_report_popup");
+        ui.Popups.CloseAll();
+        for (int n = 0; n < target.Length; n++)
+            game.Grid.RemoveLetter();
+
         string wrong = null;
         foreach (var w in game.Words.Answers)
         {
@@ -279,6 +291,38 @@ public class ScreenshotTour : MonoBehaviour
                 return upper;
         }
         return fallback;
+    }
+
+    /// <summary>
+    /// Taps the toast's action button as a finger would: a raycast at its centre must hit the button
+    /// (anything on top is logged as an error), then the click goes through the event system.
+    /// </summary>
+    private static IEnumerator PressToastAction()
+    {
+        var toasts = GameObject.Find("Toasts");
+        var button = toasts != null ? toasts.GetComponentInChildren<UnityEngine.UI.Button>() : null;
+        if (button == null)
+        {
+            Debug.LogError("Tour: the word toast has no action button");
+            yield break;
+        }
+        var rt = (RectTransform)button.transform;
+        var label = button.GetComponentInChildren<TMPro.TMP_Text>();
+        if (label != null && rt.rect.width < label.preferredWidth)
+            Debug.LogError($"Tour: toast button {rt.rect.width:0} wide, its label needs {label.preferredWidth:0}");
+        var canvas = rt.GetComponentInParent<Canvas>().rootCanvas;
+        var cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        Vector2 screen = RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(rt.rect.center));
+        var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = screen };
+        var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+        UnityEngine.EventSystems.EventSystem.current.RaycastAll(data, hits);
+        GameObject top = hits.Count > 0 ? hits[0].gameObject : null;
+        var handler = top != null ? UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(top) : null;
+        if (handler != button.gameObject)
+            Debug.LogError($"Tour: toast button covered by {(top != null ? top.name : "nothing")} at {screen}");
+        else
+            UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, data, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+        yield return Wait(0.2f);
     }
 
     private static IEnumerator PressGuideButton()

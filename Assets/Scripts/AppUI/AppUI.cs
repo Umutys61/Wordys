@@ -437,11 +437,16 @@ public class AppUI : MonoBehaviour
         if (hasAction)
         {
             actionableToast = pill.gameObject;
-            UIKit.Button(pill, actionLabel, () =>
+            var button = UIKit.Button(pill, actionLabel, () =>
             {
                 DismissToastAction();
                 action();
             }, size: BtnSize.Small);
+            // A button has no width of its own (it fills a column elsewhere): in this hugging row
+            // it would shrink to a circle, so give it its label's width plus the face padding.
+            var buttonLabel = button.GetComponentInChildren<TMP_Text>();
+            float height = button.GetComponent<LayoutElement>().preferredHeight;
+            UIKit.Size(button, height, Mathf.Ceil(buttonLabel.GetPreferredValues(actionLabel).x) + 2 * 36);
         }
         group.alpha = 0;
         Tween.Fade(group, 1, 0.15f);
