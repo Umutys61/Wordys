@@ -25,9 +25,9 @@ public class StarterPackPopup : Popup
         Contents(card);
 
         string price = PriceText.Display(Services.Store.PriceOf(Entitlements.StarterPack));
-        var buy = UIKit.Button(card, price ?? L.Get("store_unavailable"), Buy, price != null ? "accent" : "surfaceAlt",
+        var buy = UIKit.Button(card, price ?? L.NoPriceLabel, Buy, price != null ? "accent" : "surfaceAlt",
             price != null ? "accentText" : "textSecondary", BtnSize.Large);
-        buy.interactable = price != null && !Services.Store.IsAwaitingApproval(Entitlements.StarterPack);
+        buy.interactable = !Services.Store.IsAwaitingApproval(Entitlements.StarterPack);
         UIKit.Button(card, L.Get("maybe_later"), Close, "surfaceAlt", "textPrimary", BtnSize.Small);
     }
 
@@ -76,6 +76,11 @@ public class StarterPackPopup : Popup
     {
         if (busy)
             return;
+        if (Services.Store.PriceOf(Entitlements.StarterPack) == null)
+        {
+            Effects.Toast(L.StoreUnavailableMessage);
+            return;
+        }
         busy = true;
         GetComponent<CanvasGroup>().interactable = false;
         Services.Analytics?.Log("starter_pack_tap", ("place", "popup"));

@@ -94,7 +94,7 @@ public class ShopScreen : ScreenBase
             icon: Icon.Palette);
 
         var restore = UIKit.Button(stack, L.Get("restore"), Restore, "surfaceAlt", "textSecondary", BtnSize.Small);
-        restore.interactable = Services.Store.Ready && !busy;
+        restore.interactable = !busy;
     }
 
     /// <summary>Card with an icon badge and title; crossed draws a red slash over the icon ("no ads").</summary>
@@ -135,13 +135,14 @@ public class ShopScreen : ScreenBase
     {
         string price = PriceText.Display(Services.Store.PriceOf(productId));
         bool awaiting = Services.Store.IsAwaitingApproval(productId);
-        string text = owned ? L.Get("owned") : awaiting ? L.Get("purchase_pending_short") : price ?? L.Get("store_unavailable");
-        // No price yet (store offline): a quiet grey button instead of a dimmed big green one.
+        string text = owned ? L.Get("owned") : awaiting ? L.Get("purchase_pending_short") : price ?? L.NoPriceLabel;
+        // No price yet (store offline): a quiet grey button instead of a dimmed big green one. It still answers a
+        // tap with the reason (no internet / store not reachable) instead of doing nothing.
         bool unavailable = !owned && (awaiting || price == null);
         var buy = UIKit.Button(card, text, () => Buy(productId), unavailable ? "surfaceAlt" : "accent",
             unavailable ? "textSecondary" : "accentText", unavailable ? BtnSize.Medium : BtnSize.Large,
             owned ? Icon.Check : (Icon?)null);
-        buy.interactable = !owned && !unavailable && !busy;
+        buy.interactable = !owned && !busy;
     }
 
     /// <summary>Three coin packs side by side: coin pile, amount, ribbon, store price.</summary>
@@ -186,15 +187,25 @@ public class ShopScreen : ScreenBase
             string price = PriceText.Display(Services.Store.PriceOf(pack.ProductId));
             bool awaiting = Services.Store.IsAwaitingApproval(pack.ProductId);
             bool available = price != null && !awaiting;
-            var buy = UIKit.Button(card, awaiting ? L.Get("purchase_pending_short") : price ?? "—",
+            var buy = UIKit.Button(card, awaiting ? L.Get("purchase_pending_short") : price ?? L.NoPriceLabel,
                 () => Buy(pack.ProductId), available ? "accent" : "surfaceAlt",
                 available ? "accentText" : "textSecondary", BtnSize.Small);
-            buy.interactable = available && !busy;
+            buy.interactable = !busy;
         }
     }
 
     private void Buy(string productId)
     {
+        if (Services.Store.IsAwaitingApproval(productId))
+        {
+            Effects.Toast(L.Get("purchase_pending"));
+            return;
+        }
+        if (Services.Store.PriceOf(productId) == null)
+        {
+            Effects.Toast(L.StoreUnavailableMessage);
+            return;
+        }
         busy = true;
         Rebuild();
         Services.Store.Buy(productId, result =>
@@ -215,6 +226,11 @@ public class ShopScreen : ScreenBase
 
     private void Restore()
     {
+        if (!Services.Store.Ready)
+        {
+            Effects.Toast(L.StoreUnavailableMessage);
+            return;
+        }
         busy = true;
         Rebuild();
         Services.Store.Restore(ok =>

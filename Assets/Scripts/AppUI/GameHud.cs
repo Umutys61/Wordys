@@ -239,7 +239,7 @@ public class GameHud : ScreenBase
         }
         if (!Services.Ads.RewardedReady)
         {
-            Effects.Toast(L.Get("ad_not_ready"));
+            Effects.Toast(L.AdUnavailableMessage);
             return;
         }
 

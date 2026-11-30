@@ -213,6 +213,10 @@ public static class L
         { "starter_left",     new[] { "Son {0} sa {1} dk",      "{0} h {1} min left" } },
         { "test_ad",          new[] { "TEST REKLAMI",          "TEST AD" } },
         { "store_unavailable", new[] { "Mağaza kullanılamıyor", "Store unavailable" } },
+        { "no_internet",      new[] { "İnternet yok",          "No internet" } },
+        { "store_offline",    new[] { "İnternet bağlantısı yok. Satın almak için internete bağlan.", "No internet connection. Connect to the internet to buy." } },
+        { "store_not_ready",  new[] { "Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene.", "Can't reach the store right now. Try again in a moment." } },
+        { "ad_offline",       new[] { "İnternet bağlantısı yok, reklam yüklenemiyor.", "No internet connection, so no ad can load." } },
         { "owned",            new[] { "SAHİPSİN",              "OWNED" } },
         { "purchase_done",    new[] { "Satın alma tamamlandı", "Purchase complete" } },
         { "purchase_failed",  new[] { "Satın alma tamamlanmadı", "Purchase not completed" } },
@@ -319,6 +323,18 @@ public static class L
     {
         PurchaseResult.Completed => "purchase_done",
         PurchaseResult.AwaitingApproval => "purchase_pending",
-        _ => "purchase_failed"
+        _ => Offline ? "store_offline" : "purchase_failed"
     });
+
+    /// <summary>The phone reports no network at all (wifi and mobile data both off).</summary>
+    public static bool Offline => UnityEngine.Application.internetReachability == UnityEngine.NetworkReachability.NotReachable;
+
+    /// <summary>Label for a buy button without a price: "No internet" or "Store unavailable".</summary>
+    public static string NoPriceLabel => Get(Offline ? "no_internet" : "store_unavailable");
+
+    /// <summary>Why a buy button without a price did nothing.</summary>
+    public static string StoreUnavailableMessage => Get(Offline ? "store_offline" : "store_not_ready");
+
+    /// <summary>Why no rewarded ad could be shown.</summary>
+    public static string AdUnavailableMessage => Get(Offline ? "ad_offline" : "ad_not_ready");
 }

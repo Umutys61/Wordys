@@ -215,3 +215,12 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Göster: önceki tahminde zaten yeşil olan sütunu açıyordu (ADAM → A). `Core/RevealHint.Candidates` bilinen sütunları
   atar; yeni harf kalmadıysa altın alınmaz, "Gösterilecek yeni harf kalmadı" uyarısı. Testler 296/296.
 - Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 13:20) — iki düzeltme de içinde (global-metadata ile doğrulandı).
+
+## 30 Kas akşam: internetsiz mağaza
+- ✅ Fiyatı gelmemiş satın alma düğmeleri (Mağaza, altın paketleri, Temalar, Başlangıç Paketi, Geri yükle) artık basılabiliyor ve
+  nedenini söylüyor: telefonda internet yoksa "İnternet yok" etiketi + "İnternet bağlantısı yok. Satın almak için internete bağlan.",
+  varsa "Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene." Satın alma internet yüzünden düşerse aynı mesaj. Ödüllü reklam
+  internetsizken "İnternet bağlantısı yok, reklam yüklenemiyor." diyor (`L.Offline`, `L.StoreUnavailableMessage`). Cihazda denenecek.
+- Paylaşım mesajı: kullanıcı "kareler paylaşılıyor ama renk olarak sadece…" dedi (cümle yarım). Kod 🟩/🟨/⬛ üretiyor;
+  ne gördüğü soruldu.
+- Saati ileri alma: 1.0'da dokunulmuyor (öneri). Sıralama tablosu: 1.1 fikri, kullanıcıya nasıl olacağı anlatıldı.

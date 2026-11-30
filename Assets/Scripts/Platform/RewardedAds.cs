@@ -14,7 +14,7 @@ public static class RewardedAds
     {
         if (!Ready)
         {
-            Effects.Toast(L.Get("ad_not_ready"));
+            Effects.Toast(L.AdUnavailableMessage);
             done?.Invoke(false);
             return;
         }

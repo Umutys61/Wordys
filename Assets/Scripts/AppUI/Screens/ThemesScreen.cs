@@ -172,11 +172,12 @@ public class ThemesScreen : ScreenBase
             StoreButton(parent, t);
     }
 
+    /// <summary>enabled picks the colours; tappable (default: same as enabled) lets a grey button still answer.</summary>
     private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled,
-        Icon? icon = null)
+        Icon? icon = null, bool? tappable = null)
     {
         var button = UIKit.Button(parent, text, action, icon: icon);
-        button.interactable = enabled;
+        button.interactable = tappable ?? enabled;
         // Locked / selected buttons stay readable in the theme's own colours (no grey-on-grey).
         var colors = button.colors;
         colors.disabledColor = Color.white;
@@ -193,12 +194,17 @@ public class ThemesScreen : ScreenBase
     {
         string price = PriceText.Display(Services.Store.PriceOf(t.ProductId));
         bool awaiting = Services.Store.IsAwaitingApproval(t.ProductId);
-        ThemedButton(parent, t, awaiting ? L.Get("purchase_pending_short") : price ?? L.Get("store_unavailable"),
-            () => BuyFromStore(t), price != null && !awaiting);
+        ThemedButton(parent, t, awaiting ? L.Get("purchase_pending_short") : price ?? L.NoPriceLabel,
+            () => BuyFromStore(t), price != null && !awaiting, tappable: !awaiting);
     }
 
     private void BuyFromStore(ThemeDefinition t)
     {
+        if (Services.Store.PriceOf(t.ProductId) == null)
+        {
+            Effects.Toast(L.StoreUnavailableMessage);
+            return;
+        }
         Services.Store.Buy(t.ProductId, result =>
         {
             Effects.Toast(L.PurchaseMessage(result));
