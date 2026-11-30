@@ -4,7 +4,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 ☐ = sen (hesap/tıklama işi), ✅ = kodda hazır.
 
 ## 0. Bir kez karar ver
-- ☐ **Paket adını onayla:** `com.umutys.wordys` — Play'e ilk AAB yüklenince **asla değişmez**. Farklı istiyorsan ilk yüklemeden önce söyle.
+- ✅ **Paket adı:** `com.umutys.wordys` (onaylandı 2026-11-28; Firebase ve Play Games ayarları da bu ada bağlı). Play'e ilk AAB yüklenince **asla değişmez**.
 - ✅ İletişim e-postası: umutys.games@gmail.com (gizlilik politikasına ve mağaza metinlerine işlendi).
 
 ## 1. İmza anahtarı
