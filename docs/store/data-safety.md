@@ -1,6 +1,6 @@
 # Play Console — Veri güvenliği formu yanıtları
 
-Wordys'in kendi kodu hiçbir veriyi cihazdan göndermez. Formdaki "toplanan/paylaşılan" veriler **Google AdMob SDK'sından** gelir (Google'ın AdMob için önerdiği beyan). Unity IAP yalnızca Google Play Faturalandırma ile konuşur; Unity Gaming Services başlatılmadığı için Unity'ye satın alma verisi gönderilmez.
+Formdaki veriler iki SDK'dan gelir: **Google AdMob** (reklam; Google'ın AdMob için önerdiği beyan) ve **Google Analytics for Firebase** (adsız oyun olayları, amaç: Analiz). Firebase'e giden veri Google'a hizmet sağlayıcı olarak gider; "paylaşım" sayılmaz, yalnızca "toplanır". Unity IAP yalnızca Google Play Faturalandırma ile konuşur; Unity Gaming Services başlatılmadığı için Unity'ye satın alma verisi gönderilmez.
 
 > Form yayından önce bir kez daha Google'ın güncel AdMob rehberiyle karşılaştırılmalı:
 > https://developers.google.com/admob/android/privacy/play-data-disclosure
@@ -18,10 +18,11 @@ Wordys'in kendi kodu hiçbir veriyi cihazdan göndermez. Formdaki "toplanan/payl
 | Konum › Yaklaşık konum (IP'den) | Reklam veya pazarlama, Dolandırıcılığı önleme/güvenlik |
 | Uygulama etkinliği › Uygulama etkileşimleri | Reklam veya pazarlama, Analiz |
 | Uygulama bilgileri ve performans › Kilitlenme günlükleri, Tanılama | Analiz, Dolandırıcılığı önleme |
-| Cihaz veya diğer kimlikler (reklam kimliği) | Reklam veya pazarlama, Dolandırıcılığı önleme, Analiz |
+| Cihaz veya diğer kimlikler (reklam kimliği, Firebase uygulama örneği kimliği) | Reklam veya pazarlama, Dolandırıcılığı önleme, Analiz |
+| Finansal bilgiler › Satın alma geçmişi (yalnızca Toplanır; Firebase uygulama içi satın alma olayını otomatik kaydeder) | Analiz |
 
 ## Toplanmayanlar
-Kişisel bilgiler (ad, e-posta…), finansal bilgiler (ödemeyi Google Play işler), sağlık, mesajlar, fotoğraf/video, ses, dosyalar, takvim, kişiler, web geçmişi: **toplanmaz**.
+Kişisel bilgiler (ad, e-posta…), ödeme bilgileri (kart vb.; ödemeyi Google Play işler), sağlık, mesajlar, fotoğraf/video, ses, dosyalar, takvim, kişiler, web geçmişi: **toplanmaz**.
 
 ## Diğer Play Console formları
 - **Hedef kitle:** 13+ (13-15, 16-17, 18+). Çocuklara yönelik değil — "Ailelere Yönelik" programına katılma.
