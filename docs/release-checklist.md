@@ -12,14 +12,14 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - ☐ **`%USERPROFILE%\.wordys` klasörünü yedekle** (USB/bulut). Depoya girmez. Kaybolursa Play App Signing sayesinde Play Console desteğinden yükleme anahtarı sıfırlanabilir ama zaman alır.
 
 ## 2. Play Console — uygulama ve dahili test
-- ☐ Play Console › Uygulama oluştur: ad "Wordys: Kelime Bulmaca", varsayılan dil Türkçe (tr-TR, Umut kararı 30 Kas), Oyun, Ücretsiz.
+- ✅ Play Console › Uygulama oluştur: ad "Wordys: Kelime Bulmaca", varsayılan dil Türkçe (tr-TR, Umut kararı 30 Kas), Oyun, Ücretsiz.
 - ☐ Mağazadaki varlık › Ana mağaza girişi › Çevirileri yönet › İngilizce (en-US) ekle: "Wordys: Word Puzzle" (metinler `docs/store/listing.md`).
 - ☐ Play App Signing: varsayılanı kabul et (Google uygulama imza anahtarını tutar).
-- ☐ Test › Dahili test › Yeni sürüm › `Builds/Wordys-1.0.0-1.aab` yükle. Kendini test kullanıcısı olarak ekle, katılım bağlantısıyla telefona kur.
+- ✅ (30 Kas, 1.0.0 kod 1 yayında) Test › Dahili test › Yeni sürüm › `Builds/Wordys-1.0.0-1.aab` yükle. Kendini test kullanıcısı olarak ekle, katılım bağlantısıyla telefona kur.
 - ☐ Telefonda kontrol: açılış, rıza formu (AB dışında çıkmaz), test reklamları (banner Ana Sayfa'da, ödüllü düğmeler), oyun döngüsü.
 
 ## 3. Uygulama içi ürünler
-- ☐ Play Console › Para kazanma › Uygulama içi ürünler (ilk AAB yüklendikten sonra açılır):
+- ✅ (1 Ara 2026) Play Console › Para kazanma › Tek seferlik ürünler — 7 ürün oluşturuldu, satın alma seçeneği `buy`, metinler `docs/store/iap-products.md`, simgeler `docs/store/final/iap/`:
   - `remove_ads` — Reklamları Kaldır / Remove Ads — temel fiyat ≈ 2,99 USD
   - `theme_neon` — Neon Teması / Neon Theme — temel fiyat ≈ 1,99 USD
   - `theme_cini` — Çini Teması / Iznik Tile Theme — temel fiyat ≈ 1,99 USD
@@ -30,7 +30,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
     Türkiye başlangıç önerisi (30 Kas 2026, veriyle sonra ayarlanacak): `remove_ads` 79,99 TL · `starter_pack` 79,99 TL ·
     `theme_neon` / `theme_cini` 49,99 TL · `coins_1000` 24,99 TL · `coins_3000` 59,99 TL · `coins_8000` 119,99 TL.
 - ✅ (1 Ara 2026, kaydolundu) Ödeme profili tamamlanınca **%15 hizmet ücreti dilimine kaydol** (kendiliğinden gelmez, yoksa %30): Play Console › Ayarlar › İlişkili geliştirici hesapları › hesap grubu oluştur › İncele ve kaydol.
-- ☐ Lisans testi: Play Console › Ayarlar › Lisans testi'ne kendi Gmail'ini ekle (test satın almaları ücretsiz olur).
+- ✅ (1 Ara 2026) Lisans testi: Play Console › Ayarlar › Lisans testi'ne kendi Gmail'ini ekle (test satın almaları ücretsiz olur).
 
 ## 4. AdMob
 - ✅ AdMob uygulaması eklendi (Android). Play'de yayınlanınca AdMob › Uygulama ayarları'ndan mağaza kaydına **bağla**.

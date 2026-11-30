@@ -7,6 +7,9 @@ _Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 1 Ara
+- Dahili test 1.0.0 (kod 1) yayında; telefonda "öğe bulunamadı" (yeni uygulama yayılma gecikmesi sanılıyor, PC'de katılım sayfası açılıyor). Ödeme profili + %15 dilim + 7 ürün + lisans testi tamam. Sıradaki: Umut telefonda dener, hatalar → sürüm 2 (EN "Reveal ×1" düzeltmesi hazır, EN 1. görsel yeniden çekilecek). Üretimden önce: herkese açık adres (sanal ofis) + GVK 20/B hesabı.
+
 ## 30 Kas akşamı
 - Play Console'da uygulama oluşturuldu ("Wordys: Kelime Bulmaca", tr-TR). Uygulama içeriği: gizlilik politikası, oturum açma (Hayır), reklam (Evet), içerik derecelendirmesi (PEGI 3; Brezilya 14+), veri güvenliği (gönderildi) TAMAM. Kalan: hedef kitle, resmi kurum/finans/sağlık, tüccar durumu, kategori+iletişim, mağaza girişi.
 - AAB 1.0.0 (kod 1) derlendi (`Builds/Wordys-1.0.0-1.aab`, sürüm günlüğü `Builds/release-log.md`), Umut dahili teste yükleyecek. Codex 11, 12b, 13 alındı. İkon: şerit W kalıyor.
