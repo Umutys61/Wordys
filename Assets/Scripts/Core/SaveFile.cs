@@ -57,7 +57,10 @@ namespace Wordys.Core
             primaryValid = true;
         }
 
-        private static SaveData Read(string file, out bool missing, out bool unreadable)
+        /// <summary>The last unexpected error while reading a save (null when none); for the log.</summary>
+        public string LastError { get; private set; }
+
+        private SaveData Read(string file, out bool missing, out bool unreadable)
         {
             missing = false;
             unreadable = false;
@@ -74,6 +77,13 @@ namespace Wordys.Core
                 {
                     if (attempt < 2)
                         Thread.Sleep(50);
+                }
+                catch (Exception e)
+                {
+                    // Not a damaged file (that returns null above) but the reader itself failing, e.g. code
+                    // stripped from a build. Keep the save untouched instead of crashing or starting over.
+                    LastError = e.ToString();
+                    break;
                 }
             }
             unreadable = true;

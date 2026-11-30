@@ -262,7 +262,16 @@ public class GameHud : ScreenBase
         });
     }
 
-    private void OnReveal() => Report(hints != null ? hints.UseHint() : HintResult.NotNow);
+    private void OnReveal()
+    {
+        var result = hints != null ? hints.UseHint() : HintResult.NotNow;
+        if (result == HintResult.NothingLeft)
+        {
+            Effects.Toast(L.Get("nothing_to_reveal"));
+            return;
+        }
+        Report(result);
+    }
 
     private void OnEliminate()
     {

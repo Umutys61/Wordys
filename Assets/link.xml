@@ -1,4 +1,7 @@
 <!-- Keep save-data types for Newtonsoft.Json reflection in IL2CPP builds. -->
 <linker>
   <assembly fullname="Wordys.Core" preserve="all"/>
+  <!-- Medium stripping removed constructors Newtonsoft only reaches by reflection (collection wrappers):
+       every existing save failed to load on Android and the app came up half built. -->
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
 </linker>

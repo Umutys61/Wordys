@@ -391,6 +391,23 @@ public class GridManager : MonoBehaviour
     ClearGrid();
     keyboardManager.ResetKeyboard();
 }
+    /// <summary>False when every free column of this row is already known (green in an earlier guess).</summary>
+    public bool HasNewLetterToReveal() =>
+        !gameEnded && !string.IsNullOrEmpty(wordManager.TargetWord) && RevealCandidates().Count > 0;
+
+    /// <summary>Free, unlocked columns of the current row whose letter no earlier guess found in place.</summary>
+    private List<int> RevealCandidates()
+    {
+        var free = new List<int>();
+        for (int i = 0; i < columns; i++)
+        {
+            int index = GetIndex(currentRow, i);
+            if (cells[index].IsEmpty() && !cells[index].IsLocked)
+                free.Add(i);
+        }
+        return Wordys.Core.RevealHint.Candidates(wordManager.TargetWord, guesses, free);
+    }
+
     public bool TryRevealRandomCorrectLetter(out int revealedColumn)
     {
         revealedColumn = -1;
@@ -411,16 +428,7 @@ public class GridManager : MonoBehaviour
             return false;
         }
 
-        List<int> availableIndexes = new List<int>();
-
-        for (int i = 0; i < columns; i++)
-        {
-            int index = GetIndex(currentRow, i);
-
-            if (cells[index].IsEmpty() && !cells[index].IsLocked)
-                availableIndexes.Add(i);
-        }
-
+        var availableIndexes = RevealCandidates();
         if (availableIndexes.Count == 0)
             return false;
 

@@ -66,6 +66,8 @@ public class HintManager : MonoBehaviour
         if (!CanPay(cost))
             return HintResult.NotEnoughCoins;
 
+        if (!gridManager.HasNewLetterToReveal())
+            return HintResult.NothingLeft;
         if (!gridManager.TryRevealRandomCorrectLetter(out int column))
             return HintResult.NotNow;
 

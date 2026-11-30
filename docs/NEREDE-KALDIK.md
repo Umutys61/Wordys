@@ -204,3 +204,14 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   TR + EN 8 sahne (+ Sözlüğüm alternatifi), 1080×2160 (Play sınırı 2:1). Son çekim: `Builds/StoreShots/` (git'te yok).
   Yazılar (S2) gelince üstlerine eklenecek. Tur artık odak kaybında durmuyor (`runInBackground`).
   Not: İngilizce anlamlarda PLANT = "fabrika binaları", LIGHT = fizik tanımı → Codex 12 bunu çözecek.
+
+## 30 Kas öğle: telefonda açılış çökmesi + Göster düzeltmesi
+- Kullanıcı 11:20 APK'sini eskinin üstüne kurdu: oyun yarım açıldı (eski sahne, REKLAM ALANI, sürekli NullReference).
+  Kök neden: `0f43bb5`'teki Medium kod budaması Newtonsoft'un yansımayla çağırdığı koleksiyon kurucusunu sildi →
+  var olan HER kayıt `ArgumentNullException` ile okunamadı (JsonException olmadığı için SaveStore çöktü). Temiz kurulumda
+  okunacak kayıt olmadığından görünmüyordu. Budanmış DLL'lerle bilgisayarda yeniden üretildi.
+- Düzeltme: `Assets/link.xml` Newtonsoft.Json'u korur; `SaveFile.Read` beklenmeyen okuma hatasında çökmez, dosyayı korur,
+  yazmayı kapatır, `LastError` günlüğe yazılır. Yeni budanmış DLL'lerle 4 test kaydı + gerçek kayıt okundu.
+- Göster: önceki tahminde zaten yeşil olan sütunu açıyordu (ADAM → A). `Core/RevealHint.Candidates` bilinen sütunları
+  atar; yeni harf kalmadıysa altın alınmaz, "Gösterilecek yeni harf kalmadı" uyarısı. Testler 296/296.
+- Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 13:20) — iki düzeltme de içinde (global-metadata ile doğrulandı).

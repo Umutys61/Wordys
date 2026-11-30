@@ -36,6 +36,8 @@ public class SaveStore : MonoBehaviour
         Instance = this;
         saveFile = new SaveFile(Path.Combine(Application.persistentDataPath, "save.json"));
         Data = saveFile.Load() ?? LegacyMigration.FromPlayerPrefs();
+        if (saveFile.LastError != null)
+            Debug.LogError($"Save could not be read: {saveFile.LastError}");
         if (WritesBlocked)
             Debug.LogWarning("Save recovery is required. This session cannot overwrite the existing save.");
         else if (RecoveredBackup)

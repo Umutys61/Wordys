@@ -182,6 +182,7 @@ public static class L
         { "hint_eliminate_token", new[] { "Ele · {0} jeton",  "Remove · {0} tokens" } },
         { "not_enough_coins", new[] { "Yeterli altının yok",   "Not enough coins" } },
         { "nothing_to_eliminate", new[] { "Elenecek harf kalmadı", "No letters left to eliminate" } },
+        { "nothing_to_reveal", new[] { "Gösterilecek yeni harf kalmadı", "No new letters left to show" } },
         { "already_guessed",  new[] { "Bu kelimeyi zaten denedin", "You already tried that word" } },
         { "not_in_list",      new[] { "Sözlükte yok",          "Not in word list" } },
         { "level_up",         new[] { "Seviye {0}!",           "Level {0}!" } },
