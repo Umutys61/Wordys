@@ -163,3 +163,6 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Sprint 3 notu (haftalık görev ekranı): `long_word` (6+ harf) görevi 6 harf kilidi açılmamış oyuncuya gelmemeli.
 - Ekonomi notu: simülasyonda reklamsız hafif oyuncu ilk altın temasını 4. gün, üçüncüsünü 22. gün alıyor —
   altın paketlerine ihtiyaç düşük olabilir; kapalı test verisiyle karar verilecek (şimdilik değişiklik yok).
+- ✅ Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 10:17, paket `.dev`) — Sprint 2 (ilk açılış, Sözlüğüm), kelime bildirme
+  düzeltmesi, yeni anlamlar. Kullanıcı telefonda deneyecek. İlk açılışı görmek için uygulama verisini silip açmak gerekir.
+- Sıradaki (Sprint 3): C haftalık görevler ekranı + oyun akışına bağlama, cihaz hataları, mağaza ekran görüntüleri, yayın AAB'si.
