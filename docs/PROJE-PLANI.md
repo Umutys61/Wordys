@@ -43,7 +43,7 @@ oyuncu başına günde ≥ 1,5 ödüllü reklam.
 |---|---|---|---|---|---|
 | **1** | 30 Kas – 3 Ara | B: seri koruma, sandıkta 2×, başlangıç paketi · yeni test APK | Görev 01: Vikisözlük anlam verisi | Görev S1: mağaza metinleri + test davet mesajı | Test APK'sını oyna · Play Console uygulaması + ürünler · AdMob GDPR mesajı · 12 test kişisini topla |
 | **2** | 4 – 8 Ara | ✅ A: ilk açılış deneyimi · ✅ D: anlamları oyuna bağla + Sözlüğüm ekranı · ✅ Görev 01'i al | Görev 02: haftalık görevler çekirdeği | — | Telefonda dene, geri bildirim |
-| **3** | 9 – 11 Ara | C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | — | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
+| **3** | 9 – 11 Ara | C: haftalık görevler ekranı · cihaz hataları · mağaza ekran görüntüleri · yayın AAB'si | Görev 07 görev kuralları → 08 kayıt uyumluluğu → 09 yayın denetimi → 10 anlam boşlukları | Görev S2: ekran görüntüsü yazıları | Play Console'a yükle, kapalı testi başlat |
 | Test | ~12 – 26 Ara | Test geri bildirimleri, Firebase verisiyle ekonomi ayarı | gerekirse yeni kart | — | Testçileri hatırlat |
 | Yayın | ~27 Ara | Üretim sürümü | | | Yayına al |
 
@@ -89,4 +89,8 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-04-analitik-sozlugu.md`](gorevler/codex-04-analitik-sozlugu.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-05-anlam-kapsami.md`](gorevler/codex-05-anlam-kapsami.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-06-ekonomi-simulasyonu.md`](gorevler/codex-06-ekonomi-simulasyonu.md) | Codex | ✅ Alındı (30 Kas) |
+| [`gorevler/codex-07-gorev-kurallari.md`](gorevler/codex-07-gorev-kurallari.md) | Codex | Verildi (30 Kas) — Sprint 3'ün ilk işi |
+| [`gorevler/codex-08-kayit-uyumlulugu.md`](gorevler/codex-08-kayit-uyumlulugu.md) | Codex | Sırada (07'den sonra) |
+| [`gorevler/codex-09-yayin-denetimi.md`](gorevler/codex-09-yayin-denetimi.md) | Codex | Sırada (08'den sonra) |
+| [`gorevler/codex-10-anlam-bosluklari.md`](gorevler/codex-10-anlam-bosluklari.md) | Codex | Sırada (09'dan sonra) |
 | [`gorevler/sohbet-01-magaza-metinleri.md`](gorevler/sohbet-01-magaza-metinleri.md) | ChatGPT / Gemini | Hazır |

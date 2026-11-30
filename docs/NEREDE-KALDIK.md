@@ -166,3 +166,7 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - ✅ Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 10:17, paket `.dev`) — Sprint 2 (ilk açılış, Sözlüğüm), kelime bildirme
   düzeltmesi, yeni anlamlar. Kullanıcı telefonda deneyecek. İlk açılışı görmek için uygulama verisini silip açmak gerekir.
 - Sıradaki (Sprint 3): C haftalık görevler ekranı + oyun akışına bağlama, cihaz hataları, mağaza ekran görüntüleri, yayın AAB'si.
+- Codex'e yeni kartlar (sırayla, her biri kendi dalında): 07 haftalık görev kuralları (kilitli `long_word` gelmesin,
+  `RecordRound`, rozet sayısı, kalan süre — Sprint 3 ekranı buna bağlı, ÖNCE bu) → 08 eski kayıt uyumluluğu testleri →
+  09 `tools/check_release.py` yayın öncesi denetim → 10 Türkçe anlam boşlukları (Günün Kelimesi önce).
+  Codex'e verilecek mesaj: "docs/gorevler/codex-07-gorev-kurallari.md kartını oku ve uygula; bitince 08, 09, 10."
