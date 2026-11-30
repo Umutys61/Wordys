@@ -51,7 +51,7 @@ WHAT'S INSIDE
 • Two hints: reveal a letter or eliminate wrong letters.
 • 11 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
 • Weekly quests: new goals every week and a weekly chest.
-• My Words: every word you find, with its meaning, in your own dictionary.
+• My words: every word you find, with its meaning, in your own dictionary.
 • English and Turkish: each language has its own journey.
 • Daily rewards, streaks and detailed statistics.
 
