@@ -1,0 +1,18 @@
+{
+  "Version": 2,
+  "Coins": 95,
+  "Journeys": null,
+  "FreePlay": { "tr": null, "en": { "5": null } },
+  "Daily": {
+    "tr": null,
+    "en": { "LastGuesses": null, "Hints": null, "Archive": { "317": null } }
+  },
+  "Login": null,
+  "Ads": null,
+  "Themes": { "Owned": null, "Selected": null },
+  "Settings": null,
+  "Achievements": null,
+  "Quests": null,
+  "Onboarding": null,
+  "FoundWords": { "tr": null }
+}
