@@ -509,6 +509,7 @@ public class GameManager : MonoBehaviour
 
     private void EndRound(RoundResult result)
     {
+        RecordQuest(result);
         SaveStore.Instance.MarkDirty();
         if (archiveRound != null)
             Services.Analytics?.Log("daily_archive_end", ("won", result.Won), ("guesses", result.GuessesUsed));
@@ -520,6 +521,26 @@ public class GameManager : MonoBehaviour
         UpdateLevelUI();
         ShowResult(result);
         OnRoundEnded?.Invoke(result);
+    }
+
+    /// <summary>
+    /// Every finished round goes to the weekly quests (archive rounds count for nothing there).
+    /// Runs after the win is applied, so a level just unlocked already counts as reached.
+    /// </summary>
+    private void RecordQuest(RoundResult result)
+    {
+        var kind = archiveRound != null ? QuestRoundKind.DailyArchive
+            : Mode == PlayMode.Daily ? QuestRoundKind.Daily
+            : Mode == PlayMode.FreePlay ? QuestRoundKind.FreePlay
+            : QuestRoundKind.Journey;
+        var context = new QuestContext
+        {
+            Hard = Mode == PlayMode.Journey && CurrentLevel != null && CurrentLevel.IsHard,
+            UsedHint = roundHints != null && roundHints.Used,
+            Guesses = result.GuessesUsed,
+            WordLength = wordLength
+        };
+        WeeklyQuests.RecordRound(Data.Quests, DateTime.Now, kind, result.Won, context, QuestRewards.HighestLevel(Data));
     }
 
     private void ShowResult(RoundResult result)
