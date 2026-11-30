@@ -63,3 +63,19 @@ Plays offline. No account needed.
 - İletişim e-postası: umutys.games@gmail.com (Play Console › Mağaza ayarları)
 - Gizlilik politikası: `https://umutys61.github.io/Wordys/privacy/` (GitHub Pages açıldıktan sonra)
 - Atıflar (uygulamada Ayarlar › Emeği geçenler'de de var): `docs/wordlists/SOURCES.md`
+
+
+## Ekran görüntüsü yazıları (S2, Umut seçimi bekliyor)
+
+Kaynak: ChatGPT (S2 kartı) önerileri; Türkçe başlıklar cümle düzeninde, sonda nokta yok. Görseller `tools/store/compose_store.py` ile üretilir.
+
+| No | TR başlık | TR alt satır | EN başlık | EN alt satır |
+|---|---|---|---|---|
+| 1 | Gizli kelimeyi bul | 6 tahmin, renkli ipuçları, bol kelime keyfi | Find the Hidden Word | Six guesses, colorful clues, endless word fun |
+| 2 | Her gün yeni kelime | Serini sürdür, sonucunu arkadaşlarınla paylaş | A New Word Daily | Keep your streak and share your results |
+| 3 | Kelime yolculuğuna çık | Seviyeleri geç, bölüm sandıklarını aç | Your Word Journey | Complete levels and unlock chapter chests |
+| 4 | Her kelime bir keşif | Anlamları öğren, kendi sözlüğünü oluştur | Discover New Words | Learn meanings and build your own dictionary |
+| 5 | Haftalık görevleri tamamla | Her pazartesi 3 yeni görev ve bir sandık | Weekly Challenges | Three new tasks every Monday, plus rewards |
+| 6 | Tarzını sen seç | 11 farklı temayla oyununu kişiselleştir | Play Your Way | Make the game yours with 11 themes |
+| 7 | Zorluğunu sen seç | 4, 5, 6 veya 7 harfle oyna | Choose Your Challenge | Play with four, five, six or seven letters |
+| 8 | Takıldığında ipucu al | Harf göster, harf ele, tahminini güçlendir | A Little Help | Reveal or eliminate letters to keep going |

@@ -36,7 +36,9 @@ def cover(img, size):
     return img.crop((x, y, x + size[0], y + size[1]))
 
 
-def centered(draw, y, text, f, fill, width):
+def centered(draw, y, text, f, fill, width, margin=60):
+    while draw.textlength(text, font=f) > width - 2 * margin and f.size > 30:
+        f = ImageFont.truetype(f.path, f.size - 2)
     w = draw.textlength(text, font=f)
     draw.text(((width - w) / 2, y), text, font=f, fill=fill)
 
@@ -95,9 +97,35 @@ def feature(tagline, out_name, art="feature-art-1.png"):
     canvas.convert("RGB").save(OUT / out_name)
 
 
+# (shot number in Builds/StoreShots, TR title, TR subtitle, EN title, EN subtitle) — store order.
+CAPTIONS = [
+    ("1_game", "Gizli kelimeyi bul", "6 tahmin, renkli ipuçları, bol kelime keyfi",
+     "Find the Hidden Word", "Six guesses, colorful clues, endless word fun"),
+    ("2_daily", "Her gün yeni kelime", "Serini sürdür, sonucunu arkadaşlarınla paylaş",
+     "A New Word Daily", "Keep your streak and share your results"),
+    ("3_journey", "Kelime yolculuğuna çık", "Seviyeleri geç, bölüm sandıklarını aç",
+     "Your Word Journey", "Complete levels and unlock chapter chests"),
+    ("4_meaning", "Her kelime bir keşif", "Anlamları öğren, kendi sözlüğünü oluştur",
+     "Discover New Words", "Learn meanings and build your own dictionary"),
+    ("5_weekly", "Haftalık görevleri tamamla", "Her pazartesi 3 yeni görev ve bir sandık",
+     "Weekly Challenges", "Three new tasks every Monday, plus rewards"),
+    ("6_themes", "Tarzını sen seç", "11 farklı temayla oyununu kişiselleştir",
+     "Play Your Way", "Make the game yours with 11 themes"),
+    ("7_free_play", "Zorluğunu sen seç", "4, 5, 6 veya 7 harfle oyna",
+     "Choose Your Challenge", "Play with four, five, six or seven letters"),
+    ("8_hints", "Takıldığında ipucu al", "Harf göster, harf ele, tahminini güçlendir",
+     "A Little Help", "Reveal or eliminate letters to keep going"),
+]
+
+
+def shot_file(lang, key):
+    return next(p.name for p in SHOTS.glob(f"*_{lang}_{key}.png"))
+
+
 if __name__ == "__main__":
-    screen("01_tr_1_game.png", "Gizli kelimeyi bul", "Renkler her tahminde yol gösterir", "tr_01_game.png")
-    screen("04_tr_2_daily.png", "Günün Kelimesi", "Herkese aynı kelime, sonucu paylaş", "tr_02_daily.png")
+    for i, (key, tr_t, tr_s, en_t, en_s) in enumerate(CAPTIONS, 1):
+        screen(shot_file("tr", key), tr_t, tr_s, f"tr_{i:02d}.png")
+        screen(shot_file("en", key), en_t, en_s, f"en_{i:02d}.png")
     feature("Kelime Bulmaca", "feature_tr.png")
     feature("Word Puzzle", "feature_en.png")
     print("ok:", sorted(p.name for p in OUT.iterdir()))
