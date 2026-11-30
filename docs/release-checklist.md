@@ -46,7 +46,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 ## 6. Kapalı test (14 gün sayacı)
 - ☐ Test › Kapalı test › yeni kanal, ≥ 12 test kullanıcısının Gmail adreslerini ekle, aynı AAB'yi (veya yenisini) yayınla.
 - ☐ Test kullanıcıları katılım bağlantısıyla kurup **14 gün boyunca** yüklü tutsun.
-- ✅ Yeni sürüm: `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 2` (her yüklemede VersionCode bir artar).
+- ✅ Yeni sürüm: `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 2 -LastCode 1` (ilk yükleme için `-LastCode 0`. Sonraki sürümlerde Play Console’da son yüklenen kodu gir ve `VersionCode` değerini artır). Yayın denetimi için Python 3.11+ `python` komutuyla erişilebilir olmalı.
 
 ## 7. Üretim
 - ✅ `ads_config.json` gerçek AdMob kimlikleriyle (29 Kas 2026).
