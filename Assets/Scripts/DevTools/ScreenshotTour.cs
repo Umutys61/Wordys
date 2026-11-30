@@ -210,6 +210,8 @@ public class ScreenshotTour : MonoBehaviour
         ThemeManager.Instance.EndPreview();
         PressSegment(0);
 
+        yield return WeeklyQuestsTour(ui, data);
+
         // Home card in a later chapter (name and colour change per chapter).
         var journey = SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish);
         int savedLevel = journey.Level;
@@ -262,6 +264,18 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(0.8f);
         yield return Shot("home_english");
         GameSettings.Language = Wordys.Core.GameLanguage.Turkish;
+
+        // A short 16:9 phone: the home page scrolls down to the weekly quests card.
+        Screen.SetResolution(540, 960, false);
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(1f);
+        yield return Shot("home_short_top");
+        var homeScroll = FindFirstObjectByType<HomeScreen>().GetComponentInChildren<UnityEngine.UI.ScrollRect>();
+        if (homeScroll != null)
+            homeScroll.verticalNormalizedPosition = 0;
+        yield return Wait(0.5f);
+        yield return Shot("home_short_bottom");
 
         File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
         yield return Wait(0.5f);
@@ -323,6 +337,114 @@ public class ScreenshotTour : MonoBehaviour
         else
             UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, data, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
         yield return Wait(0.2f);
+    }
+
+    /// <summary>
+    /// Weekly quests: a fresh week, one quest ready to claim (three themes), the window, all claimed with the
+    /// chest ready, the chest opening, and the card on the week's last day.
+    /// </summary>
+    private IEnumerator WeeklyQuestsTour(AppUI ui, Wordys.Core.SaveData data)
+    {
+        var quests = data.Quests;
+        quests.Week = 0; // start this week afresh
+        Wordys.Core.WeeklyQuests.EnsureWeek(quests, DateTime.Now, Wordys.Core.QuestRewards.HighestLevel(data));
+        ui.Popups.CloseAll();
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.8f);
+        yield return Shot("weekly_home_new");
+
+        var defs = new Wordys.Core.QuestDef[3];
+        for (int i = 0; i < 3; i++)
+            defs[i] = Wordys.Core.WeeklyQuests.GetDefinition(quests.Entries[i].Id);
+        quests.Entries[0].Progress = defs[0].Target * 3 / 5;
+        quests.Entries[1].Progress = defs[1].Target;
+        quests.Entries[2].Progress = 1;
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.8f);
+        yield return Shot("weekly_home_claimable");
+        foreach (var theme in new[] { "aydinlik", "gece" })
+        {
+            ThemeManager.Instance.Preview(theme);
+            yield return Wait(0.8f);
+            yield return Shot("weekly_home_" + theme);
+        }
+        ThemeManager.Instance.EndPreview();
+
+        ui.Popups.Show<WeeklyQuestsPopup>();
+        yield return Wait(0.8f);
+        yield return Shot("weekly_popup");
+        // Tap "200 AL" as a finger would.
+        yield return PressButtonWithText(FindFirstObjectByType<WeeklyQuestsPopup>(), L.Get("weekly_claim"));
+        yield return Wait(1.2f);
+        yield return Shot("weekly_popup_claimed");
+        ui.Popups.CloseAll();
+
+        foreach (var entry in quests.Entries)
+            entry.Progress = Wordys.Core.WeeklyQuests.GetDefinition(entry.Id).Target;
+        foreach (var entry in quests.Entries)
+            Wordys.Core.QuestRewards.ClaimQuest(data, DateTime.Now, entry.Id);
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.8f);
+        yield return Shot("weekly_home_chest_ready");
+        ui.Popups.Show<WeeklyQuestsPopup>();
+        yield return Wait(0.8f);
+        yield return Shot("weekly_popup_chest");
+        yield return PressButtonWithText(FindFirstObjectByType<WeeklyQuestsPopup>(), L.Get("weekly_open_chest"));
+        yield return Wait(0.9f);
+        FindFirstObjectByType<ChestPopup>()?.OnBack(); // tap the chest
+        yield return Wait(2.6f);
+        yield return Shot("weekly_chest_open");
+        ui.Popups.CloseAll();
+
+        // Last day of the week: Sunday evening of this week.
+        var today = DateTime.Today;
+        var sunday = today.AddDays(6 - ((int)today.DayOfWeek + 6) % 7).AddHours(20);
+        quests.ChestClaimed = false;
+        foreach (var entry in quests.Entries)
+            entry.Claimed = false;
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.5f);
+        FindFirstObjectByType<WeeklyQuestCard>().Refresh(data, sunday);
+        yield return Wait(0.5f);
+        yield return Shot("weekly_home_last_day");
+    }
+
+    /// <summary>Taps the first visible button under root whose label contains the text (raycast-checked like a finger).</summary>
+    private static IEnumerator PressButtonWithText(Component root, string text)
+    {
+        if (root == null)
+        {
+            Debug.LogError($"Tour: nothing to press '{text}' in");
+            yield break;
+        }
+        foreach (var label in root.GetComponentsInChildren<TMPro.TMP_Text>())
+        {
+            if (!label.isActiveAndEnabled || !label.text.Contains(text))
+                continue;
+            var button = label.GetComponentInParent<UnityEngine.UI.Button>();
+            if (button == null || !button.interactable)
+                continue;
+            var rt = (RectTransform)button.transform;
+            var canvas = rt.GetComponentInParent<Canvas>().rootCanvas;
+            var cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(rt.rect.center));
+            var pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = screen };
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer, hits);
+            var top = hits.Count > 0 ? hits[0].gameObject : null;
+            var handler = top != null ? UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(top) : null;
+            if (handler != button.gameObject)
+                Debug.LogError($"Tour: button '{text}' covered by {(top != null ? top.name : "nothing")}");
+            else
+                UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+            yield return Wait(0.2f);
+            yield break;
+        }
+        Debug.LogError($"Tour: no button with '{text}'");
     }
 
     private static IEnumerator PressGuideButton()

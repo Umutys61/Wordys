@@ -73,6 +73,7 @@ public class WeeklyQuestsPopup : Popup
         icon.GetComponent<ThemedGraphic>().FixedColor = color;
         var irt = icon.rectTransform;
         irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f);
+        irt.sizeDelta = new Vector2(40, 40);
         irt.anchoredPosition = Vector2.zero;
 
         var middle = UIKit.VStack(row, 10, null, "Text", TextAnchor.MiddleLeft);
@@ -86,10 +87,10 @@ public class WeeklyQuestsPopup : Popup
 
         if (claimable)
         {
-            var button = UIKit.Button(row, $"{def.Reward} {L.Get("weekly_claim")}", null, "coin", "background", BtnSize.Small, Icon.Coin);
+            var button = UIKit.Button(row, $"{def.Reward} {L.Get("weekly_claim")}", null, "coin", "background", BtnSize.Small);
             var label = UIKit.ButtonLabel(button);
             UIKit.Size(button, button.GetComponent<LayoutElement>().preferredHeight,
-                Mathf.Ceil(label.GetPreferredValues(label.text).x) + 110);
+                Mathf.Ceil(label.GetPreferredValues(label.text).x) + 72);
             button.onClick.AddListener(() => Claim(entry.Id, (RectTransform)button.transform));
         }
         else if (entry.Claimed)
@@ -127,9 +128,11 @@ public class WeeklyQuestsPopup : Popup
 
         for (int i = 0; i < WeeklyQuests.QuestsPerWeek; i++)
         {
-            var notch = UIKit.Panel(row, "background", "Notch", Look.Flat, 0.5f);
+            // Filled notches in the quest colour; empty ones a faint line colour (seen on light themes too).
+            bool filled = i < claimed;
+            var notch = UIKit.Panel(row, "textSecondary", "Notch", Look.Flat, 0.5f, alpha: filled ? 1f : 0.25f);
             UIKit.Size(notch, height: 12, width: 34);
-            if (i < claimed)
+            if (filled)
                 notch.GetComponent<ThemedGraphic>().FixedColor = HomeScreen.QuestColor;
         }
 

@@ -137,9 +137,11 @@ public class WeeklyQuestCard : MonoBehaviour
 
         for (int i = 0; i < WeeklyQuests.QuestsPerWeek; i++)
         {
-            var notch = UIKit.Panel(row, "background", "Notch", Look.Flat, 0.5f);
+            // Filled notches in the quest colour; empty ones a faint line colour (seen on light themes too).
+            bool filled = i < claimed;
+            var notch = UIKit.Panel(row, "textSecondary", "Notch", Look.Flat, 0.5f, alpha: filled ? 1f : 0.25f);
             UIKit.Size(notch, height: 10, width: 30);
-            if (i < claimed)
+            if (filled)
                 notch.GetComponent<ThemedGraphic>().FixedColor = color;
         }
     }

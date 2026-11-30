@@ -1,6 +1,6 @@
 # Firebase Analytics olay sözlüğü
 
-İlk yazım `3076618` (Codex görev 04); Sprint 2 olaylarıyla güncellendi (30 Kas). `python tools/check_analytics.py` sonucu **17 olay adı, 23 çağrı, 18 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
+İlk yazım `3076618` (Codex görev 04); Sprint 2 ve 3 olaylarıyla güncellendi (30 Kas). `python tools/check_analytics.py` sonucu **19 olay adı, 25 çağrı, 20 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
 
 Denetim, Firebase Android ad ve parametre sınırlarını, Google Analytics mobil ayrılmış adlarını ve görev kartındaki `app_open`, `ad_impression`, `screen_view` adlarını uygular. Son üçü Firebase'in tanımladığı kullanım biçimlerinde ayrıca desteklenir. [Firebase Android sınırları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics#logEvent(java.lang.String,android.os.Bundle)) · [Firebase Android olay adları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) · [Google Analytics adlandırma](https://support.google.com/analytics/answer/13316687?hl=en)
 
@@ -21,6 +21,8 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
 | `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |
+| `quest_complete` | Haftalık görevin ödülü pencereden alındığında. | `quest=daily_solve`, `reward=200` | `AppUI/Popups/WeeklyQuestsPopup.cs:146` |
+| `quest_week_done` | Üç görev alınıp hafta sandığı açıldığında. | Parametresiz | `AppUI/Popups/WeeklyQuestsPopup.cs:159` |
 | `purchase` | İşlem kimliği bulunan mağaza siparişi yeni hak teslim ettiğinde, ürün başına bir kez. | `product=coins_1000` | `Platform/Services.cs:86` |
 | `spend_virtual_currency` | Başarılı bir altın harcaması kaydedildiğinde. | `virtual_currency_name=coins`, `value=80`, `item_name=hint_reveal` | `Platform/Services.cs:47` |
 | `starter_pack_shown` | Başlangıç paketi teklifi ilk kez açıldığında. | Parametresiz | `AppUI/Screens/HomeScreen.cs:214` |
@@ -44,6 +46,10 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | Giriş | `level_win` | Yolculuk seviyesi kazanıldığında | `Core/JourneyProgress.cs:32` |
 | Giriş | `login` | Giriş takviminin 1–6. gün ödülü alındığında | `AppUI/Popups/DailyRewardPopup.cs:82` |
 | Giriş | `other` | Geliştirme ekran görüntüsü turu altın eklediğinde | `DevTools/ScreenshotTour.cs:100`, varsayılanı `CoinManager.cs:41` |
+| Giriş | `quest` | Haftalık görev ödülü alındığında | `Core/QuestRewards.cs:6
+25` |
+| Giriş | `quest_chest` | Hafta sandığı açıldığında (300 altın + 1 ipucu) | `Core/QuestRewards.cs:6
+34` |
 | Giriş | `starter_pack` | Başlangıç paketi altını teslim edildiğinde | `Core/Entitlements.cs:111` |
 | Giriş | `welcome` | Rehberli ilk tur bitince hoş geldin hediyesi (bir kez) | `Core/Onboarding.cs:39` |
 | Çıkış | `archive_day` | Arşiv günü altınla açıldığında | `AppUI/Popups/DailyArchivePopup.cs:137` |
@@ -62,6 +68,5 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | Alan | Planda olup bu adla gönderilmeyen olaylar | Kodda görülen karşılık |
 | --- | --- | --- |
 | Sandık ve başlangıç teklifi | `chest_double`, `starter_offer_view`, `starter_offer_buy` | Sandık için `ad_rewarded.kind` ve `earn_virtual_currency.source` değerleri `chest_double`. Teklif için `starter_pack_shown`, `starter_pack_tap` ve `purchase.product=starter_pack` var. |
-| Haftalık görevler | `quest_complete`, `quest_week_done` | — (ekran Sprint 3'te bağlanacak) |
 
-İlk açılış, seri koruma ve Sözlüğüm olayları Sprint 2'de plandaki adlarla eklendi.
+İlk açılış, seri koruma ve Sözlüğüm olayları Sprint 2'de, haftalık görev olayları Sprint 3'te plandaki adlarla eklendi.
