@@ -194,3 +194,6 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - ✅ Codex 09 (`tools/check_release.py`: 15 TAMAM / 1 UYARI hedef SDK otomatik (API 36) / 0 HATA) ve 10 (TR anlam %98,65,
   Günün Kelimesi ilk yıl TR 0 eksik; EN'de COMET günü eksik) alındı. 93 yeni anlam okundu; PATATES ve BENZİN elle düzeltildi
   (`overrides_tr.txt`, toplam 11). Codex 10'u kendi worktree'sinde yaptı (kurala uydu).
+- ✅ Ana klasör yeniden `main`'de (geçici worktree kaldırıldı). Yeni test APK: `Builds/Wordys-Test.apk` (30 Kas 11:20) —
+  haftalık görevler, gece yarısı düzeltmesi, Codex 07-10. Kullanıcı telefonda deneyecek.
+- Sıradaki: telefondan gelen geri bildirim → düzeltmeler; mağaza ekran görüntüleri; yayın AAB'si (önce `python tools/check_release.py --last-code N`).
