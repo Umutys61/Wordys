@@ -4,6 +4,7 @@
 import bz2
 from collections import defaultdict
 from contextlib import closing
+from dataclasses import dataclass
 import hashlib
 import html
 from pathlib import Path
@@ -15,6 +16,8 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
+
+from daily_audit import audit_lines
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,6 +70,31 @@ DEPENDENT_DEFINITION = re.compile(
 # A word game for all ages: skip senses whose text itself is sexual, even without a label.
 UNSUITABLE_TEXT = re.compile(r"\b(?:cinsel|sexual)", re.IGNORECASE)
 SAMPLE_SEED = 61
+ACCENTS = str.maketrans("âîû", "aiu")
+REFERENCE_TEMPLATES = {"eş anlamlı", "eş anlamlılar", "yanlış yazım", "imla hatası",
+                       "eski yazım", "alternatif yazım", "bakınız", "bkz"}
+# These pointers cross senses in the source dump.
+AMBIGUOUS_POINTERS = {("fener", "askı"), ("torpido", "torpido bot")}
+FIGURATIVE_LABEL = re.compile(r"\bmecaz\b", re.IGNORECASE)
+POINTER_TEXT = re.compile(
+    r"^(?:bkz\b\.?\s*:?\s*|bakınız\b\s*:?\s*)(.+)$", re.IGNORECASE
+)
+
+
+@dataclass(frozen=True)
+class WikiPage:
+    text: str
+    revision: str
+    redirect: str | None
+
+
+@dataclass(frozen=True)
+class Definition:
+    meaning: str
+    title: str
+    revision: str
+    via_title: str | None = None
+    via_revision: str | None = None
 
 
 def download(url):
@@ -148,22 +176,31 @@ def format_definition(text, language):
     return definition if len(definition) <= 110 else None
 
 
-def turkish_definition(wikitext, title):
+def turkish_senses(wikitext, legacy=False, include_spelling=False):
     turkish = False
-    headword = title.translate(TR_LOWER).lower()
-    stem = headword[:-1] + {"p": "b", "ç": "c", "t": "d", "k": "ğ"}.get(
-        headword[-1], headword[-1]
-    )
-    possessive_forms = {stem + suffix for suffix in "ıiuü"}
     for line in wikitext.splitlines():
         heading = LANG_HEADING.fullmatch(line)
         if heading:
             if turkish:
                 break
             turkish = heading[1] == "Türkçe"
-        if not turkish or not line.startswith("# "):
+        if not turkish:
             continue
-        raw = line[2:]
+        if line.startswith("# "):
+            yield line[2:]
+        elif not legacy and re.match(r"^#[^#*:;\s]", line):
+            yield line[1:]
+        elif include_spelling and re.match(r"^\s*\{\{(?:yanlış yazım|imla hatası|eski yazım)\|", line, re.I):
+            yield line
+
+
+def turkish_definition(wikitext, title, legacy=False):
+    headword = title.translate(TR_LOWER).lower()
+    stem = headword[:-1] + {"p": "b", "ç": "c", "t": "d", "k": "ğ"}.get(
+        headword[-1], headword[-1]
+    )
+    possessive_forms = {stem + suffix for suffix in "ıiuü"}
+    for raw in turkish_senses(wikitext, legacy=legacy):
         labels = LABELS.match(raw)
         if labels and UNSUITABLE_LABEL.search(labels[0]):
             continue
@@ -176,6 +213,9 @@ def turkish_definition(wikitext, title):
             parts[0] == headword or parts[1] in possessive_forms
         )
         if (normalized == headword or DEPENDENT_DEFINITION.match(normalized)
+                or (not legacy and (normalized.startswith("yoluyla ")
+                                    or " bu tür malzeme" in normalized
+                                    or (len(parts) <= 3 and parts and parts[-1] in possessive_forms)))
                 or normalized in {"renk ismi", "renk adı"}
                 or circular_compound):
             continue
@@ -185,18 +225,7 @@ def turkish_definition(wikitext, title):
     return None
 
 
-def turkish_definitions(path, words):
-    # A normal headword takes precedence over a capitalized homograph.
-    titles = {}
-    for word in words:
-        title = word.translate(TR_LOWER).lower()
-        titles[title] = (word, 0)
-        if title != word:
-            titles.setdefault(word[0] + title[1:], (word, 1))
-            titles.setdefault(word, (word, 2))
-
-    found = {}
-    lowercase_entries = set()
+def wiki_pages(path, wanted):
     with bz2.open(path) as stream:
         events = ET.iterparse(stream, ("start", "end"))
         _, root = next(events)
@@ -205,19 +234,131 @@ def turkish_definitions(path, words):
             if event != "end" or page.tag != namespace + "page":
                 continue
             title = page.findtext(namespace + "title")
-            if title in titles and page.findtext(namespace + "ns") == "0":
-                word, rank = titles[title]
-                if word not in found or rank < found[word][0]:
-                    revision = page.find(namespace + "revision")
-                    text = revision.findtext(namespace + "text", default="")
-                    if rank == 0 and TURKISH_HEADING.search(text):
-                        lowercase_entries.add(word)
-                    definition = turkish_definition(text, title)
-                    if definition:
-                        found[word] = (rank, definition, title, revision.findtext(namespace + "id"))
+            if wanted(title) and page.findtext(namespace + "ns") == "0":
+                revision = page.find(namespace + "revision")
+                redirect = page.find(namespace + "redirect")
+                yield title, WikiPage(
+                    revision.findtext(namespace + "text", default=""),
+                    revision.findtext(namespace + "id"),
+                    redirect.get("title") if redirect is not None else None,
+                )
             root.remove(page)
-    return {word: entry for word, entry in found.items()
-            if entry[0] == 0 or word not in lowercase_entries}
+
+
+def fold_accents(title):
+    return title.translate(TR_LOWER).lower().translate(ACCENTS)
+
+
+def reference_titles(page):
+    if page.redirect:
+        yield page.redirect.split("#", 1)[0]
+        return
+
+    def title_from(value):
+        value = clean_markup(value).strip(" .:;–—")
+        return value.split("#", 1)[0].replace("_", " ").strip()
+
+    for raw in turkish_senses(page.text, include_spelling=True):
+        labels = LABELS.match(raw)
+        if (labels and (UNSUITABLE_LABEL.search(labels[0]) or FIGURATIVE_LABEL.search(labels[0]))
+                or UNSUITABLE_TEXT.search(clean_markup(raw))):
+            continue
+        for template in TEMPLATE.finditer(raw):
+            name, *params = (part.strip() for part in template[0][2:-2].split("|"))
+            if name.casefold() not in REFERENCE_TEMPLATES:
+                continue
+            values = [value for value in params if value and value != "tr" and "=" not in value]
+            if values:
+                yield from filter(None, map(title_from, values))
+        text = " ".join(clean_markup(raw).split()).strip(" .;:!?–—,")
+        pointer = POINTER_TEXT.match(text)
+        link_only = WIKI_LINK.fullmatch(raw[(labels.end() if labels else 0):].strip(" ."))
+        if pointer or REFERENCE.fullmatch(text) or link_only:
+            link = WIKI_LINK.search(raw)
+            if link:
+                yield link[1].split("|", 1)[0].split("#", 1)[0]
+            elif pointer:
+                yield from filter(None, [title_from(pointer[1])])
+
+
+def turkish_definitions(path, words):
+    lower_titles = {word: word.translate(TR_LOWER).lower() for word in words}
+    folded_titles = set(lower_titles.values())
+    pages = dict(wiki_pages(path, lambda title: fold_accents(title) in folded_titles))
+    accent_matches = defaultdict(list)
+    for title in pages:
+        accent_matches[fold_accents(title)].append(title)
+
+    found, new, unresolved, references = {}, {}, {}, {}
+    for word in sorted(words):
+        title = lower_titles[word]
+        capitalizations = [title, word[0] + title[1:], word]
+        exact = list(dict.fromkeys(t for t in capitalizations if t in pages))
+        common = pages.get(title)
+        if common and TURKISH_HEADING.search(common.text):
+            exact = [title]
+        accented = sorted(
+            (alias for alias in accent_matches[title] if alias not in capitalizations),
+            key=lambda alias: (alias != alias.translate(TR_LOWER).lower(), alias),
+        )
+
+        def select(titles, legacy=False):
+            for source in titles:
+                page = pages[source]
+                meaning = turkish_definition(page.text, source, legacy=legacy)
+                if meaning:
+                    return Definition(meaning, source, page.revision)
+
+        # Keep production definitions already suitable in the exact heading.
+        previous = select(exact, legacy=True)
+        if previous:
+            found[word] = previous
+            continue
+        direct = select(exact)
+        if direct:
+            found[word] = direct
+            new[word] = "boşluksuz Viki anlam satırı"
+            continue
+        variant = select(accented)
+        pointers = [(source, pointer) for source in (exact if variant else [*exact, *accented])
+                    for pointer in reference_titles(pages[source])
+                    if pointer != source and (source, pointer) not in AMBIGUOUS_POINTERS]
+        if pointers:
+            references[word] = list(dict.fromkeys(pointers))
+        if variant:
+            found[word] = variant
+            new[word] = "şapka farkı"
+        elif pointers:
+            unresolved[word] = "Gönderme var, hedefte uygun doğrudan anlam yok"
+        elif common and TURKISH_HEADING.search(common.text) and set(capitalizations[1:]) & pages.keys():
+            unresolved[word] = "Küçük harfli anlam uygun değil, büyük harfli eşsesli atlandı"
+        elif accented:
+            unresolved[word] = "Şapkalı başlık var, uygun anlam yok"
+        elif not exact:
+            unresolved[word] = "Vikisözlük maddesi yok"
+        elif all(not TURKISH_HEADING.search(pages[source].text) for source in exact):
+            unresolved[word] = "Türkçe dil bölümü yok"
+        else:
+            unresolved[word] = "Türkçe anlam 110 karakter, biçim veya içerik filtresini geçmedi"
+
+    wanted = {target for pointers in references.values() for _, target in pointers} - pages.keys()
+    if wanted:
+        print("Vikisözlük göndermeleri işleniyor…", flush=True)
+        pages.update(wiki_pages(path, wanted.__contains__))
+    for word, pointers in references.items():
+        for via, title in pointers:
+            if word in found and fold_accents(title) == lower_titles[word]:
+                # This spelling is already covered by the direct variant.
+                continue
+            page = pages.get(title)
+            meaning = turkish_definition(page.text, title) if page else None
+            if meaning:
+                found[word] = Definition(meaning, title, page.revision, via, pages[via].revision)
+                new[word] = "tek adımlı Vikisözlük göndermesi"
+                unresolved.pop(word, None)
+                break
+
+    return found, new, unresolved
 
 
 def english_definitions(path, words):
@@ -276,7 +417,11 @@ def english_definitions(path, words):
     return found
 
 
-def write_coverage(targets, definitions, turkish, dump, wordnet):
+def wiki_link(title, revision):
+    return f"https://tr.wiktionary.org/wiki/{quote(title)}?oldid={revision}#Türkçe"
+
+
+def write_coverage(targets, definitions, turkish, new, unresolved, dump, wordnet):
     lines = [
         "# Kelime anlamları kapsamı", "",
         "Her dil için hedef küme, dört cevap listesi ile günlük kelime listesinin birleşimidir.",
@@ -289,10 +434,33 @@ def write_coverage(targets, definitions, turkish, dump, wordnet):
         found = len(definitions[language])
         coverage = f"%{100 * found / total:.2f}".replace(".", ",")
         lines.append(f"| {name} | {total} | {found} | {total - found} | {coverage} |")
-    for language, name in (("tr", "Türkçe"), ("en", "İngilizce")):
-        lines.extend(["", f"## {name} listesinde anlamı bulunamayan kelimeler", ""])
-        missing = sort_words(targets[language] - definitions[language].keys(), language)
-        lines.extend(["```text", *missing, "```"] if missing else ["Yok."])
+
+    previous = len(turkish) - len(new)
+    required = (len(targets["tr"]) * 95 + 99) // 100
+    lines.extend(["", "## Türkçe kapsamındaki artış", "",
+                  f"Birebir başlıklardaki önceki üretim {previous} anlam veriyordu. {len(new)} anlam eklendi.", "",
+                  "| Yöntem | Eklenen |", "| --- | ---: |"])
+    for method in sorted(set(new.values())):
+        lines.append(f"| {method} | {sum(value == method for value in new.values())} |")
+    if len(turkish) < required:
+        lines.extend([
+            "", f"%95 eşiği için {required - len(turkish)} ek anlam gerekiyor. "
+            "Aşağıdaki maddelerde doğrudan veya tek adımlı başvuru ile uygun kısa anlam bulunamadı. "
+            "110 karaktere sığmayan anlamlar ortadan kesilmedi. Anlamı değiştiren "
+            "mecaz veya eşsesli göndermeler elendi.",
+        ])
+
+    lines.extend(["", "## Türkçe listesinde anlamı bulunamayan kelimeler", "",
+                  "| Neden | Sayı | Kelimeler |", "| --- | ---: | --- |"])
+    by_reason = defaultdict(list)
+    for word in sort_words(unresolved, "tr"):
+        by_reason[unresolved[word]].append(word)
+    for reason, words in sorted(by_reason.items()):
+        lines.append(f"| {reason} | {len(words)} | {', '.join(words)} |")
+
+    lines.extend(["", "## İngilizce listesinde anlamı bulunamayan kelimeler", ""])
+    missing = sort_words(targets["en"] - definitions["en"].keys(), "en")
+    lines.extend(["```text", *missing, "```"] if missing else ["Yok."])
 
     lines.extend(["", "## Kaynak arşivlerinin SHA-256 özetleri", ""])
     for path in (dump, wordnet):
@@ -302,22 +470,24 @@ def write_coverage(targets, definitions, turkish, dump, wordnet):
 
     variants = []
     for word in sort_words(turkish, "tr"):
-        rank, _, title, revision = turkish[word]
-        if rank:
-            url = f"https://tr.wiktionary.org/wiki/{quote(title)}?oldid={revision}#Türkçe"
-            variants.append(f"- **{word}** — [{title}]({url})")
-    lines.extend(["", "## Küçük harfli biçimden farklı Vikisözlük başlıkları", ""])
+        entry = turkish[word]
+        if entry.title != word.translate(TR_LOWER).lower() or entry.via_title:
+            source = f"[{entry.title}]({wiki_link(entry.title, entry.revision)})"
+            if entry.via_title:
+                source = f"[{entry.via_title}]({wiki_link(entry.via_title, entry.via_revision)}) → {source}"
+            variants.append(f"- **{word}** — {source}")
+    lines.extend(["", "## Küçük harfli biçimden farklı Vikisözlük başlıkları ve göndermeler", ""])
     lines.extend(variants or ["Yok."])
 
-    sample = random.Random(SAMPLE_SEED).sample(sorted(turkish), min(30, len(turkish)))
+    lines.extend(["", *audit_lines(WORDS)])
+    sample = random.Random(SAMPLE_SEED).sample(sorted(new), min(30, len(new)))
     lines.extend([
-        "", "## Rastgele seçilen Türkçe anlamlar", "",
-        f"Kontrol örneklemi için kullanılan rastgelelik tohumu `{SAMPLE_SEED}`.", "",
+        "", "## Yeni Türkçe anlamlardan rastgele örneklem", "",
+        f"Yalnızca bu üretimde eklenen anlamlar arasından seçim yapıldı. Rastgelelik tohumu `{SAMPLE_SEED}`.", "",
     ])
     for word in sort_words(sample, "tr"):
-        _, definition, title, revision = turkish[word]
-        url = f"https://tr.wiktionary.org/wiki/{quote(title)}?oldid={revision}#Türkçe"
-        lines.append(f"- **{word}** — {definition} [Vikisözlük]({url})")
+        entry = turkish[word]
+        lines.append(f"- **{word}** — {entry.meaning} [{entry.title}]({wiki_link(entry.title, entry.revision)})")
     write_text(DOCS / "definitions-coverage.md", "\n".join(lines) + "\n")
 
 
@@ -326,10 +496,10 @@ def main():
     wordnet = download(WORDNET_URL)
     targets = {language: target_words(language) for language in ("tr", "en")}
     print("Vikisözlük işleniyor…", flush=True)
-    turkish = turkish_definitions(dump, targets["tr"])
+    turkish, new, unresolved = turkish_definitions(dump, targets["tr"])
     print("WordNet işleniyor…", flush=True)
     definitions = {
-        "tr": {word: entry[1] for word, entry in turkish.items()},
+        "tr": {word: entry.meaning for word, entry in turkish.items()},
         "en": english_definitions(wordnet, targets["en"]),
     }
     if not all(definitions.values()):
@@ -338,7 +508,7 @@ def main():
         content = "".join(f"{word}\t{entries[word]}\n" for word in sort_words(entries, language))
         write_text(WORDS / language / "definitions.txt", content)
         print(f"{language}: {len(entries)}/{len(targets[language])}", flush=True)
-    write_coverage(targets, definitions, turkish, dump, wordnet)
+    write_coverage(targets, definitions, turkish, new, unresolved, dump, wordnet)
 
 
 if __name__ == "__main__":
