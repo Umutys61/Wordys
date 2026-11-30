@@ -10,7 +10,7 @@ public class ResultPopup : Popup
     private RoundResult result;
     private Action onContinue, onMainMenu;
     private Action<Action<int>> watchForDoubleCoins;
-    private RectTransform coinRow;
+    private RectTransform coinRow, welcomeRow;
     private Button doubleButton;
     private Button chestButton;
     private bool chestViewed;
@@ -44,7 +44,19 @@ public class ResultPopup : Popup
         WordTiles(card, r.Word, r.Won);
         var meaning = WordDefinitions.Find(r.Word, r.Language);
         if (meaning != null)
+        {
             UIKit.Label(card, meaning, UIKit.CaptionSize, "textSecondary");
+            if (!r.AlreadyPlayed)
+                Services.Analytics?.Log("meaning_shown", ("lang", LanguageInfo.Code(r.Language)), ("won", r.Won));
+        }
+        if (r.NewInDictionary)
+        {
+            var added = UIKit.HStack(card, 8, null, "Dictionary", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(added, height: 44);
+            UIKit.IconImage(added, Icon.Document, "accent", 32);
+            var addedLabel = UIKit.Label(added, L.Get("dict_added"), 28, "accent", style: FontStyles.Bold);
+            addedLabel.textWrappingMode = TextWrappingModes.NoWrap;
+        }
         if (r.Won && r.GuessesUsed > 0 && r.MaxGuesses > 0)
             UIKit.Label(card, L.Get("solved_in", r.GuessesUsed, r.MaxGuesses), 32, "textSecondary", style: FontStyles.Bold);
 
@@ -65,6 +77,16 @@ public class ResultPopup : Popup
                 var x2 = UIKit.Label(badge, "2×", 30, "accentText", style: FontStyles.Bold);
                 x2.textWrappingMode = TextWrappingModes.NoWrap;
             }
+        }
+
+        // First round ever: the welcome gift (1.0 Sprint 2, A).
+        if (r.WelcomeCoins > 0)
+        {
+            welcomeRow = UIKit.HStack(card, 12, null, "Welcome", TextAnchor.MiddleCenter, expandWidth: false);
+            UIKit.Size(welcomeRow, height: 60);
+            UIKit.IconImage(welcomeRow, Icon.Gift, "coin", 48);
+            var gift = UIKit.Label(welcomeRow, L.Get("welcome_gift", r.WelcomeCoins), 38, "coin", style: FontStyles.Bold);
+            gift.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
         if (r.Won && r.Streak >= 2 && !r.AlreadyPlayed)
@@ -152,10 +174,10 @@ public class ResultPopup : Popup
 
         if (!result.Won)
             SfxPlayer.Instance?.Play(Sfx.Lose);
-        if (coinRow != null)
+        if (coinRow != null || welcomeRow != null)
         {
-            var from = coinRow;
-            int count = Mathf.Clamp(result.CoinsEarned / 5, 3, 10);
+            var from = coinRow != null ? coinRow : welcomeRow;
+            int count = Mathf.Clamp((result.CoinsEarned + result.WelcomeCoins) / 5, 3, 10);
             Tween.Run(0.01f, Ease.Linear, () => _ => { }, () => from != null,
                 () => Effects.CoinFly(from, AppUI.Instance.CoinTarget, count), delay: 0.35f);
         }

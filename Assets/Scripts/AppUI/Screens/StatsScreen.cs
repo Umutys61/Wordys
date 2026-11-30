@@ -8,16 +8,25 @@ using Wordys.Core;
 /// <summary>
 /// Statistics for the current language (spec §9): tabs for journey, daily word and free play;
 /// numbers in small tiles and the guess distribution with the most common row lit up.
+/// The fourth tab is Sözlüğüm: every solved word with its meaning, searchable, per language.
 /// </summary>
 public class StatsScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Stats;
 
-    private enum Tab { Journey, Daily, Free }
+    private enum Tab { Journey, Daily, Free, Dictionary }
+
+    /// <summary>Entries drawn at once; past this the player narrows it down with the search box.</summary>
+    private const int MaxEntries = 120;
 
     private RectTransform list;
     private Button[] tabs;
     private Tab tab = Tab.Journey;
+
+    private GameLanguage dictLanguage;
+    private string dictQuery = "";
+    private RectTransform dictEntries;
+    private TMP_Text dictCount;
 
     private static SaveData Data => SaveStore.Instance.Data;
 
@@ -29,8 +38,10 @@ public class StatsScreen : ScreenBase
         UIKit.Top(top, 210);
         var title = UIKit.Label(top, L.Get("statistics"), UIKit.TitleSize, "textPrimary", style: FontStyles.Bold);
         UIKit.Size(title, height: 90);
-        tabs = UIKit.Segmented(top, new[] { L.Get("tab_journey"), L.Get("tab_daily"), L.Get("tab_free") }, i =>
+        tabs = UIKit.Segmented(top, new[] { L.Get("tab_journey"), L.Get("tab_daily"), L.Get("tab_free"), L.Get("tab_dictionary") }, i =>
         {
+            if ((Tab)i == Tab.Dictionary && tab != Tab.Dictionary)
+                OpenDictionary();
             tab = (Tab)i;
             Rebuild();
         }, 88);
@@ -39,7 +50,12 @@ public class StatsScreen : ScreenBase
         UIKit.Stretch((RectTransform)scroll.transform, 0, 226, 0, 0);
     }
 
-    public override void OnShow() => Rebuild();
+    public override void OnShow()
+    {
+        if (tab == Tab.Dictionary)
+            OpenDictionary();
+        Rebuild();
+    }
 
     private void Rebuild()
     {
@@ -72,6 +88,10 @@ public class StatsScreen : ScreenBase
 
             case Tab.Free:
                 FreePlay(journey);
+                break;
+
+            case Tab.Dictionary:
+                Dictionary();
                 break;
         }
     }
@@ -182,6 +202,76 @@ public class StatsScreen : ScreenBase
         }
         if (!any)
             UIKit.Label(list, L.Get("no_games_yet"), 34, "textSecondary");
+    }
+
+    // ---- Sözlüğüm -------------------------------------------------------------------
+
+    private void OpenDictionary()
+    {
+        dictLanguage = GameSettings.Language;
+        dictQuery = "";
+        Services.Analytics?.Log("dictionary_open", ("lang", LanguageInfo.Code(dictLanguage)),
+            ("words", Vocabulary.Count(Data, dictLanguage)));
+    }
+
+    private void Dictionary()
+    {
+        // Language filter: the game's language first; the other one only when it has words.
+        var other = dictLanguage == GameLanguage.Turkish ? GameLanguage.English : GameLanguage.Turkish;
+        if (Vocabulary.Count(Data, other) > 0 || dictLanguage != GameSettings.Language)
+        {
+            var langs = new[] { GameLanguage.Turkish, GameLanguage.English };
+            var chips = UIKit.Segmented(list, new[] { "Türkçe", "English" }, i =>
+            {
+                if (langs[i] == dictLanguage)
+                    return;
+                dictLanguage = langs[i];
+                dictQuery = "";
+                Rebuild();
+            }, 76);
+            UIKit.SetSegment(chips, dictLanguage == GameLanguage.Turkish ? 0 : 1);
+        }
+
+        var search = UIKit.SearchField(list, L.Get("dict_search"), q =>
+        {
+            dictQuery = q;
+            FillDictionary();
+        });
+        search.SetTextWithoutNotify(dictQuery);
+
+        dictCount = UIKit.Label(list, "", 28, "textSecondary", TextAlignmentOptions.Left, FontStyles.Bold);
+        dictEntries = UIKit.VStack(list, 16, null, "Entries");
+        FillDictionary();
+    }
+
+    private void FillDictionary()
+    {
+        UIKit.Clear(dictEntries);
+        int total = Vocabulary.Count(Data, dictLanguage);
+        var words = Vocabulary.Search(Data, dictLanguage, dictQuery);
+        dictCount.text = L.Get("dict_count", words.Count);
+        dictCount.gameObject.SetActive(total > 0);
+
+        if (words.Count == 0)
+        {
+            var empty = UIKit.Card(dictEntries, "Empty", "surface", 18, 40);
+            UIKit.IconImage(empty, Icon.Document, "accent", 72);
+            UIKit.Label(empty, L.Get(total == 0 ? "dict_empty" : "dict_no_match"), 32, "textSecondary");
+            return;
+        }
+
+        for (int i = 0; i < words.Count && i < MaxEntries; i++)
+        {
+            var entry = UIKit.Card(dictEntries, words[i], "surface", 6, 26, TextAnchor.UpperLeft);
+            var word = UIKit.Label(entry, words[i], 40, "accent", TextAlignmentOptions.Left, FontStyles.Bold);
+            word.textWrappingMode = TextWrappingModes.NoWrap;
+            var meaning = WordDefinitions.Find(words[i], dictLanguage);
+            UIKit.Label(entry, meaning ?? L.Get("dict_no_meaning"), UIKit.CaptionSize,
+                meaning != null ? "textPrimary" : "textSecondary", TextAlignmentOptions.Left,
+                meaning != null ? FontStyles.Normal : FontStyles.Italic);
+        }
+        if (words.Count > MaxEntries)
+            UIKit.Label(dictEntries, L.Get("dict_more", words.Count - MaxEntries), 28, "textSecondary");
     }
 
     private static void Mini(Transform parent, string value, string caption, string role)

@@ -136,3 +136,16 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Codex görev listesi yazıldı (sırayla, her biri kendi dalında): 02 haftalık görevler (verildi) → 03 metin anahtarı
   denetimi → 04 analitik olay sözlüğü → 05 anlam kapsamı + Günün Kelimesi denetimi → 06 ekonomi simülasyonu.
   Hepsi araç/veri/test işi; Sprint 2'de Claude'un dokunduğu ekran dosyalarına girmiyor.
+
+## 30 Kas: Sprint 2 (A + D) bitti
+- ✅ A · İlk açılış: dil penceresi (telefon dili önde, iki dilli metin), 1. seviyede rehber (FirstRoundGuide:
+  renkleri gösteren bir ilk tahmin önerir + gönder tuşu parlar → renklerin anlamı → "ipuçları yukarıda"),
+  tur bitince bir kez +50 "Hoş geldin hediyesi" (Sonuç penceresinde). Daha önce oynamış kayıtlar bunu hiç görmez.
+  Olaylar: `tutorial_step`, `tutorial_done`. Çekirdek: Core/Onboarding.cs + testler.
+- ✅ D · Sözlüğüm: İstatistik'te 4. sekme; çözülen kelimeler anlamlarıyla, en yeni üstte, arama (Türkçe İ/ı doğru),
+  öbür dilde kelime varsa dil seçici, en çok 120 kart. Sonuç penceresinde "Sözlüğüne eklendi". Eski kayıtlar
+  çözülmüş Günün Kelimeleriyle dolduruluyor. Olaylar: `meaning_shown`, `dictionary_open`. Çekirdek: Core/Vocabulary.cs.
+- Düzeltme: FollowRect gölgesi pivotu ortada olmayan kutularda tek yöne taşıyordu (rehber balonunda gri şerit).
+- Ekran turu tour9 (01_first_language, 23-26 rehber + hoş geldin, 27-29 Sözlüğüm Klasik/Gece), hata yok. 232 test geçiyor.
+- Sıradaki: Codex dallarını (metin-denetimi, analitik, anlam-kapsami, ekonomi-sim, oyun-icerigi) gözden geçirip almak;
+  Codex 02 haftalık görevler dalı henüz yok; yeni test APK'sı (Sprint 2 cihazda denensin).

@@ -27,7 +27,9 @@ public class FollowRect : MonoBehaviour
         self.anchorMax = Target.anchorMax;
         self.pivot = Target.pivot;
         self.sizeDelta = Target.sizeDelta + new Vector2(Grow, Grow);
-        self.anchoredPosition = Target.anchoredPosition + Offset;
+        // Grow evenly on every side, whatever the pivot (a bubble pinned by its bottom edge too).
+        var centre = new Vector2(0.5f, 0.5f) - Target.pivot;
+        self.anchoredPosition = Target.anchoredPosition + Offset - centre * Grow;
         self.localScale = Target.localScale;
         self.localRotation = Target.localRotation; // tilted buttons keep their shadow under them
         // Hide only the picture: deactivating this object would also stop this update.

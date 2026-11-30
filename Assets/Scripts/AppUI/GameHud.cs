@@ -28,6 +28,7 @@ public class GameHud : ScreenBase
     private bool legacyHidden;
     private GameObject hardBadge;
     private LevelSpec announced;
+    private FirstRoundGuide guide;
 
     public RectTransform CoinIcon { get; private set; }
 
@@ -70,6 +71,8 @@ public class GameHud : ScreenBase
         freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", BtnSize.Small, Icon.Video);
         foreach (var b in new[] { revealButton, eliminateButton, freeHintButton })
             UIKit.EqualWidth(b);
+
+        guide = FirstRoundGuide.Create(root, hintRow, game);
     }
 
     public override void OnShow()
@@ -80,8 +83,13 @@ public class GameHud : ScreenBase
         Services.Ads.OnStateChanged += Refresh;
         Refresh();
 
-        // First round ever: explain the colours before the first guess.
-        if (!SaveStore.Instance.Data.Settings.TutorialSeen)
+        // First journey round ever: the guide teaches by playing (FirstRoundGuide). Any other first
+        // round (daily word, free play): explain the colours before the first guess.
+        var data = SaveStore.Instance.Data;
+        bool guided = game.Mode == PlayMode.Journey && game.CurrentLevel != null &&
+                      Onboarding.ShouldGuide(data, game.CurrentLevel.Level);
+        guide.Refresh();
+        if (!guided && !data.Settings.TutorialSeen)
             ShowHowToPlay();
     }
 

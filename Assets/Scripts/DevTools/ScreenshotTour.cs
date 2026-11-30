@@ -42,6 +42,20 @@ public class ScreenshotTour : MonoBehaviour
     {
         yield return Wait(2f);
         var ui = AppUI.Instance;
+        var data = SaveStore.Instance.Data;
+
+        // First launch: the language window (forced; the tour's save has usually played already).
+        ui.Popups.CloseAll();
+        ui.Popups.Show<LanguagePopup>();
+        yield return Wait(0.6f);
+        yield return Shot("first_language");
+        data.Onboarding.LanguageChosen = true;
+        ui.Popups.CloseAll();
+        ui.Show(AppScreen.Settings);
+        ui.Show(AppScreen.Home);
+        if (!ui.Popups.Has<DailyRewardPopup>())
+            ui.Popups.Show<DailyRewardPopup>();
+        yield return Wait(0.6f);
 
         yield return Shot("daily_reward_popup");
         ui.Popups.CloseAll();
@@ -135,6 +149,55 @@ public class ScreenshotTour : MonoBehaviour
         yield return Shot("starter_pack");
         ui.Popups.CloseAll();
 
+        // First-round guide on level 1: suggested guess, colours, hints, then the welcome gift.
+        {
+            var j = data.Journey(Wordys.Core.GameLanguage.Turkish);
+            int keepLevel = j.Level;
+            j.Level = 1;
+            j.CurrentWord = null;
+            j.CurrentGuesses.Clear();
+            data.Onboarding.GuideDone = false;
+            data.Onboarding.WelcomeGiven = false;
+            ThemeManager.Instance.Preview("aydinlik"); // a light theme (Klasik shows everywhere else)
+            ui.Show(AppScreen.Home);
+            ui.Menu.OnPlayJourney();
+            yield return Wait(1.5f);
+            yield return Shot("guide_type");
+            var round = ui.Game;
+            yield return Type(round.Grid, MixedGuess(round));
+            yield return Wait(2.8f);
+            yield return Shot("guide_colors");
+            yield return PressGuideButton();
+            yield return Wait(0.6f);
+            yield return Shot("guide_keep_going");
+            yield return PressGuideButton();
+            yield return Type(round.Grid, round.Words.TargetWord);
+            yield return Wait(round.Words.TargetWord.Length * 0.25f + 2f);
+            yield return Shot("result_welcome");
+            ui.Popups.CloseAll();
+            ThemeManager.Instance.EndPreview();
+            j.Level = keepLevel;
+        }
+
+        // Sözlüğüm: a few found words, then a search.
+        foreach (var w in new[] { "KALEM", "DENİZ", "BULUT", "ELMAS", "KİTAP" })
+            Wordys.Core.Vocabulary.Add(data, Wordys.Core.GameLanguage.Turkish, w);
+        ui.Show(AppScreen.Stats);
+        yield return Wait(0.4f);
+        PressSegment(3);
+        yield return Wait(0.6f);
+        yield return Shot("stats_dictionary");
+        var search = FindFirstObjectByType<TMPro.TMP_InputField>();
+        if (search != null)
+            search.text = "ka";
+        yield return Wait(0.5f);
+        yield return Shot("stats_dictionary_search");
+        ThemeManager.Instance.Preview("gece");
+        yield return Wait(0.6f);
+        yield return Shot("stats_dictionary_gece");
+        ThemeManager.Instance.EndPreview();
+        PressSegment(0);
+
         // Home card in a later chapter (name and colour change per chapter).
         var journey = SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish);
         int savedLevel = journey.Level;
@@ -216,6 +279,29 @@ public class ScreenshotTour : MonoBehaviour
                 return upper;
         }
         return fallback;
+    }
+
+    private static IEnumerator PressGuideButton()
+    {
+        var guide = FindFirstObjectByType<FirstRoundGuide>();
+        var button = guide != null ? guide.GetComponentInChildren<UnityEngine.UI.Button>() : null;
+        if (button != null)
+            button.onClick.Invoke();
+        yield return Wait(0.2f);
+    }
+
+    /// <summary>Taps a tab of the Statistics screen.</summary>
+    private static void PressSegment(int index)
+    {
+        var stats = FindFirstObjectByType<StatsScreen>();
+        if (stats == null)
+            return;
+        foreach (var hl in stats.GetComponentsInChildren<UnityEngine.UI.HorizontalLayoutGroup>())
+            if (hl.name == "Segmented")
+            {
+                hl.transform.GetChild(index).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                return;
+            }
     }
 
     private static IEnumerator Type(GridManager grid, string word)

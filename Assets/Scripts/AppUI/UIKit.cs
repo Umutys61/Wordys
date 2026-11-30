@@ -559,6 +559,48 @@ public static class UIKit
         return chips;
     }
 
+    /// <summary>One-line text box in a sunken slot (like Segmented), with a faded placeholder.</summary>
+    public static TMP_InputField SearchField(Transform parent, string placeholder, Action<string> onChange, float height = 96)
+    {
+        var box = Panel(parent, "surfaceAlt", "Search", Look.Inset, SegmentSlotRadius);
+        Size(box, height: height);
+        var bg = box.GetComponent<Image>();
+        bg.raycastTarget = true;
+
+        var area = Rect(box, "TextArea");
+        Stretch(area, 30, 6, 30, 10);
+        area.gameObject.AddComponent<RectMask2D>();
+
+        var hint = Label(area, placeholder, 34, "textSecondary", TextAlignmentOptions.Left);
+        hint.textWrappingMode = TextWrappingModes.NoWrap;
+        hint.lineSpacing = 0;
+        Stretch((RectTransform)hint.transform);
+        var text = Label(area, "", 34, "textPrimary", TextAlignmentOptions.Left);
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.lineSpacing = 0;
+        Stretch((RectTransform)text.transform);
+
+        // Wire everything up before the field wakes so it never sees a missing text component.
+        box.gameObject.SetActive(false);
+        var input = box.gameObject.AddComponent<TMP_InputField>();
+        input.textViewport = area;
+        input.textComponent = text;
+        input.placeholder = hint;
+        input.targetGraphic = bg;
+        input.transition = Selectable.Transition.None;
+        input.lineType = TMP_InputField.LineType.SingleLine;
+        input.characterLimit = 20;
+        input.customCaretColor = true;
+        input.caretColor = ThemeColors.Get("accent");
+        input.caretWidth = 4;
+        var sel = ThemeColors.Get("accent");
+        sel.a = 0.35f;
+        input.selectionColor = sel;
+        input.onValueChanged.AddListener(v => onChange(v));
+        box.gameObject.SetActive(true);
+        return input;
+    }
+
     /// <summary>Lights the chosen option of a Segmented control.</summary>
     public static void SetSegment(Button[] chips, int chosen)
     {

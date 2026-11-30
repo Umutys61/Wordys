@@ -36,6 +36,13 @@ public class GridManager : MonoBehaviour
     /// <summary>Scored rows of this round, in order (for the share text).</summary>
     public IReadOnlyList<LetterState[]> RowStates => rowStates;
 
+    /// <summary>A submitted row finished flipping (row index). Raised before win / next-row handling.</summary>
+    public event System.Action<int> RowRevealed;
+
+    /// <summary>The tile at (row, column), for pointing at it (first-round guide).</summary>
+    public RectTransform CellRect(int row, int column) =>
+        row >= 0 && row < rows && column >= 0 && column < columns ? (RectTransform)cells[GetIndex(row, column)].transform : null;
+
     public void SetupGrid(int cols, int rowCount, GameLanguage language)
     {
         columns = cols;
@@ -199,6 +206,7 @@ public class GridManager : MonoBehaviour
         yield return new WaitForSeconds(end);
 
         keyboardManager.UpdateKeyStates(guess, states);
+        RowRevealed?.Invoke(row);
 
         if (isCorrect)
         {

@@ -196,6 +196,14 @@ public class HomeScreen : ScreenBase
         int highest = Data.Journey(GameSettings.Language).HighestLevel;
         var save = SaveStore.Instance;
 
+        // First launch: the language comes before everything else (1.0 Sprint 2, A).
+        if (Onboarding.NeedsLanguage(Data))
+        {
+            if (!AppUI.Instance.Popups.Has<LanguagePopup>())
+                AppUI.Instance.Popups.Show<LanguagePopup>();
+            return;
+        }
+
         // A streak shield saved the daily streak in the last round: say so once.
         var daily = Data.DailyFor(GameSettings.Language);
         if (daily.ShieldsJustUsed > 0)

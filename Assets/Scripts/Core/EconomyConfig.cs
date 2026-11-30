@@ -15,6 +15,8 @@ namespace Wordys.Core
         public int DailyWordWin = 50;
         /// <summary>Coins for login calendar days 1..6; day 7 is a chest.</summary>
         public int[] LoginRewards = { 20, 30, 40, 50, 60, 80 };
+        /// <summary>One-time gift when the guided first round ends (first launch).</summary>
+        public int WelcomeBonus = 50;
 
         // Spending
         public int HintRevealCost = 50;

@@ -150,6 +150,12 @@ namespace Wordys.Core
         public SettingsState Settings = new SettingsState();
         public AchievementState Achievements = new AchievementState();
 
+        /// <summary>Solved words per language code, oldest first (Sözlüğüm; see Vocabulary).</summary>
+        public Dictionary<string, List<string>> FoundWords = new Dictionary<string, List<string>>();
+        /// <summary>FoundWords was filled from an older save's daily history once.</summary>
+        public bool FoundWordsSeeded;
+        public OnboardingState Onboarding = new OnboardingState();
+
         /// <summary>Replaces sections a damaged or older file left null. Returns this.</summary>
         public SaveData Repair()
         {
@@ -227,6 +233,17 @@ namespace Wordys.Core
                     round.Guesses ??= new List<string>();
                     (round.Hints ??= new RoundHints()).Repair();
                 }
+            }
+
+            Onboarding ??= new OnboardingState();
+            Wordys.Core.Onboarding.SkipForExistingPlayer(this);
+            FoundWords ??= new Dictionary<string, List<string>>();
+            foreach (var key in new List<string>(FoundWords.Keys))
+                FoundWords[key] ??= new List<string>();
+            if (!FoundWordsSeeded)
+            {
+                FoundWordsSeeded = true;
+                Vocabulary.Seed(this);
             }
 
             return this;

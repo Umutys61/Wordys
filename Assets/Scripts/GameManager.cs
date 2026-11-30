@@ -31,6 +31,10 @@ public class RoundResult
     public string ShareText;
     /// <summary>Daily mode only: today's word was already played; this is the stored result.</summary>
     public bool AlreadyPlayed;
+    /// <summary>Won and seen for the first time: it was just added to Sözlüğüm.</summary>
+    public bool NewInDictionary;
+    /// <summary>First journey round ever: the one-time welcome gift (already added to the coins).</summary>
+    public int WelcomeCoins;
     public readonly RoundRewardState Rewards = new RoundRewardState();
     public bool RewardAdPending { get; set; }
 }
@@ -298,6 +302,7 @@ public class GameManager : MonoBehaviour
     {
         int guesses = gridManager.CurrentRow + 1;
         var result = NewResult(true, guesses);
+        result.NewInDictionary = Vocabulary.Add(Data, language, wordManager.TargetWord);
         if (archiveRound != null)
         {
             archiveRound.Won = true;
@@ -314,6 +319,7 @@ public class GameManager : MonoBehaviour
                 result.ChapterCompleted = outcome.ChapterCompleted;
                 result.Chest = outcome.Chest;
                 result.Streak = Data.Journey(language).Streak;
+                FinishGuide(result);
                 break;
 
             case PlayMode.FreePlay:
@@ -445,6 +451,7 @@ public class GameManager : MonoBehaviour
             case PlayMode.Journey:
                 JourneyProgress.ApplyLoss(Data, language, CurrentLevel, wordManager.TargetWord);
                 AdPolicy.OnLevelCompleted(Data.Ads);
+                FinishGuide(result);
                 break;
 
             case PlayMode.FreePlay:
@@ -461,6 +468,15 @@ public class GameManager : MonoBehaviour
         }
 
         EndRound(result);
+    }
+
+    /// <summary>The first journey round ends the first-launch guide and brings the welcome gift (once).</summary>
+    private void FinishGuide(RoundResult result)
+    {
+        if (Data.Onboarding.GuideDone)
+            return;
+        result.WelcomeCoins = Onboarding.FinishFirstRound(Data, economy);
+        Services.Analytics?.Log("tutorial_done", ("won", result.Won), ("guesses", result.GuessesUsed));
     }
 
     private void ShowStoredDailyResult(IReadOnlyList<string> guesses, bool won, int streak)
