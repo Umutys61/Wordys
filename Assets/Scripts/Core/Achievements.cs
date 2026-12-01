@@ -18,7 +18,37 @@ namespace Wordys.Core
         NoHintWins,
         FreePlaySixWins,
         FreePlaySevenWins,
-        ThemesOwned
+        ThemesOwned,
+        ClutchWins,
+        BestSharpStreak,
+        NoYellowWin,
+        LengthsSolved,
+        LongWins,
+        BestLoginStreak,
+        WeeklyChests,
+        ChestsOpened,
+        VocabularyWords,
+        FreePlayWins,
+        Bilingual,
+        NightWin,
+        EarlyWin,
+        LuckyHardWin
+    }
+
+    public enum AchievementMode { Journey, Daily, FreePlay, DailyArchive }
+
+    public struct AchievementRound
+    {
+        public bool Won;
+        public AchievementMode Mode;
+        public GameLanguage Language;
+        public int WordLength;
+        public int GuessesUsed;
+        public int MaxGuesses;
+        public bool IsHard;
+        public bool UsedHint;
+        public bool SawYellow;
+        public DateTime LocalTime;
     }
 
     public class AchievementDef
@@ -27,6 +57,7 @@ namespace Wordys.Core
         public AchievementMetric Metric;
         public int Target;
         public int Reward;
+        public bool Hidden;
         public string NameTr, NameEn, DescTr, DescEn;
 
         public string Name(GameLanguage l) => l == GameLanguage.Turkish ? NameTr : NameEn;
@@ -41,6 +72,15 @@ namespace Wordys.Core
         public int SolvedInTwo;
         public int HardLevelsWon;
         public int NoHintWins;
+        public int ClutchWins;
+        public int SharpStreak;
+        public int BestSharpStreak;
+        public int NonFreePlayLongWins;
+        public int WeeklyChests;
+        public bool NoYellowWin;
+        public bool NightWin;
+        public bool EarlyWin;
+        public bool LuckyHardWin;
         /// <summary>WordsFound was filled from the older win statistics once (saves made before achievements).</summary>
         public bool Seeded;
         /// <summary>Ids whose reward was collected.</summary>
@@ -50,8 +90,8 @@ namespace Wordys.Core
     }
 
     /// <summary>
-    /// Achievements (spec §15, moved into 1.0): about 20, in tiers, each pays coins once when collected.
-    /// Progress is read from the save, so it is never lost or double counted.
+    /// Achievements pay coins once when collected.
+    /// Progress uses existing save statistics wherever possible.
     /// </summary>
     public static class Achievements
     {
@@ -78,15 +118,68 @@ namespace Wordys.Core
             Def("free_6", AchievementMetric.FreePlaySixWins, 1, 100, "Altı Harf", "Six Letters", "Serbest Oyun'da 6 harfli bir kelime bul", "Solve a 6-letter word in Free Play"),
             Def("free_7", AchievementMetric.FreePlaySevenWins, 1, 150, "Yedi Harf", "Seven Letters", "Serbest Oyun'da 7 harfli bir kelime bul", "Solve a 7-letter word in Free Play"),
             Def("themes_3", AchievementMetric.ThemesOwned, 3, 200, "Koleksiyoncu", "Collector", "{0} temaya sahip ol", "Own {0} themes"),
+            Def("words_1000", AchievementMetric.WordsFound, 1000, 800, "Kelime Avcısı IV", "Word Hunter IV", "{0} kelime bul", "Find {0} words"),
+            Def("solve_one_3", AchievementMetric.SolvedInOne, 3, 300, "Keskin Nişancı", "Sharpshooter", "İlk tahminde {0} kelime bul", "Solve {0} words on the first guess"),
+            Def("clutch_1", AchievementMetric.ClutchWins, 1, 50, "Kıl Payı", "Close Call", "Son hakkında bir kelime bul", "Solve a word on the final guess"),
+            Def("clutch_10", AchievementMetric.ClutchWins, 10, 150, "Son Saniye Ustası", "Clutch Master", "Son hakkında {0} kelime bul", "Solve {0} words on the final guess"),
+            Def("sharp_streak_10", AchievementMetric.BestSharpStreak, 10, 300, "İstikrar", "Consistency", "Arka arkaya {0} kelimeyi en fazla 3 tahminde bul", "Solve {0} words in a row in at most 3 guesses each"),
+            Def("no_yellow", AchievementMetric.NoYellowWin, 1, 60, "Dosdoğru", "Straight Shot", "Hiç sarı harf görmeden kazan", "Win without seeing any yellow letters"),
+            Def("no_hint_50", AchievementMetric.NoHintWins, 50, 250, "İpucusuz II", "No Help Needed II", "İpucu kullanmadan {0} kelime bul", "Find {0} words without hints"),
+            Def("all_lengths", AchievementMetric.LengthsSolved, 4, 300, "Her Boydan", "Every Size", "4, 5, 6 ve 7 harfli birer kelime bul", "Solve a word of each length from 4 to 7"),
+            Def("long_25", AchievementMetric.LongWins, 25, 250, "Uzun Soluklu", "Long Haul", "En az 6 harfli {0} kelime bul", "Solve {0} words of at least 6 letters"),
+            Def("streak_50", AchievementMetric.BestJourneyStreak, 50, 800, "Efsane Seri", "Legendary Streak", "Yolculukta üst üste {0} seviye geç", "Win {0} Journey levels in a row"),
+            Def("hard_25", AchievementMetric.HardLevelsWon, 25, 400, "Zorluk Avcısı II", "Challenge Seeker II", "{0} zor seviyeyi geç", "Beat {0} hard levels"),
+            Def("hard_50", AchievementMetric.HardLevelsWon, 50, 800, "Zorluk Avcısı III", "Challenge Seeker III", "{0} zor seviyeyi geç", "Beat {0} hard levels"),
+            Def("chapter_20", AchievementMetric.ChaptersCompleted, 20, 1000, "Gezgin", "Globetrotter", "{0} bölüm bitir", "Finish {0} chapters"),
+            Def("daily_30", AchievementMetric.DailyWordsPlayed, 30, 200, "Takvim", "Calendar", "Günün Kelimesi’ni {0} kez oyna", "Play the Daily Word {0} times"),
+            Def("daily_streak_100", AchievementMetric.BestDailyStreak, 100, 1500, "Yüz Gün", "Hundred Days", "Günün Kelimesi’nde {0} günlük seri yap", "Reach a {0}-day Daily Word streak"),
+            Def("login_7", AchievementMetric.BestLoginStreak, 7, 100, "Her Gün Buradayım I", "Here Every Day I", "Üst üste {0} gün giriş ödülünü al", "Claim login rewards {0} days in a row"),
+            Def("login_30", AchievementMetric.BestLoginStreak, 30, 300, "Her Gün Buradayım II", "Here Every Day II", "Üst üste {0} gün giriş ödülünü al", "Claim login rewards {0} days in a row"),
+            Def("weekly_all_1", AchievementMetric.WeeklyChests, 1, 100, "Haftanın Yıldızı I", "Star of the Week I", "Bir hafta sandığı aç", "Open a weekly chest"),
+            Def("weekly_all_4", AchievementMetric.WeeklyChests, 4, 400, "Haftanın Yıldızı II", "Star of the Week II", "{0} hafta sandığı aç", "Open {0} weekly chests"),
+            Def("chests_10", AchievementMetric.ChestsOpened, 10, 200, "Sandık Avcısı", "Chest Hunter", "{0} bölüm veya hafta sandığı aç", "Open {0} chapter or weekly chests"),
+            Def("themes_5", AchievementMetric.ThemesOwned, 5, 200, "Koleksiyoncu II", "Collector II", "{0} temaya sahip ol", "Own {0} themes"),
+            Def("themes_10", AchievementMetric.ThemesOwned, 10, 450, "Koleksiyoncu III", "Collector III", "{0} temaya sahip ol", "Own {0} themes"),
+            Def("vocab_100", AchievementMetric.VocabularyWords, 100, 200, "Sözlük Kurdu I", "Word Buff I", "Sözlüğüm’e {0} farklı kelime ekle", "Add {0} distinct words to your dictionary"),
+            Def("vocab_500", AchievementMetric.VocabularyWords, 500, 500, "Sözlük Kurdu II", "Word Buff II", "Sözlüğüm’e {0} farklı kelime ekle", "Add {0} distinct words to your dictionary"),
+            Def("free_25", AchievementMetric.FreePlayWins, 25, 200, "Serbest Ruh", "Free Spirit", "Serbest Oyun’da {0} kez kazan", "Win {0} Free Play rounds"),
+            Def("bilingual", AchievementMetric.Bilingual, 1, 150, "İki Dilli", "Bilingual", "Türkçe ve İngilizce birer kelime bul", "Solve a word in both Turkish and English"),
+            Def("night_owl", AchievementMetric.NightWin, 1, 50, "Gece Kuşu", "Night Owl", "00.00 ile 04.59 arasında kazan", "Win between 00:00 and 04:59", hidden: true),
+            Def("early_bird", AchievementMetric.EarlyWin, 1, 50, "Erkenci", "Early Bird", "05.00 ile 07.59 arasında kazan", "Win between 05:00 and 07:59", hidden: true),
+            Def("lucky_hard", AchievementMetric.LuckyHardWin, 1, 150, "Şanslı Gün", "Lucky Day", "Zor seviyeyi ilk tahminde geç", "Beat a hard level on the first guess", hidden: true),
         };
 
         private static AchievementDef Def(string id, AchievementMetric m, int target, int reward,
-            string nameTr, string nameEn, string descTr, string descEn) =>
-            new AchievementDef { Id = id, Metric = m, Target = target, Reward = reward, NameTr = nameTr, NameEn = nameEn, DescTr = descTr, DescEn = descEn };
+            string nameTr, string nameEn, string descTr, string descEn, bool hidden = false) =>
+            new AchievementDef { Id = id, Metric = m, Target = target, Reward = reward, Hidden = hidden, NameTr = nameTr, NameEn = nameEn, DescTr = descTr, DescEn = descEn };
 
         public static AchievementDef Get(string id) => All.FirstOrDefault(a => a.Id == id);
 
-        /// <summary>Call after every won round (any mode, any language).</summary>
+        /// <summary>Call once after applying the result and recording a solved word in Vocabulary.</summary>
+        public static void RecordRound(SaveData d, AchievementRound r)
+        {
+            var s = d.Achievements;
+            s.SharpStreak = r.Won && r.GuessesUsed >= 1 && r.GuessesUsed <= 3 ? s.SharpStreak + 1 : 0;
+            s.BestSharpStreak = Math.Max(s.BestSharpStreak, s.SharpStreak);
+            if (!r.Won)
+                return;
+
+            // Archive rounds did not contribute to the original win counters.
+            if (r.Mode != AchievementMode.DailyArchive)
+                RecordWin(d, r.GuessesUsed, r.IsHard, r.UsedHint);
+
+            if (r.MaxGuesses > 0 && r.GuessesUsed == r.MaxGuesses) s.ClutchWins++;
+            if (r.WordLength >= 6 && r.Mode != AchievementMode.FreePlay) s.NonFreePlayLongWins++;
+            s.NoYellowWin |= !r.SawYellow;
+            s.LuckyHardWin |= r.IsHard && r.GuessesUsed == 1;
+            if (r.LocalTime != default)
+            {
+                s.NightWin |= r.LocalTime.Hour < 5;
+                s.EarlyWin |= r.LocalTime.Hour >= 5 && r.LocalTime.Hour < 8;
+            }
+        }
+
+        /// <summary>Legacy win counters. Call RecordRound when the full round context is available.</summary>
         public static void RecordWin(SaveData d, int guessesUsed, bool hardLevel, bool usedHint)
         {
             var s = d.Achievements;
@@ -118,12 +211,38 @@ namespace Wordys.Core
                 case AchievementMetric.FreePlaySixWins: return FreeWins(d, 6);
                 case AchievementMetric.FreePlaySevenWins: return FreeWins(d, 7);
                 case AchievementMetric.ThemesOwned: return d.Themes.Owned.Count;
+                case AchievementMetric.ClutchWins: return s.ClutchWins;
+                case AchievementMetric.BestSharpStreak: return s.BestSharpStreak;
+                case AchievementMetric.NoYellowWin: return s.NoYellowWin ? 1 : 0;
+                case AchievementMetric.LengthsSolved:
+                    return Enumerable.Range(4, 4).Count(length => FreeWins(d, length) > 0 ||
+                        d.FoundWords.Values.Any(words => words.Any(word => word?.Length == length)));
+                case AchievementMetric.LongWins:
+                    // Known dictionary words provide a historical lower bound without double counting wins.
+                    return Math.Max(s.NonFreePlayLongWins + FreeWinsFrom(d, 6),
+                        d.FoundWords.Values.Sum(words => words.Count(word => word?.Length >= 6)));
+                case AchievementMetric.BestLoginStreak: return d.Login.BestStreak;
+                case AchievementMetric.WeeklyChests: return s.WeeklyChests;
+                case AchievementMetric.ChestsOpened:
+                    return s.WeeklyChests + d.Journeys.Values.Sum(j => (j.HighestLevel - 1) / LevelRules.LevelsPerChapter);
+                case AchievementMetric.VocabularyWords:
+                    return Vocabulary.Count(d, GameLanguage.Turkish) + Vocabulary.Count(d, GameLanguage.English);
+                case AchievementMetric.FreePlayWins: return FreeWinsFrom(d, 0);
+                case AchievementMetric.Bilingual:
+                    return Vocabulary.Count(d, GameLanguage.Turkish) > 0 && Vocabulary.Count(d, GameLanguage.English) > 0 ? 1 : 0;
+                case AchievementMetric.NightWin: return s.NightWin ? 1 : 0;
+                case AchievementMetric.EarlyWin: return s.EarlyWin ? 1 : 0;
+                case AchievementMetric.LuckyHardWin: return s.LuckyHardWin ? 1 : 0;
                 default: return 0;
             }
         }
 
         private static int FreeWins(SaveData d, int length) =>
             d.FreePlay.Values.Sum(byLength => byLength.TryGetValue(length, out var s) && s != null ? s.Wins : 0);
+
+        private static int FreeWinsFrom(SaveData d, int minLength) =>
+            d.FreePlay.Values.Sum(byLength => byLength
+                .Where(entry => entry.Key >= minLength).Sum(entry => entry.Value?.Wins ?? 0));
 
         /// <summary>Progress toward the target, capped at the target.</summary>
         public static int Progress(SaveData d, AchievementDef a) => Math.Min(a.Target, Value(d, a.Metric));

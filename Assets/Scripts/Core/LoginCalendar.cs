@@ -50,6 +50,7 @@ namespace Wordys.Core
             if (!status.CanClaim)
                 return status;
 
+            if (s is TrackedLoginState tracked) tracked.RecordClaim(TryParse(s.LastClaimDate, out var previous) && (today.Date - previous).Days == 1);
             s.LastClaimDate = today.Date.ToString(DateFormat, CultureInfo.InvariantCulture);
             s.LastClaimedDay = status.Day;
             return status;

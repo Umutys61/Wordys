@@ -32,6 +32,7 @@ namespace Wordys.Core
             var chest = WeeklyQuests.ClaimWeekChest(d.Quests, localNow, HighestLevel(d));
             if (chest != null)
                 JourneyProgress.ApplyChest(d, chest, "quest_chest");
+            if (chest != null) d.Achievements.WeeklyChests++;
             return chest;
         }
     }
