@@ -14,7 +14,7 @@ using Store = UnityEngine.Purchasing.StoreController;
 public class UnityStoreService : IStoreService
 {
     private static readonly string[] ProductIds =
-        { Wordys.Core.Entitlements.RemoveAds, Wordys.Core.Entitlements.StarterPack, "theme_neon", "theme_cini" };
+        { Wordys.Core.Entitlements.RemoveAds, Wordys.Core.Entitlements.StarterPack, "theme_neon", "theme_cini", "theme_kalp" };
     private const float ReconnectSeconds = 30f;
 
     private Store controller;
