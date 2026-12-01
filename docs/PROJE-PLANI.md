@@ -118,7 +118,7 @@ Tur sonunda anlam gösterilir (zaten var, veri değişecek). Sözlüğüm: bulun
 | [`gorevler/codex-12b-ingilizce-anlamlar-duzeltme.md`](gorevler/codex-12b-ingilizce-anlamlar-duzeltme.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-13-yayin-derlemesi.md`](gorevler/codex-13-yayin-derlemesi.md) | Codex | ✅ Alındı (30 Kas) |
 | [`gorevler/codex-16-kalp-temasi.md`](gorevler/codex-16-kalp-temasi.md) | Codex | ✅ Alındı (1 Ara) |
-| Tema denemesi + tema iyileştirme (`codex/tema-iyilestirme`) · Kelime Zinciri (`codex/kelime-zinciri`) | Codex | 🔶 `entegrasyon/tema-zincir`'de, test edildi, main'e alınmadı |
+| Tema denemesi + tema iyileştirme (`codex/tema-iyilestirme`) · Kelime Zinciri (`codex/kelime-zinciri`) | Codex | ✅ Alındı (1 Ara, main) |
 | [`gorevler/codex-17-kelime-zinciri-2.md`](gorevler/codex-17-kelime-zinciri-2.md) | Codex | Hazır (1 Ara) |
 | [`gorevler/codex-18-zincir-modlari-odul.md`](gorevler/codex-18-zincir-modlari-odul.md) | Codex | 17'den sonra |
 | [`gorevler/sohbet-02-ekran-goruntusu-yazilari.md`](gorevler/sohbet-02-ekran-goruntusu-yazilari.md) | ChatGPT / Gemini | Hazır |

@@ -8,6 +8,7 @@ _Son güncelleme: 2026-11-30_
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
 ## 1 Ara (4) · Deneme sonu satın alma, analitik, Akıcılık, Codex 17-18
+- ✅ Umut onayıyla `entegrasyon/tema-zincir` main'e alındı (`964fa03`, 350 test, derleme 0 hata). Telefonda henüz denenmedi.
 - `entegrasyon/tema-zincir`'e eklendi: deneme sonucunda "X senin olsun mu?" + altın / mağaza fiyatı düğmeleri (alınca tema seçilir, başlanan ekrana dönülür);
   olaylar theme_trial_start/end/buy_tap/bought, free_play_pick, word_chain_start/end (sözlük güncel, denetim 0 hata);
   Serbest Oyun kartında "Yeni: Kelime Zinciri" (zincir bir kez açılana dek); Akıcılık 30 / 60 / 120 (ekran üst hızı en fazla 120, "Hz" yok).

@@ -1,6 +1,6 @@
 # Görev 17 · Kelime Zinciri 2: oyun klavyesi, süre, can, puan, rekor
 
-**Kime:** Codex · **Dal:** `codex/zincir-2`, **`entegrasyon/tema-zincir` dalından aç** (Kelime Zinciri ve tema işleri orada; main'de henüz yok) ·
+**Kime:** Codex · **Dal:** `codex/zincir-2`, **main dalından aç** (Kelime Zinciri ve tema işleri 1 Ara'da main'e alındı) ·
 **Ne zaman:** hemen · **Tahmini süre:** 1 gün · **Gözden geçiren:** Claude
 
 ## Bağlam
