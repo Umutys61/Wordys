@@ -275,3 +275,12 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
 - Umut, Play Console'da tema ürünlerini (`theme_neon`, `theme_cini`) açmayı unutmuş. Metinler `docs/store/iap-products.md`'de.
 - Görev 16 kartı Codex'e verildi: pembe kalp teması `kalp` / `theme_kalp` (`docs/gorevler/codex-16-kalp-temasi.md`). Bittiğinde: derleme, tur, birleştirme, Play'de `theme_kalp` ürünü.
 - Sırada: Codex 15 kelime listesinin Umut onayına sunulması, ardından AAB 1.0.1 (code 2).
+- ✅ Codex 15: Umut hepsini onayladı.
+  - 32 kelime cevaplardan çıktı, 83 kelime sona taşındı (`TR_ANSWER_LATE` / `EN_ANSWER_LATE`).
+  - Çıkarılanların yerine gelen uygunsuz kelimeler de engellendi: FONDİP GAYRİ RACIST PALMER LEARNT TUCKER.
+  - Takvimden 15 gün silindi (8. gün ve sonrası kaydı); hash testi güncellendi.
+  - Yeni cevapların anlamları eklendi, ŞEBEKE ve TROPİK elle düzeltildi.
+- ✅ Codex 16 Pembe Kalp teması birleşti; altın rengi düzeltildi. Turda görüldü.
+  - Play'de `theme_kalp` ürünü açılmalı (49,99 TL, metin `docs/store/iap-products.md`'de).
+- ✅ Ayarlar'a "Bizi değerlendir" satırı eklendi; Play sayfasını açıyor.
+- Sırada: AAB 1.0.1 (code 2).
