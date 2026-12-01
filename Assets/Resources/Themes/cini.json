@@ -11,7 +11,7 @@
     "keyDefault": "#FFFFFF", "keyText": "#1E4F96", "keyDisabled": "#E4E8EF"
   },
   "tile": { "shape": "square", "radius": 0.08, "empty": "outline", "reveal": "shine" },
-  "background": { "type": "solid" },
+  "background": {"type": "gradient", "top": "#E3F0EF", "middle": "#FFFAEA", "bottom": "#CBDED9"},
   "decor": "cini",
   "backdrop": "rosette",
   "winEffect": "ciniStars",

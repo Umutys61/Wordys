@@ -8,15 +8,17 @@ namespace Wordys.Core.Tests
 {
     public class WordChainTests
     {
+        private static ILookup<char, string> ByFirstLetter(IEnumerable<string> words) => words.ToLookup(word => word[0]);
+
         [Test]
         public void TurkishChainUsesDottedAndDotlessLettersAndCompletesAtFive()
         {
             var dictionary = new HashSet<string> { "KAPI", "IRMAK", "KEDİ", "İNCİ", "İPEK" };
-            var round = new WordChainRound(GameLanguage.Turkish, "KAPI", dictionary);
+            var round = new WordChainRound(GameLanguage.Turkish, "KAPI", ByFirstLetter(dictionary));
 
             Assert.That(round.NextLetter, Is.EqualTo('I'));
             Assert.That(round.TryAdd("inci"), Is.EqualTo(WordChainMove.WrongLetter));
-            Assert.That(round.TryAdd("irxq"), Is.EqualTo(WordChainMove.UnknownWord));
+            Assert.That(round.TryAdd("ırxq"), Is.EqualTo(WordChainMove.UnknownWord));
             Assert.That(round.TryAdd(" ırmak "), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.TryAdd("kedi"), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.NextLetter, Is.EqualTo('İ'));
@@ -44,8 +46,8 @@ namespace Wordys.Core.Tests
         [Test]
         public void TimedRoundAddsTimeOnlyForAcceptedWordsAndStopsAtZero()
         {
-            var words = new HashSet<string> { "CART", "TREE", "EAST", "TIDE", "ECHO", "OPEN" };
-            var round = new WordChainRound(GameLanguage.English, "CART", words, WordChainMode.Timed);
+            var words = new[] { "CART", "TREE", "EAST", "TIDE", "ECHO", "OPEN", "NEXT" };
+            var round = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(words), WordChainMode.Timed);
             round.Advance(89.5f);
             Assert.That(round.Seconds, Is.EqualTo(0.5f));
             round.TryAdd("TOTO");
@@ -59,12 +61,11 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
-        public void EndlessCostsLivesForUnknownOrRepeatedWordsButNotBlockedEndings()
+        public void EndlessCostsLivesForUnknownOrRepeatedWords()
         {
-            var words = new HashSet<string> { "KARA", "ADAĞ", "ARPA" };
-            var round = new WordChainRound(GameLanguage.Turkish, "KARA", words, WordChainMode.Endless);
+            var words = new[] { "KARA", "ARPA", "AKMA" };
+            var round = new WordChainRound(GameLanguage.Turkish, "KARA", ByFirstLetter(words), WordChainMode.Endless);
             round.Advance(1000);
-            Assert.That(round.TryAdd("ADAĞ"), Is.EqualTo(WordChainMove.DeadEnd));
             Assert.That(round.Lives, Is.EqualTo(3));
             round.TryAdd("ARPA");
             int score = round.Score;
@@ -75,6 +76,57 @@ namespace Wordys.Core.Tests
             Assert.That(round.Complete, Is.True);
             Assert.That(round.Score, Is.EqualTo(score));
             Assert.That(round.Words.Count, Is.EqualTo(2));
+        }
+
+        [TestCase(GameLanguage.Turkish, "DANS", "SU", "ULUSLARARASI")]
+        [TestCase(GameLanguage.English, "KNEE", "EX", "XYLOPHONE")]
+        public void ShippedDictionaryAcceptsShortAndLongPlayerWords(GameLanguage language, string starter, string shortWord, string longWord)
+        {
+            string path = Path.Combine(TestContext.CurrentContext.TestDirectory, "ChainAnswers", LanguageInfo.Code(language), "chain_extra.txt");
+            var words = WordListParser.Parse(File.ReadAllText(path), language).Words;
+            var round = new WordChainRound(language, starter, ByFirstLetter(words));
+
+            Assert.That(round.TryAdd(longWord), Is.EqualTo(WordChainMove.WrongLetter));
+            Assert.That(round.TryAdd(shortWord), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd(longWord), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.Words, Is.EqualTo(new[] { starter, shortWord, longWord }));
+        }
+
+        [Test]
+        public void AValidWordWithNoContinuationEndsClassicWithoutCompletionReward()
+        {
+            var round = new WordChainRound(GameLanguage.Turkish, "ŞİMDİDEN", ByFirstLetter(new[] { "NE", "EĞ" }));
+            Assert.That(round.TryAdd("NE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd("EĞ"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.Blocked && round.Complete, Is.True);
+            Assert.That(round.Lives, Is.EqualTo(3));
+            var save = new SaveData();
+            Assert.That(WordChainState.Settle(save, round, GameLanguage.Turkish, 1, DailyWord.Epoch).Coins, Is.Zero);
+            Assert.That(save.WordChain.CompletedChains, Is.Zero);
+        }
+
+        [Test]
+        public void AOneLetterWordCanBeHintedAndPlayed()
+        {
+            string path = Path.Combine(TestContext.CurrentContext.TestDirectory, "ChainAnswers", "en", "chain_extra.txt");
+            var words = WordListParser.Parse(File.ReadAllText(path), GameLanguage.English).Words;
+            var round = new WordChainRound(GameLanguage.English, "AREA", ByFirstLetter(words));
+            Assert.That(round.HintWord(ByFirstLetter(Array.Empty<string>())), Is.EqualTo("A"));
+            Assert.That(round.TryAdd("a"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd("A"), Is.EqualTo(WordChainMove.Repeated));
+        }
+
+        [Test]
+        public void VersusUsesTheFullDictionaryWhenTheComputerHasNoCuratedReply()
+        {
+            var curated = ByFirstLetter(new[] { "CART", "TACO" });
+            var round = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(new[] { "TACO", "OX", "XYLOPHONE" }), WordChainMode.Versus);
+            Assert.That(round.TryAdd("TACO"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.PlayComputer(curated, new Random(1)), Is.EqualTo("OX"));
+            Assert.That(round.WonVersus, Is.False);
+            Assert.That(round.TryAdd("XYLOPHONE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.PlayComputer(curated, new Random(1)), Is.Null);
+            Assert.That(round.WonVersus, Is.True);
         }
 
         [Test]
@@ -101,12 +153,12 @@ namespace Wordys.Core.Tests
         [Test]
         public void ComputerSkipsUsedWordsAndWinsOrLosesOnTheCorrectTurn()
         {
-            var words = new[] { "CART", "TACO", "OATH", "HOME", "ECHO", "ONCE", "OTTER" };
+            var words = new[] { "CART", "TACO", "OATH", "HOME", "ECHO", "ONCE", "OTTER", "ROAD" };
             var answers = words.ToLookup(word => word[0]);
             var scoring = new WordChainScoring(words);
             string Run(int seed)
             {
-                var round = new WordChainRound(GameLanguage.English, "CART", words.ToHashSet(), WordChainMode.Versus, scoring);
+                var round = new WordChainRound(GameLanguage.English, "CART", answers, WordChainMode.Versus, scoring);
                 round.Advance(14);
                 Assert.That(round.TryAdd("TACO"), Is.EqualTo(WordChainMove.Added));
                 round.Advance(20);
@@ -124,12 +176,12 @@ namespace Wordys.Core.Tests
             Assert.That(Run(123), Is.EqualTo(Run(123)));
 
             var loop = new[] { "CART", "TARC" };
-            var won = new WordChainRound(GameLanguage.English, "CART", loop.ToHashSet(), WordChainMode.Versus);
+            var won = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(loop), WordChainMode.Versus);
             won.TryAdd("TARC");
             Assert.That(won.PlayComputer(loop.ToLookup(word => word[0]), new Random(1)), Is.Null);
             Assert.That(won.WonVersus && won.Complete, Is.True);
 
-            var lost = new WordChainRound(GameLanguage.English, "CART", loop.ToHashSet(), WordChainMode.Versus);
+            var lost = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(loop), WordChainMode.Versus);
             for (int i = 0; i < 3; i++)
                 Assert.That(lost.TryAdd("TAAA"), Is.EqualTo(WordChainMove.UnknownWord));
             Assert.That(lost.Complete, Is.True);
@@ -142,7 +194,7 @@ namespace Wordys.Core.Tests
         {
             var words = Enumerable.Range(0, 40)
                 .Select(i => $"AAA{(char)('A' + i / 26)}{(char)('A' + i % 26)}AA").ToHashSet();
-            var round = new WordChainRound(GameLanguage.English, "AREA", words, mode);
+            var round = new WordChainRound(GameLanguage.English, "AREA", ByFirstLetter(words), mode);
             foreach (string word in words)
                 Assert.That(round.TryAdd(word), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.Score, Is.GreaterThan(400));
@@ -179,7 +231,7 @@ namespace Wordys.Core.Tests
             int day = DailyWord.DayNumber(now);
             var save = new SaveData();
             int before = save.Coins;
-            var words = new[] { "CART", "TREE", "EAST", "TIDE", "ECHO" }.ToHashSet();
+            var words = ByFirstLetter(new[] { "CART", "TREE", "EAST", "TIDE", "ECHO", "OPEN", "OATH" });
             (int Coins, bool LimitReached, bool Record) Play(WordChainMode mode, DateTime date)
             {
                 var round = new WordChainRound(GameLanguage.English, "CART", words, mode);
@@ -193,7 +245,7 @@ namespace Wordys.Core.Tests
             Assert.That(Play(WordChainMode.Classic, now).Coins, Is.EqualTo(15));
             Assert.That(Play(WordChainMode.Timed, now).Coins, Is.EqualTo(1));
             Assert.That(Play(WordChainMode.Endless, now).Coins, Is.EqualTo(1));
-            var versus = new WordChainRound(GameLanguage.English, "CART", words, WordChainMode.Versus);
+            var versus = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(new[] { "CART", "TREE" }), WordChainMode.Versus);
             versus.TryAdd("TREE");
             versus.PlayComputer(Array.Empty<string>().ToLookup(word => word[0]), new Random(2));
             Assert.That(WordChainState.Settle(save, versus, GameLanguage.English, day, now).Coins, Is.EqualTo(25));

@@ -8,6 +8,7 @@ using Wordys.Core;
 /// lined notebook paper, an Iznik tile pattern, drifting letter tiles, soft bokeh lights; "none" shows nothing.
 /// Rebuilt when the theme changes.
 /// </summary>
+[RequireComponent(typeof(CanvasGroup))]
 public class DecorLayer : MonoBehaviour
 {
     private struct Particle
@@ -24,6 +25,7 @@ public class DecorLayer : MonoBehaviour
     private Particle[] particles = new Particle[0];
     private string decor = "none";
     private RectTransform area;
+    private RectTransform nearHorizon;
 
     // Night sky extras.
     private RectTransform moon;
@@ -43,6 +45,8 @@ public class DecorLayer : MonoBehaviour
     private void OnEnable()
     {
         area = (RectTransform)transform;
+        fade = GetComponent<CanvasGroup>();
+        fade.blocksRaycasts = false;
         ThemeManager.Instance.OnThemeChanged += Rebuild;
         Rebuild(ThemeManager.Instance.Current);
     }
@@ -58,6 +62,9 @@ public class DecorLayer : MonoBehaviour
         UIKit.Clear(transform);
         decor = theme.Decor ?? "none";
         moon = shooter = smallPlanet = null;
+        nearHorizon = null;
+        if (decor == "leaves" || decor == "bubbles" || decor == "morning" || decor == "sunset")
+            BuildHorizon(theme);
         if (decor == "night" || decor == "space")
         {
             BuildNight(decor == "space");
@@ -67,17 +74,19 @@ public class DecorLayer : MonoBehaviour
         {
             var tint = theme.Color("accent").ToColor();
             var heart = Icons.Get(Icon.Heart);
-            particles = new Particle[7];
+            particles = new Particle[14];
             for (int i = 0; i < particles.Length; i++)
             {
-                float size = Random.Range(26f, 46f);
-                tint.a = Random.Range(0.10f, 0.16f);
+                float size = i % 3 == 0 ? 94 : Random.Range(34f, 62f);
+                tint.a = i % 3 == 0 ? 0.19f : 0.31f;
                 var img = AddImage(transform, "Heart", heart, Vector2.one * size, tint);
                 img.rectTransform.localRotation = Quaternion.Euler(0, 0, Random.Range(-18f, 18f));
                 particles[i] = new Particle
                 {
-                    Rt = img.rectTransform, Img = img, Pos01 = new Vector2(Random.value, Random.value),
-                    Speed01 = new Vector2(Random.Range(-0.003f, 0.003f), Random.Range(0.008f, 0.015f))
+                    Rt = img.rectTransform, Img = img,
+                    Pos01 = new Vector2(i % 2 == 0 ? Random.Range(0.02f, 0.19f) : Random.Range(0.81f, 0.98f),
+                        (i + 0.5f) / particles.Length),
+                    Phase = i * 2.4f, Speed01 = new Vector2(0, Random.Range(0.012f, 0.027f))
                 };
             }
             return;
@@ -90,7 +99,6 @@ public class DecorLayer : MonoBehaviour
         if (decor == "cini")
         {
             BuildCini(theme);
-            return;
         }
         if (decor == "letters")
         {
@@ -107,6 +115,19 @@ public class DecorLayer : MonoBehaviour
         Color color;
         switch (decor)
         {
+            case "cini":
+            case "morning":
+                sprite = SpriteFactory.Sparkle();
+                color = theme.Color(decor == "cini" ? "tileCorrect" : "coin").ToColor();
+                break;
+            case "sunset":
+                sprite = SpriteFactory.SoftDot();
+                color = theme.Color("coin").ToColor();
+                break;
+            case "neon":
+                sprite = SpriteFactory.Streak();
+                color = theme.Color("accent").ToColor();
+                break;
             case "leaves":
                 sprite = SpriteFactory.Leaf();
                 color = theme.Color("tileCorrect").ToColor();
@@ -132,12 +153,19 @@ public class DecorLayer : MonoBehaviour
             var rt = UIKit.Rect(transform, "P");
             float size = Random.Range(40f, decor == "stars" ? 70f : 110f);
             rt.sizeDelta = new Vector2(size, size);
+            if (decor == "neon")
+                rt.sizeDelta = new Vector2(size * 3, size);
             rt.anchorMin = rt.anchorMax = Vector2.zero;
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = sprite;
             img.raycastTarget = false;
 
             float alpha = decor == "stars" ? Random.Range(0.25f, 0.6f) : Random.Range(0.12f, 0.25f);
+            if (decor == "neon")
+            {
+                color = theme.Color(i % 2 == 0 ? "accent" : "tileFilledBorder").ToColor();
+                alpha = 0.62f;
+            }
             img.color = new Color(color.r, color.g, color.b, alpha);
 
             Vector2 speed = decor == "leaves" ? new Vector2(Random.Range(-0.01f, 0.01f), -Random.Range(0.02f, 0.04f))
@@ -154,7 +182,36 @@ public class DecorLayer : MonoBehaviour
                 Spin = decor == "leaves" ? Random.Range(-40f, 40f) : 0f,
                 BaseAlpha = alpha
             };
-            rt.localEulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
+            if (decor == "neon")
+                particles[i].Speed01 = new Vector2(0.055f, 0.018f);
+            rt.localEulerAngles = new Vector3(0, 0, decor == "neon" ? 28 : Random.Range(0f, 360f));
+        }
+    }
+
+    private void BuildHorizon(ThemeDefinition theme)
+    {
+        bool sunny = decor == "morning" || decor == "sunset";
+        if (decor == "morning")
+        {
+            var sun = theme.Color("coin").ToColor();
+            sun.a = 0.22f;
+            var halo = AddImage(transform, "SunGlow", SpriteFactory.Glow(), new Vector2(480, 480), sun);
+            halo.rectTransform.anchorMin = halo.rectTransform.anchorMax = new Vector2(0.85f, 0.82f);
+            sun.a = 0.55f;
+            var disc = AddImage(halo.transform, "Sun", SpriteFactory.Circle(), new Vector2(108, 108), sun);
+            Center(disc.rectTransform);
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            bool near = i == 1;
+            var tint = theme.Color(sunny ? "accent" : "tileCorrect").ToColor();
+            tint.a = near ? 0.24f : 0.13f;
+            var ridge = AddImage(transform, "Horizon", SpriteFactory.Horizon(decor, near), Vector2.zero, tint).rectTransform;
+            ridge.anchorMin = Vector2.zero;
+            ridge.anchorMax = new Vector2(1, near ? 0.22f : 0.32f);
+            ridge.offsetMin = new Vector2(-50, -4);
+            ridge.offsetMax = new Vector2(50, 0);
+            if (near) nearHorizon = ridge;
         }
     }
 
@@ -240,6 +297,14 @@ public class DecorLayer : MonoBehaviour
     private void BuildPaper(ThemeDefinition theme)
     {
         particles = new Particle[0];
+        // Binder holes along the outer margin, clear of text and keys.
+        var ink = theme.Color("textPrimary").ToColor();
+        ink.a = 0.19f;
+        for (int i = 0; i < 5; i++)
+        {
+            var hole = AddImage(transform, "Binding", SpriteFactory.Bubble(), Vector2.one * 25, ink);
+            hole.rectTransform.anchorMin = hole.rectTransform.anchorMax = new Vector2(0.032f, 0.12f + i * 0.19f);
+        }
         // Ruled lines in the ink colour (the cells' line), not the accent (a highlighter yellow).
         var line = theme.Color("tileBorder").ToColor();
         line.a = 0.14f;
@@ -334,7 +399,7 @@ public class DecorLayer : MonoBehaviour
         body.rectTransform.anchoredPosition = Vector2.zero;
         body.rectTransform.localEulerAngles = new Vector3(0, 0, -20f);
 
-        shooterImg = AddImage(transform, "ShootingStar", SpriteFactory.Streak(), new Vector2(260, 18), new Color(1, 1, 1, 0));
+        shooterImg = AddImage(transform, "ShootingStar", SpriteFactory.Streak(), new Vector2(260, 68), new Color(1, 1, 1, 0));
         shooter = shooterImg.rectTransform;
         shooter.pivot = new Vector2(1f, 0.5f);
         nextShot = Time.unscaledTime + Random.Range(2f, 5f);
@@ -363,7 +428,7 @@ public class DecorLayer : MonoBehaviour
         Center(smallShade.rectTransform);
         smallShade.rectTransform.anchoredPosition = new Vector2(12, -10);
 
-        shooterImg = AddImage(transform, "Comet", SpriteFactory.Streak(), new Vector2(300, 20), new Color(1, 1, 1, 0));
+        shooterImg = AddImage(transform, "Comet", SpriteFactory.Streak(), new Vector2(300, 84), new Color(1, 1, 1, 0));
         shooter = shooterImg.rectTransform;
         shooter.pivot = new Vector2(1f, 0.5f);
         nextShot = Time.unscaledTime + Random.Range(2f, 5f);
@@ -408,10 +473,7 @@ public class DecorLayer : MonoBehaviour
     /// <summary>Busy decors (floating letters, lights) step back during a round so the grid stays easy to read.</summary>
     private void UpdateFade()
     {
-        if (fade == null)
-            fade = gameObject.GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
-        fade.blocksRaycasts = false;
-        bool inGame = AppUI.Instance != null && AppUI.Instance.Current == AppScreen.Game;
+        bool inGame = AppUI.Instance != null && (AppUI.Instance.Current == AppScreen.Game || AppUI.Instance.Current == AppScreen.WordChain);
         bool busy = decor == "letters" || decor == "bokeh";
         float target = inGame && busy ? 0.35f : 1f;
         fade.alpha = Mathf.MoveTowards(fade.alpha, target, Time.unscaledDeltaTime * 2f);
@@ -426,6 +488,8 @@ public class DecorLayer : MonoBehaviour
         Vector2 size = area.rect.size;
         float dt = Time.unscaledDeltaTime;
         float time = Time.unscaledTime;
+        if (nearHorizon != null)
+            nearHorizon.anchoredPosition = new Vector2(Mathf.Sin(time * 0.24f) * 24, nearHorizon.anchoredPosition.y);
 
         if ((decor == "night" || decor == "space") && moon != null)
         {
@@ -461,13 +525,16 @@ public class DecorLayer : MonoBehaviour
 
             float sway = decor == "leaves" ? Mathf.Sin(time * 0.8f + p.Phase) * 30f
                 : decor == "bubbles" ? Mathf.Sin(time * 1.2f + p.Phase) * 15f
+                : decor == "hearts" ? Mathf.Sin(time * 0.7f + p.Phase) * 22f
                 : 0f;
+            if (decor == "hearts")
+                p.Rt.localScale = Vector3.one * (1 + 0.11f * Mathf.Sin(time * 2 + p.Phase));
             p.Rt.anchoredPosition = new Vector2(p.Pos01.x * size.x + sway, p.Pos01.y * size.y);
 
             if (p.Spin != 0)
                 p.Rt.localEulerAngles += new Vector3(0, 0, p.Spin * dt);
 
-            if (decor == "stars" || decor == "bokeh" || decor == "glow")
+            if (decor == "stars" || decor == "bokeh" || decor == "glow" || decor == "cini" || decor == "morning")
             {
                 var c = p.Img.color;
                 c.a = p.BaseAlpha * (0.55f + 0.45f * Mathf.Sin(time * 1.5f + p.Phase));

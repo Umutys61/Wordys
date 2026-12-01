@@ -21,6 +21,7 @@ public class ThemesScreen : ScreenBase
 
     private RectTransform list;
     private Coroutine previewRoutine;
+    private RectTransform previewBurst;
 
     private static SaveData Data => SaveStore.Instance.Data;
     private static ThemeCatalog Catalog => ThemeManager.Instance.Catalog;
@@ -72,7 +73,7 @@ public class ThemesScreen : ScreenBase
         cardImage.raycastTarget = true;
         var tap = card.gameObject.AddComponent<Button>();
         tap.transition = Selectable.Transition.None;
-        tap.onClick.AddListener(() => StartPreview(t.Id));
+        tap.onClick.AddListener(() => StartPreview(t, card));
 
         var name = UIKit.Label(card, t.Name(GameSettings.Language), 48, style: FontStyles.Bold);
         UIKit.Fixed(name, C("textPrimary"));
@@ -190,18 +191,16 @@ public class ThemesScreen : ScreenBase
     private static void ThemedButton(Transform parent, ThemeDefinition t, string text, System.Action action, bool enabled,
         Icon? icon = null, bool? tappable = null)
     {
-        var button = UIKit.Button(parent, text, action, icon: icon);
+        string faceRole = enabled ? "accent" : "surfaceAlt";
+        var button = UIKit.Button(parent, text, action, faceRole, enabled ? "accentText" : "textPrimary",
+            icon: icon, iconRole: icon == Icon.Coin ? "coin" : null);
         button.interactable = tappable ?? enabled;
         // Locked / selected buttons stay readable in the theme's own colours (no grey-on-grey).
         var colors = button.colors;
         colors.disabledColor = Color.white;
         button.colors = colors;
-        UIKit.Fixed(button.GetComponent<Image>(), t.Color(enabled ? "accent" : "surfaceAlt").ToColor());
-        var textColor = enabled ? t.Color("accentText").ToColor() : t.Color("textPrimary").ToColor() * new Color(1, 1, 1, 0.75f);
-        UIKit.Fixed(UIKit.ButtonLabel(button), textColor);
-        var iconImage = icon.HasValue ? button.transform.Find("Content/" + icon.Value) : null;
-        if (iconImage != null)
-            UIKit.Fixed(iconImage.GetComponent<Image>(), icon == Icon.Coin ? t.Color("coin").ToColor() : textColor);
+        button.GetComponent<ButtonSkin>().PreviewTheme = t;
+        button.GetComponent<ThemedGraphic>().FixedColor = t.Color(faceRole).ToColor();
     }
 
     private void StoreButton(Transform parent, ThemeDefinition t)
@@ -251,15 +250,16 @@ public class ThemesScreen : ScreenBase
         Select(id);
     }
 
-    private void StartPreview(string id)
+    private void StartPreview(ThemeDefinition theme, RectTransform card)
     {
         StopPreview();
-        if (Catalog.Selected(Data).Id == id)
+        previewBurst = Effects.WinBurst(card, theme);
+        if (Catalog.Selected(Data).Id == theme.Id)
         {
             ThemeManager.Instance.EndPreview();
             return;
         }
-        ThemeManager.Instance.Preview(id);
+        ThemeManager.Instance.Preview(theme.Id);
         Effects.Toast(L.Get("preview"));
         previewRoutine = StartCoroutine(EndPreviewLater());
     }
@@ -273,6 +273,8 @@ public class ThemesScreen : ScreenBase
 
     private void StopPreview()
     {
+        if (previewBurst != null)
+            Destroy(previewBurst.gameObject);
         if (previewRoutine != null)
         {
             StopCoroutine(previewRoutine);

@@ -20,13 +20,14 @@ namespace Wordys.Core.Tests
             Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[]
                 { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik", "kalp" }));
 
-        [TestCase("neon")]
-        [TestCase("gunbatimi")]
-        [TestCase("aydinlik")]
-        public void AccentLabelHasReadableContrast(string id)
+        private static string[] ThemeIds => All().Select(theme => theme.Id).ToArray();
+
+        [TestCaseSource(nameof(ThemeIds))]
+        public void ButtonLabelsHaveReadableContrast(string id)
         {
             var theme = Theme(id);
             Assert.That(Contrast(theme.Color("accentText"), theme.Color("accent")), Is.GreaterThanOrEqualTo(4.5));
+            Assert.That(Contrast(theme.Color("textPrimary"), theme.Color("surfaceAlt")), Is.GreaterThanOrEqualTo(4.5));
         }
 
         [TestCase("neon", "neonStreaks")]

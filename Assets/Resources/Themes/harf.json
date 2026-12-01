@@ -5,7 +5,7 @@
   "colors": {
     "background": "#1A1B4A", "surface": "#26265E", "surfaceAlt": "#33337A",
     "textPrimary": "#FFFFFF", "textSecondary": "#B4B2E8",
-    "accent": "#F0478F", "accentText": "#FFFFFF", "coin": "#FFD257", "danger": "#FF5470",
+    "accent": "#F0478F", "accentText": "#280C22", "coin": "#FFD257", "danger": "#FF5470",
     "tileEmpty": "#2A2A6B", "tileBorder": "#3A3A85", "tileFilledBorder": "#8C88FF", "tileText": "#FFFFFF",
     "tileCorrect": "#1BA977", "tileWrongPlace": "#F5A623", "tileAbsent": "#5E5E94",
     "keyDefault": "#6560DE", "keyText": "#FFFFFF", "keyDisabled": "#2B2B63"
@@ -13,7 +13,7 @@
   "tile": { "shape": "rounded", "radius": 0.28 },
   "background": { "type": "gradient", "top": "#3D3A97", "bottom": "#121232" },
   "decor": "letters",
-  "winEffect": "confetti",
+  "winEffect": "letters",
   "sounds": "soft",
   "buttons": { "style": "candy" },
   "keys": { "style": "candy", "rimWidth": 0, "text": "none", "radius": 0.3 },

@@ -11,7 +11,7 @@
     "keyDefault": "#FFE3EE", "keyText": "#300B20", "keyDisabled": "#EDE5E9"
   },
   "tile": { "shape": "rounded", "radius": 0.24, "empty": "outline", "reveal": "shine" },
-  "background": { "type": "solid" },
+  "background": {"type": "gradient", "top": "#FFE1EC", "middle": "#FFF4F7", "bottom": "#EDBDD3"},
   "decor": "hearts",
   "winEffect": "hearts",
   "sounds": "soft",

@@ -261,9 +261,8 @@ public class LetterCell : MonoBehaviour
             marker.raycastTarget = false;
             marker.preserveAspect = true;
         }
-        marker.sprite = state == LetterState.WrongPlace
-            ? SpriteFactory.Circle()
-            : Icons.Get(state == LetterState.Correct ? Icon.Check : Icon.Cross);
+        marker.sprite = Icons.Get(state == LetterState.Correct ? Icon.Check
+            : state == LetterState.WrongPlace ? Icon.Swap : Icon.Cross);
         marker.color = ink;
         marker.enabled = true;
     }

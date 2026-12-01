@@ -29,51 +29,80 @@ public static class Effects
         return img;
     }
 
-    /// <summary>Theme win effect over an area: confetti, leaves or sparks; 40 pieces for 1.2 s.</summary>
-    public static void WinBurst(RectTransform area, ThemeDefinition theme)
+    private static Sprite Motif(string effect) => effect switch
+    {
+        "hearts" => Icons.Get(Icon.Heart),
+        "ciniStars" => SpriteFactory.CiniStar(),
+        "neonStreaks" => SpriteFactory.Streak(),
+        "leaves" or "petals" => SpriteFactory.Leaf(),
+        "sparks" => SpriteFactory.Star(),
+        "bubbles" => SpriteFactory.Bubble(),
+        "moonlight" => SpriteFactory.Crescent(),
+        "pages" => Icons.Get(Icon.Document),
+        "letters" => SpriteFactory.LetterA(),
+        "embers" => Icons.Get(Icon.Flame),
+        "daylight" => SpriteFactory.Sparkle(),
+        _ => SpriteFactory.Confetti()
+    };
+
+    public static void LetterTrail(RectTransform source, ThemeDefinition theme)
+    {
+        if (source == null || theme == null || Layer == null) return;
+        string effect = theme.WinEffect;
+        var tint = theme.Color(effect == "pages" ? "tileFilledBorder" : "accent").ToColor();
+        var image = Piece(Layer, Motif(effect), tint, effect == "hearts" ? 54 : 44);
+        var rt = image.rectTransform;
+        Vector2 start = ToLayer(source) + new Vector2(22, 20);
+        bool streak = effect == "neonStreaks";
+        // The streak texture already contains a narrow luminous core.
+        if (streak) rt.sizeDelta = new Vector2(90, 68);
+        Tween.Run(0.48f, Ease.Linear, () => k =>
+        {
+            float wave = Mathf.Sin(Mathf.PI * k);
+            rt.anchoredPosition = start + new Vector2(streak ? 100 * k : 20 * wave, (streak ? 32 : 98) * k);
+            rt.localRotation = Quaternion.Euler(0, 0, streak ? 18 : 14 * wave);
+            rt.localScale = Vector3.one * (0.78f + (effect == "hearts" ? 0.65f : 0.3f) * wave);
+            image.color = new Color(tint.r, tint.g, tint.b, Mathf.Clamp01((1 - k) * 2));
+        }, () => rt != null, () => Object.Destroy(image.gameObject));
+    }
+
+    /// <summary>Plays the current theme's celebration on the overlay canvas.</summary>
+    public static RectTransform WinBurst(RectTransform area, ThemeDefinition theme)
     {
         var layer = Layer;
         if (layer == null || area == null || theme == null)
-            return;
+            return null;
 
         const int count = 40;
         const float life = 1.2f;
         const float gravity = -2200f;
 
-        Sprite sprite;
+        Sprite sprite = Motif(theme.WinEffect);
         string[] roles;
         switch (theme.WinEffect)
         {
             case "ciniStars":
-                sprite = SpriteFactory.CiniStar();
                 roles = new[] { "accent", "tileCorrect", "coin" };
                 break;
             case "neonStreaks":
-                sprite = SpriteFactory.Streak();
                 roles = new[] { "accent", "tileFilledBorder" };
                 break;
             case "leaves":
-                sprite = SpriteFactory.Leaf();
                 roles = new[] { "tileCorrect", "accent", "tileWrongPlace" };
                 break;
             case "sparks":
-                sprite = SpriteFactory.Star();
                 roles = new[] { "accent", "coin", "tileCorrect" };
                 break;
             case "bubbles":
-                sprite = SpriteFactory.Bubble();
                 roles = new[] { "accent", "textPrimary", "tileCorrect" };
                 break;
             case "hearts":
-                sprite = Icons.Get(Icon.Heart);
                 roles = new[] { "accent", "tileCorrect", "danger" };
                 break;
             case "petals":
-                sprite = SpriteFactory.Leaf();
                 roles = new[] { "accent", "danger", "tileCorrect", "coin" };
                 break;
             default:
-                sprite = SpriteFactory.Confetti();
                 roles = new[] { "accent", "coin", "tileCorrect", "tileWrongPlace", "danger" };
                 break;
         }
@@ -95,7 +124,7 @@ public static class Effects
             velocity[i] = new Vector2(Random.Range(-700f, 700f), Random.Range(700f, 1500f));
             spin[i] = Random.Range(-540f, 540f);
             pieces[i].localEulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
-            if (theme.WinEffect == "hearts" || theme.WinEffect == "ciniStars")
+            if (theme.WinEffect == "ciniStars")
             {
                 start[i] = origin + new Vector2(Random.Range(-360f, 360f), Random.Range(210f, 530f));
                 velocity[i] = new Vector2(Random.Range(-80f, 80f), Random.Range(-140f, -40f));
@@ -104,7 +133,7 @@ public static class Effects
             }
             if (theme.WinEffect == "neonStreaks")
             {
-                pieces[i].sizeDelta = new Vector2(Random.Range(65f, 100f), 12f);
+                pieces[i].sizeDelta = new Vector2(Random.Range(80f, 120f), 78f);
                 spin[i] = 0;
             }
             pieces[i].anchoredPosition = start[i];
@@ -122,7 +151,30 @@ public static class Effects
             for (int i = 0; i < count; i++)
             {
                 pieces[i].anchoredPosition = start[i] + velocity[i] * t + 0.5f * gravity * t * t * Vector2.up;
-                if (theme.WinEffect == "neonStreaks")
+                float phase = i * 2.39996f;
+                if (theme.WinEffect == "hearts")
+                {
+                    // Trace a heart around the winning word, hold the outline, then fade.
+                    float s = Mathf.Sin(phase);
+                    Vector2 outline = new Vector2(16 * s * s * s, 13 * Mathf.Cos(phase)
+                        - 5 * Mathf.Cos(2 * phase) - 2 * Mathf.Cos(3 * phase) - Mathf.Cos(4 * phase));
+                    float spread = Tween.Evaluate(Ease.OutBack, Mathf.Clamp01(k * 2.5f));
+                    float beat = 1 + 0.07f * Mathf.Sin(k * Mathf.PI * 4);
+                    pieces[i].anchoredPosition = origin + outline * (18 * spread * beat);
+                    pieces[i].localScale = Vector3.one * beat;
+                    pieces[i].localRotation = Quaternion.identity;
+                }
+                else if (theme.WinEffect == "bubbles" || theme.WinEffect == "embers")
+                {
+                    float drift = Mathf.Sin(phase + k * 5) * 46;
+                    pieces[i].anchoredPosition = start[i] + new Vector2(drift, k * (340 + i * 8));
+                }
+                else if (theme.WinEffect == "leaves" || theme.WinEffect == "pages")
+                {
+                    pieces[i].anchoredPosition = start[i] + new Vector2(Mathf.Sin(phase + k * 6) * 85, 240 - k * 510);
+                    pieces[i].localRotation = Quaternion.Euler(0, 0, Mathf.Sin(phase + k * 7) * 44);
+                }
+                else if (theme.WinEffect == "neonStreaks")
                 {
                     Vector2 direction = velocity[i] + Vector2.up * (gravity * t);
                     pieces[i].localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
@@ -132,6 +184,7 @@ public static class Effects
             }
             canvasGroup.alpha = k < 0.65f ? 1f : 1f - (k - 0.65f) / 0.35f;
         }, () => group != null, () => Object.Destroy(group.gameObject));
+        return group;
     }
 
     /// <summary>Coin icons fly from one place to another (the coin counter); each landing clinks.</summary>

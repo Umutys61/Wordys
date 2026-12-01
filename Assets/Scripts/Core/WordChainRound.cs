@@ -4,17 +4,14 @@ using System.Linq;
 
 namespace Wordys.Core
 {
-    public enum WordChainMove { Added, WrongLetter, UnknownWord, Repeated, DeadEnd, Complete }
+    public enum WordChainMove { Added, WrongLetter, UnknownWord, Repeated, Complete }
 
     /// <summary>Tracks linked words, score and the end condition of the selected mode.</summary>
     public sealed class WordChainRound
     {
         public const int Target = 5;
-        public const int MinLength = 4;
-        public const int MaxLength = 7;
-
         private readonly GameLanguage language;
-        private readonly ISet<string> dictionary;
+        private readonly ILookup<char, string> dictionary;
         private readonly List<string> words = new List<string>();
 
         public IReadOnlyList<string> Words => words;
@@ -26,15 +23,16 @@ namespace Wordys.Core
         public int PlayerLinks { get; private set; }
         public bool ComputerTurn { get; private set; }
         public bool WonVersus { get; private set; }
+        public bool Blocked { get; private set; }
         internal bool Settled { get; set; }
         public int Lives { get; private set; } = 3;
-        public bool Complete => Mode switch
+        public bool Complete => Blocked || (Mode switch
         {
             WordChainMode.Classic => words.Count >= Target,
             WordChainMode.Endless => Lives <= 0,
             WordChainMode.Versus => WonVersus || Lives <= 0 || Seconds <= 0,
             _ => Seconds <= 0
-        };
+        });
 
         public void Advance(float seconds)
         {
@@ -44,14 +42,14 @@ namespace Wordys.Core
 
         public char NextLetter => words[words.Count - 1][words[words.Count - 1].Length - 1];
 
-        public WordChainRound(GameLanguage language, string starter, ISet<string> dictionary,
+        public WordChainRound(GameLanguage language, string starter, ILookup<char, string> dictionary,
             WordChainMode mode = WordChainMode.Classic, WordChainScoring scoring = null)
         {
             this.language = language;
             this.dictionary = dictionary;
             Mode = mode;
             Seconds = mode == WordChainMode.Versus ? 15 : 90;
-            this.scoring = scoring ?? new WordChainScoring(dictionary);
+            this.scoring = scoring ?? new WordChainScoring(dictionary.SelectMany(group => group));
             used.Add(starter);
             words.Add(starter);
         }
@@ -62,14 +60,14 @@ namespace Wordys.Core
                 return WordChainMove.Complete;
 
             string word = LanguageInfo.ToUpper((text ?? "").Trim().Normalize(), language);
-            if (word.Length < MinLength || word.Length > MaxLength || !dictionary.Contains(word))
+            if (word.Length == 0)
                 return Mistake(WordChainMove.UnknownWord);
             if (word[0] != NextLetter)
                 return WordChainMove.WrongLetter;
+            if (!dictionary[NextLetter].Contains(word))
+                return Mistake(WordChainMove.UnknownWord);
             if (used.Contains(word))
                 return Mistake(WordChainMove.Repeated);
-            if (!ValidEnding(word))
-                return Mode == WordChainMode.Versus ? Mistake(WordChainMove.DeadEnd) : WordChainMove.DeadEnd;
 
             used.Add(word);
             Score += scoring.Points(word);
@@ -79,6 +77,8 @@ namespace Wordys.Core
             ComputerTurn = Mode == WordChainMode.Versus;
 
             words.Add(word);
+            if (!ComputerTurn && !Complete)
+                Blocked = !dictionary[NextLetter].Any(next => !used.Contains(next));
             return WordChainMove.Added;
         }
 
@@ -87,7 +87,9 @@ namespace Wordys.Core
             if (!ComputerTurn || Complete || Settled)
                 return null;
 
-            var candidates = answers[NextLetter].Where(word => !used.Contains(word) && ValidEnding(word)).ToList();
+            var candidates = answers[NextLetter].Where(word => !used.Contains(word)).ToList();
+            if (candidates.Count == 0)
+                candidates = dictionary[NextLetter].Where(word => !used.Contains(word)).ToList();
             ComputerTurn = false;
             if (candidates.Count == 0)
             {
@@ -106,13 +108,13 @@ namespace Wordys.Core
             used.Add(pick);
             words.Add(pick);
             Seconds = 15;
+            Blocked = !dictionary[NextLetter].Any(next => !used.Contains(next));
             return pick;
         }
 
-        public string HintWord(IEnumerable<string> answers) =>
-            answers.FirstOrDefault(word => word[0] == NextLetter && !used.Contains(word) && ValidEnding(word));
-
-        private bool ValidEnding(string word) => language != GameLanguage.Turkish || word[word.Length - 1] != 'Ğ';
+        public string HintWord(ILookup<char, string> answers) =>
+            answers[NextLetter].FirstOrDefault(word => !used.Contains(word))
+            ?? dictionary[NextLetter].FirstOrDefault(word => !used.Contains(word));
 
         private WordChainMove Mistake(WordChainMove move)
         {

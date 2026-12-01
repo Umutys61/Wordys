@@ -306,15 +306,17 @@ public class FeatureTour : MonoBehaviour
 
     private string ChainWord(WordChainScreen screen, WordChainRound round)
     {
-        foreach (var word in Field<HashSet<string>>(screen, "dictionary"))
-            if (word[0] == round.NextLetter && !round.Words.Contains(word) && word[word.Length - 1] != 'Ğ')
+        var answers = Field<ILookup<char, string>>(screen, "answersByLetter");
+        foreach (var word in answers[round.NextLetter])
+            if (!round.Words.Contains(word) && answers[word[word.Length - 1]].Any(reply =>
+                reply != word && !round.Words.Contains(reply)))
                 return word;
         return null;
     }
 
     private IEnumerator TypeChain(WordChainScreen screen, string word)
     {
-        for (int i = 1; i < word.Length; i++)
+        for (int i = 0; i < word.Length; i++)
         {
             var key = System.Array.Find(screen.GetComponentsInChildren<Button>(), b => b.name == word[i].ToString());
             yield return Press(key, word[i].ToString());
@@ -337,7 +339,7 @@ public class FeatureTour : MonoBehaviour
         var round = Field<WordChainRound>(screen, "round");
         Check(round != null && round.Mode == WordChainMode.Classic, "Klasik did not start a classic round straight away");
         yield return Shot("chain_start");
-        Check(Field<string>(screen, "draft") == round.NextLetter.ToString(), "first letter missing");
+        Check(Field<string>(screen, "draft") == "", "draft should be empty before typing");
         string next = ChainWord(screen, round);
         Check(next != null, "no valid continuation");
         if (next != null)

@@ -74,7 +74,7 @@ namespace Wordys.Core
 
             if (links > 0)
             {
-                if (round.Complete)
+                if (round.Complete && (mode != WordChainMode.Classic || !round.Blocked))
                     state.CompletedChains++;
                 state.LongestPlayerChain = Math.Max(state.LongestPlayerChain, links);
                 WeeklyQuests.Record(save.Quests, now, QuestEvent.ChainLinks,
@@ -83,9 +83,9 @@ namespace Wordys.Core
             bool record = state.Record(language, mode, round.Score, round.Words.Count);
             int wanted = mode switch
             {
-                WordChainMode.Classic => round.Complete ? 15 : 0,
+                WordChainMode.Classic => round.Complete && !round.Blocked ? 15 : 0,
                 WordChainMode.Versus => round.WonVersus ? 25 : 0,
-                WordChainMode.Daily => round.Complete && links > 0 ? 30 : 0,
+                WordChainMode.Daily => round.Seconds <= 0 && links > 0 ? 30 : 0,
                 _ => Math.Min(40, round.Score / 10)
             };
             int day = DailyWord.DayNumber(now);

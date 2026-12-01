@@ -5,13 +5,13 @@
   "colors": {
     "background": "#EFE3C8", "surface": "#FFFAF0", "surfaceAlt": "#EFE3C8",
     "textPrimary": "#3B2A14", "textSecondary": "#7D6A4C",
-    "accent": "#3F8F31", "accentText": "#FFFFFF", "coin": "#E9A21C", "danger": "#D9503F",
+    "accent": "#36772D", "accentText": "#FFFFFF", "coin": "#E9A21C", "danger": "#D9503F",
     "tileEmpty": "#FFFAF0", "tileBorder": "#D1BC94", "tileFilledBorder": "#8A6A3A", "tileText": "#3B2A14",
     "tileCorrect": "#4FA83F", "tileWrongPlace": "#E39A26", "tileAbsent": "#8D8574",
     "keyDefault": "#AD7D43", "keyText": "#FFF8EA", "keyDisabled": "#D8C7A6"
   },
   "tile": { "shape": "circle", "radius": 0.5, "empty": "outline" },
-  "background": { "type": "gradient", "top": "#F3EAD6", "bottom": "#E7D7B6" },
+  "background": {"type": "gradient", "top": "#DEEBDD", "middle": "#F4EDDA", "bottom": "#CACFAA"},
   "decor": "leaves",
   "winEffect": "leaves",
   "sounds": "wood",

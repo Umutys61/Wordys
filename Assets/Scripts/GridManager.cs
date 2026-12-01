@@ -95,6 +95,7 @@ public class GridManager : MonoBehaviour
         AppUI.Instance?.DismissToastAction();
         cells[targetIndex].SetLetter(letter);
         cells[targetIndex].Pop();
+        Effects.LetterTrail((RectTransform)cells[targetIndex].transform, ThemeColors.Theme);
         SfxPlayer.Instance?.Play(Sfx.Key);
         Haptics.Tick();
 

@@ -7,6 +7,15 @@ _Son güncelleme: 2026-12-01_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 2 Ara · GPT işi alındı: zincir sözlüğü, sözlük denetimi, Klasik düzeltmesi
+- GPT'nin commit'siz işi (Kelime Zinciri: her uzunlukta kelime + `chain_extra.txt`, çıkmaz kuralı `Blocked`, ipucu tekrarı, tema süsleri/efektleri) tek commit'te alındı.
+- **Sözlük denetimi:** engelleme tam kelime eşleştiriyordu → türevler geçiyordu (FUCKED, WHORES, PORNOS…; TR: BOK, ZENCİ, SPERM…). 255 kelime (EN 220, TR 35) listelerden çıktı,
+  `build_wordlists.py` içine `TR_AUDIT_BLOCK` / `EN_AUDIT_BLOCK` eklendi. Yolculuk cevabı `HELL` çıktı. Otomatik tarama, tek tek okuma değil.
+- **Klasik geri alındı (Umut kararı):** düz siyah zemin + decor none (GPT'nin gradyan/ışık lekesi kalktı); "yanlış yerde" işareti yeniden ⇄ (nokta `bd74e8d`'de gelmişti).
+  Hâlâ açık: Klasik `accentText` koyu yeşil (#07291E) — Umut'a sorulacak. Diğer temalardaki GPT değişiklikleri (efektler, süsler) Umut'ça görülmedi.
+- Ekran turu/mağaza çekimi bilgisi: tur (`-wordysTour`) Orman temasıyla çeker, Klasik için `-wordysStore` kullan. Windows derlemesi hedefi Android'den çevirir.
+- Hâlâ yapılmadı: Kelime Zinciri telefonda denenmedi (122 bin kelimelik sözlük açılışı yavaşlatabilir).
+
 ## 1 Ara (7) · Crashlytics + Remote Config + API 36 (commit'li, Android test derlemesi başarılı)
 - Umut "yapalım" dedi. Yapılanlar (ayrı commit; GPT'nin işi commit'e GİRMEDİ). Test derlemesi: 0 hata, Crashlytics + Remote Config gradle'a girdi:
   `Packages/manifest.json` + `tools/get_firebase.ps1` → crashlytics + remote-config 14.2.0 (tgz'ler `Packages/firebase/`, git'te yok);

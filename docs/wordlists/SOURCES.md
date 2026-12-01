@@ -3,6 +3,8 @@
 Answer and accepted-guess lists are produced by `tools/wordlists/build_wordlists.py` (run with `python -I`). Raw downloads live in
 `tools/wordlists/sources/<name>/` (git-ignored except LICENSE files); the download URLs are in the script header.
 
+Word Chain also loads `chain_extra.txt` for dictionary entries outside the 4–7 letter lists. The generator applies the same accepted-guess filters to these entries.
+
 ## Daily calendars
 
 `Assets/Resources/Words/{tr,en}/daily_5.txt` contains the fixed 780-entry calendars for both languages. The first entry is assigned to 1 December 2026, and the existing sequence repeats after 780 days. The generator leaves these files alone. A future calendar can use a new effective date while retaining earlier date-to-word mappings.

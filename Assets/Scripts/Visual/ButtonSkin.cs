@@ -32,6 +32,7 @@ public class ButtonSkin : MonoBehaviour
     public TMP_Text Label;
     /// <summary>Icon next to the label (tinted like the label on dark / neon faces).</summary>
     public Graphic Icon;
+    public ThemeDefinition PreviewTheme;
 
     /// <summary>Bottom edge depth used for the current theme, and how far the face is sunk right now.</summary>
     public int EffectiveEdge { get; private set; }
@@ -72,7 +73,7 @@ public class ButtonSkin : MonoBehaviour
     public void Apply(Color role, bool pressed, bool neutral)
     {
         body = body != null ? body : GetComponent<Image>();
-        var theme = ThemeColors.Theme;
+        var theme = PreviewTheme ?? ThemeColors.Theme;
         var look = Kind == SkinKind.Key ? theme.Keys : Kind == SkinKind.Tile ? theme.Tiles : theme.Buttons;
 
         // ---- shape and edge
@@ -107,7 +108,7 @@ public class ButtonSkin : MonoBehaviour
                 break;
         }
         if (look.Wood && neutral && Kind != SkinKind.Tile)
-            fill = woodTone;
+            fill = Color.Lerp(role, woodTone, 0.32f);
 
         if (look.Face == "raised")
         {
@@ -133,7 +134,8 @@ public class ButtonSkin : MonoBehaviour
 
         // ---- overlays
         SetOverlays(true);
-        Overlay(ref side, "Side", look.GradientTo.HasValue && !neutral, SkinSprites.SideGradient(shape, radius),
+        bool accentGradient = Kind != SkinKind.Button || role == theme.Color("accent").ToColor();
+        Overlay(ref side, "Side", look.GradientTo.HasValue && !neutral && accentGradient, SkinSprites.SideGradient(shape, radius),
             look.GradientTo.HasValue ? look.GradientTo.Value.ToColor() : Color.clear);
         Overlay(ref wood, "Wood", look.Wood && neutral && Kind != SkinKind.Tile, SkinSprites.Wood(shape, radius),
             new Color(0.23f, 0.14f, 0.06f, 0.22f));
@@ -155,7 +157,7 @@ public class ButtonSkin : MonoBehaviour
         Behind(ref shadow, "Shadow", hard, SkinSprites.Solid(shape, radius), InkColor(theme), 0, new Vector2(4, -4));
 
         // ---- label
-        StyleLabel(look, role, rimColor, neutral);
+        StyleLabel(look, role, rimColor, neutral, fill, theme);
     }
 
     private Color RimColor(ButtonLook look, Color role, Color fill, bool neutral, ThemeDefinition theme)
@@ -378,7 +380,7 @@ public class ButtonSkin : MonoBehaviour
 
     // ---- label ---------------------------------------------------------------------------------------
 
-    private void StyleLabel(ButtonLook look, Color role, Color rimColor, bool neutral)
+    private void StyleLabel(ButtonLook look, Color role, Color rimColor, bool neutral, Color fill, ThemeDefinition theme)
     {
         if (Label == null)
             return;
@@ -387,12 +389,12 @@ public class ButtonSkin : MonoBehaviour
         Color? tint = null;
         if (look.TintText && !neutral)
             tint = Color.Lerp(role, Color.white, 0.78f);
-        else if (look.Wood && neutral && Kind != SkinKind.Tile)
-            tint = new Color(1f, 0.97f, 0.92f);
         else if (look.Face == "translucent")
             tint = Color.white;
 
         var themed = Label.GetComponent<ThemedGraphic>();
+        if (Kind == SkinKind.Button && themed != null)
+            tint = ThemeColors.ReadableInk(fill, tint ?? theme.Color(themed.Role).ToColor(), theme);
         if (themed != null)
             themed.FixedColor = tint;
         else if (tint.HasValue)
@@ -401,6 +403,8 @@ public class ButtonSkin : MonoBehaviour
         var iconThemed = Icon != null ? Icon.GetComponent<ThemedGraphic>() : null;
         if (iconThemed != null && (themed == null || iconThemed.Role == themed.Role))
             iconThemed.FixedColor = tint;
+        else if (iconThemed != null && Kind == SkinKind.Button)
+            iconThemed.FixedColor = ThemeColors.ReadableInk(fill, theme.Color(iconThemed.Role).ToColor(), theme);
 
         var mat = Label.fontMaterial; // per-label material instance
         bool underlay = look.Text != "none";

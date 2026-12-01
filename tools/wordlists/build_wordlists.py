@@ -62,6 +62,14 @@ SİKİK SİKİŞ MEME MEMELER PENİS VAJİNA ORGAZM ORGASM SEMEN ONANİ TECAVÜZ
 PEZEVENK GAVAT PUŞT İBNE İBİŞ DANGALAK SALAK GERİZEKALI MANYAK APTAL AHMAK OÇ AMINA
 KÜFÜR HAYSİYET SOYSUZ ÇAPKIN KOCAKARI HOMO LEZBİYEN
 """.split()
+# Added after the 1 Dec 2026 chain-dictionary audit: derived forms of blocked words, slurs, explicit/medical sex terms.
+TR_AUDIT_BLOCK = """
+APTALCASINA BAKİRE BOK BOKTAN CİNSEL DALYARAK DANGALAKÇA ESKORT FUHUŞ GENELEV HAYIZ KAFİR
+KAFİRİSTAN KAHPELENMEK KANCIK KARI LEZBİYENİZM MALAK MALAKLAMAK ONANİZM PORNOGRAFİ
+PORNOGRAFİK PİÇSİNEK PİÇUTA REGL SEKSOLOG SEKSÜEL SPERM SPERMA SPERMATOZOİT TECAVÜZKAR
+VAJİNAL ZENCİ ŞEHVET ŞEHVETPEREST
+""".split()
+
 # Personal names / places that are also (rarely used) dictionary words but dominate by name usage.
 TR_PROPER_BLOCK = """
 ALİ AYŞE FATMA MEHMET AHMET MUSTAFA HASAN HÜSEYİN İBRAHİM YUSUF OSMAN ÖMER HALİL ZEYNEP EMİNE
@@ -168,6 +176,33 @@ GOOK WETBACK COON CRAP DAMN PISS PISSED SHIT SHITS FUCK FUCKS DICK DICKS COCK CO
 TITS TITTY BOOBS BOOB ANAL ANUS DILDO CUMS SEMEN SPERM FELLA NAZI NAZIS HITLER JIHAD
 MOLEST PEDO ERECT ARSE ARSES WANK WANKS TURD TURDS SCROTUM CLITORIS NIPPLE NIPPLES
 """.split()
+# Added after the 1 Dec 2026 chain-dictionary audit: inflections of blocked words, slurs, explicit sex terms, mild profanity.
+EN_AUDIT_BLOCK = """
+ASSHOLES BASTARDS BITCHED BITCHERIES BITCHERY BITCHIER BITCHIEST BITCHILY BITCHINESS
+BITCHINESSES BITCHING BONERS BONG BONGS BULLSHITS BULLSHITTED BULLSHITTING CHICKENSHIT
+CHICKENSHITS CLITORAL CLITORECTOMIES CLITORECTOMY CLITORIC CLITORIDECTOMIES CLITORIDECTOMY
+CLITORIDES CLITORISES COCAINE COCKSUCKER COCKSUCKERS COOLIE CRAPPY CRETIN CRETINISM
+CRETINISMS CRETINOUS CRETINS CUNTS DAGO DAGOS DAMNABLE DAMNABLENESS DAMNABLENESSES DAMNABLY
+DAMNATION DAMNATIONS DAMNATORY DAMNDEST DAMNDESTS DAMNED DAMNEDER DAMNEDEST DAMNEDESTS
+DAMNER DAMNERS DAMNIFIED DAMNIFIES DAMNIFY DAMNIFYING DAMNING DAMNINGLY DAMNS DILDOE DILDOES
+DILDOS DOUCHE DOUCHED DOUCHES DUMB FAGGED FAGGING FAGGOTED FAGGOTING FAGGOTINGS FAGGOTRIES
+FAGGOTRY FAGGOTS FAGGOTY FAGGY FART FARTS FATSO FUCKED FUCKER FUCKERS FUCKUP FUCKUPS
+GOLLIWOG GOOKS GYPSIES GYPSY HELL HEROIN HOE HOES HOMO HOMOS HONKIE HONKY HOOKERS HORSESHIT
+HORSESHITS IDIOT IDIOTS IMBECILE INCESTS INCESTUOUS INCESTUOUSLY INCESTUOUSNESS
+INCESTUOUSNESSES KIKES KRAUT LEWD MOLESTATION MOLESTATIONS MOLESTED MOLESTER MOLESTERS
+MOLESTING MOLESTS MORON MORONS MOTHERFUCKERS MOTHERFUCKING NIGGARD NIGGARDED NIGGARDING
+NIGGARDLINESS NIGGARDLINESSES NIGGARDLY NIGGARDS NIGGERS NUDES ORGASMIC ORGASMS PEDOPHILES
+PEDOPHILIA PEDOPHILIAC PEDOPHILIAS PEDOPHILIC PENISES PIMP PIMPS PISSANT PISSANTS PISSER
+PISSERS PISSES PISSOIR PISSOIRS PORNIER PORNIEST PORNOGRAPHER PORNOGRAPHERS PORNOGRAPHIC
+PORNOGRAPHICALLY PORNOGRAPHIES PORNOS PORNS PORNY PUSSIES RAPISTS RETARDATE RETARDATES
+RETARDED RETARDS SCROTUMS SEXED SEXIER SEXIEST SEXILY SEXING SEXPOT SEXPOTS SHITHEAD SHITTED
+SHITTING SLUTTIER SLUTTIEST SLUTTISH SLUTTISHLY SLUTTISHNESS SLUTTISHNESSES SLUTTY SODOM
+SODOMIES SODOMIST SODOMISTS SODOMITE SODOMITES SODOMITIC SODOMITICAL SODOMIZED SODOMIZES
+SODOMIZING SODOMS SPICS SQUAW SQUAWS TWATS VAGINAE VAGINAL VAGINALLY VAGINAS VAGINATE
+WETBACKS WHORED WHOREDOM WHOREDOMS WHOREHOUSE WHOREHOUSES WHOREMASTER WHOREMASTERS
+WHOREMONGER WHOREMONGERS WHORES WHORESON WHORESONS WOP WOPS
+""".split()
+
 # Proper nouns / sensitive / vulgar / irregular or comparative forms that are only removed from ANSWERS.
 EN_ANSWER_BLOCK = set("""
 JOHN JACK MIKE TONY JANE JAKE ANNA MATT ALAN CARL RICK PETER HENRY HARRY PARIS JIMMY BILLY TOMMY
@@ -330,7 +365,7 @@ def build_turkish():
         if 4 <= len(w) <= 7:
             freq[w] = freq.get(w, 0) + int(parts[1])
 
-    block = set(TR_EXTRA_BLOCK)
+    block = set(TR_EXTRA_BLOCK) | set(TR_AUDIT_BLOCK)
     for l in read_lines(SRC / "blocklist" / "tr.txt"):
         l = l.strip()
         if l:
@@ -340,11 +375,13 @@ def build_turkish():
     allowed, ranked = {n: [] for n in LENGTHS}, {n: [] for n in LENGTHS}
     for w, pos in entries.items():
         n = len(w)
-        if n not in LENGTHS or not valid(w, TR_ALPHABET, n):
+        if not w or not valid(w, TR_ALPHABET, n):
             continue
         if w in block or w in abbrev or (pos <= bad_pos):
             continue
-        allowed[n].append(w)
+        allowed.setdefault(n, []).append(w)
+        if n not in LENGTHS:
+            continue
         # answer eligibility
         if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS or w in TR_ANSWER_REVIEW_BLOCK:
             continue
@@ -376,7 +413,7 @@ def build_english():
         w = parts[0].upper()
         if 4 <= len(w) <= 7:
             freq[w] = freq.get(w, 0) + int(parts[1])
-    block = set(EN_EXTRA_BLOCK)
+    block = set(EN_EXTRA_BLOCK) | set(EN_AUDIT_BLOCK)
     for l in read_lines(SRC / "blocklist" / "en.txt"):
         l = l.strip().upper()
         if l and " " not in l:
@@ -385,9 +422,11 @@ def build_english():
     allowed, ranked = {n: [] for n in LENGTHS}, {n: [] for n in LENGTHS}
     for w in enable:
         n = len(w)
-        if n not in LENGTHS or w in block:
+        if w in block:
             continue
-        allowed[n].append(w)
+        allowed.setdefault(n, []).append(w)
+        if n not in LENGTHS:
+            continue
         if w in EN_STOPWORDS or w in EN_ANSWER_BLOCK or w in EN_ANSWER_REVIEW_BLOCK or freq.get(w, 0) < 200:
             continue
         if en_is_inflected(w, enable):
@@ -415,6 +454,15 @@ def answers(lang, ranked, n):
     return [w for w in ans if w not in late] + [w for w in ans if w in late]
 
 
+def emit_chain_words(lang, allowed):
+    # Word Chain also loads the existing 4–7 letter lists.
+    words = {word for n, group in allowed.items() if n not in LENGTHS for word in group}
+    if lang == "en":
+        # ENABLE starts at two letters. These are standalone words in English.
+        words.update(("A", "I"))
+    write_list(OUT / lang / "chain_extra.txt", sorted(words))
+
+
 def emit(lang, ranked, allowed):
     d = OUT / lang
     d.mkdir(parents=True, exist_ok=True)
@@ -425,6 +473,7 @@ def emit(lang, ranked, allowed):
         al = sorted(set(allowed[n]) | set(ans))
         write_list(d / ("allowed_%d.txt" % n), al)
         counts[n] = (len(ans), len(al))
+    emit_chain_words(lang, allowed)
     return counts
 
 

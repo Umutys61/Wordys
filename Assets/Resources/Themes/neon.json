@@ -11,8 +11,8 @@
     "keyDefault": "#120A20", "keyText": "#CFC2FF", "keyDisabled": "#0E0818"
   },
   "tile": { "shape": "rounded", "radius": 0.2, "empty": "outline", "reveal": "flicker" },
-  "background": { "type": "solid" },
-  "decor": "none",
+  "background": {"type": "gradient", "top": "#220D36", "middle": "#100D23", "bottom": "#072C3A"},
+  "decor": "neon",
   "backdrop": "neonGrid",
   "winEffect": "neonStreaks",
   "sounds": "synth",

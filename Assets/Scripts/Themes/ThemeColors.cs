@@ -8,9 +8,11 @@ public static class ThemeColors
     public static Color ScoredInk(Color face) => ScoredInk(face, Theme);
 
     public static Color ScoredInk(Color face, ThemeDefinition theme)
+        => ReadableInk(face, theme.Color("tileText").ToColor(), theme);
+
+    public static Color ReadableInk(Color face, Color preferred, ThemeDefinition theme)
     {
         Color background = Color.Lerp(theme.Color("background").ToColor(), face, face.a);
-        Color preferred = theme.Color("tileText").ToColor();
         float surface = Luminance(background) + 0.05f;
         float ink = Luminance(preferred) + 0.05f;
         if (Mathf.Max(surface, ink) / Mathf.Min(surface, ink) >= 4.5f)

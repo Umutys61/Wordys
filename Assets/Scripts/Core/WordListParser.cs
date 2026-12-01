@@ -17,7 +17,7 @@ namespace Wordys.Core
     /// </summary>
     public static class WordListParser
     {
-        public static ParseResult Parse(string text, GameLanguage lang, int length)
+        public static ParseResult Parse(string text, GameLanguage lang, int? length = null)
         {
             var result = new ParseResult();
             if (string.IsNullOrEmpty(text))
@@ -33,7 +33,7 @@ namespace Wordys.Core
 
                 string word = LanguageInfo.ToUpper(line, lang);
 
-                if (word.Length != length || !AllInAlphabet(word, lang))
+                if ((length.HasValue && word.Length != length.Value) || !AllInAlphabet(word, lang))
                 {
                     result.Skipped++;
                     continue;

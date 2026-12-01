@@ -86,6 +86,45 @@ public static class SpriteFactory
 
     public static Sprite Star() => Cached("star", () => Make(Draw((x, y) => StarAlpha(x, y))));
 
+    // A transparent silhouette for the bottom of the canvas. Sample the contour once per
+    // column so the large landscape can scroll as a single UI image.
+    public static Sprite Horizon(string decor, bool near) => Cached("horizon-" + decor + near, () =>
+    {
+        const int width = 512, height = 128;
+        var pixels = new Color32[width * height];
+        for (int x = 0; x < width; x++)
+        {
+            float t = x / (float)width;
+            float phase = near ? 1.7f : 0;
+            float ridge = 0.46f + 0.15f * Mathf.Sin(t * 7 + phase) + 0.08f * Mathf.Cos(t * 13 - phase);
+            if (decor == "leaves")
+            {
+                float pine = 1 - Mathf.Abs(Mathf.Repeat(t * (near ? 23 : 31) + phase, 1) * 2 - 1);
+                ridge += pine * (0.13f + 0.08f * Mathf.Cos(t * 19));
+            }
+            else if (decor == "bubbles")
+                ridge += 0.07f * Mathf.Sin(t * 18 + phase);
+            for (int y = 0; y < height; y++)
+                pixels[y * width + x] = new Color32(255, 255, 255, (byte)(255 * Mathf.Clamp01(ridge * height - y)));
+        }
+        var tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.SetPixels32(pixels);
+        tex.Apply(false, true);
+        return Make(tex);
+    });
+
+    public static Sprite LetterA() => Cached("letter-a", () => Make(Draw((x, y) =>
+    {
+        float height = y / Size;
+        if (height < 0.12f || height > 0.88f) return 0f;
+        float offset = Mathf.Abs(x - Size * 0.5f);
+        float leg = (0.88f - height) * Size * 0.43f;
+        float stroke = Mathf.Clamp01(6f - Mathf.Abs(offset - leg));
+        float bar = Mathf.Clamp01(5f - Mathf.Abs(y - Size * 0.4f)) * Mathf.Clamp01(leg - offset);
+        return Mathf.Max(stroke, bar);
+    })));
+
     /// <summary>Bubble: a ring with a soft inside.</summary>
     public static Sprite Bubble() => Cached("bubble", () => Make(Draw((x, y) =>
     {

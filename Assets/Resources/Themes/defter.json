@@ -11,9 +11,9 @@
     "keyDefault": "#FFFFFF", "keyText": "#22407A", "keyDisabled": "#F1EEE4"
   },
   "tile": { "shape": "square", "radius": 0.08, "empty": "outline", "reveal": "highlighter", "strike": true, "wobble": true },
-  "background": { "type": "solid" },
+  "background": {"type": "gradient", "top": "#FFFDF4", "middle": "#F8F4E8", "bottom": "#E6DECB"},
   "decor": "paper",
-  "winEffect": "confetti",
+  "winEffect": "pages",
   "sounds": "wood",
   "buttons": { "style": "sticker" },
   "keys": { "style": "sticker", "shadow": "none", "rimWidth": 2, "radius": 0.16 },
