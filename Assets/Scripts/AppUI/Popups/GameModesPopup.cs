@@ -2,8 +2,10 @@ using TMPro;
 using UnityEngine;
 using Wordys.Core;
 
-/// <summary>Pick a word length for free play; six and seven letters unlock in the journey.</summary>
-public class FreePlayPopup : Popup
+/// <summary>
+/// "Game Modes": Free Play (pick a word length; six and seven letters unlock in the journey) and Word Chain.
+/// </summary>
+public class GameModesPopup : Popup
 {
     private static readonly (int length, int unlockLevel)[] Lengths =
     {
@@ -18,7 +20,8 @@ public class FreePlayPopup : Popup
 
     public override void Build(RectTransform card)
     {
-        UIKit.Label(card, L.Get("free_play"), 58, "textPrimary", style: FontStyles.Bold);
+        UIKit.Label(card, L.Get("game_modes"), 58, "textPrimary", style: FontStyles.Bold);
+        Section(card, L.Get("free_play"));
 
         var data = SaveStore.Instance.Data;
         var language = GameSettings.Language;
@@ -41,15 +44,17 @@ public class FreePlayPopup : Popup
             button.interactable = open;
         }
 
-        // Other ways to play without the journey.
-        UIKit.Label(card, L.Get("free_play_other"), 30, "textSecondary", style: FontStyles.Bold);
+        Section(card, L.Get("word_chain_section"));
         UIKit.Button(card, L.Get("word_chain"), () =>
         {
             Close();
             Services.Analytics?.Log("free_play_pick", ("mode", "word_chain"), ("length", 0));
             AppUI.Instance.Show(AppScreen.WordChain);
-        }, "surfaceAlt", "textPrimary", icon: Icon.Swap);
+        }, "accent", "accentText", icon: Icon.Swap);
 
         UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }
+
+    private static void Section(RectTransform card, string title) =>
+        UIKit.Label(card, title, 30, "textSecondary", style: FontStyles.Bold);
 }

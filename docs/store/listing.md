@@ -20,7 +20,7 @@ Wordys, her tahminde ipucu veren renkli kutularla gizli kelimeyi bulmaya çalı�
 NELER VAR?
 • Yolculuk: 4 harften 7 harfe uzanan binlerce seviye. Her 25 seviyede bir bölüm sandığı, her 10 seviyede bir zor seviye.
 • Günün Kelimesi: herkes için aynı kelime. Sonucunu arkadaşlarınla paylaş!
-• Serbest Oyun: açtığın kelime uzunluklarında sınırsız oyun.
+• Oyun Modları: açtığın kelime uzunluklarında sınırsız Serbest Oyun ve son harften devam ettiğin Kelime Zinciri.
 • İki ipucu: harf göster veya yanlış harfleri ele.
 • 11 tema: Klasik'ten parlayan Neon'a, Çini'den Uzay'a. Oyunun görünümünü sen seç.
 • Haftalık görevler: her hafta yeni görevler ve hafta sandığı.
@@ -47,7 +47,7 @@ Wordys is a word puzzle where coloured tiles give you a clue after every guess u
 WHAT'S INSIDE
 • Journey: thousands of levels from 4 to 7 letters. A chapter chest every 25 levels and a hard level every 10.
 • Daily Word: the same word for everyone. Share your result with friends!
-• Free Play: unlimited games in the word lengths you have unlocked.
+• Game Modes: unlimited Free Play in the word lengths you have unlocked, and Word Chain, where each word starts with the last letter of the one before.
 • Two hints: reveal a letter or eliminate wrong letters.
 • 11 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
 • Weekly quests: new goals every week and a weekly chest.

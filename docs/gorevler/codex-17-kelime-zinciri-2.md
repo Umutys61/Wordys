@@ -6,7 +6,7 @@
 ## Bağlam
 
 Kelime Zinciri (`Assets/Scripts/AppUI/Screens/WordChainScreen.cs`, çekirdek `Assets/Scripts/Core/WordChainRound.cs`)
-artık Ana Sayfa > Serbest Oyun penceresinde "Diğer oyunlar" altında açılıyor. Umut "çok kısa" buldu: başlangıç kelimesi + 4 kelime yazınca bitiyor,
+artık Ana Sayfa > Oyun Modları penceresinde "KELİME ZİNCİRİ" bölümünden açılıyor (kartın adı 1 Ara'da Serbest Oyun → Oyun Modları oldu; içeride "Serbest Oyun" ve "Kelime Zinciri" bölümleri var). Umut "çok kısa" buldu: başlangıç kelimesi + 4 kelime yazınca bitiyor,
 puan, rekor ve ödül yok. Yazım telefon klavyesiyle yapılıyor, bu da I/İ ve Gönder tuşu sorunlarına açık.
 Umut tüm önerileri onayladı ve özellikle **süre sınırı** istedi. Bu kart oyunun kendisini derinleştirir. Bilgisayara karşı mod, Günlük Zincir ve ödüller Görev 18'de.
 
@@ -45,7 +45,7 @@ Umut tüm önerileri onayladı ve özellikle **süre sınırı** istedi. Bu kart
 
 `WordChainScreen.cs` · `Core/WordChainRound.cs` · yeni `Core/WordChainScoring.cs` / `Core/WordChainState.cs` · `Core/SaveData.cs` (yalnız yeni alan + Normalize) ·
 `KeyboardManager.cs` (yalnız yeniden kullanım için ayırma, oyun davranışı değişmeden) · `Localization.cs` (yalnız `word_chain_*`) ·
-`docs/analitik-olaylar.md` · testler. **Dokunma:** `GameManager.cs`, tema dosyaları, tema denemesi kodu, `FreePlayPopup.cs`.
+`docs/analitik-olaylar.md` · testler. **Dokunma:** `GameManager.cs`, tema dosyaları, tema denemesi kodu, `GameModesPopup.cs` (yeni mod düğmesi gerekirse yalnız "KELİME ZİNCİRİ" bölümüne ekle).
 
 ## Teslim
 

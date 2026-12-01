@@ -493,7 +493,7 @@ public class ScreenshotTour : MonoBehaviour
             ui.Show(AppScreen.Home);
             yield return Wait(0.6f);
             ui.Popups.CloseAll();
-            ui.Popups.Show<FreePlayPopup>();
+            ui.Popups.Show<GameModesPopup>();
             yield return Wait(0.8f);
             yield return Shot(code + "_7_free_play");
             ui.Popups.CloseAll();

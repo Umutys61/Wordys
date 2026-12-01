@@ -72,7 +72,7 @@ public class HomeScreen : ScreenBase
 
         var row2 = UIKit.HStack(stack, UIKit.Gap, null, "Row2");
         UIKit.Size(row2, height: 230);
-        CardButton(row2, Icon.Grid, FreeColor, L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out freeSub);
+        CardButton(row2, Icon.Grid, FreeColor, L.Get("game_modes"), () => AppUI.Instance.Popups.Show<GameModesPopup>(), out freeStatus, out freeSub);
         CardButton(row2, Icon.Trophy, AchievementColor, L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
             out achStatus, out achSub);
         achSubColor = achSub.GetComponent<ThemedGraphic>();
@@ -448,7 +448,7 @@ public class HomeScreen : ScreenBase
         hardBadge.SetActive(spec.IsHard);
 
         var lengths = LevelRules.UnlockedLengths(journey.HighestLevel);
-        freeStatus.text = L.Get("n_letters_list", string.Join(" · ", lengths));
+        freeStatus.text = L.Get("game_modes_status", string.Join(" · ", lengths));
         // Word Chain lives inside the Free Play window: point at it until it was opened once.
         freeSub.text = Data.Onboarding.WordChainSeen ? L.Get("tap_to_play") : L.Get("word_chain_new");
 

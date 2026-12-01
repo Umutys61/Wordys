@@ -19,7 +19,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `daily_end` | Bugünün kelimesinin turu bitince. | `won=false`, `guesses=6` | `GameManager.cs:500` |
 | `dictionary_open` | İstatistik'te Sözlüğüm sekmesi açıldığında. | `lang=tr`, `words=42` | `AppUI/Screens/StatsScreen.cs:213` |
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
-| `free_play_pick` | Serbest Oyun penceresinde bir seçeneğe dokunulduğunda. | `mode=length` + `length=5`, veya `mode=word_chain` + `length=0` | `AppUI/Popups/FreePlayPopup.cs` |
+| `free_play_pick` | Oyun Modları penceresinde bir seçeneğe dokunulduğunda. | `mode=length` + `length=5`, veya `mode=word_chain` + `length=0` | `AppUI/Popups/GameModesPopup.cs` |
 | `leaderboard_open` | İstatistik > Yolculuk'ta Sıralama düğmesine basıldığında. | `signed_in=true` | `AppUI/Screens/StatsScreen.cs` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
 | `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |

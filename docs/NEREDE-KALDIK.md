@@ -13,7 +13,8 @@ _Son güncelleme: 2026-11-30_
   olaylar theme_trial_start/end/buy_tap/bought, free_play_pick, word_chain_start/end (sözlük güncel, denetim 0 hata);
   Serbest Oyun kartında "Yeni: Kelime Zinciri" (zincir bir kez açılana dek); Akıcılık 30 / 60 / 120 (ekran üst hızı en fazla 120, "Hz" yok).
   Tur 3 çalıştırmada temiz, kayıt farkı yok.
-- Kart adı: "Serbest Oyun" kalsın önerildi (haftalık görev metinleri bu adı kullanıyor), Umut'un kararı bekleniyor.
+- ✅ Kart adı Umut kararıyla **Oyun Modları** (EN Game Modes): kart "4 · 5 · 6 harf · Zincir", pencere `GameModesPopup` içinde "SERBEST OYUN" ve "KELİME ZİNCİRİ" bölümleri
+  (haftalık görev "Serbest Oyun'da…" metni geçerli kalır). Mağaza açıklaması taslağı (`docs/store/listing.md`) güncellendi — Play'e göndermeden önce Umut onayı. Mağaza ekran görüntülerinde eski kart adı var, 1.0.1 ile yeniden çekilecek.
 - Codex kartları: 17 (zincir 2: oyun klavyesi, Klasik/Süreli/Sonsuz, puan, rekor) → 18 (bilgisayara karşı, Günlük Zincir, ödül/görev/başarım).
 
 ## 1 Ara (3) · Codex: tema denemesi + Kelime Zinciri incelendi

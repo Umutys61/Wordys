@@ -17,7 +17,7 @@ Görev 17 Kelime Zinciri'ne oyun klavyesi, Klasik/Süreli/Sonsuz modlar, puan ve
 2. **Günlük Zincir:** Her gün herkese aynı başlangıç kelimesi verilir. Tarihten tohum alınır, `DailyProgress` gün sayısı kalıbını kullan.
    Süreli kurallarla oynanır, **günde bir deneme**. Sonuç kayda yazılır.
    Paylaşım metni Günün Kelimesi paylaşımının kalıbında olsun (başlık, 🔗 halka sayısı, puan, Play bağlantısı). Cevap kelimeleri paylaşımda yazılmaz.
-   Serbest Oyun penceresinde değil, Kelime Zinciri ekranının mod seçiminde "Günlük" olarak durur. Bugün oynandıysa "Yarın yeni zincir" yazar.
+   Oyun Modları penceresinde değil, Kelime Zinciri ekranının mod seçiminde "Günlük" olarak durur. Bugün oynandıysa "Yarın yeni zincir" yazar.
 3. **Ödüller** (Görev 11 ekonomisine uy, `CoinFlow.Earn(d, n, "word_chain")`):
    - Klasik tamamlama 15 altın. Süreli/Sonsuz: puan/10 altın, en fazla 40. Bilgisayarı yenmek 25 altın. Günlük Zincir 30 altın.
    - **Kötüye kullanım sınırı:** zincirden günlük toplam en fazla 120 altın. Sınır kayıtta gün bazlı tutulur ve test edilir.

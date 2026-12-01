@@ -298,10 +298,10 @@ public class FeatureTour : MonoBehaviour
         UI.Show(AppScreen.Home);
         yield return Wait(0.8f);
         Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == (Data.Onboarding.WordChainSeen ? 0 : 1), "Kelime Zinciri should no longer be a Home button");
-        var free = Buttons(UI.Get(AppScreen.Home), "Serbest Oyun");
-        Check(free.Count >= 1, "no 'Serbest Oyun' card on Home");
+        var free = Buttons(UI.Get(AppScreen.Home), "OYUN MODLARI");
+        Check(free.Count >= 1, "no 'Oyun Modları' card on Home");
         if (free.Count > 0)
-            yield return Press(free[0], "Serbest Oyun");
+            yield return Press(free[0], "OYUN MODLARI");
         yield return Wait(0.8f);
         yield return Shot("free_play_popup");
         yield return PressPopup("Kelime Zinciri");
