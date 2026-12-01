@@ -22,7 +22,12 @@ _Son güncelleme: 2026-11-30_
 - AdMob durumu "İnceleme gerekli" (1 Ara): uygulama Play'e bağlanıp onaylanana kadar gerçek reklam yok; herkese açık olmadığı için onay muhtemelen üretimde.
   Ara çözüm: telefonu AdMob test cihazı yap. ✅ app-ads.txt: `Umutys61/umutys61.github.io` deposu açıldı (Umut izniyle, git kimlik bilgisiyle API), dosya + Wordys'e yönlendiren index yayında. Umut'a kalan: Play'de web sitesi = https://umutys61.github.io, AdMob'da app-ads.txt kontrolü. AdMob mağaza bağlama: "bulunamadı" → üretimde. Ödüllü reklam: ödülsüz kalmıyor, sorun yok. IAP: telefonda fiyat görünüyor mu, sorulacak/denenecek.
 - Umut Play dahili test sürümünü kullanıyor (gerçek reklam kimlikleri). Teşhis için USB + logcat istendi; AdMob tarafı (uygulama Play'e bağlı mı, onay, test cihazı) kontrol edilecek.
-- 5 harf eşiği: önerim 16 (6 → 61, 7 → 151), Umut kararsız.
+- ✅ Eşikler 16 / 61 / 151 (`LevelRules`), testler güncellendi.
+- ✅ Ana Sayfa uzunluk yolu (4-5-6-7 + "X harfe N seviye") ve "Yeni: X harf!" kutlaması + altın (`0d94151`, `LengthUnlocks`).
+  Eski kayıt eski eşikle gördüğü uzunluk için kutlanmaz (`JourneyState.CelebratedLength`). Turda kontrol edildi.
+- ✅ EN "Reveal ×1" ana dalda (`hint_reveal_token`).
+- Codex'e verildi: görev 14 (başarımlar çekirdeği), görev 15 (5-6 harf liste taraması). Gelince: bağla + Başarımlar ekranı + listeler.
+- Not: ekran turu bazen tema adımlarında Haftalık Görevler penceresi açık kalınca "GridArea inactive" yazıyor; tekrar çalıştırınca geçiyor (tur aksaklığı).
 
 ## 1 Ara
 - Dahili test 1.0.0 (kod 1) yayında; telefonda "öğe bulunamadı" (yeni uygulama yayılma gecikmesi sanılıyor, PC'de katılım sayfası açılıyor). Ödeme profili + %15 dilim + 7 ürün + lisans testi tamam. Sıradaki: Umut telefonda dener, hatalar → sürüm 2 (EN "Reveal ×1" düzeltmesi hazır, EN 1. görsel yeniden çekilecek). Üretimden önce: herkese açık adres (sanal ofis) + GVK 20/B hesabı.

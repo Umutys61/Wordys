@@ -50,6 +50,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | Giriş | `quest` | Haftalık görev ödülü alındığında | `Core/QuestRewards.cs:6
 25` |
 | Giriş | `quest_chest` | Hafta sandığı açıldığında (300 altın + 1 ipucu) | `Core/QuestRewards.cs:6
+| Giriş | `length_unlock` | Yeni kelime uzunluğu kutlaması toplandığında (5 harf 100, 6 harf 150, 7 harf 200) | `Core/LengthUnlocks.cs` |
 34` |
 | Giriş | `starter_pack` | Başlangıç paketi altını teslim edildiğinde | `Core/Entitlements.cs:111` |
 | Giriş | `welcome` | Rehberli ilk tur bitince hoş geldin hediyesi (bir kez) | `Core/Onboarding.cs:39` |
