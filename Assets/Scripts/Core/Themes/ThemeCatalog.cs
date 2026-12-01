@@ -60,6 +60,10 @@ namespace Wordys.Core
         public bool IsOwned(SaveData d, string id) =>
             id == DefaultId || d.Themes.Owned.Contains(id) || (byId.TryGetValue(id, out var t) && t.UnlockType == "free");
 
+        public bool CanTry(SaveData d, string id) =>
+            id != null && byId.TryGetValue(id, out var theme) && theme.UnlockType == "premium" &&
+            !IsOwned(d, id) && (!d.Themes.Trials.TryGetValue(id, out var trial) || trial?.Completed != true);
+
         public bool CanBuyWithCoins(SaveData d, string id)
         {
             if (!byId.TryGetValue(id, out var t) || IsOwned(d, id))
