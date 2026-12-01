@@ -163,9 +163,14 @@ public class ShopScreen : ScreenBase
             UIKit.Size(ribbonRow, height: 40);
             if (pack.Ribbon != null)
             {
-                var ribbon = UIKit.Pill(ribbonRow, i == CoinPacks.All.Count - 1 ? "danger" : "accent", "Pill", 4);
-                ribbon.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 14, 0, 4);
-                var rt = UIKit.Label(ribbon, L.Get(pack.Ribbon), 22, "accentText", style: FontStyles.Bold);
+                // Flat, evenly padded capsule (the raised pill's lip and lopsided padding looked crooked here).
+                var ribbon = UIKit.Panel(ribbonRow, i == CoinPacks.All.Count - 1 ? "danger" : "accent", "Ribbon", Look.Flat, 0.5f, 0);
+                var h = ribbon.gameObject.AddComponent<HorizontalLayoutGroup>();
+                h.padding = new RectOffset(16, 16, 5, 5);
+                h.childAlignment = TextAnchor.MiddleCenter;
+                h.childControlWidth = h.childControlHeight = true;
+                h.childForceExpandWidth = h.childForceExpandHeight = false;
+                var rt = UIKit.Label(ribbon, L.Get(pack.Ribbon), 22, "accentText", TextAlignmentOptions.Center, FontStyles.Bold);
                 rt.textWrappingMode = TextWrappingModes.NoWrap;
             }
 
