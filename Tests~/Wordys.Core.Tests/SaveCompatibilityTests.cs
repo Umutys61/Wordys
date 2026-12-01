@@ -86,6 +86,47 @@ namespace Wordys.Core.Tests
             });
         }
 
+        [Test]
+        public void OlderSaveUsesExistingProgressAndDefaultsNewRoundCounters()
+        {
+            var save = Load("v2_sprint1_oncesi");
+            Assert.Multiple(() =>
+            {
+                Assert.That(Achievements.Progress(save, Achievements.Get("themes_5")), Is.EqualTo(2));
+                Assert.That(Achievements.Progress(save, Achievements.Get("chapter_20")), Is.EqualTo(3));
+                Assert.That(Achievements.Progress(save, Achievements.Get("free_25")), Is.EqualTo(8));
+                Assert.That(Achievements.Progress(save, Achievements.Get("daily_30")), Is.EqualTo(12));
+                Assert.That(Achievements.Progress(save, Achievements.Get("daily_streak_100")), Is.EqualTo(9));
+                Assert.That(Achievements.Progress(save, Achievements.Get("streak_50")), Is.EqualTo(11));
+                Assert.That(Achievements.Progress(save, Achievements.Get("solve_one_3")), Is.EqualTo(1));
+                Assert.That(Achievements.Progress(save, Achievements.Get("hard_50")), Is.EqualTo(7));
+                Assert.That(Achievements.Progress(save, Achievements.Get("no_hint_50")), Is.EqualTo(50));
+                Assert.That(Achievements.Progress(save, Achievements.Get("words_1000")), Is.EqualTo(93));
+                Assert.That(Achievements.Progress(save, Achievements.Get("chests_10")), Is.EqualTo(3));
+                Assert.That(Achievements.Progress(save, Achievements.Get("vocab_500")), Is.EqualTo(3));
+                Assert.That(Achievements.Progress(save, Achievements.Get("no_yellow")), Is.Zero);
+                Assert.That(Achievements.Progress(save, Achievements.Get("clutch_10")), Is.Zero);
+                Assert.That(Achievements.Progress(save, Achievements.Get("sharp_streak_10")), Is.Zero);
+                Assert.That(Achievements.Progress(save, Achievements.Get("long_25")), Is.Zero);
+            });
+        }
+
+        [Test]
+        public void OlderCalendarAndCurrentWeeklyChestRemainRecognized()
+        {
+            var save = SaveSerializer.Deserialize(@"{
+                ""Version"": 2,
+                ""Login"": { ""LastClaimDate"": ""2026-12-07"", ""LastClaimedDay"": 7 },
+                ""Quests"": { ""ChestClaimed"": true }
+            }");
+            Assert.That(Achievements.Progress(save, Achievements.Get("login_7")), Is.EqualTo(7));
+            Assert.That(Achievements.Progress(save, Achievements.Get("weekly_all_1")), Is.EqualTo(1));
+
+            LoginCalendar.Claim(save.Login, new DateTime(2026, 12, 8));
+            Assert.That(Achievements.Progress(save, Achievements.Get("login_30")), Is.EqualTo(8));
+            Assert.That(save.Repair().Achievements.WeeklyChests, Is.EqualTo(1));
+        }
+
         [TestCase("v1_eski", true)]
         [TestCase("v2_sprint1_oncesi", true)]
         [TestCase("v2_yeni_oyuncu", false)]

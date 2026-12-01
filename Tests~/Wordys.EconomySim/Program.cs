@@ -40,6 +40,8 @@ namespace Wordys.EconomySim
             Console.WriteLine($"Wordys ekonomi simülasyonu | {days} gün | tohum {seed} | başlangıç {EconomySimulation.Start:yyyy-MM-dd}");
             var results = Scenarios.Select(scenario => Profiles
                 .Select(profile => new EconomySimulation(profile, inputs, seed, scenario).Run(days)).ToArray()).ToArray();
+            var baseline = Profiles.Select(profile => new EconomySimulation(profile, inputs, seed,
+                Scenarios[0] with { NewAchievements = false }).Run(days)).ToArray();
             foreach (var result in results[0])
                 Print(result, inputs);
 
@@ -55,8 +57,23 @@ namespace Wordys.EconomySim
                     Console.WriteLine($"| {Scenarios[index].Name} | {result.Profile.Name} | {first} | {third} |");
                 }
 
+            Console.WriteLine();
+            Console.WriteLine("| Profil | Yeni başarım altını | Toplam gelir önce | Toplam gelir sonra | İlk tema önce | İlk tema sonra | Üçüncü tema önce | Üçüncü tema sonra |");
+            Console.WriteLine("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
+            for (int index = 0; index < baseline.Length; index++)
+            {
+                var before = baseline[index];
+                var after = results[0][index];
+                Console.WriteLine($"| {after.Profile.Name} | {after.NewAchievementCoins} | "
+                    + $"{before.Days.Sum(day => day.Earned)} | {after.Days.Sum(day => day.Earned)} | "
+                    + $"{ThemeDay(before, 1)} | {ThemeDay(after, 1)} | {ThemeDay(before, 3)} | {ThemeDay(after, 3)} |");
+            }
+
             return 0;
         }
+
+        private static string ThemeDay(SimulationResult result, int purchase) => result.ThemeDays.Count < purchase
+            ? "—" : result.ThemeDays.Values.OrderBy(day => day).ElementAt(purchase - 1).ToString(CultureInfo.InvariantCulture);
 
         private static bool TryReadOptions(string[] args, out int days, out int seed)
         {

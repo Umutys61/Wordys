@@ -9,7 +9,7 @@ namespace Wordys.EconomySim
     internal record Profile(string Name, int LevelAttempts, int DailyInterval, int ArchivesPerDay,
         int RewardedAds, double HintChance, int ShieldStock);
 
-    internal record Scenario(string Name, int ThemePricePercent, int QuestRewardPercent)
+    internal record Scenario(string Name, int ThemePricePercent, int QuestRewardPercent, bool NewAchievements = true)
     {
         public int ThemePrice(ThemeDefinition theme) => theme.CoinPrice * ThemePricePercent / 100;
     }
@@ -29,6 +29,7 @@ namespace Wordys.EconomySim
         public int LevelAttempts, LevelWins, HardAttempts, WinGuesses;
         public int DailyAttempts, DailyWins, ArchiveVisits, ArchiveRounds;
         public int AdsWatched, HintsUsed, ShieldsLeft;
+        public int NewAchievementCoins;
         public double AverageWinGuesses => LevelWins == 0 ? 0 : (double)WinGuesses / LevelWins;
 
         public SimulationResult(Profile profile) => Profile = profile;
@@ -77,9 +78,18 @@ namespace Wordys.EconomySim
         private const double HardPenalty = 0.06;
         private const double LongWordPenaltyPerLetter = 0.025;
         private const double HintBenefit = 0.12;
+        private const double YellowChancePerMiss = 0.65;
+
+        private static readonly HashSet<string> LegacyAchievementIds = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "first_word", "words_10", "words_100", "words_500", "solve_two", "solve_one",
+            "streak_5", "streak_10", "streak_25", "hard_1", "hard_10", "chapter_1", "chapter_4", "chapter_10",
+            "daily_1", "daily_streak_7", "daily_streak_30", "no_hint_10", "free_6", "free_7", "themes_3"
+        };
 
         private readonly SimulationInputs inputs;
         private readonly Random random;
+        private readonly Random contextRandom;
         private readonly EconomyConfig economy = EconomyConfig.Default;
         private readonly SaveData save = new SaveData().Repair();
         private readonly SimulationResult result;
@@ -97,6 +107,7 @@ namespace Wordys.EconomySim
             this.inputs = inputs;
             this.scenario = scenario;
             random = new Random(seed);
+            contextRandom = new Random(seed ^ 0x23D47);
             result = new SimulationResult(profile);
         }
 
@@ -147,7 +158,15 @@ namespace Wordys.EconomySim
             ClaimWeeklyRewards(date);
 
             foreach (var achievement in Achievements.All)
-                Achievements.Claim(save, achievement);
+            {
+                bool isNew = !LegacyAchievementIds.Contains(achievement.Id);
+                if (isNew && !scenario.NewAchievements)
+                    continue;
+
+                int coins = Achievements.Claim(save, achievement);
+                if (isNew)
+                    result.NewAchievementCoins += coins;
+            }
             foreach (var theme in inputs.CoinThemes)
             {
                 if (inputs.Themes.IsOwned(save, theme.Id))
@@ -178,12 +197,13 @@ namespace Wordys.EconomySim
             if (!round.Won)
             {
                 JourneyProgress.ApplyLoss(save, SimulationInputs.Language, spec, word);
+                RecordAchievement(date, AchievementMode.Journey, round, word, spec.MaxGuesses, spec.IsHard, hintUsed);
                 return;
             }
 
             var outcome = JourneyProgress.ApplyWin(save, SimulationInputs.Language, spec, word, round.Guesses, economy);
             AdPolicy.OnLevelCompleted(save.Ads);
-            Achievements.RecordWin(save, round.Guesses, spec.IsHard, hintUsed);
+            RecordAchievement(date, AchievementMode.Journey, round, word, spec.MaxGuesses, spec.IsHard, hintUsed);
             result.LevelWins++;
             result.WinGuesses += round.Guesses;
 
@@ -204,11 +224,11 @@ namespace Wordys.EconomySim
             var round = PlayRound(word.Length, LevelRules.NormalGuesses, hard: false, hintUsed: false);
             DailyProgress.ApplyResult(Daily, today, round.Won, round.Guesses, GuessRows(word, round));
             RecordQuest(date, QuestRoundKind.Daily, round, word.Length);
+            RecordAchievement(date, AchievementMode.Daily, round, word, LevelRules.NormalGuesses);
             result.DailyAttempts++;
             if (round.Won)
             {
                 CoinFlow.Earn(save, economy.DailyWordWin, "daily_win");
-                Achievements.RecordWin(save, round.Guesses, hardLevel: false, usedHint: false);
                 result.DailyWins++;
             }
         }
@@ -247,8 +267,33 @@ namespace Wordys.EconomySim
                 archive.Guesses.AddRange(GuessRows(archive.Word, round));
                 archive.Won = round.Won;
                 RecordQuest(date, QuestRoundKind.DailyArchive, round, archive.Word.Length);
+                RecordAchievement(date, AchievementMode.DailyArchive, round, archive.Word, LevelRules.NormalGuesses);
                 result.ArchiveRounds++;
             }
+        }
+
+        private void RecordAchievement(DateTime date, AchievementMode mode, (bool Won, int Guesses) round,
+            string word, int maxGuesses, bool hard = false, bool hintUsed = false)
+        {
+            if (round.Won)
+                Vocabulary.Add(save, SimulationInputs.Language, word);
+
+            // The skill model generates guess counts, so model color and local time independently.
+            int misses = round.Guesses - (round.Won ? 1 : 0);
+            bool sawYellow = contextRandom.NextDouble() < 1 - Math.Pow(1 - YellowChancePerMiss, misses);
+            Achievements.RecordRound(save, new AchievementRound
+            {
+                Won = round.Won,
+                Mode = mode,
+                Language = SimulationInputs.Language,
+                WordLength = word.Length,
+                GuessesUsed = round.Guesses,
+                MaxGuesses = maxGuesses,
+                IsHard = hard,
+                UsedHint = hintUsed,
+                SawYellow = sawYellow,
+                LocalTime = date.AddHours(contextRandom.Next(24))
+            });
         }
 
         private void RecordQuest(DateTime date, QuestRoundKind kind, (bool Won, int Guesses) round,

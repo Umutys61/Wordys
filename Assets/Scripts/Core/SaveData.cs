@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Wordys.Core
@@ -102,6 +103,26 @@ namespace Wordys.Core
         public int ArchiveFreeDay = int.MinValue;
     }
 
+    /// <summary>Login reward calendar with a streak that continues across seven-day reward cycles.</summary>
+    public class TrackedLoginState : LoginState
+    {
+        public int CurrentStreak;
+        public int BestStreak;
+
+        internal void RecordClaim(bool consecutive)
+        {
+            CurrentStreak = consecutive ? CurrentStreak + 1 : 1;
+            BestStreak = Math.Max(BestStreak, CurrentStreak);
+        }
+
+        internal void Repair()
+        {
+            if (CurrentStreak <= 0 && !string.IsNullOrEmpty(LastClaimDate))
+                CurrentStreak = Math.Max(0, Math.Min(7, LastClaimedDay));
+            BestStreak = Math.Max(BestStreak, CurrentStreak);
+        }
+    }
+
     public class ThemeState
     {
         public List<string> Owned = new List<string> { "klasik" };
@@ -146,7 +167,7 @@ namespace Wordys.Core
         public Dictionary<string, Dictionary<int, FreePlayState>> FreePlay = new Dictionary<string, Dictionary<int, FreePlayState>>();
         public Dictionary<string, DailyState> Daily = new Dictionary<string, DailyState>();
 
-        public LoginState Login = new LoginState();
+        public TrackedLoginState Login = new TrackedLoginState();
         public AdState Ads = new AdState();
         public ThemeState Themes = new ThemeState();
         public SettingsState Settings = new SettingsState();
@@ -169,7 +190,7 @@ namespace Wordys.Core
             Journeys ??= new Dictionary<string, JourneyState>();
             FreePlay ??= new Dictionary<string, Dictionary<int, FreePlayState>>();
             Daily ??= new Dictionary<string, DailyState>();
-            Login ??= new LoginState();
+            (Login ??= new TrackedLoginState()).Repair();
             Ads ??= new AdState();
             Themes ??= new ThemeState();
             Themes.Owned ??= new List<string>();
@@ -182,6 +203,8 @@ namespace Wordys.Core
                 Settings.FrameRate = 60;
             Achievements ??= new AchievementState();
             Quests ??= new WeeklyQuestState();
+            if (Quests.ChestClaimed && Achievements.WeeklyChests == 0)
+                Achievements.WeeklyChests = 1;
             WeeklyClimbs ??= new Dictionary<string, WeeklyClimb>();
             if (!Achievements.Seeded)
             {
