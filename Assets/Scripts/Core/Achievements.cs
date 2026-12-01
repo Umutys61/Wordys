@@ -32,7 +32,10 @@ namespace Wordys.Core
         Bilingual,
         NightWin,
         EarlyWin,
-        LuckyHardWin
+        LuckyHardWin,
+        CompletedWordChains,
+        LongestWordChain,
+        WordChainVersusWins
     }
 
     public enum AchievementMode { Journey, Daily, FreePlay, DailyArchive }
@@ -144,6 +147,9 @@ namespace Wordys.Core
             Def("vocab_500", AchievementMetric.VocabularyWords, 500, 500, "Sözlük Kurdu II", "Word Buff II", "Sözlüğüm’e {0} farklı kelime ekle", "Add {0} distinct words to your dictionary"),
             Def("free_25", AchievementMetric.FreePlayWins, 25, 200, "Serbest Ruh", "Free Spirit", "Serbest Oyun’da {0} kez kazan", "Win {0} Free Play rounds"),
             Def("bilingual", AchievementMetric.Bilingual, 1, 150, "İki Dilli", "Bilingual", "Türkçe ve İngilizce birer kelime bul", "Solve a word in both Turkish and English"),
+            Def("chain_first", AchievementMetric.CompletedWordChains, 1, 50, "İlk Zincir", "First Chain", "Bir zincir turunu tamamla", "Complete a chain round"),
+            Def("chain_ten", AchievementMetric.LongestWordChain, 10, 100, "On Halka", "Ten Links", "Tek turda {0} halka ekle", "Add {0} links in one round"),
+            Def("chain_versus", AchievementMetric.WordChainVersusWins, 5, 150, "Zincir Ustası", "Chain Master", "Bilgisayarı {0} kez yen", "Beat the computer {0} times"),
             Def("night_owl", AchievementMetric.NightWin, 1, 50, "Gece Kuşu", "Night Owl", "00.00 ile 04.59 arasında kazan", "Win between 00:00 and 04:59", hidden: true),
             Def("early_bird", AchievementMetric.EarlyWin, 1, 50, "Erkenci", "Early Bird", "05.00 ile 07.59 arasında kazan", "Win between 05:00 and 07:59", hidden: true),
             Def("lucky_hard", AchievementMetric.LuckyHardWin, 1, 150, "Şanslı Gün", "Lucky Day", "Zor seviyeyi ilk tahminde geç", "Beat a hard level on the first guess", hidden: true),
@@ -195,6 +201,9 @@ namespace Wordys.Core
             var s = d.Achievements;
             switch (m)
             {
+                case AchievementMetric.CompletedWordChains: return d.WordChain.CompletedChains;
+                case AchievementMetric.LongestWordChain: return d.WordChain.LongestPlayerChain;
+                case AchievementMetric.WordChainVersusWins: return d.WordChain.VersusWins;
                 case AchievementMetric.WordsFound: return s.WordsFound;
                 case AchievementMetric.SolvedInOne: return s.SolvedInOne;
                 case AchievementMetric.SolvedInTwo: return s.SolvedInTwo;

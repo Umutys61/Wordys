@@ -375,6 +375,7 @@ namespace Wordys.Core.Tests
                 DateTime day = monday.AddDays(offset);
                 WeeklyQuests.Record(state, day, QuestEvent.DayPlayed, default);
                 WeeklyQuests.Record(state, day, QuestEvent.DailySolved, QualifiedWin);
+                WeeklyQuests.Record(state, day, QuestEvent.ChainLinks, new QuestContext { ChainLinks = 4 });
                 for (int round = 0; round < 3; round++)
                 {
                     WeeklyQuests.Record(state, day, QuestEvent.LevelWon, QualifiedWin);

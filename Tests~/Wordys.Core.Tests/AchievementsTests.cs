@@ -14,7 +14,7 @@ namespace Wordys.Core.Tests
         {
             Assert.That(Achievements.All.Select(a => a.Id).Distinct().Count(), Is.EqualTo(Achievements.All.Length));
             Assert.That(Achievements.All.All(a => a.Reward > 0 && a.Target > 0), Is.True);
-            Assert.That(Achievements.All.Length, Is.EqualTo(50));
+            Assert.That(Achievements.All.Length, Is.EqualTo(53));
         }
 
         [Test]

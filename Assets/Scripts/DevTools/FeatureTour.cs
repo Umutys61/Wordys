@@ -293,70 +293,113 @@ public class FeatureTour : MonoBehaviour
         Finish(kill: false);
     }
 
-    private IEnumerator WordChain()
+    private IEnumerator OpenModes()
     {
         UI.Show(AppScreen.Home);
-        yield return Wait(0.8f);
-        Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == (Data.Onboarding.WordChainSeen ? 0 : 1), "Kelime Zinciri should no longer be a Home button");
+        yield return Wait(0.6f);
         var free = Buttons(UI.Get(AppScreen.Home), "OYUN MODLARI");
         Check(free.Count >= 1, "no 'Oyun Modları' card on Home");
         if (free.Count > 0)
             yield return Press(free[0], "OYUN MODLARI");
         yield return Wait(0.8f);
-        yield return Shot("free_play_popup");
-        yield return PressPopup("Kelime Zinciri");
+    }
+
+    private string ChainWord(WordChainScreen screen, WordChainRound round)
+    {
+        foreach (var word in Field<HashSet<string>>(screen, "dictionary"))
+            if (word[0] == round.NextLetter && !round.Words.Contains(word) && word[word.Length - 1] != 'Ğ')
+                return word;
+        return null;
+    }
+
+    private IEnumerator TypeChain(WordChainScreen screen, string word)
+    {
+        for (int i = 1; i < word.Length; i++)
+        {
+            var key = System.Array.Find(screen.GetComponentsInChildren<Button>(), b => b.name == word[i].ToString());
+            yield return Press(key, word[i].ToString());
+        }
+        yield return Press(Buttons(screen, "Ekle")[0], "Ekle");
+    }
+
+    private IEnumerator WordChain()
+    {
+        Data.WordChain.DailyDay = null; // fresh daily attempt on every tour run
+        UI.Show(AppScreen.Home);
         yield return Wait(0.8f);
-        Check(UI.Current == AppScreen.WordChain, "Kelime Zinciri button did not open the screen");
-        yield return Shot("chain_start");
-
+        Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == (Data.Onboarding.WordChainSeen ? 0 : 1), "Kelime Zinciri should no longer be a Home button");
+        yield return OpenModes();
+        yield return Shot("game_modes_popup");
+        yield return PressPopup("Klasik");
+        yield return Wait(0.8f);
+        Check(UI.Current == AppScreen.WordChain, "Klasik button did not open Word Chain");
         var screen = (WordChainScreen)UI.Get(AppScreen.WordChain);
-        var input = Field<TMPro.TMP_InputField>(screen, "input");
-        var feedback = Field<TMPro.TMP_Text>(screen, "feedback");
-        var dict = Field<HashSet<string>>(screen, "dictionary");
-        Note($"chain dictionary: {dict.Count} words; IRMAK={dict.Contains("IRMAK")} KEDİ={dict.Contains("KEDİ")} İNCİ={dict.Contains("İNCİ")} İPEK={dict.Contains("İPEK")} KAPI={dict.Contains("KAPI")}");
-
-        // Force the example chain KAPI → IRMAK → KEDİ → İNCİ → İPEK.
-        typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance)
-            .SetValue(screen, new WordChainRound(GameLanguage.Turkish, "KAPI", dict));
-        typeof(WordChainScreen).GetMethod("Refresh", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(screen, null);
-        yield return Wait(0.3f);
-
-        foreach (var word in new[] { "inci", "ırmak", "kedi", "inci", "inci", "ipek" })
+        var round = Field<WordChainRound>(screen, "round");
+        Check(round != null && round.Mode == WordChainMode.Classic, "Klasik did not start a classic round straight away");
+        yield return Shot("chain_start");
+        Check(Field<string>(screen, "draft") == round.NextLetter.ToString(), "first letter missing");
+        string next = ChainWord(screen, round);
+        Check(next != null, "no valid continuation");
+        if (next != null)
         {
-            input.text = word; // fires onValueChanged like typing
-            yield return Wait(0.15f);
-            input.onSubmit.Invoke(input.text); // the keyboard's Done / Enter key
-            yield return Wait(0.4f);
-            Note($"typed '{word}' -> feedback '{feedback.text}', chain {string.Join(" → ", ((WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(screen)).Words)}");
-            yield return Shot("chain_" + word);
+            yield return TypeChain(screen, next);
+            Check(round.Words.Count == 2 && round.Words[1] == next, "on-screen keyboard submission failed");
+            yield return Shot("chain_added");
         }
 
-        yield return Wait(1.2f);
-        var restart = Buttons(screen, "Yeni Zincir");
-        Check(restart.Count == 1, "no 'Yeni Zincir' button");
-        if (restart.Count > 0)
+        // Versus: keyboard locks while the computer thinks, then the 15 s clock resets.
+        int losses = Data.WordChain.VersusLosses;
+        yield return OpenModes();
+        yield return PressPopup("Bilgisayara");
+        yield return Wait(0.6f);
+        round = Field<WordChainRound>(screen, "round");
+        Check(round != null && round.Mode == WordChainMode.Versus, "versus did not start");
+        yield return Wait(2f);
+        Check(round.Seconds < 15, "versus clock not running");
+        next = ChainWord(screen, round);
+        if (next != null)
         {
-            Reveal(restart[0]);
-            yield return Wait(0.2f);
-            yield return Press(restart[0], "Yeni Zincir");
+            yield return TypeChain(screen, next);
+            var keyboard = Field<CanvasGroup>(screen, "keyboardInput");
+            Check(round.ComputerTurn && !keyboard.interactable, "keyboard not locked during the computer's turn");
+            yield return Shot("chain_versus_thinking");
+            yield return Wait(2f);
+            Check(!round.ComputerTurn && keyboard.interactable && round.Words.Count == 3, "computer did not answer");
+            Check(round.Seconds > 14f, $"clock not reset to 15 (was {round.Seconds:0.0})");
+            yield return Shot("chain_versus_reply");
         }
-        yield return Wait(0.5f);
-        var fresh = (WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(screen);
-        Note($"new chain: {string.Join(",", fresh.Words)} input interactable={input.interactable}");
-        Check(fresh.Words.Count == 1 && fresh.Words[0] != "KAPI" && input.interactable, "Yeni Zincir did not start a fresh round");
-        yield return Shot("chain_new");
-
-        // A typed word with the wrong first letter and one not in the list.
-        input.text = "zzzz";
-        input.onSubmit.Invoke(input.text);
+        UI.Show(AppScreen.Home);
         yield return Wait(0.3f);
-        Note($"zzzz -> '{feedback.text}'");
-        yield return Shot("chain_unknown");
+        Check(Data.WordChain.VersusLosses == losses + 1, "leaving a versus match did not count as a loss");
 
-        // Small 16:9 phone.
+        // Daily: one attempt, the second tap shows the result and Share.
+        yield return OpenModes();
+        yield return PressPopup("Günlük Zincir");
+        yield return Wait(0.6f);
+        round = Field<WordChainRound>(screen, "round");
+        Check(round != null && round.Mode == WordChainMode.Daily, "daily did not start");
+        Check(!Buttons(screen, "İpucu").Exists(b => b.gameObject.activeInHierarchy), "hint visible in daily");
+        yield return Shot("chain_daily");
+        var onDisk = SaveSerializer.Deserialize(System.IO.File.ReadAllText(System.IO.Path.Combine(Application.persistentDataPath, "save.json")));
+        Check(onDisk.WordChain.DailyDay == DailyWord.DayNumber(System.DateTime.Now), "daily attempt not on disk at start");
+        yield return OpenModes();
+        Check(Buttons(GameObject.Find("Popups").transform, "Yarın yeni zincir").Count == 1, "popup does not show the daily as used");
+        yield return Shot("game_modes_daily_used");
+        yield return PressPopup("Günlük Zincir");
+        yield return Wait(0.6f);
+        Check(Field<WordChainRound>(screen, "round") == null && Buttons(screen, "PAYLAŞ").Count == 1, "second daily tap should show the result with Share");
+        string share = L.Get("word_chain_daily_share", Data.WordChain.DailyDay, Data.WordChain.DailyLength, Data.WordChain.DailyScore, ShareText.StoreUrl);
+        Note("daily share: " + share.Replace('\n', '|'));
+        yield return Shot("chain_daily_done");
+
+        // Small 16:9 phone, timed.
+        yield return OpenModes();
+        yield return PressPopup("Süreli");
         Screen.SetResolution(540, 960, false);
         yield return Wait(1f);
         yield return Shot("chain_small");
+        yield return OpenModes();
+        yield return Shot("game_modes_small");
         UI.Show(AppScreen.Home);
         yield return Wait(0.6f);
         var homeScroll = UI.Get(AppScreen.Home).GetComponentInChildren<ScrollRect>();
@@ -368,12 +411,14 @@ public class FeatureTour : MonoBehaviour
         // English.
         GameSettings.Language = GameLanguage.English;
         yield return Wait(1f);
-        UI.Show(AppScreen.WordChain);
+        WordChainScreen.Open(WordChainMode.Endless);
         yield return Wait(0.8f);
-        var en = (WordChainScreen)UI.Get(AppScreen.WordChain);
-        var enRound = (WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(en);
-        Note($"english chain starter: {string.Join(",", enRound.Words)}");
+        var enRound = Field<WordChainRound>((WordChainScreen)UI.Get(AppScreen.WordChain), "round");
+        Check(enRound != null && enRound.Mode == WordChainMode.Endless, "English endless round did not start");
+        if (enRound != null)
+            Note($"english chain starter: {string.Join(",", enRound.Words)}");
         yield return Shot("chain_english");
+        UI.Show(AppScreen.Home);
         GameSettings.Language = GameLanguage.Turkish;
     }
 

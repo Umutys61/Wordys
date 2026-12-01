@@ -45,14 +45,30 @@ public class GameModesPopup : Popup
         }
 
         Section(card, L.Get("word_chain_section"));
-        UIKit.Button(card, L.Get("word_chain"), () =>
+        bool dailyOpen = data.WordChain.CanStartDaily(DailyWord.DayNumber(System.DateTime.Now));
+        ChainButton(card, WordChainMode.Daily,
+            dailyOpen ? L.Get("word_chain_daily") : $"{L.Get("word_chain_daily")} · {L.Get("word_chain_daily_used")}",
+            dailyOpen ? "accent" : "surfaceAlt", dailyOpen ? "accentText" : "textSecondary", Icon.Calendar);
+        var row1 = UIKit.HStack(card, 12);
+        ChainButton(row1, WordChainMode.Classic, L.Get("word_chain_classic"), "surfaceAlt", "textPrimary", null, half: true);
+        ChainButton(row1, WordChainMode.Timed, L.Get("word_chain_timed"), "surfaceAlt", "textPrimary", null, half: true);
+        var row2 = UIKit.HStack(card, 12);
+        ChainButton(row2, WordChainMode.Endless, L.Get("word_chain_endless"), "surfaceAlt", "textPrimary", null, half: true);
+        ChainButton(row2, WordChainMode.Versus, L.Get("word_chain_versus"), "surfaceAlt", "textPrimary", null, half: true);
+
+        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
+    }
+
+    private void ChainButton(RectTransform parent, WordChainMode mode, string label, string bg, string fg, Icon? icon, bool half = false)
+    {
+        var button = UIKit.Button(parent, label, () =>
         {
             Close();
             Services.Analytics?.Log("free_play_pick", ("mode", "word_chain"), ("length", 0));
-            AppUI.Instance.Show(AppScreen.WordChain);
-        }, "accent", "accentText", icon: Icon.Swap);
-
-        UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
+            WordChainScreen.Open(mode);
+        }, bg, fg, icon: icon);
+        if (half)
+            UIKit.EqualWidth(button);
     }
 
     private static void Section(RectTransform card, string title) =>
