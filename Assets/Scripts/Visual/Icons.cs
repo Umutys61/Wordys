@@ -38,7 +38,8 @@ public enum Icon
     Bell,
     Shield,
     Target,
-    Clock
+    Clock,
+    NoAds
 }
 
 /// <summary>
@@ -118,6 +119,12 @@ public static class Icons
                     Min(Segment(x, y, 31, 43, 102, 43, 9), Tri(x, y, 49, 66, 49, 20, 17, 43)));
             case Icon.Video:
                 return (x, y) => Sub(Box(x, y, 10, 24, 118, 104, 18), Tri(x, y, 52, 86, 52, 42, 88, 64));
+            case Icon.NoAds:
+                // The video sign with a gap cut around a diagonal bar: reads as "no ads" at badge size.
+                return (x, y) => Min(
+                    Sub(Sub(Box(x, y, 10, 24, 118, 104, 18), Tri(x, y, 52, 86, 52, 42, 88, 64)),
+                        Segment(x, y, 18, 10, 110, 118, 15)),
+                    Segment(x, y, 18, 10, 110, 118, 7));
             case Icon.Gift:
                 return (x, y) =>
                 {

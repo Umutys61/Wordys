@@ -109,16 +109,17 @@ public class HomeScreen : ScreenBase
         var follow = holder.gameObject.AddComponent<FollowRect>();
         follow.Target = (RectTransform)button;
 
-        var badge = UIKit.Pill(holder, "danger", "HardBadge", 6);
-        badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 22, 4, 10);
+        // Straight, flat capsule sitting on the button's top edge (the tilted raised pill looked crooked).
+        var badge = UIKit.Tag(holder, "danger", "HardBadge", 18, 4, 6);
         var fitter = badge.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        // Width follows the text; height is fixed (Baloo's tall line box would make the capsule a blob).
+        fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         badge.anchorMin = badge.anchorMax = new Vector2(1, 1);
         badge.pivot = new Vector2(1, 0.5f);
-        badge.anchoredPosition = new Vector2(-12, 4);
-        badge.localEulerAngles = new Vector3(0, 0, -5);
-        UIKit.IconImage(badge, Icon.Flame, "accentText", 34);
-        hardText = UIKit.Label(badge, "", 28, "accentText", style: FontStyles.Bold);
+        badge.sizeDelta = new Vector2(0, 46);
+        badge.anchoredPosition = new Vector2(-28, 0);
+        UIKit.IconImage(badge, Icon.Flame, "accentText", 26);
+        hardText = UIKit.Label(badge, "", 24, "accentText", style: FontStyles.Bold);
         hardText.textWrappingMode = TextWrappingModes.NoWrap;
         hardBadge = badge.gameObject;
     }

@@ -422,7 +422,7 @@ public class AppUI : MonoBehaviour
         bool hasAction = action != null;
         var pill = UIKit.HStack(toastLayer, hasAction ? 18 : 0, new RectOffset(44, 44, 22, 22), "Toast");
         pill.gameObject.AddComponent<Image>().raycastTarget = false;
-        ThemedGraphic.Attach(pill.gameObject, "surfaceAlt", Look.Raised, 0.5f, 8);
+        ThemedGraphic.Attach(pill.gameObject, "surfaceAlt", Look.Flat, 0.5f, 0);
         pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1);
         pill.pivot = new Vector2(0.5f, 1);
         pill.anchoredPosition = new Vector2(0, -320);

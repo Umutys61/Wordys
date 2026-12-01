@@ -71,9 +71,8 @@ public class ResultPopup : Popup
             // Hard level paid double: say so next to the coins.
             if (r.Mode == PlayMode.Journey && r.Level > 0 && LevelRules.Get(r.Level).IsHard)
             {
-                var badge = UIKit.Pill(coinRow, "danger", "Hard", 6);
-                badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(12, 18, 2, 8);
-                UIKit.IconImage(badge, Icon.Flame, "accentText", 30);
+                var badge = UIKit.Tag(coinRow, "danger", "Hard", 16, 4, 6);
+                UIKit.IconImage(badge, Icon.Flame, "accentText", 28);
                 var x2 = UIKit.Label(badge, "2×", 30, "accentText", style: FontStyles.Bold);
                 x2.textWrappingMode = TextWrappingModes.NoWrap;
             }

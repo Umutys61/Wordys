@@ -50,9 +50,8 @@ public class GameHud : ScreenBase
         title.textWrappingMode = TextWrappingModes.NoWrap;
         // Hard level: a red badge with a flame under the title.
         var badgeRow = UIKit.HStack(titles, 0, null, "HardRow", TextAnchor.MiddleCenter, expandWidth: false);
-        var badge = UIKit.Pill(badgeRow, "danger", "HardBadge", 6);
-        badge.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(14, 20, 2, 8);
-        UIKit.IconImage(badge, Icon.Flame, "accentText", 30);
+        var badge = UIKit.Tag(badgeRow, "danger", "HardBadge", 16, 4, 6);
+        UIKit.IconImage(badge, Icon.Flame, "accentText", 28);
         subtitle = UIKit.Label(badge, "", 26, "accentText", style: FontStyles.Bold);
         subtitle.textWrappingMode = TextWrappingModes.NoWrap;
         hardBadge = badgeRow.gameObject;

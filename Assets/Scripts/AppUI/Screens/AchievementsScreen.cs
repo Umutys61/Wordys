@@ -94,7 +94,7 @@ public class AchievementsScreen : ScreenBase
         var row = UIKit.HStack(card, 26, null, "Row", TextAnchor.MiddleLeft, expandWidth: false);
         row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
 
-        var count = UIKit.Panel(row, "coin", "Count", Look.Raised, 0.5f, 8);
+        var count = UIKit.Panel(row, "coin", "Count", Look.Flat, 0.5f, 0);
         UIKit.Size(count, height: 128, width: 128);
         var countText = UIKit.FitLabel(count, $"{done}/{total}", 42, "background");
         UIKit.Stretch((RectTransform)countText.transform, 10, 0, 10, 10);

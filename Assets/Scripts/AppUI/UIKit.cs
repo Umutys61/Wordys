@@ -349,31 +349,47 @@ public static class UIKit
         return img;
     }
 
-    /// <summary>Icon on a round raised badge (home cards, result rows).</summary>
+    /// <summary>Icon on a flat round badge (home cards, result rows).</summary>
     public static RectTransform IconBadge(Transform parent, Icon icon, string role, string iconRole, float size)
     {
-        var badge = Panel(parent, role, "Badge", Look.Raised, 0.5f, 8);
+        var badge = Panel(parent, role, "Badge", Look.Flat, 0.5f, 0);
         Size(badge, height: size, width: size);
         var img = IconImage(badge, icon, iconRole, size * 0.52f);
         var irt = img.rectTransform;
         irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f);
         irt.sizeDelta = new Vector2(size * 0.52f, size * 0.52f);
-        irt.anchoredPosition = new Vector2(0, 4);
+        irt.anchoredPosition = Vector2.zero;
         return badge;
     }
 
-    /// <summary>Raised capsule that lays its children out in a row (coin counter, streak, chips).</summary>
-    public static RectTransform Pill(Transform parent, string role = "surface", string name = "Pill", int edge = 8)
+    /// <summary>Flat capsule that lays its children out in a row (coin counter, streak, chips); same look as Tag.</summary>
+    public static RectTransform Pill(Transform parent, string role = "surface", string name = "Pill")
     {
-        var pill = Panel(parent, role, name, Look.Raised, 0.5f, edge);
+        var pill = Panel(parent, role, name, Look.Flat, 0.5f, 0);
         var h = pill.gameObject.AddComponent<HorizontalLayoutGroup>();
         h.spacing = 12;
-        h.padding = new RectOffset(16, 28, 8, 8 + edge);
+        h.padding = new RectOffset(18, 26, 8, 8);
         h.childAlignment = TextAnchor.MiddleLeft;
         h.childControlWidth = h.childControlHeight = true;
         h.childForceExpandWidth = false;
         h.childForceExpandHeight = false;
         return pill;
+    }
+
+    /// <summary>
+    /// Small flat capsule label ("Hard", "Most popular"): even padding, content centred, no raised lip
+    /// (the raised Pill's lip and lopsided padding looked crooked at this size).
+    /// </summary>
+    public static RectTransform Tag(Transform parent, string role, string name = "Tag", int padX = 16, int padY = 5, float spacing = 8)
+    {
+        var tag = Panel(parent, role, name, Look.Flat, 0.5f, 0);
+        var h = tag.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = spacing;
+        h.padding = new RectOffset(padX, padX, padY, padY);
+        h.childAlignment = TextAnchor.MiddleCenter;
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = h.childForceExpandHeight = false;
+        return tag;
     }
 
     /// <summary>Coin icon (used in counters and flying coins).</summary>

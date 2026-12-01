@@ -37,7 +37,7 @@ public class StarterPackPopup : Popup
         var economy = EconomyConfig.Default;
         var theme = ThemeManager.Instance.Catalog.Get(economy.StarterPackTheme);
         string themeName = theme != null ? theme.Name(GameSettings.Language) : economy.StarterPackTheme;
-        Row(card, Icon.Video, AdsRowColor, L.Get("remove_ads"));
+        Row(card, Icon.NoAds, AdsRowColor, L.Get("remove_ads"));
         Row(card, Icon.Coin, null, L.Get("starter_coins", economy.StarterPackCoins.ToString("N0",
             System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))));
         Row(card, Icon.Palette, new Color32(0x7A, 0x4F, 0xD6, 255), L.Get("theme_named", themeName));

@@ -66,7 +66,7 @@ public class ShopScreen : ScreenBase
         CoinPackRow();
 
         UIKit.SectionLabel(stack, L.Get("shop_section_premium"));
-        var ads = Product(Icon.Video, AdsColor, L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved, crossed: true);
+        var ads = Product(Icon.NoAds, AdsColor, L.Get("remove_ads"), Entitlements.RemoveAds, data.AdsRemoved);
         foreach (var key in new[] { "no_banner", "no_interstitial", "rewarded_optional" })
             Benefit(ads, L.Get(key));
         BuyButton(ads, Entitlements.RemoveAds, data.AdsRemoved);
@@ -97,8 +97,8 @@ public class ShopScreen : ScreenBase
         restore.interactable = !busy;
     }
 
-    /// <summary>Card with an icon badge and title; crossed draws a red slash over the icon ("no ads").</summary>
-    private RectTransform Product(Icon icon, Color color, string title, string productId, bool owned, bool crossed = false)
+    /// <summary>Card with an icon badge and title.</summary>
+    private RectTransform Product(Icon icon, Color color, string title, string productId, bool owned)
     {
         var card = UIKit.Card(stack, title, spacing: 18, padding: 30);
         UIKit.CornerGlow(card, color, 0.2f);
@@ -107,14 +107,6 @@ public class ShopScreen : ScreenBase
         head.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
         var badge = UIKit.IconBadge(head, icon, "accent", "accentText", 84);
         UIKit.TintBadge(badge, color);
-        if (crossed)
-        {
-            var slash = UIKit.Panel(badge, "textPrimary", "Slash", Look.Flat, 0.5f);
-            slash.GetComponent<ThemedGraphic>().FixedColor = Color.white;
-            slash.sizeDelta = new Vector2(70, 9);
-            slash.anchoredPosition = new Vector2(0, 4);
-            slash.localEulerAngles = new Vector3(0, 0, 40);
-        }
         var titleLabel = UIKit.FitLabel(head, title, UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left);
         UIKit.Size(titleLabel, flexibleWidth: 1);
         if (owned)
@@ -163,13 +155,7 @@ public class ShopScreen : ScreenBase
             UIKit.Size(ribbonRow, height: 40);
             if (pack.Ribbon != null)
             {
-                // Flat, evenly padded capsule (the raised pill's lip and lopsided padding looked crooked here).
-                var ribbon = UIKit.Panel(ribbonRow, i == CoinPacks.All.Count - 1 ? "danger" : "accent", "Ribbon", Look.Flat, 0.5f, 0);
-                var h = ribbon.gameObject.AddComponent<HorizontalLayoutGroup>();
-                h.padding = new RectOffset(16, 16, 5, 5);
-                h.childAlignment = TextAnchor.MiddleCenter;
-                h.childControlWidth = h.childControlHeight = true;
-                h.childForceExpandWidth = h.childForceExpandHeight = false;
+                var ribbon = UIKit.Tag(ribbonRow, i == CoinPacks.All.Count - 1 ? "danger" : "accent", "Ribbon");
                 var rt = UIKit.Label(ribbon, L.Get(pack.Ribbon), 22, "accentText", TextAlignmentOptions.Center, FontStyles.Bold);
                 rt.textWrappingMode = TextWrappingModes.NoWrap;
             }
