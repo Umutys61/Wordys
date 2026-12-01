@@ -8,7 +8,8 @@ public enum AppScreen
     Stats,
     Settings,
     Achievements,
-    Game
+    Game,
+    WordChain
 }
 
 /// <summary>One full screen of the new UI. Built once from code (and again after a language change).</summary>

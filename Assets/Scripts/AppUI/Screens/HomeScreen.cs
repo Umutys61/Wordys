@@ -78,6 +78,9 @@ public class HomeScreen : ScreenBase
             out achStatus, out achSub);
         achSubColor = achSub.GetComponent<ThemedGraphic>();
 
+        UIKit.Button(stack, L.Get("word_chain"), () => AppUI.Instance.Show(AppScreen.WordChain),
+            "surfaceAlt", "textPrimary", icon: Icon.Swap);
+
         weeklyCard = WeeklyQuestCard.Create(stack, QuestColor, OpenWeeklyQuests);
 
         var ad = UIKit.Rect(content, "AdArea");
