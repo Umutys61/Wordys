@@ -17,7 +17,9 @@ _Son güncelleme: 2026-11-30_
 - Reklam: Umut "izin sorulmadı, hiç reklam görmedim, izle'ye basınca izlemiş gibi oluyor" dedi. Kod doğru görünüyor
   (ödül yalnızca earned=true ile). İzin penceresi Türkiye'de zaten çıkmaz (UMP yalnızca AB/İngiltere). Hangi yapının
   kurulu olduğu soruldu (.dev test APK'sı mı, Play dahili test mi) — mağaza/reklam teşhisi buna bağlı. Telefon bağlanınca logcat.
-- "ads/" simgesi: Play'deki görsel düzgün; oyundaki Reklamları Kaldır rozetinin (video + beyaz çizgi) telefonda nasıl göründüğü için ekran görüntüsü istendi.
+- ✅ "ads/" = oyundaki Reklamları Kaldır rozeti (video + beyaz çizgi). Yeni `Icon.NoAds` (`6361e44`).
+- ✅ Umut "bütün daireler/kapsüller En Popüler etiketi gibi olsun" dedi → UIKit.Tag + Pill/IconBadge/bildirim/sayaç düz (`6361e44`), turda kontrol edildi.
+- Umut Play dahili test sürümünü kullanıyor (gerçek reklam kimlikleri). Teşhis için USB + logcat istendi; AdMob tarafı (uygulama Play'e bağlı mı, onay, test cihazı) kontrol edilecek.
 - 5 harf eşiği: önerim 16 (6 → 61, 7 → 151), Umut kararsız.
 
 ## 1 Ara
