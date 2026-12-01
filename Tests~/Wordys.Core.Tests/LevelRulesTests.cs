@@ -8,9 +8,9 @@ namespace Wordys.Core.Tests
     public class LevelRulesTests
     {
         [TestCase(1, 4)]
-        [TestCase(30, 4)]
-        [TestCase(31, 5)]
-        [TestCase(100, 5)]
+        [TestCase(15, 4)]
+        [TestCase(16, 5)]
+        [TestCase(60, 5)]
         public void Get_Bands(int level, int expectedLength)
         {
             Assert.That(LevelRules.Get(level).WordLength, Is.EqualTo(expectedLength));
@@ -19,11 +19,11 @@ namespace Wordys.Core.Tests
         [Test]
         public void Get_MixedBands_OnlyAllowedLengths()
         {
-            var mid = Enumerable.Range(101, 150).Select(l => LevelRules.Get(l).WordLength).ToList();
+            var mid = Enumerable.Range(61, 90).Select(l => LevelRules.Get(l).WordLength).ToList();
             Assert.That(mid, Is.All.AnyOf(4, 5, 6));
             Assert.That(mid, Has.Some.EqualTo(6));
 
-            var late = Enumerable.Range(251, 350).Select(l => LevelRules.Get(l).WordLength).ToList();
+            var late = Enumerable.Range(151, 350).Select(l => LevelRules.Get(l).WordLength).ToList();
             Assert.That(late, Is.All.AnyOf(4, 5, 6, 7));
             Assert.That(late, Has.Some.EqualTo(7));
         }
@@ -54,10 +54,10 @@ namespace Wordys.Core.Tests
         }
 
         [TestCase(1, new[] { 4, 5 })]
-        [TestCase(100, new[] { 4, 5 })]
-        [TestCase(101, new[] { 4, 5, 6 })]
-        [TestCase(250, new[] { 4, 5, 6 })]
-        [TestCase(251, new[] { 4, 5, 6, 7 })]
+        [TestCase(60, new[] { 4, 5 })]
+        [TestCase(61, new[] { 4, 5, 6 })]
+        [TestCase(150, new[] { 4, 5, 6 })]
+        [TestCase(151, new[] { 4, 5, 6, 7 })]
         public void UnlockedLengths(int highest, int[] expected)
         {
             Assert.That(LevelRules.UnlockedLengths(highest), Is.EqualTo(expected));

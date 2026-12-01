@@ -262,8 +262,8 @@ namespace Wordys.Core.Tests
             {
                 DateTime day = Monday.AddDays(offset * 7);
                 var fresh = new WeeklyQuestState();
-                WeeklyQuests.EnsureWeek(state, day, 100);
-                WeeklyQuests.EnsureWeek(fresh, day.AddDays(6), 100);
+                WeeklyQuests.EnsureWeek(state, day, LevelRules.SixLetterUnlock - 1);
+                WeeklyQuests.EnsureWeek(fresh, day.AddDays(6), LevelRules.SixLetterUnlock - 1);
                 var ids = state.Entries.Select(entry => entry.Id).ToArray();
                 Assert.That(ids, Has.Length.EqualTo(3));
                 Assert.That(ids, Is.Unique);
@@ -280,14 +280,14 @@ namespace Wordys.Core.Tests
             var (day, _) = BoardWithQuest("long_word");
             var state = new WeeklyQuestState();
             var unlocked = new WeeklyQuestState();
-            WeeklyQuests.EnsureWeek(unlocked, day, 101);
+            WeeklyQuests.EnsureWeek(unlocked, day, LevelRules.SixLetterUnlock);
             Assert.That(unlocked.Entries.Select(entry => entry.Id), Does.Contain("long_word"));
 
-            WeeklyQuests.EnsureWeek(state, day.AddDays(-7), 100);
+            WeeklyQuests.EnsureWeek(state, day.AddDays(-7), LevelRules.SixLetterUnlock - 1);
             var previous = state.Entries;
-            WeeklyQuests.EnsureWeek(state, day.AddDays(-1), 101);
+            WeeklyQuests.EnsureWeek(state, day.AddDays(-1), LevelRules.SixLetterUnlock);
             Assert.That(state.Entries, Is.SameAs(previous));
-            WeeklyQuests.EnsureWeek(state, day, 101);
+            WeeklyQuests.EnsureWeek(state, day, LevelRules.SixLetterUnlock);
             Assert.That(state.Entries.Select(entry => entry.Id), Is.EqualTo(unlocked.Entries.Select(entry => entry.Id)));
         }
 
@@ -305,7 +305,7 @@ namespace Wordys.Core.Tests
             foreach (string id in new[] { "win_levels", "daily_solve", "free_play", "streak_days" })
             {
                 var (day, state) = BoardWithQuest(id);
-                WeeklyQuests.RecordRound(state, day, kind, won, QualifiedWin, 101);
+                WeeklyQuests.RecordRound(state, day, kind, won, QualifiedWin, LevelRules.SixLetterUnlock);
                 var entry = state.Entries.Single(item => item.Id == id);
                 bool advanced = id == winId || (id == "streak_days" && countsDay);
                 Assert.That(entry.Progress, Is.EqualTo(advanced ? 1 : 0), id);
@@ -318,15 +318,15 @@ namespace Wordys.Core.Tests
         {
             var (day, _) = BoardWithQuest("long_word");
             var played = new WeeklyQuestState();
-            WeeklyQuests.RecordRound(played, day, QuestRoundKind.DailyArchive, true, QualifiedWin, 100);
+            WeeklyQuests.RecordRound(played, day, QuestRoundKind.DailyArchive, true, QualifiedWin, LevelRules.SixLetterUnlock - 1);
             Assert.That(played.Entries, Is.Empty);
             Assert.That(WeeklyQuests.ClaimableCount(played, day), Is.Zero);
             Assert.That(played.Entries, Is.Empty);
-            WeeklyQuests.RecordRound(played, day, QuestRoundKind.Journey, true, QualifiedWin, 100);
+            WeeklyQuests.RecordRound(played, day, QuestRoundKind.Journey, true, QualifiedWin, LevelRules.SixLetterUnlock - 1);
             Assert.That(played.Entries.Select(entry => entry.Id), Does.Not.Contain("long_word"));
 
             var viewed = new WeeklyQuestState();
-            Assert.That(WeeklyQuests.CanClaim(viewed, day, "long_word", 100), Is.False);
+            Assert.That(WeeklyQuests.CanClaim(viewed, day, "long_word", LevelRules.SixLetterUnlock - 1), Is.False);
             Assert.That(viewed.Entries.Select(entry => entry.Id), Does.Not.Contain("long_word"));
         }
 

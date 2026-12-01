@@ -23,9 +23,10 @@ namespace Wordys.Core
         public const int NormalGuesses = 6;
         public const int HardGuesses = 5;
 
-        public const int FiveLetterUnlock = 31;
-        public const int SixLetterUnlock = 101;
-        public const int SevenLetterUnlock = 251;
+        // Moved earlier in 1.0.1 (were 31 / 101 / 251): testers waited too long for longer words.
+        public const int FiveLetterUnlock = 16;
+        public const int SixLetterUnlock = 61;
+        public const int SevenLetterUnlock = 151;
 
         // (length, weight %) for the mixed bands
         private static readonly (int length, int weight)[] MidBand = { (4, 20), (5, 30), (6, 50) };
