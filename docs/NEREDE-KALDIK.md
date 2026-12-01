@@ -268,3 +268,10 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   altın dikdörtgen (hap/kabartma yok), koyu yazı + kehribar altın simgesi, hafif nabız (`ClaimPulse`). Ana Sayfa kartında ve görev
   penceresinde aynı. Tur bir hata yakaladı: panel zemini dokunma almıyordu (raycastTarget) → düzeltildi. Sıralama düğmesi
   İstatistik'te turda görüldü.
+
+## 1 Ara (3): Codex 14 bağlandı, tema ürünleri, Görev 16
+- ✅ Codex 14 (50 başarım) main'de. GameManager her tur sonunda (kazanç + kayıp, arşiv dahil) `Achievements.RecordRound` çağırıyor.
+  Başarımlar ekranında yeni kategoriler var: Ustalık, Alışkanlık, Koleksiyon, Gizli. Gizli olanlar açılana kadar "???" ve kilit simgesiyle görünüyor. Turda görüldü (c5db1fa).
+- Umut, Play Console'da tema ürünlerini (`theme_neon`, `theme_cini`) açmayı unutmuş. Metinler `docs/store/iap-products.md`'de.
+- Görev 16 kartı Codex'e verildi: pembe kalp teması `kalp` / `theme_kalp` (`docs/gorevler/codex-16-kalp-temasi.md`). Bittiğinde: derleme, tur, birleştirme, Play'de `theme_kalp` ürünü.
+- Sırada: Codex 15 kelime listesinin Umut onayına sunulması, ardından AAB 1.0.1 (code 2).
