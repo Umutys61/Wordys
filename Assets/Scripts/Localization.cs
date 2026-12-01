@@ -180,6 +180,7 @@ public static class L
         { "plus_hints",       new[] { "+{0} ipucu",            "+{0} hints" } },
         { "tap_to_play",      new[] { "Oynamak için dokun",    "Tap to play" } },
         { "word_chain", new[] { "Kelime Zinciri", "Word Chain" } },
+        { "free_play_other", new[] { "Diğer oyunlar", "More ways to play" } },
         { "word_chain_last_letter", new[] { "Son Harften Başla", "Last Letter First" } },
         { "word_chain_rules", new[] { "Son harfle başlayan 4 yeni kelime ekle. Aynı kelimeyi tekrar kullanamazsın.", "Add 4 words, each starting with the previous word’s last letter. Use each word once." } },
         { "word_chain_type", new[] { "4–7 harfli kelime yaz", "Type a 4–7 letter word" } },

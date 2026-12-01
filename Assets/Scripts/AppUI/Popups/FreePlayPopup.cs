@@ -40,6 +40,14 @@ public class FreePlayPopup : Popup
             button.interactable = open;
         }
 
+        // Other ways to play without the journey.
+        UIKit.Label(card, L.Get("free_play_other"), 30, "textSecondary", style: FontStyles.Bold);
+        UIKit.Button(card, L.Get("word_chain"), () =>
+        {
+            Close();
+            AppUI.Instance.Show(AppScreen.WordChain);
+        }, "surfaceAlt", "textPrimary", icon: Icon.Swap);
+
         UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }
 }

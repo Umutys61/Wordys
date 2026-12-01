@@ -154,6 +154,7 @@ public class FeatureTour : MonoBehaviour
         game.StartThemeTrial(b);
         yield return Wait(1.5f);
         Note($"trial 2: theme={ThemeNow} word={game.Words.TargetWord}");
+        Check(game.Words.TargetWord != Data.Themes.Trials[a].Word, "second trial reuses the first trial's word");
         for (int i = 0; i < LevelRules.NormalGuesses; i++)
         {
             yield return Type(game.Grid, WrongGuess(game));
@@ -205,6 +206,47 @@ public class FeatureTour : MonoBehaviour
         Check(Buttons(UI.Get(AppScreen.Themes), "Ücretsiz Dene").Count == 0, "a completed trial still offers 'Ücretsiz Dene'");
         Check(Buttons(UI.Get(AppScreen.Themes), "Denemeye Devam Et").Count == 1, "half trial does not offer resume");
 
+        // Shop: the half trial can be resumed there too.
+        UI.Show(AppScreen.Shop);
+        yield return Wait(0.8f);
+        var shopResume = Buttons(UI.Get(AppScreen.Shop), "Denemeye Devam Et");
+        Check(shopResume.Count == 1, $"shop shows {shopResume.Count} resume buttons");
+        if (shopResume.Count > 0) Reveal(shopResume[0]);
+        yield return Wait(0.3f);
+        yield return Shot("shop_trial_resume");
+
+        // Tile markers off, then on, on a Neon board.
+        GameSettings.ShowTileMarkers = false;
+        UI.Show(AppScreen.Settings);
+        yield return Wait(0.6f);
+        yield return Shot("settings_markers_off");
+        ThemeManager.Instance.Preview("neon");
+        Data.Journey(GameLanguage.Turkish).CurrentGuesses.Clear();
+        UI.Menu.OnPlayJourney();
+        yield return Wait(1.2f);
+        yield return Type(UI.Game.Grid, WrongGuess(UI.Game));
+        yield return Wait(2.8f);
+        yield return Shot("neon_markers_off");
+        GameSettings.ShowTileMarkers = true;
+        UI.Show(AppScreen.Home);
+        Data.Journey(GameLanguage.Turkish).CurrentGuesses.Clear();
+        UI.Menu.OnPlayJourney();
+        yield return Wait(1.2f);
+        yield return Type(UI.Game.Grid, WrongGuess(UI.Game));
+        yield return Wait(2.8f);
+        yield return Shot("neon_markers_on");
+        Effects.WinBurst(UI.Game.Grid.GridRect, ThemeManager.Instance.Current);
+        yield return Wait(0.4f);
+        yield return Shot("neon_effect");
+        UI.Show(AppScreen.Home);
+        ThemeManager.Instance.Preview("cini");
+        yield return Wait(0.5f);
+        Effects.WinBurst((RectTransform)UI.Get(AppScreen.Home).transform, ThemeManager.Instance.Current);
+        yield return Wait(0.5f);
+        yield return Shot("cini_effect");
+        ThemeManager.Instance.EndPreview();
+        Data.Journey(GameLanguage.Turkish).CurrentGuesses.Clear();
+
         yield return WordChain();
         Finish(kill: false);
     }
@@ -213,16 +255,14 @@ public class FeatureTour : MonoBehaviour
     {
         UI.Show(AppScreen.Home);
         yield return Wait(0.8f);
-        var homeChain = Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri");
-        Check(homeChain.Count == 1, "no 'Kelime Zinciri' button on Home");
-        var homeScroll = UI.Get(AppScreen.Home).GetComponentInChildren<ScrollRect>();
-        if (homeChain.Count > 0)
-        {
-            Reveal(homeChain[0]);
-            yield return Wait(0.3f);
-            yield return Shot("home_chain_button");
-            yield return Press(homeChain[0], "Kelime Zinciri");
-        }
+        Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == 0, "Kelime Zinciri should no longer be a Home button");
+        var free = Buttons(UI.Get(AppScreen.Home), "Serbest Oyun");
+        Check(free.Count >= 1, "no 'Serbest Oyun' card on Home");
+        if (free.Count > 0)
+            yield return Press(free[0], "Serbest Oyun");
+        yield return Wait(0.8f);
+        yield return Shot("free_play_popup");
+        yield return PressPopup("Kelime Zinciri");
         yield return Wait(0.8f);
         Check(UI.Current == AppScreen.WordChain, "Kelime Zinciri button did not open the screen");
         yield return Shot("chain_start");
@@ -277,7 +317,7 @@ public class FeatureTour : MonoBehaviour
         yield return Shot("chain_small");
         UI.Show(AppScreen.Home);
         yield return Wait(0.6f);
-        homeScroll = UI.Get(AppScreen.Home).GetComponentInChildren<ScrollRect>();
+        var homeScroll = UI.Get(AppScreen.Home).GetComponentInChildren<ScrollRect>();
         yield return Shot("home_small_top");
         if (homeScroll != null) homeScroll.verticalNormalizedPosition = 0;
         yield return Wait(0.4f);

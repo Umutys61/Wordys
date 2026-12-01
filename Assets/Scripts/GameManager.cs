@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using Wordys.Core;
@@ -119,7 +120,9 @@ public class GameManager : MonoBehaviour
             saved = new ThemeTrialState
             {
                 Language = trialLanguage,
-                Word = new JourneyWordPicker(wordManager.Answers).Pick(Array.Empty<string>(), new System.Random())
+                // Each theme's trial gets its own word, so a second trial is not already solved.
+                Word = new JourneyWordPicker(wordManager.Answers).Pick(
+                    Data.Themes.Trials.Values.Where(t => t?.Word != null).Select(t => t.Word).ToList(), new System.Random())
             };
             Data.Themes.Trials[id] = saved;
             store.MarkDirty();
