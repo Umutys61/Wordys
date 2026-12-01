@@ -5,19 +5,19 @@ Aynı kaynak arşivleriyle rapor ve veri dosyaları yeniden üretilebilir.
 
 | Dil | Hedef | Bulunan | Bulunamayan | Kapsama |
 | --- | ---: | ---: | ---: | ---: |
-| Türkçe | 2080 | 2052 | 28 | %98,65 |
-| İngilizce | 2080 | 2063 | 17 | %99,18 |
+| Türkçe | 2072 | 2043 | 29 | %98,60 |
+| İngilizce | 2073 | 2057 | 16 | %99,23 |
 
 ## Türkçe kapsamındaki artış
 
-Birebir başlıklardaki önceki üretim 1891 anlam veriyordu. 161 anlam eklendi.
+Birebir başlıklardaki önceki üretim 1884 anlam veriyordu. 159 anlam eklendi.
 
 | Yöntem | Eklenen |
 | --- | ---: |
 | Türkçe madde onarımı veya kısaltması | 92 |
 | Vikisözlük maddesindeki açık eş anlam | 1 |
 | boşluksuz Viki anlam satırı | 18 |
-| tek adımlı Vikisözlük göndermesi | 24 |
+| tek adımlı Vikisözlük göndermesi | 22 |
 | şapka farkı | 26 |
 
 ## Türkçe listesinde anlamı bulunamayan kelimeler
@@ -26,7 +26,7 @@ Birebir başlıklardaki önceki üretim 1891 anlam veriyordu. 161 anlam eklendi.
 | --- | ---: | --- |
 | Gönderme var, hedefte uygun doğrudan anlam yok | 2 | DÜNYEVİ, ZEKA |
 | Küçük harfli anlam uzun veya yetersiz; büyük harfli eşsesli ayrı | 1 | BİLMECE |
-| Türkçe anlam 110 karakter, biçim veya içerik filtresini geçmedi | 20 | ASTIM, BÜYÜ, FİNANSE, ISTAKOZ, KARAOKE, KRİKET, KURUL, MAKYAJ, METEOR, MOTİVE, NANE, OYSA, ÖRTBAS, SİLİKON, TARIM, TENİS, TUTUKLU, VAFTİZ, YAZILIM, YULAF |
+| Türkçe anlam 110 karakter, biçim veya içerik filtresini geçmedi | 21 | ASTIM, BÜYÜ, FİNANSE, ISTAKOZ, KARAOKE, KARTEL, KRİKET, KURUL, MAKYAJ, METEOR, MOTİVE, NANE, OYSA, ÖRTBAS, SİLİKON, TARIM, TENİS, TUTUKLU, VAFTİZ, YAZILIM, YULAF |
 | Türkçe dil bölümü yok | 1 | BURGER |
 | Vikisözlük maddesi yok | 4 | ALAŞAĞI, AYLARCA, ÇITIR, ZIVIR |
 
@@ -43,7 +43,6 @@ KIDDO
 KIDNEY
 MOVIE
 RADAR
-REHAB
 TENNIS
 TOWARD
 UNLESS
@@ -90,7 +89,6 @@ WHOEVER
 - **KASE** — [kâse](https://tr.wiktionary.org/wiki/k%C3%A2se?oldid=5012356#Türkçe)
 - **MAHALLİ** — [mahallî](https://tr.wiktionary.org/wiki/mahall%C3%AE?oldid=5245502#Türkçe)
 - **MAHKUM** — [mahkûm](https://tr.wiktionary.org/wiki/mahk%C3%BBm?oldid=5941345#Türkçe)
-- **MAKİNA** — [makina](https://tr.wiktionary.org/wiki/makina?oldid=4080642#Türkçe) → [makine](https://tr.wiktionary.org/wiki/makine?oldid=5905144#Türkçe)
 - **MEKAN** — [mekân](https://tr.wiktionary.org/wiki/mek%C3%A2n?oldid=4715235#Türkçe)
 - **MERKEZİ** — [merkezî](https://tr.wiktionary.org/wiki/merkez%C3%AE?oldid=5345874#Türkçe)
 - **MÜLTECİ** — [mülteci](https://tr.wiktionary.org/wiki/m%C3%BClteci?oldid=6027322#Türkçe) → [sığınmacı](https://tr.wiktionary.org/wiki/s%C4%B1%C4%9F%C4%B1nmac%C4%B1?oldid=6027336#Türkçe)
@@ -107,7 +105,6 @@ WHOEVER
 - **TARİHİ** — [tarihî](https://tr.wiktionary.org/wiki/tarih%C3%AE?oldid=5951630#Türkçe)
 - **TEZGAH** — [tezgâh](https://tr.wiktionary.org/wiki/tezg%C3%A2h?oldid=5680921#Türkçe)
 - **TORPİDO** — [torpido](https://tr.wiktionary.org/wiki/torpido?oldid=5942746#Türkçe) → [torpido gözü](https://tr.wiktionary.org/wiki/torpido%20g%C3%B6z%C3%BC?oldid=4847865#Türkçe)
-- **VELET** — [velet](https://tr.wiktionary.org/wiki/velet?oldid=6020209#Türkçe) → [çocuk](https://tr.wiktionary.org/wiki/%C3%A7ocuk?oldid=5904870#Türkçe)
 - **YEGANE** — [yegâne](https://tr.wiktionary.org/wiki/yeg%C3%A2ne?oldid=5952863#Türkçe)
 - **YERYÜZÜ** — [yeryüzü](https://tr.wiktionary.org/wiki/yery%C3%BCz%C3%BC?oldid=6016474#Türkçe) → [yer kabuğu](https://tr.wiktionary.org/wiki/yer%20kabu%C4%9Fu?oldid=6016475#Türkçe)
 - **ZİYARET** — [Ziyaret](https://tr.wiktionary.org/wiki/Ziyaret?oldid=5939271#Türkçe)
@@ -118,8 +115,8 @@ Yerel takvim 1 Aralık 2026–30 Kasım 2027. Gün 1 listenin ilk kelimesidir. O
 
 | Dil | Takvimdeki tekil kelime | İncelenen gün | Anlamı eksik gün | Tekrarlanan kelime |
 | --- | ---: | ---: | ---: | ---: |
-| Türkçe | 780 | 365 | 0 | 0 |
-| İngilizce | 780 | 365 | 0 | 0 |
+| Türkçe | 772 | 365 | 0 | 0 |
+| İngilizce | 773 | 365 | 0 | 0 |
 
 ### Türkçe · anlamı bulunmayan günler
 
@@ -157,17 +154,17 @@ Yalnızca bu üretimde eklenen anlamlar arasından seçim yapıldı. Rastgelelik
 - **KUNDUZ** — Kemirgenlerden, su kıyılarında yaşayan, yuvalar ve su setleri kuran bir hayvan (Castor fiber). [kunduz](https://tr.wiktionary.org/wiki/kunduz?oldid=5964595#Türkçe)
 - **MAHALLİ** — Yöresel. [mahallî](https://tr.wiktionary.org/wiki/mahall%C3%AE?oldid=5245502#Türkçe)
 - **MAKALE** — Siyasal, ekonomik ve toplumsal konuları açıklayıcı veya yorumlayıcı niteliği olan gazete veya dergi yazısı. [makale](https://tr.wiktionary.org/wiki/makale?oldid=5919919#Türkçe)
-- **MAKİNA** — Bir alet veya taşıtın hareket etmesini sağlayan mekanizma. [makine](https://tr.wiktionary.org/wiki/makine?oldid=5905144#Türkçe)
 - **MANGAL** — İçine kor konulan, ısınmaya ya da yemek pişirmeye yarayan, üstü açık ve ayaklı kap. [mangal](https://tr.wiktionary.org/wiki/mangal?oldid=5962651#Türkçe)
+- **MARİNA** — Küçük teknelerin ve yatların barınabilmeleri için bir liman içinde ayrılan deniz alanı, yat limanı. [marina](https://tr.wiktionary.org/wiki/marina?oldid=5655325#Türkçe)
 - **MARKET** — Her türlü yiyecek maddesi, temizlik malzemesi ile gereçlerin satıldığı dükkân. [market](https://tr.wiktionary.org/wiki/market?oldid=5960041#Türkçe)
-- **MEKAN** — Bulunulan yer. [mekân](https://tr.wiktionary.org/wiki/mek%C3%A2n?oldid=4715235#Türkçe)
-- **NİKAH** — Bir erkekle bir kadının evlilik birliği kurmasını sağlayacak yasal işlem, evlilik akdi, akit. [nikâh](https://tr.wiktionary.org/wiki/nik%C3%A2h?oldid=5962975#Türkçe)
-- **PEDER** — Çocuğu olan erkek. [baba](https://tr.wiktionary.org/wiki/baba?oldid=5904933#Türkçe)
-- **RÜZGAR** — Havanın yer değiştirmesiyle oluşan esinti. [rüzgâr](https://tr.wiktionary.org/wiki/r%C3%BCzg%C3%A2r?oldid=6016264#Türkçe)
-- **SİNCAP** — Sincapgillerden, ağaç kovuklarında yaşayan, meyveyle beslenen, kuyruğu uzun bir tür memeli. [sincap](https://tr.wiktionary.org/wiki/sincap?oldid=5918518#Türkçe)
-- **SOMON** — Kemikli balıklardan, hem denizde hem tatlı sularda yaşayan, irice bir balık. [somon balığı](https://tr.wiktionary.org/wiki/somon%20bal%C4%B1%C4%9F%C4%B1?oldid=5905922#Türkçe)
-- **SOSİS** — Etin baharatla yoğurulduktan sonra hayvan bağırsağı içine doldurulmasıyla hazırlanan bir yiyecek türü. [sosis](https://tr.wiktionary.org/wiki/sosis?oldid=4213284#Türkçe)
+- **MEKTUP** — Birine çoğunlukla posta yoluyla gönderilen, zarfa konulmuş yazılı kâğıt; name, varakpare. [mektup](https://tr.wiktionary.org/wiki/mektup?oldid=5960132#Türkçe)
+- **OKSİJEN** — Atom numarası 8 olan, hidrojenle birleşerek suyu oluşturan, havada beşte bir oranında bulunan gaz. [oksijen](https://tr.wiktionary.org/wiki/oksijen?oldid=5918533#Türkçe)
+- **PENGUEN** — Güney Kutbu'nda yaşayan, iyi yüzen, deniz hayvanlarıyla beslenen kısa kanatlı deniz kuşu. [penguen](https://tr.wiktionary.org/wiki/penguen?oldid=5918755#Türkçe)
+- **SALATA** — Genellikle bazı çiğ ot ve sebzelerle yapılan, yemeklerle birlikte yenen yiyecek. [salata](https://tr.wiktionary.org/wiki/salata?oldid=5962980#Türkçe)
+- **SİNYAL** — Bir şey bildirmek için verilen işaret, imlem. [sinyal](https://tr.wiktionary.org/wiki/sinyal?oldid=5672347#Türkçe)
+- **SORUMLU** — Üstüne aldığı ya da yaptığı işlerden dolayı hesap vermek zorunda olan, sorumluluk taşıyan (kişi). [sorumlu](https://tr.wiktionary.org/wiki/sorumlu?oldid=5920057#Türkçe)
+- **SÜREÇ** — Belli bir düzen veya zaman içinde tekrarlanan, ilerleyen, gelişen olay ve hareketler dizisi. [süreç](https://tr.wiktionary.org/wiki/s%C3%BCre%C3%A7?oldid=4250338#Türkçe)
 - **ŞAHIS** — Kadın veya erkeğe verilen genel ad. [kişi](https://tr.wiktionary.org/wiki/ki%C5%9Fi?oldid=5905062#Türkçe)
 - **ŞAHİN** — Atmacagillerden, Avrupa ve Asya'nın çalılık, dağ ve ormanlarında yaşayan yırtıcı kuş. [şahin](https://tr.wiktionary.org/wiki/%C5%9Fahin?oldid=5964930#Türkçe)
-- **VERİCİ** — Veren, verme yanlısı olan kimse. [verici](https://tr.wiktionary.org/wiki/verici?oldid=5658287#Türkçe)
+- **VİRÜS** — Hastalık yapıcı, bakterilerden daha küçük, yaşamak için bir başka hücrenin içine girmek zorunda olan parazit. [virüs](https://tr.wiktionary.org/wiki/vir%C3%BCs?oldid=5972350#Türkçe)
 - **YEGANE** — Biricik, tek. [yegâne](https://tr.wiktionary.org/wiki/yeg%C3%A2ne?oldid=5952863#Türkçe)

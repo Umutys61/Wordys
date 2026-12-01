@@ -12,3 +12,5 @@ KAST	Kasıt, amaç; Hindistan'da doğuştan belirlenen toplumsal sınıf.
 REZALET	Alçaklık; utanılacak ve gülünecek iş, ayıp.
 BENZİN	Ham petrolden elde edilen ve motorda yakıt olarak kullanılabilen bir hidrokarbon.
 PATATES	Patlıcangillerden, toprak altındaki yumruları yenen bir bitki; bu bitkinin yumrusu.
+ŞEBEKE	Birbirine bağlı yollar, hatlar ya da kişilerden oluşan ağ.
+TROPİK	Ekvatorun iki yanındaki sıcak bölgeye ait olan.

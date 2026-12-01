@@ -5,7 +5,6 @@ ABOARD	On a ship, train, plane or other vehicle.
 ABROAD	To or in a foreign country.
 ABSENCE	The state of being absent.
 ABSURD	Inconsistent with reason or logic or common sense.
-ABUSE	Treat badly.
 ACADEMY	A secondary school (usually private).
 ACCENT	Distinctive manner of oral expression.
 ACCEPT	Consider or hold as true.
@@ -100,7 +99,6 @@ ATTEND	Be present at (meetings, church services, university), etc.
 ATTIC	Floor consisting of open space at the top of a house just below roof; often used for storage.
 AUCTION	A variety of bridge in which tricks made in excess of the contract are scored toward game.
 AUDIO	The audible part of a transmitted signal.
-AUGUST	The month following July and preceding September.
 AUNT	The sister of your father or mother; the wife of your uncle.
 AUNTIE	The sister of your father or mother; the wife of your uncle.
 AUTHOR	Writes (books or stories or articles or the like) professionally (for pay).
@@ -191,7 +189,6 @@ BLINK	Briefly shut the eyes.
 BLISS	A state of extreme happiness.
 BLOCK	A solid piece of something (usually having flat rectangular sides).
 BLOND	Being or having light colored skin and hair and usually blue or grey eyes.
-BLONDE	A person with fair skin and hair.
 BLOOD	The red fluid that the heart pumps through the body.
 BLOOM	Produce or yield flowers.
 BLOW	A powerful stroke with the fist or a weapon.
@@ -223,6 +220,7 @@ BRAND	A name given to a product or service.
 BRASS	An alloy of copper and zinc.
 BRAVE	Possessing or displaying courage; able to face and deal with danger or fear without flinching.
 BRAVO	An exclamation used to praise a performance.
+BREACH	A failure to perform some promised act or obligation.
 BREAD	Food made from dough of flour or meal and usually raised with yeast or baking powder and then baked.
 BREAK	Terminate.
 BREATH	The process of taking in and expelling air during breathing.
@@ -279,6 +277,7 @@ CAPABLE	(Usually followed by `of') having capacity or ability.
 CAPITAL	Assets available for use in the production of further assets.
 CAPTAIN	An officer holding a rank below a major but above a lieutenant.
 CAPTURE	Succeed in representing or expressing something intangible.
+CARBON	A thin paper coated on one side with a dark waxy substance (often containing carbon).
 CARD	A card certifying the identity of the bearer.
 CARE	Feel concern or interest.
 CAREER	The particular occupation for which you are trained.
@@ -560,7 +559,6 @@ DRIVER	The operator of a motor vehicle.
 DRONE	An aircraft without a pilot on board, often controlled from the ground.
 DROP	Let fall to the ground.
 DROWN	Cover completely or make imperceptible.
-DUMMY	A person who does not talk.
 DUMP	Throw away as refuse.
 DUST	Fine powdery material such as dry earth or pollen that can be blown about in the air.
 DUSTY	Covered with a layer of dust.
@@ -628,6 +626,7 @@ EXTRA	More than is needed, desired, or required.
 EXTREME	Of the greatest possible degree or extent or intensity.
 FACE	The front of the human head from the forehead to the chin and ear to ear.
 FACT	A piece of information about circumstances that exist or events that have occurred.
+FACTOR	Anything that contributes causally to a result.
 FACTORY	A plant consisting of one or more buildings with facilities for manufacturing.
 FAIL	Fail to do something; leave something undone.
 FAILURE	An act that fails.
@@ -736,7 +735,6 @@ FRIDGE	A refrigerator in which the coolant is pumped around by an electric motor
 FRIEND	A person you know well and regard with affection and trust.
 FRONT	The side that is forward or prominent.
 FROST	Ice crystals forming a white deposit (especially on objects outside).
-FROZEN	Turned into ice; affected by freezing or by long and severe cold.
 FRUIT	The ripened reproductive body of a seed plant.
 FULL	Containing as much or as many as is possible or normal.
 FULLY	To the greatest degree or extent; completely or entirely; (`full' in this sense is used as a combining form).
@@ -911,7 +909,6 @@ INDEED	In truth (often tends to intensify).
 INFORM	Impart knowledge of some fact, state or affairs, or event to.
 INJURY	Any physical damage to the body caused by violence or accident or fracture etc.
 INNER	Located inward.
-INSANE	Afflicted with or characteristic of mental derangement.
 INSIDE	Within a building.
 INSIST	Be emphatic or resolute and refuse to budge.
 INSTANT	A very short time (as the time it takes the eye to blink or the heart to beat).
@@ -945,7 +942,6 @@ JUSTICE	The quality of being just or fair.
 KARMA	(Hinduism and Buddhism) the effects of a person's actions that determine his destiny in his next incarnation.
 KEEP	Keep in a certain state, position, or activity; e.g., "keep clean".
 KICK	Drive or propel with the foot.
-KIDNAP	Take away to an undisclosed location against their will and usually in order to extract a ransom.
 KILL	Cause to die; put to death, usually intentionally or knowingly.
 KIND	A category of things distinguished by some common characteristic or quality.
 KINDLY	Showing or motivated by sympathy and understanding and generosity.
@@ -972,7 +968,6 @@ LAST	Immediately past.
 LATE	Being or occurring at an advanced period of time or after a usual or expected time.
 LATELY	In the recent past.
 LATER	Happening at a time subsequent to a reference time.
-LATEST	Up to the immediate present; most recent or most up-to-date.
 LAUGH	Produce laughter.
 LAUNCH	Set up or found.
 LAUNDRY	Garments or white goods that can be cleaned by laundering.
@@ -983,7 +978,6 @@ LEADER	A person who rules or guides or inspires others.
 LEAGUE	An association of sports teams that organizes matches for its members.
 LEARN	Gain knowledge or skills.
 LEASE	Let for money.
-LEAST	Smallest in amount, degree, or importance.
 LEATHER	An animal skin made smooth and flexible by removing the hair and then tanning.
 LEAVE	Go away from a place.
 LECTURE	A speech that is open to the public.
@@ -1026,7 +1020,6 @@ LOOK	Perceive with attention; direct one's gaze towards.
 LOOSE	Not firmly attached or not fitting tightly.
 LORD	Terms referring to the Judeo-Christian God.
 LOSE	Fail to keep or to maintain; cease to have, either physically or in an abstract sense.
-LOSER	A contestant who loses the contest.
 LOSS	Something that is lost.
 LOUD	Characterized by or producing sound of great volume or intensity.
 LOUDLY	With relatively high volume.
@@ -1059,6 +1052,7 @@ MANAGER	Someone who controls resources and expenditures.
 MANKIND	All of the living human inhabitants of the earth.
 MANNER	How something is done or how it happens.
 MANSION	(Astrology) one of 12 equal areas into which the zodiac is divided.
+MANUAL	A small handbook.
 MARINE	Of or relating to the sea.
 MARK	Attach a tag or label to.
 MARKET	The world of commercial activity where goods and services are bought and sold.
@@ -1084,6 +1078,7 @@ MEAT	The flesh of animals (including fishes and birds and snails) used as food.
 MEDAL	An award for winning a championship or commemorating some other event.
 MEDIA	A means or instrumentality for storing or communicating information.
 MEDICAL	Relating to the study or practice of medicine.
+MEDIUM	A means or instrumentality for storing or communicating information.
 MEET	Come together.
 MEMBER	Anything that belongs to a set or class.
 MEMORY	Something that is remembered.
@@ -1251,8 +1246,8 @@ PEACH	A soft, juicy fruit with fuzzy skin and a hard stone in the center.
 PEANUT	Underground pod of the peanut vine.
 PEARL	A smooth lustrous round structure inside the shell of a clam or oyster; much valued as a jewel.
 PENALTY	The act of punishing.
+PENCIL	A thin cylindrical pointed writing implement; a rod of marking substance encased in wood.
 PENNY	A coin worth one cent or one hundredth of a British pound.
-PEOPLE	(Plural) any group of human beings (men or women or children) collectively.
 PEPPER	Add pepper to.
 PERCENT	A proportion in relation to a whole (which is usually the amount per hundred).
 PERFECT	Being complete of its kind and without defect or blemish.
@@ -1358,7 +1353,6 @@ PROTECT	Shield from danger, injury, destruction, or damage.
 PROTEST	Utter words of protest.
 PROUD	Feeling self-respect or pleasure in something by which you measure your self-worth.
 PROVE	To show that something is true by giving evidence.
-PROVEN	Established beyond doubt.
 PROVIDE	Give something useful or necessary to.
 PSYCHIC	A person apparently sensitive to things beyond the natural range of perception.
 PUBLIC	Not private; open to or concerning the people as a whole.
@@ -1371,6 +1365,7 @@ PURE	Free of extraneous elements of any kind.
 PURPLE	Of a color intermediate between red and blue.
 PURPOSE	An anticipated outcome that is intended or that guides your planned actions.
 PURSE	A container used for carrying money and small personal items or accessories (especially by women).
+PURSUE	Carry out or participate in an activity; be involved in.
 PUSH	Move with force, "He pushed the table into a corner".
 PUZZLE	Be a mystery or bewildering to.
 QUALITY	An essential and distinguishing attribute of something or someone.
@@ -1633,7 +1628,6 @@ SKIN	A natural protective body covering and site of the sense of touch.
 SKIRT	Cloth covering that forms the part of a garment below the waist.
 SKULL	The bony skeleton of the head of vertebrates.
 SLACK	Not tense or taut.
-SLAVE	A person who is owned by someone.
 SLEEP	Be asleep.
 SLEEPY	Ready to fall asleep.
 SLICE	A share of something.
@@ -1938,6 +1932,7 @@ UNKNOWN	Not known.
 UNLIKE	Marked by dissimilarity.
 UNTIE	Undo the ties of.
 UNUSUAL	Not usual or common or ordinary.
+UPBEAT	Pleasantly (even unrealistically) optimistic.
 UPPER	The topmost one of two.
 UPSET	Disturb the balance or stability of.
 UPSIDE	The highest or uppermost side of anything.
@@ -2042,7 +2037,6 @@ WORKER	A person who works at a specific occupation.
 WORLD	Everything that exists anywhere.
 WORRY	Be worried, concerned, anxious, troubled, or uneasy.
 WORSHIP	The activity of worshipping.
-WORST	(Superlative of `bad') most wanting in quality or value or condition.
 WORTH	Worthy of being treated in a particular way.
 WORTHY	Having worth or merit or value; being honorable or admirable.
 WOUND	An injury to living tissue (especially an injury involving a cut or break in the skin).

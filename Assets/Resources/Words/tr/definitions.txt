@@ -55,6 +55,7 @@ ALAY	Herhangi bir törende veya gösteride yer alan topluluk, kalabalık.
 ALBAY	Rütbesi yarbay ile tuğgeneral arasında bulunan ve asıl görevi alay komutanlığı olan üstsubay, miralay.
 ALBÜM	Fotoğraf, pul vb.ni dizip saklamaya yarayan bir defter türü; resimlik.
 ALÇAK	Yerden uzaklığı az olan, yüksek karşıtı.
+ALERJİ	Birtakım yiyecek, ilaç, toz, koku vb.ne hastalık derecesinde gösterilen aşırı tepki.
 ALET	Bir el işini veya mekanik bir işi gerçekleştirmek için özel olarak yapılmış nesne.
 ALEV	Yanan maddelerin veya gazların türlü biçimlerdeki ışıklı uzantısı.
 ALFA	Yunan alfabesinin birinci harfi (büyük Α, küçük α). Türkçe'deki /a/ sesine karşılık gelir.
@@ -99,6 +100,7 @@ ARTI	Toplama işleminde + işaretinin adı, zait.
 ARTİST	Sanatçı.
 ARZU	İstek, dilek.
 ASANSÖR	İnsanları, yükleri bir yapının bir katından ötekine çıkarıp indiren, elektrikle işleyen araç.
+ASGARİ	En az, en aşağı, en düşük, en alt, minimal.
 ASIL	Bir şeyin kendisi, örnek, kopya karşıtı.
 ASİL	Soylu.
 ASİSTAN	Yardımcı.
@@ -260,7 +262,6 @@ BÖBREK	Kandaki zararlı maddeleri süzüp idrar olarak salan, çift organdan he
 BÖCEK	Istakoza benzer, uzunluğu 30-40 santimetre kadar olan, sarı renkli, kısa kıskaçlı, yenilen bir deniz hayvanı.
 BÖLGE	Vücut yüzeyinde sınırları belli herhangi bir bölüm.
 BÖLÜK	Bir binanın belli bir hizmete veya bir kimsenin, bir ailenin oturmasına ayrılmış olan bölümlerinden her biri.
-BUDALA	Zekâca geri olan, alık.
 BUGÜN	İçinde bulunulan gün.
 BUĞDAY	Buğdaygillerden, un yapımında kullanılan tanelerini taşıyan çiçekleri olan, tek yıllık otsu bitki.
 BUHAR	Isı etkisiyle sıvıların kimi katı maddelerin geçtikleri gaz durumu, islim, istim.
@@ -379,7 +380,6 @@ DAVACI	Dava eden kişi.
 DAVALI	Soruncalı.
 DAVET	Çağrı, çağırma.
 DAVUL	Üyük ve enlice bir kasnağın iki yanına deri geçirilerek yapılan, tokmak ve değnekle çalınan çalgı.
-DAYAK	Bir insanı veya bir hayvanı dövme işi.
 DAYALI	Dayanarak, dayanmış bir biçimde.
 DAYI	Annenin erkek kardeşi.
 DEDE	Torunu olan erkek; büyükbaba, büyükpeder, annenin ya da babanın babası.
@@ -458,7 +458,6 @@ DÖNEM	Belli özellikleri olan zaman parçası; periyot.
 DÖNÜK	Dönmüş, çevrilmiş.
 DÖRTLÜ	Dört parçadan oluşan, kendinde herhangi bir şeyden dört tane bulunan; murabba.
 DÖVÜŞ	Dövmek işi.
-DRAGON	Ejderha.
 DRAMA	Sahnede oynanmak için yazılmış oyun.
 DUDAK	Ağzın, dişleri örten ve dışarıya doğru az veya çok kıvrılan üst ve alt kenarlarından her biri; lep.
 DUMAN	Bir maddenin yanması ile çıkan ve içinde katı zerrelerle buğu bulunan değişik renklerde gaz.
@@ -558,7 +557,6 @@ FARE	Sıçangillerden, küçük vücutlu, kemirgen, memeli hayvan.
 FARK	Üstelik.
 FARZ	Yapmak zorunda kalınan şey, boyun borcu.
 FASULYE	Fasulyegillerden; barbunya, çalı, ayşekadın, horoz, dermason vb. türleri bulunan bitki.
-FAŞİST	Faşizm yanlısı olan (kimse, görüş vb.).
 FATURA	Satılan bir malın cinsini, miktarını ve fiyatını bildirmek için satıcının alıcıya verdiği hesap pusulası.
 FAVORİ	Yüzün iki yanında, saçın devamı olarak bırakılan sakal demeti, duluk, faul.
 FAYDA	Yarar.
@@ -819,7 +817,6 @@ IZGARA	Metal çubukların, ağaç dallarının aralıklı sıralanmasıyla yapı
 İNCE	Kendi cinsinden olanlara göre, dar ve kalınlığı az olan.
 İNCİ	Yanlışlığı sebebiyle gülünç olan söz veya cümle.
 İNEK	Dişi sığır.
-İNFAZ	Bir kararı, bir yargıyı yerine getirme, uygulama, yargı sonunda verilen kararın uygulanması.
 İNKAR	Kabul etmeme, tanımama.
 İNSAN	Huy ve ahlak yönünden üstün nitelikli kimse.
 İNSANİ	İnsanca.
@@ -874,7 +871,6 @@ KABUL	Bir şeye isteyerek veya istemeyerek razı olma.
 KABURGA	Eğe kemiklerinin oluşturduğu kafes.
 KABUS	Karabasan.
 KAÇAK	Bir kapalı kaptan, bir borudan sızan gaz veya sıvı, kaçıntı.
-KAÇIK	Dengesiz davranan kimse.
 KAÇINCI	Kaç soru sıfatının sıra biçimi.
 KADİFE	Üzeyi belirli uzunlukta bırakılmış ham madde lifleriyle kaplı, parlak, yumuşak kumaş; velur.
 KAFA	Hayvanlarda genellikle ağız, göz, burun, kulak vb. organların bulunduğu vücudun en ön bölümü.
@@ -929,7 +925,6 @@ KASIRGA	Rüzgâr çizelgesinde hızı 64 veya daha fazla deniz mili olan ve kuvv
 KAST	Kasıt, amaç; Hindistan'da doğuştan belirlenen toplumsal sınıf.
 KAŞIK	Sulu veya ufak taneli yiyecekleri ağza götürmeye yarayan saplı sofra aracı.
 KATI	Hoşgörüsüz, acımasız, merhametsiz, zalim olan.
-KATİL	İnsan öldüren kimse.
 KATİYEN	Hiçbir zaman.
 KATKI	Bir işin yapılmasına, gerçekleşmesine emek, bilgi, para vb. ile katılma, yardım.
 KAVANOZ	Plastik, cam vb. maddelerden yapılmış ağzı geniş, çeşitli boylarda kap.
@@ -1099,7 +1094,6 @@ KÜTÜK	Kalın ağaç gövdesi.
 LAHANA	Kat kat elbise giymiş kimse.
 LAKE	Lak ile cilalanmış.
 LAMBA	Kapı, pencere kenarlarına açılan, genellikle dik açılı girinti.
-LANET	Tanrı'nın sevgi ve ilgisinden mahrum olma, beddua.
 LASTİK	Ayakkabı üzerine giyilen kauçuktan pabuç.
 LAVABO	Lokanta, gar vb. yerlerde bu düzenin bulunduğu yer.
 LAYIK	Nitelikleri, özü, hareketleri, davranışlarıyla bir şeyi elde etmeye hak kazanmış olan.
@@ -1146,7 +1140,6 @@ MAJESTE	Hükümdarlara verilen san.
 MAKALE	Siyasal, ekonomik ve toplumsal konuları açıklayıcı veya yorumlayıcı niteliği olan gazete veya dergi yazısı.
 MAKARNA	İrmik veya una yumurta karıştırılarak hazırlanmış türlü biçimlerdeki kuru hamur.
 MAKAS	Birbirine komşu iki demir yolu hattını hemen bunların uzantısındaki üçüncü hatta bağlamaya yarayan alet.
-MAKİNA	Bir alet veya taşıtın hareket etmesini sağlayan mekanizma.
 MAKİNE	Bir alet veya taşıtın hareket etmesini sağlayan mekanizma.
 MAKUL	Akla uygun, akıllıca.
 MALİK	Sahip.
@@ -1171,7 +1164,6 @@ MASA	Ayaklar veya bir destek üzerine oturtulmuş tabladan oluşan mobilya.
 MASAJ	Vücut yüzeyinde çeşitli işlemler yapma biçiminde, iyileştirme, rahatlama ve bakım yöntemi.
 MASAL	Boşuna söylenmiş söz, örneklem.
 MASKE	Sorunların giderilmesi veya güzel görünmesi için cilde sürülen krem, macun vb. kozmetik ürünler.
-MASTER	Üniversite diplomasıyla doktora arasındaki akademik derece, yüksek lisans derecesi.
 MASUM	Suçsuz, günahsız kişi.
 MAVİ	Yeşil ile mor arasında bir renk, bulutsuz gökyüzünün rengi; mai.
 MAYA	Yoğurt, hamur ve benzeri yiyecekleri mayalamak için kullanılan madde, ferment.
@@ -1250,6 +1242,7 @@ MOTEL	İşlek kara yolları üzerinde yapılmış otel.
 MOTOR	Herhangi bir enerjiyi mekanik enerjiye dönüştüren düzenek.
 MÖSYÖ	Fransızcada erkeklere verilen bir san.
 MUAMELE	Yol, yöntem.
+MUAMMA	Bilmece.
 MUAYENE	Bir kimsenin hasta olup olmadığını veya hastalığın ne olduğunu araştırma.
 MUAZZAM	Alışılmışın sınırlarını aşan.
 MUCİZE	İnsanları hayran bırakan, tabiatüstü sayılan olay.
@@ -1292,6 +1285,7 @@ NASILSA	Herhangi bir sebeple veya bilinmeyen bir sebeple.
 NASİHAT	Öğüt.
 NAZİK	Başkalarına karşı saygılı davranan.
 NEDENSE	Bilinmeyen, belli olmayan bir sebep dolayısıyla; her nasılsa, her ne hikmetse, her nedense.
+NEDİME	Yüksek makamda bulunan kadınların yardımcısı olan hanım.
 NEFES	Soluk.
 NEFİS	Öz varlık, kişilik.
 NEFRET	Bir kimsenin kötülüğünü, mutsuzluğunu istemeye yönelik duygu.
@@ -1347,7 +1341,6 @@ ORTAM	Canlı bir varlığın içinde bulunduğu doğal veya maddi şartların b�
 OTEL	Yolcu ve turistlere geceleme, konaklama imkânı sağlamak amacıyla kurulmuş işletme.
 OTOBÜS	İçerisinde genellikle iki sıra hâlinde koltuk barındıran, 42 kişiye kadar yolcu taşıyabilen motorlu taşıt.
 OTOPARK	Taşıtların trafik bakımından uygun olan ve belli bir süre bırakıldıkları açık veya kapalı yer.
-OTOPSİ	Ölüm sebebini belirlemek amacıyla bir cesedi inceleme işi.
 OTORİTE	Yaptırma, yasak etme, emretme, itaat ettirme hakkı veya gücü, yetke, sulta, velayet.
 OTOSTOP	Bir yayanın yoldan geçen bir otomobili durdurarak binmesi ve gideceği yere para vermeden gitmesi.
 OTOYOL	Hızlı bir trafik akışı sağlamak amacıyla yapılan, çok şeritli, çift yönlü geniş yol, otoban.
@@ -1440,7 +1433,6 @@ PİZZA	Genellikle domates, zeytin, peynir karışımıyla hazırlanıp fırında
 PLAK	Metal nesne, plaka.
 PLAKA	Metal levha.
 PLAN	Bir işin, bir eserin gerçekleştirilmesi, bir konunun yolunda yürümesi için uyulması tasarlanan düzen.
-PLANET	Gezegen.
 PLASTİK	Isı ve basınç etkisiyle biçim verilen, organik veya sentetik olarak yapılan madde.
 PLAZMA	Kanda alyuvarlarla akyuvarların içinde bulunduğu sıvı, kan plazması.
 POLİS	Genellikle kasaba şehir gibi büyük yerleşim birimlerinde kamu düzenini, huzur ve güvenliği sağlayan teşkilat.
@@ -1521,7 +1513,6 @@ SAHİP	Herhangi bir vasfı olan kişi, ehil.
 SAHNE	Tanık olunan, gözlenen olay.
 SAHTE	Bir şeyin aslına benzetilerek yapılan, düzme, düzmece.
 SAKAL	Yetişkin erkeklerde yanak ve alt çenede çıkan kılların tümü.
-SAKAT	Vücudunda hasta veya eksik bir yanı olan, engelli, özürlü.
 SAKİN	Hareket etmeyen, kımıldamayan.
 SAKLI	Saklanmış olan.
 SALATA	Genellikle bazı çiğ ot ve sebzelerle yapılan, yemeklerle birlikte yenen yiyecek.
@@ -1606,7 +1597,6 @@ SINIF	Öğrencilerin yıllık öğrenime göre ayrıldıkları bölümlerden her
 SIRA	Yan yana, art arda olan şey, olay veya canlıların tümü.
 SIRF	Yalnızca.
 SIRT	İnsanlarda boyundan bele kadar uzanan üst bölüm.
-SISKA	Çok zayıf ve kuru, kaknem, arık.
 SIVI	Maddenin ana hallerinden biri, katı durumdan ısı ve basınç sonucunda genleşerek geçtiği hâl, likit, mayi.
 SIYRIK	Çarpma veya vurma sonucunda vücutta hafifçe kazınmış, zedelenmiş, soyulmuş, kanamış yer; sıyrıntı.
 SIZINTI	Sızan şey.
@@ -1700,11 +1690,11 @@ SÜVARİ	Tekil bir atlı asker veya bu atlı askerlerin oluşturduğu birlikleri
 ŞANTAJ	Bir çıkar için bir kimseyi, kendisiyle ilgili gözden düşürücü bir haberi yayma tehdidiyle korkutma.
 ŞAPKA	Keçe, hasır, kumaş, ip vb. ile yapılan başlık.
 ŞAPLAK	"Şap" diye ses çıkaran tokat.
-ŞAPŞAL	Aptalca davranışlarda bulunan, alık kimse.
 ŞARJ	Yükleme.
 ŞARKI	Klasik Türk Müziği'nde aşk üzerine söylenen, nakaratı ve ara nağmesi olan parça.
 ŞART	Olması başka durumların gerçekleşmesini gerektiren şey.
 ŞAŞKIN	Düşünceleri dağılmış, karışmış, ne yapacağını bilemez duruma gelmiş.
+ŞEBEKE	Birbirine bağlı yollar, hatlar ya da kişilerden oluşan ağ.
 ŞEFKAT	Koruma, acıma ve esirgeme duygusu ile karışık olan sevgi, sevecenlik, müşfiklik.
 ŞEFTALİ	Gülgillerden, ılıman bölgelerde yetişen, çiçekleri pembe renkli bir ağaç (Prunus persica).
 ŞEHİR	Nüfusunun çoğu ticaret, sanayi, hizmet veya yönetimle ilgili işlerle uğraşan, yerleşim alanı.
@@ -1722,9 +1712,9 @@ SÜVARİ	Tekil bir atlı asker veya bu atlı askerlerin oluşturduğu birlikleri
 ŞİRİN	Sevimli, cana yakın, sevimli, sevecen, tatlı, hoş.
 ŞİRKET	İktisadî ve sosyal birleşme sonunda meydana gelen işletme.
 ŞİŞE	İçerisine sıvı konulan, cam veya plastikten yapılmış, dar ağızlı uzun kap.
-ŞİŞMAN	Deri altında fazla yağ toplanması sebebiyle vücudun her yanı şişkin görünen (kimse).
 ŞOFÖR	Sürücü.
 ŞÖHRET	Ün.
+ŞÖMİNE	Odalarda, genellikle duvar kenarlarında tuğla veya taştan yapılmış, bacası olan yer; ocak.
 ŞÖVALYE	Derebeylik düzeninde soyluluk unvanlarının en alt basamağı.
 ŞÖYLE	Aşağı yukarı, takrîben.
 ŞUBAT	Artık yıllarda yirmi dokuz, diğer aylarda ise yirmi sekiz gün çeken yılın ikinci ayı.
@@ -1741,6 +1731,7 @@ TAHMİN	Akla, bazı verilere veya sezgiye dayanarak gelecek bir şeyi, olayı ke
 TAHMİNİ	Göz kararı.
 TAHRİK	Bir kişiyi, kötü iş yapması için harekete geçirme, kışkırtma.
 TAHRİP	Kırıp dökme.
+TAHSİS	Bir şeyi bir kişiye veya bir yere ayırma.
 TAHTA	Çeşitli işlerde kullanılmak üzere düz, enlice, uzun ve az kalın biçimde işlenmiş ağaç parçası.
 TAKAS	Değiş tokuş.
 TAKDİM	Bir şeyi karşılıksız olarak birine verme, sunma.
@@ -1862,6 +1853,7 @@ TRAJEDİ	Konusunu efsanelerden veya tarihsel olaylardan alan, acıklı sonuçlar
 TRAJİK	Trajedi ile ilgili.
 TRAVMA	Sarsıntı.
 TREN	Demir yolunda yolcu ve yük taşımakta kullanılan, bir veya birkaç lokomotif tarafından çekilen vagonlar dizisi.
+TROPİK	Ekvatorun iki yanındaki sıcak bölgeye ait olan.
 TUĞLA	Balçığın kalıplara dökülüp pişirilmesiyle yapılan ve duvar örmekte kullanılan yapı malzemesi.
 TUHAF	Acayip.
 TURA	Tuğra.
@@ -1926,7 +1918,6 @@ VEBA	Hasta sıçanlardan insana geçen bir mikrobun oluşturduğu bulaşıcı, �
 VEDA	Ayrılırken birbirine esenlik dileme.
 VEFAT	Ölüm.
 VEKİL	Bir görevde, asıl görevlinin yerine bakan kimse.
-VELET	Bebeklik ile erginlik arasındaki gelişme döneminde bulunan oğlan veya kız.
 VELİAHT	Bir hükümdarın ölümünden veya tahttan çekilmesinden sonra tahta geçmeye aday olan kimse.
 VERGİ	Bir kişinin doğuştan sahip olduğu iyi vasıf.
 VERİ	Bilgi, data.

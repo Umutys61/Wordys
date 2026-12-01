@@ -134,3 +134,5 @@ WEIRD	Strikingly odd or unusual.
 WHALE	A large marine mammal that breathes air through a blowhole.
 WHEAT	A grain crop whose seeds are ground to make flour for bread and other foods.
 WHEEL	A round part that turns on an axle, allowing a vehicle or machine to move.
+CARBON	A chemical element found in coal, diamonds and all living things.
+MEDIUM	In the middle in size, amount or degree; not large or small.
