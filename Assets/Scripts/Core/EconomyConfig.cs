@@ -1,3 +1,7 @@
+using System;
+using System.Reflection;
+using Newtonsoft.Json.Linq;
+
 namespace Wordys.Core
 {
     /// <summary>
@@ -44,6 +48,78 @@ namespace Wordys.Core
         public int InterstitialEvery = 4;
         public int InterstitialRewardedCooldownSeconds = 120;
 
-        public static EconomyConfig Default => new EconomyConfig();
+        private static JObject remote;
+
+        /// <summary>The built-in numbers with the last valid Remote Config values laid over them (a fresh copy each call).</summary>
+        public static EconomyConfig Default
+        {
+            get
+            {
+                var config = new EconomyConfig();
+                if (remote != null)
+                    Overlay(config, remote);
+                return config;
+            }
+        }
+
+        /// <summary>
+        /// Takes a JSON object keyed by field name, e.g. {"WinBase":12,"LoginRewards":[20,30,40,50,60,90]}.
+        /// All or nothing: unknown keys, wrong types or negative numbers reject the whole text and the previous
+        /// values stay. An empty text clears the overrides. Returns whether the text was accepted.
+        /// </summary>
+        public static bool ApplyRemote(string json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                remote = null;
+                return true;
+            }
+            try
+            {
+                if (!(JToken.Parse(json) is JObject parsed))
+                    return false;
+                Overlay(new EconomyConfig(), parsed);
+                remote = parsed;
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private static void Overlay(EconomyConfig target, JObject values)
+        {
+            foreach (var pair in values)
+            {
+                var field = typeof(EconomyConfig).GetField(pair.Key, BindingFlags.Public | BindingFlags.Instance);
+                if (field == null)
+                    throw new FormatException("Unknown economy key " + pair.Key);
+
+                if (field.FieldType == typeof(int))
+                    field.SetValue(target, NonNegative(pair.Value));
+                else if (field.FieldType == typeof(string))
+                    field.SetValue(target, pair.Value.Type == JTokenType.String ? (string)pair.Value : throw new FormatException(pair.Key));
+                else if (field.FieldType == typeof(int[]))
+                {
+                    if (!(pair.Value is JArray array) || array.Count == 0)
+                        throw new FormatException(pair.Key);
+                    var list = new int[array.Count];
+                    for (int i = 0; i < list.Length; i++)
+                        list[i] = NonNegative(array[i]);
+                    field.SetValue(target, list);
+                }
+            }
+        }
+
+        private static int NonNegative(JToken token)
+        {
+            if (token.Type != JTokenType.Integer)
+                throw new FormatException("Not an integer: " + token);
+            int value = (int)token;
+            if (value < 0)
+                throw new FormatException("Negative: " + value);
+            return value;
+        }
     }
 }

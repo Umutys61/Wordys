@@ -54,7 +54,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PopupController popupController;
     [SerializeField] private MainMenuController mainMenuController;
 
-    private readonly EconomyConfig economy = EconomyConfig.Default;
+    private EconomyConfig economy => EconomyConfig.Default;
 
     private GameLanguage language;
     private int wordLength = 5;

@@ -42,6 +42,22 @@
         "com.google.external-dependency-manager": "1.2.190"
       }
     },
+    "com.google.firebase.crashlytics": {
+      "version": "file:firebase/com.google.firebase.crashlytics-14.2.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.firebase.app": "14.2.0"
+      }
+    },
+    "com.google.firebase.remote-config": {
+      "version": "file:firebase/com.google.firebase.remote-config-14.2.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.firebase.app": "14.2.0"
+      }
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,

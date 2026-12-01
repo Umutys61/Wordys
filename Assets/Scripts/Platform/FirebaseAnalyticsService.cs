@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using Firebase;
 using Firebase.Analytics;
+using Firebase.Crashlytics;
 using Firebase.Extensions;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ public class FirebaseAnalyticsService : IAnalytics
             if (Services.Ads != null)
                 Services.Ads.OnStateChanged += ApplyConsent; // consent form answered, privacy options changed
             ready = true;
+            RemoteEconomy.Start();
             while (queued.Count > 0)
             {
                 var (name, parameters) = queued.Dequeue();
@@ -58,6 +60,8 @@ public class FirebaseAnalyticsService : IAnalytics
         if (storageGranted == granted)
             return;
         storageGranted = granted;
+        try { Crashlytics.IsCrashlyticsCollectionEnabled = granted; }
+        catch (Exception e) { Debug.LogWarning($"Crashlytics switch failed: {e.Message}"); }
         var on = Firebase.Analytics.ConsentStatus.Granted;
         var off = Firebase.Analytics.ConsentStatus.Denied;
         FirebaseAnalytics.SetConsent(new Dictionary<ConsentType, Firebase.Analytics.ConsentStatus>

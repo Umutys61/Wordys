@@ -7,6 +7,22 @@ _Son güncelleme: 2026-12-01_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 1 Ara (7) · Crashlytics + Remote Config + API 36 (commit'li, Android test derlemesi başarılı)
+- Umut "yapalım" dedi. Yapılanlar (ayrı commit; GPT'nin işi commit'e GİRMEDİ). Test derlemesi: 0 hata, Crashlytics + Remote Config gradle'a girdi:
+  `Packages/manifest.json` + `tools/get_firebase.ps1` → crashlytics + remote-config 14.2.0 (tgz'ler `Packages/firebase/`, git'te yok);
+  `Platform/RemoteEconomy.cs` (anahtar `economy`, JSON; 12 saatte bir çeker, bir sonraki açılışta etkin; hepsi ya da hiçbiri);
+  `EconomyConfig.ApplyRemote` + `Default` artık güncel kopya döndürüyor (GameManager/DailyRewardPopup önbelleği kaldırıldı) + 10 test;
+  Crashlytics toplama rıza durumuna bağlı (`ApplyConsent`); gizlilik politikasına TR+EN bölüm; `BuildScript` + `ProjectSettings` hedef API 36 sabit.
+- Umut Play veri güvenliği + Reklam Kimliği beyanını ve AdMob GDPR'ı yaptı/doğruladı (Avrupa tüzüğü mesajı yayında). Kalan: Crashlytics sembol yüklemesi (IL2CPP) AAB 1.0.1'de denenecek;
+  Remote Config `economy` parametresi Umut'ta isteğe bağlı. Test derlemesi `AndroidResolverDependencies.xml`'e `.dev` bundleId yazar → commit'ten önce geri alınmalı.
+
+## 1 Ara (6) · Genel eksik incelemesi (Umut sordu)
+- Ana klasörde (main) **kimin olduğu belli olmayan, commit'lenmemiş iş** var (27 dosya + `chain_extra.txt` TR 13.9k / EN 122k kelime):
+  zincirde her uzunlukta kelime (EN'de tek harfli A / I dahil), "çıkmaz" kuralı → `Blocked`, tema kazanma efektleri (gece "moonlight" vb.),
+  `accentText` koyulaştırma, **Klasik'e yeniden gradyan zemin + "glow" süsü** (Umut 29 Kas'ta REDDETMİŞTİ). `dotnet test`: 364/365, `ThemeTests` 1 hata.
+  Umut'a soruldu: bu iş kimin, alınacak mı. Karar gelene kadar dokunulmadı.
+- Yayına kalan engeller + öneriler Umut'a liste olarak sunuldu (reklam/IAP cihaz teşhisi, AAB 1.0.1, Crashlytics, zor mod vb.).
+
 ## 1 Ara (5) · Codex 17+18 birleşti, mod seçimi Oyun Modları'nda (karar A)
 - `codex/zincir-3` (ce2a6fa, 17'yi içerir) → yerel dal `entegrasyon/zincir-17-18`, çakışmasız. 360 test, derleme 0 hata, analitik 0 hata. **main'e ALINMADI** (Umut onayı bekliyor).
 - **Karar A (Umut):** zincir modları ayrı lobi ekranında değil, doğrudan Oyun Modları penceresinin KELİME ZİNCİRİ bölümünde:

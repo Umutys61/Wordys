@@ -6,7 +6,7 @@ using Wordys.Core;
 /// <summary>7-day login calendar (spec §7.2): days 1–6 give coins, day 7 a chest.</summary>
 public class DailyRewardPopup : Popup
 {
-    private static readonly EconomyConfig Economy = EconomyConfig.Default;
+    private static EconomyConfig Economy => EconomyConfig.Default;
 
     public override Color? Accent => (Color)new Color32(0xE0, 0xA0, 0x1A, 255);
     public override Icon? Badge => Icon.Gift;

@@ -8,7 +8,7 @@ $version = "14.2.0"
 $dir = Join-Path $root "Packages\firebase"
 New-Item -ItemType Directory -Force $dir | Out-Null
 
-foreach ($name in "app", "analytics") {
+foreach ($name in "app", "analytics", "crashlytics", "remote-config") {
     $file = "com.google.firebase.$name-$version.tgz"
     $target = Join-Path $dir $file
     if (Test-Path $target) { Write-Host "ok  $file"; continue }
