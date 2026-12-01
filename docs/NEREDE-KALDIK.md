@@ -19,6 +19,8 @@ _Son güncelleme: 2026-11-30_
   kurulu olduğu soruldu (.dev test APK'sı mı, Play dahili test mi) — mağaza/reklam teşhisi buna bağlı. Telefon bağlanınca logcat.
 - ✅ "ads/" = oyundaki Reklamları Kaldır rozeti (video + beyaz çizgi). Yeni `Icon.NoAds` (`6361e44`).
 - ✅ Umut "bütün daireler/kapsüller En Popüler etiketi gibi olsun" dedi → UIKit.Tag + Pill/IconBadge/bildirim/sayaç düz (`6361e44`), turda kontrol edildi.
+- AdMob durumu "İnceleme gerekli" (1 Ara): uygulama Play'e bağlanıp onaylanana kadar gerçek reklam yok; herkese açık olmadığı için onay muhtemelen üretimde.
+  Ara çözüm: telefonu AdMob test cihazı yap. app-ads.txt: `umutys61.github.io` deposu YOK (kontrol edildi) → Umut boş depoyu açacak, dosyayı ben ekleyeceğim; Play'de web sitesi = https://umutys61.github.io
 - Umut Play dahili test sürümünü kullanıyor (gerçek reklam kimlikleri). Teşhis için USB + logcat istendi; AdMob tarafı (uygulama Play'e bağlı mı, onay, test cihazı) kontrol edilecek.
 - 5 harf eşiği: önerim 16 (6 → 61, 7 → 151), Umut kararsız.
 
