@@ -20,7 +20,7 @@ _Son güncelleme: 2026-11-30_
 - ✅ "ads/" = oyundaki Reklamları Kaldır rozeti (video + beyaz çizgi). Yeni `Icon.NoAds` (`6361e44`).
 - ✅ Umut "bütün daireler/kapsüller En Popüler etiketi gibi olsun" dedi → UIKit.Tag + Pill/IconBadge/bildirim/sayaç düz (`6361e44`), turda kontrol edildi.
 - AdMob durumu "İnceleme gerekli" (1 Ara): uygulama Play'e bağlanıp onaylanana kadar gerçek reklam yok; herkese açık olmadığı için onay muhtemelen üretimde.
-  Ara çözüm: telefonu AdMob test cihazı yap. app-ads.txt: `umutys61.github.io` deposu YOK (kontrol edildi) → Umut boş depoyu açacak, dosyayı ben ekleyeceğim; Play'de web sitesi = https://umutys61.github.io
+  Ara çözüm: telefonu AdMob test cihazı yap. ✅ app-ads.txt: `Umutys61/umutys61.github.io` deposu açıldı (Umut izniyle, git kimlik bilgisiyle API), dosya + Wordys'e yönlendiren index yayında. Umut'a kalan: Play'de web sitesi = https://umutys61.github.io, AdMob'da app-ads.txt kontrolü. AdMob mağaza bağlama: "bulunamadı" → üretimde. Ödüllü reklam: ödülsüz kalmıyor, sorun yok. IAP: telefonda fiyat görünüyor mu, sorulacak/denenecek.
 - Umut Play dahili test sürümünü kullanıyor (gerçek reklam kimlikleri). Teşhis için USB + logcat istendi; AdMob tarafı (uygulama Play'e bağlı mı, onay, test cihazı) kontrol edilecek.
 - 5 harf eşiği: önerim 16 (6 → 61, 7 → 151), Umut kararsız.
 
