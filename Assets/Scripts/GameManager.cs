@@ -347,8 +347,6 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        Achievements.RecordWin(Data, guesses, Mode == PlayMode.Journey && CurrentLevel != null && CurrentLevel.IsHard,
-            roundHints.Used);
         EndRound(result);
     }
 
@@ -520,6 +518,7 @@ public class GameManager : MonoBehaviour
             result.ShareText = ShareText.BuildRound(language, result.Level, wordLength, gridManager.Guesses,
                 gridManager.RowStates, result.Won, result.MaxGuesses, result.Word);
         RecordQuest(result);
+        RecordAchievements(result);
         SaveStore.Instance.MarkDirty();
         if (archiveRound != null)
             Services.Analytics?.Log("daily_archive_end", ("won", result.Won), ("guesses", result.GuessesUsed));
@@ -551,6 +550,32 @@ public class GameManager : MonoBehaviour
             WordLength = wordLength
         };
         WeeklyQuests.RecordRound(Data.Quests, DateTime.Now, kind, result.Won, context, QuestRewards.HighestLevel(Data));
+    }
+
+    /// <summary>Every finished round (won or lost, any mode) goes to the achievements once.</summary>
+    private void RecordAchievements(RoundResult result)
+    {
+        bool sawYellow = false;
+        foreach (var row in gridManager.RowStates)
+            if (row != null && Array.IndexOf(row, LetterState.WrongPlace) >= 0)
+                sawYellow = true;
+
+        Achievements.RecordRound(Data, new AchievementRound
+        {
+            Won = result.Won,
+            Mode = archiveRound != null ? AchievementMode.DailyArchive
+                : Mode == PlayMode.Daily ? AchievementMode.Daily
+                : Mode == PlayMode.FreePlay ? AchievementMode.FreePlay
+                : AchievementMode.Journey,
+            Language = result.Language,
+            WordLength = result.Word != null ? result.Word.Length : wordLength,
+            GuessesUsed = result.GuessesUsed,
+            MaxGuesses = result.MaxGuesses,
+            IsHard = Mode == PlayMode.Journey && CurrentLevel != null && CurrentLevel.IsHard,
+            UsedHint = roundHints != null && roundHints.Used,
+            SawYellow = sawYellow,
+            LocalTime = DateTime.Now
+        });
     }
 
     private void ShowResult(RoundResult result)

@@ -27,16 +27,25 @@ public class AchievementsScreen : ScreenBase
     {
         new Category { Key = "ach_cat_words", Icon = Icon.Grid, Color = new Color32(0x12, 0xA8, 0x6B, 255),
             Metrics = new[] { AchievementMetric.WordsFound, AchievementMetric.SolvedInTwo, AchievementMetric.SolvedInOne, AchievementMetric.NoHintWins } },
+        new Category { Key = "ach_cat_mastery", Icon = Icon.Target, Color = new Color32(0x0E, 0x8F, 0x86, 255),
+            Metrics = new[] { AchievementMetric.ClutchWins, AchievementMetric.BestSharpStreak, AchievementMetric.NoYellowWin } },
         new Category { Key = "ach_cat_streaks", Icon = Icon.Flame, Color = new Color32(0xE8, 0x6A, 0x1E, 255),
             Metrics = new[] { AchievementMetric.BestJourneyStreak } },
         new Category { Key = "ach_cat_hard", Icon = Icon.Bolt, Color = new Color32(0xD8, 0x3A, 0x6E, 255),
             Metrics = new[] { AchievementMetric.HardLevelsWon } },
-        new Category { Key = "ach_cat_chapters", Icon = Icon.Gift, Color = new Color32(0x2F, 0x6F, 0xD8, 255),
+        new Category { Key = "ach_cat_chapters", Icon = Icon.Trophy, Color = new Color32(0x2F, 0x6F, 0xD8, 255),
             Metrics = new[] { AchievementMetric.ChaptersCompleted } },
         new Category { Key = "ach_cat_daily", Icon = Icon.Calendar, Color = new Color32(0x14, 0x9C, 0xB8, 255),
             Metrics = new[] { AchievementMetric.DailyWordsPlayed, AchievementMetric.BestDailyStreak } },
+        new Category { Key = "ach_cat_habit", Icon = Icon.Gift, Color = new Color32(0xE0, 0x8A, 0x12, 255),
+            Metrics = new[] { AchievementMetric.BestLoginStreak, AchievementMetric.WeeklyChests, AchievementMetric.ChestsOpened } },
         new Category { Key = "ach_cat_explore", Icon = Icon.Star, Color = new Color32(0x7A, 0x4F, 0xD6, 255),
-            Metrics = new[] { AchievementMetric.FreePlaySixWins, AchievementMetric.FreePlaySevenWins, AchievementMetric.ThemesOwned } },
+            Metrics = new[] { AchievementMetric.LengthsSolved, AchievementMetric.LongWins, AchievementMetric.FreePlayWins,
+                AchievementMetric.FreePlaySixWins, AchievementMetric.FreePlaySevenWins, AchievementMetric.Bilingual } },
+        new Category { Key = "ach_cat_collection", Icon = Icon.Palette, Color = new Color32(0xC4, 0x4F, 0xB0, 255),
+            Metrics = new[] { AchievementMetric.ThemesOwned, AchievementMetric.VocabularyWords } },
+        new Category { Key = "ach_cat_secret", Icon = Icon.Lock, Color = new Color32(0x5A, 0x60, 0x78, 255),
+            Metrics = new[] { AchievementMetric.NightWin, AchievementMetric.EarlyWin, AchievementMetric.LuckyHardWin } },
     };
 
     private static readonly Color Bronze = new Color32(0xD9, 0x8A, 0x4E, 255);
@@ -73,7 +82,9 @@ public class AchievementsScreen : ScreenBase
         Summary();
         foreach (var cat in Categories)
         {
-            var defs = Achievements.All.Where(a => cat.Metrics.Contains(a.Metric)).ToList();
+            // In the category's metric order, then by target (tiers I, II, III one after another).
+            var defs = Achievements.All.Where(a => cat.Metrics.Contains(a.Metric))
+                .OrderBy(a => System.Array.IndexOf(cat.Metrics, a.Metric)).ThenBy(a => a.Target).ToList();
             if (defs.Count == 0)
                 continue;
             UIKit.SectionLabel(list, L.Get(cat.Key));
@@ -126,6 +137,8 @@ public class AchievementsScreen : ScreenBase
         var lang = GameSettings.Language;
         bool claimable = Achievements.CanClaim(d, a);
         bool claimed = Achievements.IsClaimed(d, a);
+        // Hidden achievements stay a mystery ("???", lock) until they are unlocked.
+        bool secret = a.Hidden && !Achievements.IsUnlocked(d, a);
 
         var card = UIKit.FlatCard(list, "surface", a.Id, alpha: claimed ? 0.55f : 1f);
         var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -136,18 +149,22 @@ public class AchievementsScreen : ScreenBase
         row.childForceExpandWidth = false;
         row.childForceExpandHeight = false;
 
-        var badge = UIKit.IconBadge(card, cat.Icon, "accent", "accentText", BadgeSize);
+        var badge = UIKit.IconBadge(card, secret ? Icon.Lock : cat.Icon, "accent", "accentText", BadgeSize);
         UIKit.TintBadge(badge, claimed ? Color.Lerp(cat.Color, Color.gray, 0.6f) : cat.Color);
 
         var texts = UIKit.VStack(card, 6, null, "Texts", TextAnchor.MiddleLeft);
         UIKit.Size(texts, flexibleWidth: 1);
         var nameLine = UIKit.HStack(texts, 12, null, "Name", TextAnchor.MiddleLeft, expandWidth: false);
         nameLine.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        var name = UIKit.Label(nameLine, a.Name(lang), 36, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
+        var name = UIKit.Label(nameLine, secret ? "???" : a.Name(lang), 36, "textPrimary", TextAlignmentOptions.Left, FontStyles.Bold);
         name.textWrappingMode = TextWrappingModes.NoWrap;
         TierChip(nameLine, a);
 
-        if (claimable || claimed)
+        if (secret)
+        {
+            UIKit.Label(texts, L.Get("ach_secret_desc"), 28, "textSecondary", TextAlignmentOptions.Left, FontStyles.Italic);
+        }
+        else if (claimable || claimed)
         {
             UIKit.Label(texts, a.Description(lang), 28, "textSecondary", TextAlignmentOptions.Left);
         }
