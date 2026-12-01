@@ -342,3 +342,5 @@ E. ✅ Ses/dokunma cilası: durum sesli kutu açılışı, yükselen melodi, yan
   - Play'de `theme_kalp` ürünü açılmalı (49,99 TL, metin `docs/store/iap-products.md`'de).
 - ✅ Ayarlar'a "Bizi değerlendir" satırı eklendi; Play sayfasını açıyor.
 - Sırada: AAB 1.0.1 (code 2).
+
+- 2 Ara: Klasik düğme yazısı eskisi gibi beyaz (#FFFFFF). Beyaz/yeşil kontrastı 2.5 (WCAG 4.5 altı); ThemePackTests Klasik için 2.5 eşiği kullanıyor. İstenirse accent koyulaştırılır.
