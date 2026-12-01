@@ -21,7 +21,9 @@ namespace Wordys.Core
                 rare.Add(entry.Letter);
         }
 
+        public bool IsRareEnding(string word) => rare.Contains(word[word.Length - 1]);
+
         public int Points(string word) => word.Length + (word.Length == 7 ? 4 : word.Length == 6 ? 2 : 0)
-            + (rare.Contains(word[word.Length - 1]) ? 3 : 0);
+            + (IsRareEnding(word) ? 3 : 0);
     }
 }

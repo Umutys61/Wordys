@@ -22,14 +22,23 @@ namespace Wordys.Core
         private readonly WordChainScoring scoring;
         public WordChainMode Mode { get; }
         public int Score { get; private set; }
-        public float Seconds { get; private set; } = 90;
+        public float Seconds { get; private set; }
+        public int PlayerLinks { get; private set; }
+        public bool ComputerTurn { get; private set; }
+        public bool WonVersus { get; private set; }
+        internal bool Settled { get; set; }
         public int Lives { get; private set; } = 3;
-        public bool Complete => Mode == WordChainMode.Classic ? words.Count >= Target
-            : Mode == WordChainMode.Timed ? Seconds <= 0 : Lives <= 0;
+        public bool Complete => Mode switch
+        {
+            WordChainMode.Classic => words.Count >= Target,
+            WordChainMode.Endless => Lives <= 0,
+            WordChainMode.Versus => WonVersus || Lives <= 0 || Seconds <= 0,
+            _ => Seconds <= 0
+        };
 
         public void Advance(float seconds)
         {
-            if (Mode == WordChainMode.Timed && !Complete && seconds > 0)
+            if (Mode != WordChainMode.Classic && Mode != WordChainMode.Endless && !ComputerTurn && !Complete && seconds > 0)
                 Seconds = Math.Max(0, Seconds - seconds);
         }
 
@@ -41,6 +50,7 @@ namespace Wordys.Core
             this.language = language;
             this.dictionary = dictionary;
             Mode = mode;
+            Seconds = mode == WordChainMode.Versus ? 15 : 90;
             this.scoring = scoring ?? new WordChainScoring(dictionary);
             used.Add(starter);
             words.Add(starter);
@@ -48,7 +58,7 @@ namespace Wordys.Core
 
         public WordChainMove TryAdd(string text)
         {
-            if (Complete)
+            if (Complete || ComputerTurn || Settled)
                 return WordChainMove.Complete;
 
             string word = LanguageInfo.ToUpper((text ?? "").Trim().Normalize(), language);
@@ -58,21 +68,55 @@ namespace Wordys.Core
                 return WordChainMove.WrongLetter;
             if (used.Contains(word))
                 return Mistake(WordChainMove.Repeated);
-            if (language == GameLanguage.Turkish && word[word.Length - 1] == 'Ğ')
-                return WordChainMove.DeadEnd;
+            if (!ValidEnding(word))
+                return Mode == WordChainMode.Versus ? Mistake(WordChainMove.DeadEnd) : WordChainMove.DeadEnd;
 
             used.Add(word);
             Score += scoring.Points(word);
-            if (Mode == WordChainMode.Timed)
+            PlayerLinks++;
+            if (Mode == WordChainMode.Timed || Mode == WordChainMode.Daily)
                 Seconds += 3;
+            ComputerTurn = Mode == WordChainMode.Versus;
 
             words.Add(word);
             return WordChainMove.Added;
         }
 
+        public string PlayComputer(ILookup<char, string> answers, Random rng)
+        {
+            if (!ComputerTurn || Complete || Settled)
+                return null;
+
+            var candidates = answers[NextLetter].Where(word => !used.Contains(word) && ValidEnding(word)).ToList();
+            ComputerTurn = false;
+            if (candidates.Count == 0)
+            {
+                WonVersus = true;
+                return null;
+            }
+
+            bool tryHard = rng.Next(10) == 0;
+            var preferred = tryHard ? candidates.Where(scoring.IsRareEnding).ToList()
+                : candidates.Where(word => !scoring.IsRareEnding(word)).ToList();
+            if (preferred.Count == 0)
+                preferred = candidates;
+            // Answer lists are ordered by frequency within each length. Keep the five shortest/commonest.
+            var shortlist = preferred.OrderBy(word => word.Length).Take(5).ToList();
+            string pick = shortlist[rng.Next(shortlist.Count)];
+            used.Add(pick);
+            words.Add(pick);
+            Seconds = 15;
+            return pick;
+        }
+
+        public string HintWord(IEnumerable<string> answers) =>
+            answers.FirstOrDefault(word => word[0] == NextLetter && !used.Contains(word) && ValidEnding(word));
+
+        private bool ValidEnding(string word) => language != GameLanguage.Turkish || word[word.Length - 1] != 'Ğ';
+
         private WordChainMove Mistake(WordChainMove move)
         {
-            if (Mode == WordChainMode.Endless)
+            if (Mode == WordChainMode.Endless || Mode == WordChainMode.Versus)
                 Lives--;
             return move;
         }

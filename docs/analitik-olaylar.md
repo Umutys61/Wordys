@@ -37,8 +37,9 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `theme_trial_start` | Tema denemesi açıldığında veya sürdürüldüğünde. | `theme=kalp`, `origin=shop` veya `themes`, `resumed=false` | `GameManager.cs` |
 | `tutorial_done` | İlk Yolculuk turu (rehberli) bittiğinde, bir kez. | `won=true`, `guesses=4` | `GameManager.cs:479` |
 | `tutorial_step` | İlk açılışın her adımında. | `step`: `language_shown` (+`suggested=tr`), `language` (+`lang=tr`, `suggested=true`), `type`, `colors`, `keepgoing` | `AppUI/Popups/LanguagePopup.cs:26,43`, `AppUI/FirstRoundGuide.cs:141` |
-| `word_chain_end` | Tur tamamlandığında veya ekrandan çıkıldığında, tur başına bir kez. | `lang=tr`, `mode=classic/timed/endless`, `words=3` (eklenen kelime), `complete=false`, `score=17`, `record=true` | `AppUI/Screens/WordChainScreen.cs` |
-| `word_chain_start` | Yeni bir zincir başladığında. | `lang=en`, `mode=classic/timed/endless` | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_end` | Tur tamamlandığında veya ekrandan çıkıldığında, tur başına bir kez. | `lang=tr`, `mode=classic/timed/endless/versus/daily`, `words=3` (eklenen kelime), `complete=false`, `score=17`, `record=true`, `won=true` (yalnız versus) | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_start` | Yeni bir zincir başladığında. | `lang=en`, `mode=classic/timed/endless/versus/daily` | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_share` | Günlük Zincir sonucunda Paylaş düğmesine dokunulduğunda. | `mode=daily` | `AppUI/Screens/WordChainScreen.cs` |
 
 ## Altın kaynakları ve harcamaları
 
@@ -51,6 +52,7 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | Giriş | `coin_pack` | Altın paketi teslim edildiğinde | `Core/Entitlements.cs:69` |
 | Giriş | `daily_win` | Bugünün kelimesi çözüldüğünde | `GameManager.cs:331` |
 | Giriş | `free_play_win` | Serbest Oyun turu kazanıldığında | `GameManager.cs:323` |
+| Giriş | `word_chain` | Zincir turu ödülü verildiğinde. Yerel gün başına en fazla 120 altın. | `Core/WordChainState.cs` |
 | Giriş | `level_win` | Yolculuk seviyesi kazanıldığında | `Core/JourneyProgress.cs:32` |
 | Giriş | `login` | Giriş takviminin 1–6. gün ödülü alındığında | `AppUI/Popups/DailyRewardPopup.cs:82` |
 | Giriş | `other` | Geliştirme ekran görüntüsü turu altın eklediğinde | `DevTools/ScreenshotTour.cs:100`, varsayılanı `CoinManager.cs:41` |

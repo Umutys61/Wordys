@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -95,6 +96,128 @@ namespace Wordys.Core.Tests
             Assert.That((state.Best(lang, mode).Score, state.Best(lang, mode).Length), Is.EqualTo((18, 5)));
             Assert.That(state.Best(GameLanguage.English, mode).Score, Is.Zero);
             Assert.That(state.Best(lang, WordChainMode.Endless).Length, Is.Zero);
+        }
+
+        [Test]
+        public void ComputerSkipsUsedWordsAndWinsOrLosesOnTheCorrectTurn()
+        {
+            var words = new[] { "CART", "TACO", "OATH", "HOME", "ECHO", "ONCE", "OTTER" };
+            var answers = words.ToLookup(word => word[0]);
+            var scoring = new WordChainScoring(words);
+            string Run(int seed)
+            {
+                var round = new WordChainRound(GameLanguage.English, "CART", words.ToHashSet(), WordChainMode.Versus, scoring);
+                round.Advance(14);
+                Assert.That(round.TryAdd("TACO"), Is.EqualTo(WordChainMove.Added));
+                round.Advance(20);
+                Assert.That(round.Seconds, Is.EqualTo(1));
+                Assert.That(round.TryAdd("OATH"), Is.EqualTo(WordChainMove.Complete));
+                var pick = round.PlayComputer(answers, new Random(seed));
+                Assert.That(pick, Is.AnyOf("OATH", "ONCE", "OTTER"));
+                Assert.That(round.Seconds, Is.EqualTo(15));
+                Assert.That(round.PlayerLinks, Is.EqualTo(1));
+                round.Advance(15);
+                Assert.That(round.Complete, Is.True);
+                Assert.That(round.WonVersus, Is.False);
+                return pick;
+            }
+            Assert.That(Run(123), Is.EqualTo(Run(123)));
+
+            var loop = new[] { "CART", "TARC" };
+            var won = new WordChainRound(GameLanguage.English, "CART", loop.ToHashSet(), WordChainMode.Versus);
+            won.TryAdd("TARC");
+            Assert.That(won.PlayComputer(loop.ToLookup(word => word[0]), new Random(1)), Is.Null);
+            Assert.That(won.WonVersus && won.Complete, Is.True);
+
+            var lost = new WordChainRound(GameLanguage.English, "CART", loop.ToHashSet(), WordChainMode.Versus);
+            for (int i = 0; i < 3; i++)
+                Assert.That(lost.TryAdd("TAAA"), Is.EqualTo(WordChainMove.UnknownWord));
+            Assert.That(lost.Complete, Is.True);
+            Assert.That(lost.WonVersus, Is.False);
+        }
+
+        [TestCase(WordChainMode.Timed)]
+        [TestCase(WordChainMode.Endless)]
+        public void HighScoresPayAtMostFortyCoins(WordChainMode mode)
+        {
+            var words = Enumerable.Range(0, 40)
+                .Select(i => $"AAA{(char)('A' + i / 26)}{(char)('A' + i % 26)}AA").ToHashSet();
+            var round = new WordChainRound(GameLanguage.English, "AREA", words, mode);
+            foreach (string word in words)
+                Assert.That(round.TryAdd(word), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.Score, Is.GreaterThan(400));
+            var save = new SaveData();
+            int startingCoins = save.Coins;
+            Assert.That(WordChainState.Settle(save, round, GameLanguage.English, 1, DailyWord.Epoch).Coins,
+                Is.EqualTo(40));
+            Assert.That(save.Coins - startingCoins, Is.EqualTo(40));
+        }
+
+        [Test]
+        public void DailyHasStableSeedAndASingleAttemptAcrossLanguagesAndReload()
+        {
+            var date = DailyWord.Epoch.AddDays(19);
+            int day = DailyWord.DayNumber(date);
+            var starters = new[] { "CART", "POND", "PLUM", "TIME", "RAFT" };
+            Assert.That(WordChainState.DailyStarter(day, starters), Is.EqualTo("RAFT"));
+            Assert.That(WordChainState.DailyStarter(DailyWord.DayNumber(DateTime.SpecifyKind(date.AddHours(12), DateTimeKind.Utc)), starters),
+                Is.EqualTo(WordChainState.DailyStarter(day, starters)));
+            var save = SaveSerializer.Deserialize("{\"WordChain\":null}");
+            Assert.That(save.WordChain.StartDaily(day), Is.True);
+            save = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            Assert.That(save.WordChain.StartDaily(day), Is.False);
+            Assert.That(save.WordChain.StartDaily(day - 1), Is.False);
+            Assert.That(save.WordChain.StartDaily(day + 1), Is.True);
+        }
+
+        [Test]
+        public void RewardsCreditOnceRespectDailyCapAndCarryIntoQuestAndAchievements()
+        {
+            var now = DailyWord.Epoch;
+            while (WeeklyQuests.WeekNumber(now) % 8 != 0)
+                now = now.AddDays(1);
+            int day = DailyWord.DayNumber(now);
+            var save = new SaveData();
+            int before = save.Coins;
+            var words = new[] { "CART", "TREE", "EAST", "TIDE", "ECHO" }.ToHashSet();
+            (int Coins, bool LimitReached, bool Record) Play(WordChainMode mode, DateTime date)
+            {
+                var round = new WordChainRound(GameLanguage.English, "CART", words, mode);
+                foreach (string word in new[] { "TREE", "EAST", "TIDE", "ECHO" })
+                    round.TryAdd(word);
+                round.Advance(120);
+                var payout = WordChainState.Settle(save, round, GameLanguage.English, day, date);
+                Assert.That(WordChainState.Settle(save, round, GameLanguage.English, day, date).Coins, Is.Zero);
+                return payout;
+            }
+            Assert.That(Play(WordChainMode.Classic, now).Coins, Is.EqualTo(15));
+            Assert.That(Play(WordChainMode.Timed, now).Coins, Is.EqualTo(1));
+            Assert.That(Play(WordChainMode.Endless, now).Coins, Is.EqualTo(1));
+            var versus = new WordChainRound(GameLanguage.English, "CART", words, WordChainMode.Versus);
+            versus.TryAdd("TREE");
+            versus.PlayComputer(Array.Empty<string>().ToLookup(word => word[0]), new Random(2));
+            Assert.That(WordChainState.Settle(save, versus, GameLanguage.English, day, now).Coins, Is.EqualTo(25));
+            Assert.That(save.WordChain.StartDaily(day), Is.True);
+            Assert.That(Play(WordChainMode.Daily, now).Coins, Is.EqualTo(30));
+            Assert.That(Play(WordChainMode.Daily, now).Coins, Is.Zero);
+            Assert.That(save.WordChain.DailyLength, Is.EqualTo(4));
+            Assert.That(save.WordChain.DailyScore, Is.EqualTo(16));
+            for (int i = 0; i < 3; i++)
+                Assert.That(Play(WordChainMode.Classic, now).Coins, Is.EqualTo(15));
+            Assert.That(Play(WordChainMode.Classic, now), Is.EqualTo((3, true, false)));
+            save = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            Assert.That(save.Coins - before, Is.EqualTo(120));
+            Assert.That(Play(WordChainMode.Classic, now.AddDays(-1)).Coins, Is.Zero);
+            Assert.That(Play(WordChainMode.Classic, now.AddDays(1)).Coins, Is.EqualTo(15));
+            var quest = save.Quests.Entries.Single(entry => entry.Id == "chain_links");
+            Assert.That(quest.Progress, Is.EqualTo(25));
+            Assert.That(Achievements.IsUnlocked(save, Achievements.Get("chain_first")), Is.True);
+            Assert.That(Achievements.IsUnlocked(save, Achievements.Get("chain_ten")), Is.False);
+            Assert.That(Achievements.IsUnlocked(save, Achievements.Get("chain_versus")), Is.False);
+            save.WordChain.LongestPlayerChain = 10;
+            save.WordChain.VersusWins = 5;
+            Assert.That(Achievements.IsUnlocked(save, Achievements.Get("chain_ten")), Is.True);
+            Assert.That(Achievements.IsUnlocked(save, Achievements.Get("chain_versus")), Is.True);
         }
 
         [Test]

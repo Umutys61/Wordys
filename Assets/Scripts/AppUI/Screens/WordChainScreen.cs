@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,14 @@ public sealed class WordChainScreen : ScreenBase
 
     private RectTransform menu, game, results, chain, keys;
     private ScrollRect scroll;
+    private CanvasGroup keyboardInput;
+    private Button play, again, shareResult, shareMenu, hint;
+    private float thinkTime;
+    private int startDay, menuDay;
+    private readonly System.Random computerRandom = new System.Random();
+    private ILookup<char, string> answersByLetter;
+    private List<string> answers;
+    private static int Today => DailyWord.DayNumber(System.DateTime.Now);
     private TMP_Text score, status, feedback, modeHint, best, resultText;
     private readonly TMP_Text[] entry = new TMP_Text[WordChainRound.MaxLength];
     private readonly HashSet<string> dictionary = new HashSet<string>();
@@ -42,7 +51,8 @@ public sealed class WordChainScreen : ScreenBase
                 "surfaceAlt", "textPrimary");
         modeHint = UIKit.Label(menu, "", 34);
         best = UIKit.Label(menu, "", 30, "textSecondary");
-        UIKit.Button(menu, L.Get("word_chain_play"), StartRound);
+        play = UIKit.Button(menu, L.Get("word_chain_play"), StartRound);
+        shareMenu = UIKit.Button(menu, L.Get("share"), ShareDaily, "surfaceAlt", "textPrimary");
 
         var bar = UIKit.HStack(game, 12);
         score = UIKit.FitLabel(bar, "", 38);
@@ -59,9 +69,12 @@ public sealed class WordChainScreen : ScreenBase
         for (int i = 0; i < entry.Length; i++)
             entry[i] = Tile(row, "", i == 0, 80);
 
+        hint = UIKit.Button(game, L.Get("word_chain_hint"), ShowHint, "surfaceAlt", "textPrimary", BtnSize.Small);
         keys = UIKit.VStack(game, 6, null, "Keyboard");
+        keyboardInput = keys.gameObject.AddComponent<CanvasGroup>();
         resultText = UIKit.Label(results, "", 42);
-        UIKit.Button(results, L.Get("word_chain_again"), StartRound);
+        again = UIKit.Button(results, L.Get("word_chain_again"), StartRound);
+        shareResult = UIKit.Button(results, L.Get("share"), ShareDaily, "surfaceAlt", "textPrimary");
         UIKit.Button(results, L.Get("word_chain_modes"), ShowMenu, "surfaceAlt", "textPrimary");
     }
 
@@ -115,13 +128,41 @@ public sealed class WordChainScreen : ScreenBase
         modeHint.text = L.Get("word_chain_" + ModeCode) + "\n" + L.Get("word_chain_rules_" + ModeCode);
         var record = State.Best(language, mode);
         best.text = L.Get("word_chain_best", record.Score, record.Length);
+        if (mode == WordChainMode.Versus)
+            best.text += "\n" + L.Get("word_chain_versus_record", State.VersusWins, State.VersusLosses);
+        RefreshDailyMenu();
+    }
+
+    private void RefreshDailyMenu()
+    {
+        menuDay = Today;
+        bool available = mode != WordChainMode.Daily || State.CanStartDaily(menuDay);
+        var label = UIKit.ButtonLabel(play);
+        string playText = L.Get(available ? "word_chain_play" : "word_chain_daily_used");
+        if (label.text != playText)
+            label.text = playText;
+        play.interactable = available;
+        bool canShare = mode == WordChainMode.Daily && State.DailyDay == menuDay;
+        if (shareMenu.gameObject.activeSelf != canShare)
+            shareMenu.gameObject.SetActive(canShare);
+    }
+
+    private void ShareDaily()
+    {
+        var state = State;
+        if (!state.DailyDay.HasValue)
+            return;
+        string key = "word_chain_daily_share";
+        var text = L.Get(key, state.DailyDay.Value, state.DailyLength, state.DailyScore, ShareText.StoreUrl);
+        ShareService.ShareText(text);
+        Services.Analytics?.Log("word_chain_share", ("mode", "daily"));
     }
 
     private void LoadDictionary()
     {
         language = GameSettings.Language;
         string folder = $"Words/{LanguageInfo.Code(language)}";
-        var answers = new List<string>();
+        answers = new List<string>();
         var candidates = new List<string>();
         for (int length = WordChainRound.MinLength; length <= WordChainRound.MaxLength; length++)
         {
@@ -135,6 +176,7 @@ public sealed class WordChainScreen : ScreenBase
                 candidates.AddRange(words.GetRange(0, Mathf.Min(32, words.Count)));
         }
         scoring = new WordChainScoring(answers);
+        answersByLetter = answers.ToLookup(word => word[0]);
         starters = WordChainRound.PlayableStarters(candidates, answers);
     }
 
@@ -145,12 +187,38 @@ public sealed class WordChainScreen : ScreenBase
             modeHint.text = L.Get("word_chain_unavailable");
             return;
         }
-        starterIndex = starters.Count == 1 || starterIndex < 0 ? Random.Range(0, starters.Count)
-            : (starterIndex + Random.Range(1, starters.Count)) % starters.Count;
-        round = new WordChainRound(language, starters[starterIndex], dictionary, mode, scoring);
+        startDay = Today;
+        string starter;
+        if (mode == WordChainMode.Daily)
+        {
+            var state = State;
+            var before = (state.DailyDay, state.DailyFinished, state.DailyScore, state.DailyLength);
+            if (!state.StartDaily(startDay))
+            {
+                RefreshDailyMenu();
+                return;
+            }
+            if (!SaveStore.Instance.Save(flushToDisk: true))
+            {
+                (state.DailyDay, state.DailyFinished, state.DailyScore, state.DailyLength) = before;
+                modeHint.text = L.Get("word_chain_start_error");
+                return;
+            }
+            starter = WordChainState.DailyStarter(startDay, starters);
+        }
+        else
+        {
+            starterIndex = starters.Count == 1 || starterIndex < 0 ? Random.Range(0, starters.Count)
+                : (starterIndex + Random.Range(1, starters.Count)) % starters.Count;
+            starter = starters[starterIndex];
+        }
+        round = new WordChainRound(language, starter, dictionary, mode, scoring);
+        hint.gameObject.SetActive(mode != WordChainMode.Daily);
+        hint.interactable = SaveStore.Instance.Data.HintTokens > 0;
         menu.gameObject.SetActive(false);
         results.gameObject.SetActive(false);
         game.gameObject.SetActive(true);
+        SetKeyboardEnabled(true);
         UIKit.Clear(chain);
         AddRow(round.Words[0], false);
         draft = round.NextLetter.ToString();
@@ -189,9 +257,27 @@ public sealed class WordChainScreen : ScreenBase
         UIKit.EqualWidth(UIKit.Button(actions, L.Get("word_chain_add"), Submit, icon: Icon.Check));
     }
 
+    private bool PlayerTurn => round != null && !round.Complete && !round.ComputerTurn && !paused;
+
+    private void ShowHint()
+    {
+        if (!PlayerTurn || mode == WordChainMode.Daily || SaveStore.Instance.Data.HintTokens < 1)
+            return;
+        string word = round.HintWord(answersByLetter[round.NextLetter]) ?? round.HintWord(dictionary);
+        if (word == null)
+        {
+            feedback.text = L.Get("word_chain_no_hint");
+            return;
+        }
+        SaveStore.Instance.Data.HintTokens--;
+        SaveStore.Instance.MarkDirty();
+        hint.interactable = SaveStore.Instance.Data.HintTokens > 0;
+        feedback.text = L.Get("word_chain_hint_prefix", word.Substring(0, 2));
+    }
+
     private void TypeLetter(char letter)
     {
-        if (round == null || draft.Length >= WordChainRound.MaxLength)
+        if (!PlayerTurn || draft.Length >= WordChainRound.MaxLength)
             return;
         draft += letter;
         feedback.text = "";
@@ -200,7 +286,7 @@ public sealed class WordChainScreen : ScreenBase
 
     private void Delete()
     {
-        if (round == null || draft.Length <= 1)
+        if (!PlayerTurn || draft.Length <= 1)
             return;
         draft = draft.Substring(0, draft.Length - 1);
         feedback.text = "";
@@ -215,7 +301,7 @@ public sealed class WordChainScreen : ScreenBase
 
     private void Submit()
     {
-        if (round == null || draft.Length == 1)
+        if (!PlayerTurn || draft.Length == 1)
             return;
         var move = round.TryAdd(draft);
         if (move == WordChainMove.Added)
@@ -224,6 +310,12 @@ public sealed class WordChainScreen : ScreenBase
             draft = round.NextLetter.ToString();
             UpdateEntry();
             feedback.text = "";
+            if (round.ComputerTurn)
+            {
+                thinkTime = Random.Range(0.8f, 1.5f);
+                SetKeyboardEnabled(false);
+                hint.interactable = false;
+            }
             if (round.Complete && mode == WordChainMode.Classic)
             {
                 SfxPlayer.Instance?.Play(Sfx.Win);
@@ -247,9 +339,14 @@ public sealed class WordChainScreen : ScreenBase
         return label;
     }
 
-    private void AddRow(string word, bool linked)
+    private void AddRow(string word, bool linked, bool computer = false)
     {
         var row = UIKit.HStack(chain, 6, expandWidth: false);
+        if (mode == WordChainMode.Versus && linked)
+        {
+            var author = UIKit.FitLabel(row, L.Get(computer ? "word_chain_computer" : "word_chain_you"), 28, "textSecondary");
+            UIKit.Size(author, width: 180, height: 58);
+        }
         for (int i = 0; i < word.Length; i++)
             Tile(row, word[i].ToString(), (linked && i == 0) || i == word.Length - 1, 58);
         Canvas.ForceUpdateCanvases();
@@ -257,27 +354,65 @@ public sealed class WordChainScreen : ScreenBase
         scroll.verticalNormalizedPosition = 0;
     }
 
+    private void SetKeyboardEnabled(bool value)
+    {
+        keyboardInput.interactable = value;
+        keyboardInput.blocksRaycasts = value;
+        keyboardInput.alpha = value ? 1 : 0.55f;
+    }
+
     private void UpdateBar()
     {
         score.text = L.Get("word_chain_score", round.Score);
-        if (mode == WordChainMode.Timed)
-        {
-            shownSeconds = Mathf.CeilToInt(round.Seconds);
+        shownSeconds = Mathf.CeilToInt(round.Seconds);
+        if (mode == WordChainMode.Versus)
+            status.text = round.ComputerTurn ? L.Get("word_chain_thinking") : L.Get("word_chain_versus_status", shownSeconds, round.Lives);
+        else if (mode == WordChainMode.Timed || mode == WordChainMode.Daily)
             status.text = L.Get("word_chain_seconds", shownSeconds);
-        }
         else
             status.text = mode == WordChainMode.Endless ? L.Get("word_chain_lives", round.Lives)
                 : L.Get("word_chain_progress", round.Words.Count, WordChainRound.Target);
-        status.GetComponent<ThemedGraphic>().Role = mode == WordChainMode.Timed && shownSeconds <= 10 ? "danger" : "textPrimary";
+        status.GetComponent<ThemedGraphic>().Role = (mode == WordChainMode.Timed || mode == WordChainMode.Daily) && shownSeconds <= 10
+            || mode == WordChainMode.Versus && !round.ComputerTurn && shownSeconds <= 5 ? "danger" : "textPrimary";
     }
 
     private void Update()
     {
-        if (paused || round == null || mode != WordChainMode.Timed)
+        if (paused)
+            return;
+        if (round == null)
+        {
+            if (menu.gameObject.activeSelf && mode == WordChainMode.Daily && Today != menuDay)
+                RefreshDailyMenu();
+            return;
+        }
+        if (mode == WordChainMode.Classic || mode == WordChainMode.Endless)
             return;
         if (skipResumeFrame)
         {
             skipResumeFrame = false;
+            return;
+        }
+        if (round.ComputerTurn)
+        {
+            thinkTime -= Time.unscaledDeltaTime;
+            if (thinkTime > 0)
+                return;
+
+            string word = round.PlayComputer(answersByLetter, computerRandom);
+            if (round.WonVersus)
+            {
+                SfxPlayer.Instance?.Play(Sfx.Win);
+                Effects.WinBurst(chain, ThemeManager.Instance.Current);
+                Finish(true);
+                return;
+            }
+            AddRow(word, true, computer: true);
+            draft = round.NextLetter.ToString();
+            UpdateEntry();
+            SetKeyboardEnabled(true);
+            hint.interactable = SaveStore.Instance.Data.HintTokens > 0;
+            UpdateBar();
             return;
         }
         round.Advance(Time.unscaledDeltaTime);
@@ -299,20 +434,40 @@ public sealed class WordChainScreen : ScreenBase
     {
         if (round == null)
             return;
-        int length = round.Words.Count;
-        bool record = State.Record(language, mode, round.Score, length);
-        if (record)
-            SaveStore.Instance.MarkDirty();
-        Services.Analytics?.Log("word_chain_end", ("lang", LanguageInfo.Code(language)), ("mode", ModeCode),
-            ("words", length - 1), ("complete", round.Complete), ("score", round.Score), ("record", record));
-        if (showResult)
-        {
-            var high = State.Best(language, mode);
-            resultText.text = L.Get("word_chain_" + ModeCode) + "\n" + L.Get("word_chain_result", round.Score, length)
-                + "\n" + L.Get("word_chain_best", high.Score, high.Length) + (record ? "\n" + L.Get("word_chain_record") : "");
-            game.gameObject.SetActive(false);
-            results.gameObject.SetActive(true);
-        }
+        var finished = round;
         round = null;
+        var store = SaveStore.Instance;
+        var payout = WordChainState.Settle(store.Data, finished, language, startDay, System.DateTime.Now);
+        store.MarkDirty();
+        store.Save(flushToDisk: true);
+
+        int length = finished.Words.Count;
+        var lang = LanguageInfo.Code(language);
+        if (mode == WordChainMode.Versus)
+            Services.Analytics?.Log("word_chain_end", ("lang", lang), ("mode", ModeCode),
+                ("words", length - 1), ("complete", finished.Complete), ("score", finished.Score),
+                ("record", payout.Record), ("won", finished.WonVersus));
+        else
+            Services.Analytics?.Log("word_chain_end", ("lang", lang), ("mode", ModeCode),
+                ("words", length - 1), ("complete", finished.Complete), ("score", finished.Score), ("record", payout.Record));
+
+        if (!showResult)
+            return;
+
+        var high = State.Best(language, mode);
+        resultText.text = L.Get("word_chain_" + ModeCode) + "\n" + L.Get("word_chain_result", finished.Score, length)
+            + "\n" + L.Get("word_chain_best", high.Score, high.Length);
+        if (mode == WordChainMode.Versus)
+            resultText.text += "\n" + L.Get(finished.WonVersus ? "word_chain_versus_won" : "word_chain_versus_lost");
+        if (payout.Record)
+            resultText.text += "\n" + L.Get("word_chain_record");
+        if (payout.Coins > 0)
+            resultText.text += "\n" + L.Get("word_chain_coins", payout.Coins);
+        if (payout.LimitReached)
+            resultText.text += "\n" + L.Get("word_chain_coin_limit");
+        again.gameObject.SetActive(mode != WordChainMode.Daily);
+        shareResult.gameObject.SetActive(mode == WordChainMode.Daily);
+        game.gameObject.SetActive(false);
+        results.gameObject.SetActive(true);
     }
 }
