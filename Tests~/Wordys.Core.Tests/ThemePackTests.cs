@@ -16,9 +16,9 @@ namespace Wordys.Core.Tests
         private static ThemeDefinition Theme(string id) => All().Single(t => t.Id == id);
 
         [Test]
-        public void ElevenThemesShip() =>
+        public void TwelveThemesShip() =>
             Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[]
-                { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik" }));
+                { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik", "kalp" }));
 
         [Test]
         public void ExtraThemes_ForCoins()
@@ -38,6 +38,18 @@ namespace Wordys.Core.Tests
             Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 12000, "theme_cini")));
         }
 
+        [Test]
+        public void SweetheartIsPremiumAndUsesReadableStateColors()
+        {
+            var theme = new ThemeCatalog(All()).ThemeForProduct("theme_kalp");
+            Assert.That(theme, Is.Not.Null);
+            Assert.That((theme.Id, theme.UnlockType, theme.CoinPrice), Is.EqualTo(("kalp", "premium", 12000)));
+            Assert.That((theme.Decor, theme.WinEffect), Is.EqualTo(("hearts", "hearts")));
+            foreach (var role in new[] { "tileCorrect", "tileWrongPlace", "tileAbsent" })
+                Assert.That(Contrast(theme.Color("tileText"), Face(theme, role)), Is.GreaterThanOrEqualTo(4.5), role);
+        }
+
+        [TestCase("kalp", "candy")]
         [TestCase("klasik", "rim")]
         [TestCase("aydinlik", "flat")]
         [TestCase("defter", "sticker")]

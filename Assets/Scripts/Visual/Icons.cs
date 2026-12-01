@@ -39,7 +39,8 @@ public enum Icon
     Shield,
     Target,
     Clock,
-    NoAds
+    NoAds,
+    Heart
 }
 
 /// <summary>
@@ -80,6 +81,9 @@ public static class Icons
     {
         switch (icon)
         {
+            case Icon.Heart:
+                return (x, y) => Min(Min(Circle(x, y, 46, 81, 25.46f), Circle(x, y, 82, 81, 25.46f)),
+                    (Mathf.Abs(x - 64) + Mathf.Abs(y - 63) - 36) * 0.7071f);
             case Icon.Home:
                 return (x, y) => Min(
                     Tri(x, y, 64, 112, 14, 62, 114, 62),

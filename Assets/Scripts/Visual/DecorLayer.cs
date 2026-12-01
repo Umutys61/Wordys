@@ -63,6 +63,25 @@ public class DecorLayer : MonoBehaviour
             BuildNight(decor == "space");
             return;
         }
+        if (decor == "hearts")
+        {
+            var tint = theme.Color("accent").ToColor();
+            var heart = Icons.Get(Icon.Heart);
+            particles = new Particle[7];
+            for (int i = 0; i < particles.Length; i++)
+            {
+                float size = Random.Range(26f, 46f);
+                tint.a = Random.Range(0.10f, 0.16f);
+                var img = AddImage(transform, "Heart", heart, Vector2.one * size, tint);
+                img.rectTransform.localRotation = Quaternion.Euler(0, 0, Random.Range(-18f, 18f));
+                particles[i] = new Particle
+                {
+                    Rt = img.rectTransform, Img = img, Pos01 = new Vector2(Random.value, Random.value),
+                    Speed01 = new Vector2(Random.Range(-0.003f, 0.003f), Random.Range(0.008f, 0.015f))
+                };
+            }
+            return;
+        }
         if (decor == "paper")
         {
             BuildPaper(theme);

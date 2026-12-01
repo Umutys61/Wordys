@@ -56,6 +56,10 @@ public static class Effects
                 sprite = SpriteFactory.Bubble();
                 roles = new[] { "accent", "textPrimary", "tileCorrect" };
                 break;
+            case "hearts":
+                sprite = Icons.Get(Icon.Heart);
+                roles = new[] { "accent", "tileCorrect", "danger" };
+                break;
             case "petals":
                 sprite = SpriteFactory.Leaf();
                 roles = new[] { "accent", "danger", "tileCorrect", "coin" };
@@ -83,6 +87,13 @@ public static class Effects
             velocity[i] = new Vector2(Random.Range(-700f, 700f), Random.Range(700f, 1500f));
             spin[i] = Random.Range(-540f, 540f);
             pieces[i].localEulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
+            if (theme.WinEffect == "hearts")
+            {
+                start[i] = origin + new Vector2(Random.Range(-360f, 360f), Random.Range(210f, 530f));
+                velocity[i] = new Vector2(Random.Range(-80f, 80f), Random.Range(-140f, -40f));
+                spin[i] = Random.Range(-70f, 70f);
+                pieces[i].localRotation = Quaternion.Euler(0, 0, Random.Range(-25f, 25f));
+            }
             pieces[i].anchoredPosition = start[i];
         }
 
