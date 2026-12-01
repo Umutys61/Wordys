@@ -47,7 +47,7 @@ public class ResultPopup : Popup
             UIKit.Label(card, L.Get("theme_trial_complete"), 32, "textSecondary");
             UIKit.Button(card, L.Get("theme_trial_effect"), () =>
                 Effects.WinBurst(AppUI.Instance.Game.Grid.GridRect, ThemeManager.Instance.Current), icon: Icon.Star);
-            UIKit.Button(card, L.Get("theme_trial_back"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Palette);
+            UIKit.Button(card, L.Get(AppUI.Instance.Game.TrialOrigin == AppScreen.Shop ? "theme_trial_shop" : "theme_trial_back"), GoHome, "surfaceAlt", "textPrimary", icon: Icon.Palette);
             return;
         }
 

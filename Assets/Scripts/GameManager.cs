@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
     private int dailyDay;
     private DailyArchiveRound archiveRound;
     private ThemeTrialState themeTrial;
+    public AppScreen TrialOrigin { get; private set; } = AppScreen.Themes;
     private RoundHints roundHints;
 
     public PlayMode Mode { get; private set; }
@@ -130,6 +131,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        TrialOrigin = AppUI.Instance.Current == AppScreen.Shop ? AppScreen.Shop : AppScreen.Themes;
         themeTrial = saved;
         archiveRound = null;
         CurrentLevel = null;
@@ -661,7 +663,7 @@ public class GameManager : MonoBehaviour
     {
         if (Mode == PlayMode.ThemeTrial && AppUI.Instance != null)
         {
-            AppUI.Instance.Show(AppScreen.Themes);
+            AppUI.Instance.Show(TrialOrigin);
             return;
         }
         mainMenuController.ShowMenu();

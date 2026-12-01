@@ -32,7 +32,7 @@ public class SettingsScreen : ScreenBase
     private static readonly Color Slate = new Color32(0x55, 0x66, 0x70, 255);
     private static readonly Color Gold = new Color32(0xE0, 0xA8, 0x1C, 255);
 
-    private Button sound, music, haptics, notifications;
+    private Button tileMarkers, sound, music, haptics, notifications;
     private GameObject blockedNotificationRow, permissionNotificationRow;
     private float nextNotificationRefresh;
     private Button[] language, frameRate;
@@ -70,6 +70,12 @@ public class SettingsScreen : ScreenBase
         music = UIKit.Switch(Row(prefs, Icon.Music, Orange, L.Get("music")), () =>
         {
             GameSettings.Music = !GameSettings.Music;
+            Refresh();
+        });
+        Divider(prefs);
+        tileMarkers = UIKit.Switch(Row(prefs, Icon.Check, Teal, L.Get("tile_markers")), () =>
+        {
+            GameSettings.ShowTileMarkers = !GameSettings.ShowTileMarkers;
             Refresh();
         });
         Divider(prefs);
@@ -259,6 +265,7 @@ public class SettingsScreen : ScreenBase
     {
         var lang = GameSettings.Language;
         UIKit.SetSegment(language, lang == GameLanguage.Turkish ? 0 : 1);
+        UIKit.SetSwitch(tileMarkers, GameSettings.ShowTileMarkers);
         UIKit.SetSwitch(sound, GameSettings.Sound);
         UIKit.SetSwitch(music, GameSettings.Music);
         UIKit.SetSwitch(haptics, GameSettings.Haptics);
