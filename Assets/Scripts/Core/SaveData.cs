@@ -42,6 +42,8 @@ namespace Wordys.Core
         public RoundHints Hints = new RoundHints();
         /// <summary>The one extra guess of the current level was bought.</summary>
         public bool ExtraGuessUsed;
+        /// <summary>Longest word length whose "new length" celebration was shown (0 = not set yet; see LengthUnlocks).</summary>
+        public int CelebratedLength;
 
         public List<string> Used(int length)
         {

@@ -20,6 +20,8 @@ public class HomeScreen : ScreenBase
     private float nextLogoWave;
     private ThemedGraphic chapterBadge, chapterBadgeIcon, chapterNumberColor, chapterFillColor;
     private RectTransform chapterFill, logo;
+    private ThemedGraphic[] roadNodes, roadNodeTexts, roadLinks;
+    private TMP_Text roadCaption;
     private Button playButton;
     private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus, achStatus, achSub;
     private ThemedGraphic achSubColor;
@@ -147,6 +149,67 @@ public class HomeScreen : ScreenBase
 
         UIKit.ProgressBar(card, out chapterFill, 40);
         chapterFillColor = chapterFill.GetComponent<ThemedGraphic>();
+
+        BuildLengthRoad(card);
+    }
+
+    /// <summary>
+    /// Word-length road under the chapter bar: 4 ━ 5 ━ 6 ━ 7 (open ones in the chapter colour) and how many
+    /// levels are left until the next length, so players know longer words are coming.
+    /// </summary>
+    private void BuildLengthRoad(Transform card)
+    {
+        var steps = LevelRules.LengthSteps;
+        var row = UIKit.HStack(card, 14, null, "LengthRoad", TextAnchor.MiddleLeft, expandWidth: false);
+        UIKit.Size(row, height: 48);
+        row.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+
+        var nodes = UIKit.HStack(row, 0, null, "Nodes", TextAnchor.MiddleLeft, expandWidth: false);
+        nodes.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        roadNodes = new ThemedGraphic[steps.Length];
+        roadNodeTexts = new ThemedGraphic[steps.Length];
+        roadLinks = new ThemedGraphic[steps.Length - 1];
+        for (int i = 0; i < steps.Length; i++)
+        {
+            if (i > 0)
+            {
+                var link = UIKit.Panel(nodes, "surfaceAlt", "Link", Look.Flat, 0.5f, 0);
+                UIKit.Size(link, height: 6, width: 26);
+                roadLinks[i - 1] = link.GetComponent<ThemedGraphic>();
+            }
+            var node = UIKit.Panel(nodes, "surfaceAlt", "Node" + steps[i].length, Look.Flat, 0.5f, 0);
+            UIKit.Size(node, height: 44, width: 44);
+            var text = UIKit.Label(node, steps[i].length.ToString(), 26, "textSecondary", style: FontStyles.Bold);
+            UIKit.Stretch((RectTransform)text.transform);
+            roadNodes[i] = node.GetComponent<ThemedGraphic>();
+            roadNodeTexts[i] = text.GetComponent<ThemedGraphic>();
+        }
+
+        roadCaption = UIKit.FitLabel(row, "", UIKit.CaptionSize, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
+        UIKit.Size(roadCaption, flexibleWidth: 1);
+    }
+
+    private void RefreshLengthRoad(int level, Color color)
+    {
+        var steps = LevelRules.LengthSteps;
+        var next = LevelRules.NextLength(level);
+        for (int i = 0; i < steps.Length; i++)
+        {
+            bool open = level >= steps[i].level;
+            bool isNext = steps[i].length == next.length;
+            // Open: filled in the chapter colour. Next: ring of the chapter colour (text). Later: quiet grey.
+            roadNodes[i].FixedColor = open ? color : (Color?)null;
+            roadNodes[i].Role = "surfaceAlt";
+            roadNodeTexts[i].FixedColor = open ? Color.white : isNext ? color : (Color?)null;
+            roadNodeTexts[i].Role = "textSecondary";
+            if (i > 0)
+                roadLinks[i - 1].FixedColor = open ? color : (Color?)null;
+        }
+
+        int left = next.level - level;
+        roadCaption.text = next.length == 0 ? L.Get("length_all_open")
+            : left == 1 ? L.Get("length_next_one", next.length)
+            : L.Get("length_next", next.length, left);
     }
 
     /// <summary>
@@ -377,6 +440,7 @@ public class HomeScreen : ScreenBase
         chapterCount.text = $"{chapter.Done}/{chapter.Total}";
         UIKit.SetProgress(chapterFill, chapter.Done / (float)chapter.Total);
         chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);
+        RefreshLengthRoad(journey.Level, color);
 
         UIKit.ButtonLabel(playButton).text = L.Get("play_level", journey.Level);
         weeklyCard.Refresh(Data, DateTime.Now);

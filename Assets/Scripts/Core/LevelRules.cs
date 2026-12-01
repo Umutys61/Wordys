@@ -50,6 +50,29 @@ namespace Wordys.Core
             };
         }
 
+        /// <summary>Word lengths in the order they open, with the journey level where each opens.</summary>
+        public static readonly (int length, int level)[] LengthSteps =
+        {
+            (4, 1), (5, FiveLetterUnlock), (6, SixLetterUnlock), (7, SevenLetterUnlock)
+        };
+
+        /// <summary>Longest word length open at this journey level.</summary>
+        public static int MaxLengthAt(int level)
+        {
+            int max = 4;
+            foreach (var (length, at) in LengthSteps)
+                if (level >= at) max = length;
+            return max;
+        }
+
+        /// <summary>The next length still to open after this level and the level where it opens; (0, 0) when all are open.</summary>
+        public static (int length, int level) NextLength(int level)
+        {
+            foreach (var step in LengthSteps)
+                if (level < step.level) return step;
+            return (0, 0);
+        }
+
         public static IReadOnlyList<int> UnlockedLengths(int highestLevelReached)
         {
             var lengths = new List<int> { 4, 5 };

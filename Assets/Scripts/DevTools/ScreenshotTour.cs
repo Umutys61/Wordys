@@ -173,6 +173,14 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(0.6f);
         yield return Shot("starter_pack");
         ui.Popups.CloseAll();
+        ui.Popups.Show<LengthUnlockPopup>(p => p.Setup(5));
+        yield return Wait(1.0f);
+        yield return Shot("length_unlock_5");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<LengthUnlockPopup>(p => p.Setup(7));
+        yield return Wait(1.0f);
+        yield return Shot("length_unlock_7");
+        ui.Popups.CloseAll();
 
         // First-round guide on level 1: suggested guess, colours, hints, then the welcome gift.
         {

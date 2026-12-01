@@ -122,6 +122,11 @@ public class GameManager : MonoBehaviour
         BeginRound(CurrentLevel.MaxGuesses + (journey.ExtraGuessUsed ? 1 : 0), journey.Hints);
         extraGuessUsed = journey.ExtraGuessUsed;
         ResumeRound(journey.CurrentGuesses);
+
+        // First level of a longer word length: celebrate it once (with a small gift) over the new board.
+        int newLength = LengthUnlocks.Pending(journey);
+        if (newLength > 0 && AppUI.Instance != null && !AppUI.Instance.Popups.Has<LengthUnlockPopup>())
+            AppUI.Instance.Popups.Show<LengthUnlockPopup>(p => p.Setup(newLength));
     }
 
     public void StartFreePlay(int length)

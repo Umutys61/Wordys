@@ -6,7 +6,7 @@ namespace Wordys.Core
     /// The one way coins enter or leave the save, so every movement can be measured (analytics listens
     /// to Moved) and the economy can be tuned with real numbers. Sources and sinks are short ids:
     /// level_win, daily_win, free_play_win, login, chest, chest_double, achievement, ad_double, coin_pack,
-    /// starter_pack, quest · hint_reveal, hint_eliminate, extra_guess, theme, streak_shield, archive_day.
+    /// starter_pack, quest, length_unlock · hint_reveal, hint_eliminate, extra_guess, theme, streak_shield, archive_day.
     /// </summary>
     public static class CoinFlow
     {
