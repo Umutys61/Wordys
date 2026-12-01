@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using Wordys.Core;
@@ -8,7 +9,8 @@ public enum PlayMode
 {
     Journey,
     FreePlay,
-    Daily
+    Daily,
+    ThemeTrial
 }
 
 /// <summary>Everything the end-of-round screen needs to show.</summary>
@@ -59,6 +61,10 @@ public class GameManager : MonoBehaviour
     private bool extraGuessUsed;
     private int dailyDay;
     private DailyArchiveRound archiveRound;
+    private ThemeTrialState themeTrial;
+    public AppScreen TrialOrigin { get; private set; } = AppScreen.Themes;
+    /// <summary>Theme of the current (or last) theme trial.</summary>
+    public string TrialTheme { get; private set; }
     private RoundHints roundHints;
 
     public PlayMode Mode { get; private set; }
@@ -94,6 +100,59 @@ public class GameManager : MonoBehaviour
     private void HandleLanguageChanged(GameLanguage _) => UpdateLevelUI();
 
     #region Starting rounds
+
+    public void StartThemeTrial(string id)
+    {
+        var store = SaveStore.Instance;
+        var themes = ThemeManager.Instance;
+        if (store.WritesBlocked || !themes.Catalog.CanTry(Data, id))
+            return;
+
+        Data.Themes.Trials.TryGetValue(id, out var saved);
+        var trialLanguage = saved?.Language ?? GameSettings.Language;
+        wordManager.LoadWords(trialLanguage, ThemeTrialState.WordLength);
+        if (!wordManager.HasWords)
+        {
+            Effects.Toast(L.Get("theme_trial_unavailable"));
+            return;
+        }
+
+        bool resumed = saved != null && !string.IsNullOrEmpty(saved.Word);
+        if (!resumed)
+        {
+            saved = new ThemeTrialState
+            {
+                Language = trialLanguage,
+                // Each theme's trial gets its own word, so a second trial is not already solved.
+                Word = new JourneyWordPicker(wordManager.Answers).Pick(
+                    Data.Themes.Trials.Values.Where(t => t?.Word != null).Select(t => t.Word).ToList(), new System.Random())
+            };
+            Data.Themes.Trials[id] = saved;
+            store.MarkDirty();
+        }
+
+        if (!store.Save(flushToDisk: true))
+        {
+            Effects.Toast(L.Get("theme_trial_unavailable"));
+            return;
+        }
+
+        TrialOrigin = AppUI.Instance.Current == AppScreen.Shop ? AppScreen.Shop : AppScreen.Themes;
+        TrialTheme = id;
+        Services.Analytics?.Log("theme_trial_start", ("theme", id),
+            ("origin", TrialOrigin == AppScreen.Shop ? "shop" : "themes"), ("resumed", resumed));
+        themeTrial = saved;
+        archiveRound = null;
+        CurrentLevel = null;
+        Mode = PlayMode.ThemeTrial;
+        language = saved.Language;
+        wordLength = ThemeTrialState.WordLength;
+        wordManager.SetTarget(saved.Word);
+        mainMenuController.ShowGame();
+        themes.Preview(id);
+        BeginRound(LevelRules.NormalGuesses);
+        ResumeRound(saved.Guesses);
+    }
 
     public void StartJourney()
     {
@@ -255,6 +314,19 @@ public class GameManager : MonoBehaviour
     /// <summary>Called by GridManager after each valid guess, before win/lose is decided.</summary>
     public void OnGuessSubmitted(string guess)
     {
+        if (Mode == PlayMode.ThemeTrial)
+        {
+            themeTrial.RecordGuess(guess);
+            SaveStore.Instance.MarkDirty();
+            if (themeTrial.Completed)
+            {
+                SaveStore.Instance.Save(flushToDisk: true);
+                Services.Analytics?.Log("theme_trial_end", ("theme", TrialTheme),
+                    ("won", guess == themeTrial.Word), ("guesses", themeTrial.Guesses.Count));
+            }
+            return;
+        }
+
         roundHints.RevealedColumns.Clear();
         if (Mode == PlayMode.Journey)
             Data.Journey(language).CurrentGuesses.Add(guess);
@@ -307,6 +379,11 @@ public class GameManager : MonoBehaviour
     {
         int guesses = gridManager.CurrentRow + 1;
         var result = NewResult(true, guesses);
+        if (Mode == PlayMode.ThemeTrial)
+        {
+            ShowResult(result);
+            return;
+        }
         result.NewInDictionary = Vocabulary.Add(Data, language, wordManager.TargetWord);
         if (archiveRound != null)
         {
@@ -443,6 +520,11 @@ public class GameManager : MonoBehaviour
     private void OnLose()
     {
         var result = NewResult(false, gridManager.CurrentRow);
+        if (Mode == PlayMode.ThemeTrial)
+        {
+            ShowResult(result);
+            return;
+        }
         if (archiveRound != null)
         {
             archiveRound.Won = false;
@@ -592,6 +674,11 @@ public class GameManager : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        if (Mode == PlayMode.ThemeTrial && AppUI.Instance != null)
+        {
+            AppUI.Instance.Show(TrialOrigin);
+            return;
+        }
         mainMenuController.ShowMenu();
     }
 
@@ -622,6 +709,9 @@ public class GameManager : MonoBehaviour
                 break;
             case PlayMode.FreePlay:
                 levelText.text = L.Get("free_play_n", wordLength);
+                break;
+            case PlayMode.ThemeTrial:
+                levelText.text = L.Get("theme_trial_title");
                 break;
             default:
                 levelText.text = L.Get(archiveRound != null ? "daily_archive" : "daily_word");

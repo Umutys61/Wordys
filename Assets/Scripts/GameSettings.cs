@@ -57,6 +57,12 @@ public static class GameSettings
         set => Set(s => s.Music = value);
     }
 
+    public static bool ShowTileMarkers
+    {
+        get => Settings?.ShowTileMarkers ?? true;
+        set => Set(s => s.ShowTileMarkers = value);
+    }
+
     public static bool Haptics
     {
         get => Settings?.Haptics ?? true;
@@ -99,6 +105,9 @@ public static class GameSettings
         }
     }
 
+    /// <summary>Fastest rate the game offers: the screen's top rate, at most 120 (the phone maximum).</summary>
+    public static int TopFrameRate => Math.Min(MaxRefreshRate, 120);
+
     /// <summary>
     /// Without this Unity draws only 30 frames per second on Android, which feels laggy.
     /// VSync stays off so targetFrameRate decides (Android paces frames to the display itself).
@@ -107,7 +116,7 @@ public static class GameSettings
     {
         int rate = FrameRate;
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = rate == 0 ? MaxRefreshRate : Math.Min(rate, MaxRefreshRate);
+        Application.targetFrameRate = rate == 0 ? TopFrameRate : Math.Min(rate, MaxRefreshRate);
     }
 
     private static void Set(Action<SettingsState> change)

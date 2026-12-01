@@ -245,6 +245,12 @@ public class LetterCell : MonoBehaviour
 
     public static void ShowStateMarker(RectTransform tile, ref Image marker, LetterState state, Color ink)
     {
+        if (!GameSettings.ShowTileMarkers || state == LetterState.None)
+        {
+            if (marker != null)
+                marker.enabled = false;
+            return;
+        }
         if (marker == null)
         {
             var rect = UIKit.Rect(tile, "LetterState");
@@ -255,12 +261,9 @@ public class LetterCell : MonoBehaviour
             marker.raycastTarget = false;
             marker.preserveAspect = true;
         }
-        marker.sprite = Icons.Get(state switch
-        {
-            LetterState.Correct => Icon.Check,
-            LetterState.WrongPlace => Icon.Swap,
-            _ => Icon.Cross
-        });
+        marker.sprite = state == LetterState.WrongPlace
+            ? SpriteFactory.Circle()
+            : Icons.Get(state == LetterState.Correct ? Icon.Check : Icon.Cross);
         marker.color = ink;
         marker.enabled = true;
     }

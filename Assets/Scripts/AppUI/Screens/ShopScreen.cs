@@ -84,6 +84,7 @@ public class ShopScreen : ScreenBase
             if (desc != descKey)
                 UIKit.Label(card, desc, 32, "textSecondary");
             BuyButton(card, theme.ProductId, owned);
+            ThemesScreen.TrialButton(card, theme);
         }
 
         // Themes for coins live on the Themes screen; point there instead of repeating them.

@@ -23,7 +23,7 @@ public class HomeScreen : ScreenBase
     private ThemedGraphic[] roadNodes, roadNodeTexts, roadLinks;
     private TMP_Text roadCaption;
     private Button playButton;
-    private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus, achStatus, achSub;
+    private TMP_Text dailyStatus, dailySub, loginStatus, loginSub, freeStatus, freeSub, achStatus, achSub;
     private ThemedGraphic achSubColor;
     private ThemedGraphic dailyStatusColor, loginStatusColor;
     private RectTransform adArea, homeStack;
@@ -72,8 +72,7 @@ public class HomeScreen : ScreenBase
 
         var row2 = UIKit.HStack(stack, UIKit.Gap, null, "Row2");
         UIKit.Size(row2, height: 230);
-        CardButton(row2, Icon.Grid, FreeColor, L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out var freeSub);
-        freeSub.text = L.Get("tap_to_play");
+        CardButton(row2, Icon.Grid, FreeColor, L.Get("free_play"), () => AppUI.Instance.Popups.Show<FreePlayPopup>(), out freeStatus, out freeSub);
         CardButton(row2, Icon.Trophy, AchievementColor, L.Get("achievements"), () => AppUI.Instance.Show(AppScreen.Achievements),
             out achStatus, out achSub);
         achSubColor = achSub.GetComponent<ThemedGraphic>();
@@ -450,6 +449,8 @@ public class HomeScreen : ScreenBase
 
         var lengths = LevelRules.UnlockedLengths(journey.HighestLevel);
         freeStatus.text = L.Get("n_letters_list", string.Join(" · ", lengths));
+        // Word Chain lives inside the Free Play window: point at it until it was opened once.
+        freeSub.text = Data.Onboarding.WordChainSeen ? L.Get("tap_to_play") : L.Get("word_chain_new");
 
         QueueBannerUpdate();
         RefreshCards();

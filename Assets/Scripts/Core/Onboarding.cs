@@ -12,6 +12,8 @@ namespace Wordys.Core
         public bool GuideDone;
         /// <summary>The one-time welcome coins were given.</summary>
         public bool WelcomeGiven;
+        /// <summary>Word Chain was opened once (the Free Play card stops saying "New").</summary>
+        public bool WordChainSeen;
     }
 
     /// <summary>

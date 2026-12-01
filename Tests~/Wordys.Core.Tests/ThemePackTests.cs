@@ -20,6 +20,29 @@ namespace Wordys.Core.Tests
             Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[]
                 { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik", "kalp" }));
 
+        [TestCase("neon")]
+        [TestCase("gunbatimi")]
+        [TestCase("aydinlik")]
+        public void AccentLabelHasReadableContrast(string id)
+        {
+            var theme = Theme(id);
+            Assert.That(Contrast(theme.Color("accentText"), theme.Color("accent")), Is.GreaterThanOrEqualTo(4.5));
+        }
+
+        [TestCase("neon", "neonStreaks")]
+        [TestCase("cini", "ciniStars")]
+        public void PremiumCelebrationUsesThemeMotif(string id, string effect) =>
+            Assert.That(Theme(id).WinEffect, Is.EqualTo(effect));
+
+        [Test]
+        public void TileMarkersDefaultOnAndRememberOptOut()
+        {
+            var save = SaveSerializer.Deserialize("{\"Settings\":{}}");
+            Assert.That(save.Settings.ShowTileMarkers, Is.True);
+            save.Settings.ShowTileMarkers = false;
+            Assert.That(SaveSerializer.Deserialize(SaveSerializer.Serialize(save)).Settings.ShowTileMarkers, Is.False);
+        }
+
         [Test]
         public void ExtraThemes_ForCoins()
         {
@@ -47,6 +70,51 @@ namespace Wordys.Core.Tests
             Assert.That((theme.Decor, theme.WinEffect), Is.EqualTo(("hearts", "hearts")));
             foreach (var role in new[] { "tileCorrect", "tileWrongPlace", "tileAbsent" })
                 Assert.That(Contrast(theme.Color("tileText"), Face(theme, role)), Is.GreaterThanOrEqualTo(4.5), role);
+        }
+
+        [Test]
+        public void ThemeTrialResumesAfterSaveAndAWinConsumesOnlyThatThemesTrial()
+        {
+            var catalog = new ThemeCatalog(All());
+            var save = new SaveData { Coins = 17, HintTokens = 2 };
+            var trial = new ThemeTrialState { Language = GameLanguage.Turkish, Word = "KALEM" };
+            save.Themes.Trials["kalp"] = trial;
+            trial.RecordGuess("KİTAP");
+            Assert.That(catalog.CanTry(save, "kalp"), Is.True);
+
+            save = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            trial = save.Themes.Trials["kalp"];
+            Assert.That((trial.Word, trial.Language), Is.EqualTo(("KALEM", GameLanguage.Turkish)));
+            Assert.That(trial.Guesses, Is.EqualTo(new[] { "KİTAP" }));
+
+            trial.RecordGuess("KALEM");
+            trial.RecordGuess("KABAK");
+            save = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            Assert.That(catalog.CanTry(save, "kalp"), Is.False);
+            Assert.That(catalog.CanTry(save, "cini"), Is.True);
+            Assert.That(catalog.CanTry(save, "neon"), Is.True);
+            Assert.That(catalog.CanTry(save, "klasik"), Is.False);
+            Assert.That(catalog.CanTry(save, "unknown"), Is.False);
+            Assert.That(save.Themes.Trials["kalp"].Guesses.Count, Is.EqualTo(2));
+            Assert.That((save.Themes.Selected, save.Coins, save.HintTokens), Is.EqualTo(("klasik", 17, 2)));
+        }
+
+        [Test]
+        public void LastFailedGuessConsumesTrialAndOwnedThemesCannotStartOne()
+        {
+            var catalog = new ThemeCatalog(All());
+            var save = SaveSerializer.Deserialize("{\"Themes\":{\"Trials\":null}}");
+            Assert.That(catalog.CanTry(save, "neon"), Is.True);
+            var trial = new ThemeTrialState { Language = GameLanguage.English, Word = "BREAD" };
+            save.Themes.Trials["neon"] = trial;
+            foreach (var guess in new[] { "CLOUD", "SNAKE", "PEACH", "CHAIR", "GRAPE" })
+                trial.RecordGuess(guess);
+
+            Assert.That(catalog.CanTry(save, "neon"), Is.True);
+            trial.RecordGuess("FLOUR");
+            Assert.That(catalog.CanTry(save, "neon"), Is.False);
+            save.Themes.Owned.Add("cini");
+            Assert.That(catalog.CanTry(save, "cini"), Is.False);
         }
 
         [TestCase("kalp", "candy")]

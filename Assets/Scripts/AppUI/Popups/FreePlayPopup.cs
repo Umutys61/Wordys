@@ -34,11 +34,21 @@ public class FreePlayPopup : Popup
                 () =>
                 {
                     Close();
+                    Services.Analytics?.Log("free_play_pick", ("mode", "length"), ("length", n));
                     AppUI.Instance.Menu.OnFreePlay(n);
                 },
                 open ? "accent" : "surfaceAlt", open ? "accentText" : "textSecondary", icon: open ? Icon.Play : Icon.Lock);
             button.interactable = open;
         }
+
+        // Other ways to play without the journey.
+        UIKit.Label(card, L.Get("free_play_other"), 30, "textSecondary", style: FontStyles.Bold);
+        UIKit.Button(card, L.Get("word_chain"), () =>
+        {
+            Close();
+            Services.Analytics?.Log("free_play_pick", ("mode", "word_chain"), ("length", 0));
+            AppUI.Instance.Show(AppScreen.WordChain);
+        }, "surfaceAlt", "textPrimary", icon: Icon.Swap);
 
         UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }

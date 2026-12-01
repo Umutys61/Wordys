@@ -7,6 +7,14 @@ _Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 1 Ara (4) · Deneme sonu satın alma, analitik, Akıcılık, Codex 17-18
+- `entegrasyon/tema-zincir`'e eklendi: deneme sonucunda "X senin olsun mu?" + altın / mağaza fiyatı düğmeleri (alınca tema seçilir, başlanan ekrana dönülür);
+  olaylar theme_trial_start/end/buy_tap/bought, free_play_pick, word_chain_start/end (sözlük güncel, denetim 0 hata);
+  Serbest Oyun kartında "Yeni: Kelime Zinciri" (zincir bir kez açılana dek); Akıcılık 30 / 60 / 120 (ekran üst hızı en fazla 120, "Hz" yok).
+  Tur 3 çalıştırmada temiz, kayıt farkı yok.
+- Kart adı: "Serbest Oyun" kalsın önerildi (haftalık görev metinleri bu adı kullanıyor), Umut'un kararı bekleniyor.
+- Codex kartları: 17 (zincir 2: oyun klavyesi, Klasik/Süreli/Sonsuz, puan, rekor) → 18 (bilgisayara karşı, Günlük Zincir, ödül/görev/başarım).
+
 ## 1 Ara (3) · Codex: tema denemesi + Kelime Zinciri incelendi
 - Dallar `codex/tema-denemesi` (b3b7ab9) ve `codex/kelime-zinciri` (3c3c38b) çakışmasız birleşiyor; testler 340 / 342 / birleşik 344 geçti.
 - Birleşik yerel dal `test/birlesik` (main'e ALINMADI) + geliştirici turu `FeatureTour.cs` (`-wordysFeatures <klasör>`, 3 kez çalıştır).
@@ -14,6 +22,11 @@ _Son güncelleme: 2026-11-30_
   kayıt farkı (altın/istatistik/görev/başarım) SIFIR. Zincir: I/İ, tekrar reddi, Yeni Zincir, küçük ekran, EN tamam.
 - Bulgu: deneme kelimesi 10 kolay kelimeden rastgele → iki deneme aynı kelimeyi verdi (BÜYÜK). Codex'e bildirilecek.
 - Telefon bağlı değildi: telefon klavyesi Gönder tuşu cihazda denenmedi.
+- Sonra: Codex `codex/tema-iyilestirme` (bd74e8d; tema-denemesi'ni içerir + Mağaza'dan deneme, 3 temada koyu düğme yazısı,
+  Çini yıldız / Neon ışık çizgisi efekti, karo işaretleri ✓ ● × + Ayarlar anahtarı). Yeni dal `entegrasyon/tema-zincir`
+  = main + tema-iyilestirme + kelime-zinciri + tur + benim düzeltmelerim (Umut isteği: Kelime Zinciri ana sayfadan çıktı,
+  Serbest Oyun penceresinde "Diğer oyunlar" altında; deneme kelimesi diğer denemelerinkini tekrar etmez). 350 test, tur temiz,
+  kayıt farkı yok. main'e ALINMADI. Zincir geliştirme fikirleri Umut'a sunuldu (kendi klavyemiz, sonsuz mod/can/rekor, bilgisayara karşı, günlük zincir).
 
 ## 1 Ara (2) · Telefon denemesi geri bildirimi (sürüm 2 listesi)
 - Hatalar: mağaza (IAP) entegrasyonu, reklamlar düzgün çalışmıyor, Başarımlar'da altın toplarken takılma,

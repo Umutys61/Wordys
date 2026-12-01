@@ -5,10 +5,12 @@ using Wordys.Core;
 /// <summary>Shortcuts from the current theme to Unity colours and sprites.</summary>
 public static class ThemeColors
 {
-    public static Color ScoredInk(Color face)
+    public static Color ScoredInk(Color face) => ScoredInk(face, Theme);
+
+    public static Color ScoredInk(Color face, ThemeDefinition theme)
     {
-        Color background = Color.Lerp(Get("background"), face, face.a);
-        Color preferred = Get("tileText");
+        Color background = Color.Lerp(theme.Color("background").ToColor(), face, face.a);
+        Color preferred = theme.Color("tileText").ToColor();
         float surface = Luminance(background) + 0.05f;
         float ink = Luminance(preferred) + 0.05f;
         if (Mathf.Max(surface, ink) / Mathf.Min(surface, ink) >= 4.5f)

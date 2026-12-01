@@ -155,7 +155,7 @@ public class AppUI : MonoBehaviour
     private static readonly Type[] ScreenTypes =
     {
         typeof(HomeScreen), typeof(ShopScreen), typeof(ThemesScreen), typeof(StatsScreen),
-        typeof(SettingsScreen), typeof(AchievementsScreen), typeof(GameHud)
+        typeof(SettingsScreen), typeof(AchievementsScreen), typeof(GameHud), typeof(WordChainScreen)
     };
 
     /// <summary>Screens, bars and layers. Called again after a language change.</summary>
@@ -283,6 +283,9 @@ public class AppUI : MonoBehaviour
             old.OnHide();
             old.gameObject.SetActive(false);
         }
+
+        if (Current == AppScreen.Game && id != AppScreen.Game && Game.Mode == PlayMode.ThemeTrial)
+            ThemeManager.Instance.EndPreview();
 
         Current = id;
         var screen = Get(id);

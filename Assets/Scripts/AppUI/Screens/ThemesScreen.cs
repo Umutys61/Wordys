@@ -83,6 +83,17 @@ public class ThemesScreen : ScreenBase
         UIKit.Fixed(hint, C("textSecondary"));
 
         ActionButton(card, t);
+        TrialButton(card, t);
+    }
+
+    public static void TrialButton(Transform card, ThemeDefinition t)
+    {
+        if (Catalog.CanTry(Data, t.Id) && !SaveStore.Instance.WritesBlocked)
+        {
+            bool inProgress = Data.Themes.Trials.TryGetValue(t.Id, out var trial) && !string.IsNullOrEmpty(trial?.Word);
+            ThemedButton(card, t, L.Get(inProgress ? "theme_trial_resume" : "theme_trial_start"),
+                () => AppUI.Instance.Game.StartThemeTrial(t.Id), enabled: false, icon: Icon.Play, tappable: true);
+        }
     }
 
     /// <summary>Five tiles (KALEM / WORDS) in the theme's tile shape and colours.</summary>
@@ -110,7 +121,10 @@ public class ThemesScreen : ScreenBase
             }
 
             var letter = UIKit.Label(tile, word[i].ToString(), 60, style: FontStyles.Bold);
-            UIKit.Fixed(letter, t.Color("tileText").ToColor());
+            Color ink = ThemeColors.ScoredInk(color, t);
+            UIKit.Fixed(letter, ink);
+            Image marker = null;
+            LetterCell.ShowStateMarker(tile, ref marker, PreviewStates[i], ink);
             UIKit.Stretch((RectTransform)letter.transform);
         }
     }
@@ -208,7 +222,7 @@ public class ThemesScreen : ScreenBase
         Services.Store.Buy(t.ProductId, result =>
         {
             Effects.Toast(L.PurchaseMessage(result));
-            if (this == null)
+            if (this == null || !isActiveAndEnabled)
                 return;
             if (result == PurchaseResult.Completed && Catalog.IsOwned(Data, t.Id))
                 Select(t.Id);

@@ -44,6 +44,14 @@ public static class Effects
         string[] roles;
         switch (theme.WinEffect)
         {
+            case "ciniStars":
+                sprite = SpriteFactory.CiniStar();
+                roles = new[] { "accent", "tileCorrect", "coin" };
+                break;
+            case "neonStreaks":
+                sprite = SpriteFactory.Streak();
+                roles = new[] { "accent", "tileFilledBorder" };
+                break;
             case "leaves":
                 sprite = SpriteFactory.Leaf();
                 roles = new[] { "tileCorrect", "accent", "tileWrongPlace" };
@@ -87,12 +95,17 @@ public static class Effects
             velocity[i] = new Vector2(Random.Range(-700f, 700f), Random.Range(700f, 1500f));
             spin[i] = Random.Range(-540f, 540f);
             pieces[i].localEulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
-            if (theme.WinEffect == "hearts")
+            if (theme.WinEffect == "hearts" || theme.WinEffect == "ciniStars")
             {
                 start[i] = origin + new Vector2(Random.Range(-360f, 360f), Random.Range(210f, 530f));
                 velocity[i] = new Vector2(Random.Range(-80f, 80f), Random.Range(-140f, -40f));
                 spin[i] = Random.Range(-70f, 70f);
                 pieces[i].localRotation = Quaternion.Euler(0, 0, Random.Range(-25f, 25f));
+            }
+            if (theme.WinEffect == "neonStreaks")
+            {
+                pieces[i].sizeDelta = new Vector2(Random.Range(65f, 100f), 12f);
+                spin[i] = 0;
             }
             pieces[i].anchoredPosition = start[i];
         }
@@ -109,7 +122,13 @@ public static class Effects
             for (int i = 0; i < count; i++)
             {
                 pieces[i].anchoredPosition = start[i] + velocity[i] * t + 0.5f * gravity * t * t * Vector2.up;
-                pieces[i].localEulerAngles += new Vector3(0, 0, spin[i] * dt);
+                if (theme.WinEffect == "neonStreaks")
+                {
+                    Vector2 direction = velocity[i] + Vector2.up * (gravity * t);
+                    pieces[i].localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+                }
+                else
+                    pieces[i].localEulerAngles += new Vector3(0, 0, spin[i] * dt);
             }
             canvasGroup.alpha = k < 0.65f ? 1f : 1f - (k - 0.65f) / 0.35f;
         }, () => group != null, () => Object.Destroy(group.gameObject));
