@@ -11,7 +11,14 @@ _Son güncelleme: 2026-11-30_
 - Hatalar: mağaza (IAP) entegrasyonu, reklamlar düzgün çalışmıyor, Başarımlar'da altın toplarken takılma,
   altın paketlerinde "En popüler / En avantajlı" etiket arka planı düzgün değil, Reklamları Kaldır simgesi yerine "ads/" yazısı.
 - İstek: 4 harften 5'e ne zaman geçileceği görünsün (şu an 5 harf 31. seviyede — 30 seviye 4 harf, uzun) → etap etap yol göstergesi.
-- İstek: başarımlar çeşitlensin + yeni özellik önerileri. Öneriler Umut'a sunuldu, seçim bekleniyor.
+- İstek: başarımlar çeşitlensin + yeni özellik önerileri. Öneriler Umut'a sunuldu; "4. bölüm (yeni modlar vb.) sonra karar".
+- ✅ Başarım takılması (`293be63`): tek satır + özet yeniden kuruluyor, kayıt 1,2 sn sonra yazılıyor.
+- ✅ Etiketler (`254d918`): düz, ortalı kapsül (ekran turunda kontrol edildi).
+- Reklam: Umut "izin sorulmadı, hiç reklam görmedim, izle'ye basınca izlemiş gibi oluyor" dedi. Kod doğru görünüyor
+  (ödül yalnızca earned=true ile). İzin penceresi Türkiye'de zaten çıkmaz (UMP yalnızca AB/İngiltere). Hangi yapının
+  kurulu olduğu soruldu (.dev test APK'sı mı, Play dahili test mi) — mağaza/reklam teşhisi buna bağlı. Telefon bağlanınca logcat.
+- "ads/" simgesi: Play'deki görsel düzgün; oyundaki Reklamları Kaldır rozetinin (video + beyaz çizgi) telefonda nasıl göründüğü için ekran görüntüsü istendi.
+- 5 harf eşiği: önerim 16 (6 → 61, 7 → 151), Umut kararsız.
 
 ## 1 Ara
 - Dahili test 1.0.0 (kod 1) yayında; telefonda "öğe bulunamadı" (yeni uygulama yayılma gecikmesi sanılıyor, PC'de katılım sayfası açılıyor). Ödeme profili + %15 dilim + 7 ürün + lisans testi tamam. Sıradaki: Umut telefonda dener, hatalar → sürüm 2 (EN "Reveal ×1" düzeltmesi hazır, EN 1. görsel yeniden çekilecek). Üretimden önce: herkese açık adres (sanal ofis) + GVK 20/B hesabı.
