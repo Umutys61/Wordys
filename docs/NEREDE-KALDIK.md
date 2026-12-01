@@ -14,6 +14,11 @@ _Son güncelleme: 2026-11-30_
   kayıt farkı (altın/istatistik/görev/başarım) SIFIR. Zincir: I/İ, tekrar reddi, Yeni Zincir, küçük ekran, EN tamam.
 - Bulgu: deneme kelimesi 10 kolay kelimeden rastgele → iki deneme aynı kelimeyi verdi (BÜYÜK). Codex'e bildirilecek.
 - Telefon bağlı değildi: telefon klavyesi Gönder tuşu cihazda denenmedi.
+- Sonra: Codex `codex/tema-iyilestirme` (bd74e8d; tema-denemesi'ni içerir + Mağaza'dan deneme, 3 temada koyu düğme yazısı,
+  Çini yıldız / Neon ışık çizgisi efekti, karo işaretleri ✓ ● × + Ayarlar anahtarı). Yeni dal `entegrasyon/tema-zincir`
+  = main + tema-iyilestirme + kelime-zinciri + tur + benim düzeltmelerim (Umut isteği: Kelime Zinciri ana sayfadan çıktı,
+  Serbest Oyun penceresinde "Diğer oyunlar" altında; deneme kelimesi diğer denemelerinkini tekrar etmez). 350 test, tur temiz,
+  kayıt farkı yok. main'e ALINMADI. Zincir geliştirme fikirleri Umut'a sunuldu (kendi klavyemiz, sonsuz mod/can/rekor, bilgisayara karşı, günlük zincir).
 
 ## 1 Ara (2) · Telefon denemesi geri bildirimi (sürüm 2 listesi)
 - Hatalar: mağaza (IAP) entegrasyonu, reklamlar düzgün çalışmıyor, Başarımlar'da altın toplarken takılma,
