@@ -26,7 +26,7 @@ public class GameHud : ScreenBase
     private GameManager game;
     private HintManager hints;
     private bool legacyHidden;
-    private GameObject hardBadge;
+    private GameObject hardBadge, hintControls;
     private LevelSpec announced;
     private FirstRoundGuide guide;
 
@@ -62,6 +62,7 @@ public class GameHud : ScreenBase
         coinText.textWrappingMode = TextWrappingModes.NoWrap;
 
         var hintRow = UIKit.HStack(root, 18, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 0, 0), "Hints");
+        hintControls = hintRow.gameObject;
         UIKit.Top(hintRow, HintRowHeight, BarHeight + 10);
         revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Bulb);
         eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Eraser);
@@ -88,7 +89,7 @@ public class GameHud : ScreenBase
         bool guided = game.Mode == PlayMode.Journey && game.CurrentLevel != null &&
                       Onboarding.ShouldGuide(data, game.CurrentLevel.Level);
         guide.Refresh();
-        if (!guided && !data.Settings.TutorialSeen)
+        if (game.Mode != PlayMode.ThemeTrial && !guided && !data.Settings.TutorialSeen)
             ShowHowToPlay();
     }
 
@@ -168,6 +169,10 @@ public class GameHud : ScreenBase
                 subtitle.text = game.CurrentLevel.IsHard ? L.Get("hard_level_badge") : "";
                 AnnounceHardLevel(game.CurrentLevel);
                 break;
+            case PlayMode.ThemeTrial:
+                title.text = L.Get("theme_trial_title");
+                subtitle.text = "";
+                break;
             case PlayMode.FreePlay:
                 title.text = L.Get("free_play_n", game.CurrentWordLength);
                 subtitle.text = "";
@@ -183,6 +188,9 @@ public class GameHud : ScreenBase
 
         var data = SaveStore.Instance.Data;
         coinText.text = data.Coins.ToString();
+        hintControls.SetActive(game.Mode != PlayMode.ThemeTrial);
+        if (game.Mode == PlayMode.ThemeTrial)
+            return;
 
         int tokens = data.HintTokens;
         var economy = game.Economy;
@@ -226,7 +234,7 @@ public class GameHud : ScreenBase
     /// <summary>Rewarded ad → one hint token, at most EconomyConfig.MaxFreeHintAdsPerDay a day (spec §7.4).</summary>
     private void OnFreeHintAd()
     {
-        if (game.Mode == PlayMode.Daily || waitingForAd)
+        if (game.Mode == PlayMode.Daily || game.Mode == PlayMode.ThemeTrial || waitingForAd)
             return;
 
         var data = SaveStore.Instance.Data;

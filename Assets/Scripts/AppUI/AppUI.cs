@@ -284,6 +284,9 @@ public class AppUI : MonoBehaviour
             old.gameObject.SetActive(false);
         }
 
+        if (Current == AppScreen.Game && id != AppScreen.Game && Game.Mode == PlayMode.ThemeTrial)
+            ThemeManager.Instance.EndPreview();
+
         Current = id;
         var screen = Get(id);
         bool inGame = id == AppScreen.Game;

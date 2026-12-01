@@ -59,7 +59,7 @@ public class HintManager : MonoBehaviour
     /// <summary>Reveal one correct letter in the current row.</summary>
     public HintResult UseHint()
     {
-        if (gridManager.gameEnded || gridManager.IsBusy)
+        if (gameManager.Mode == PlayMode.ThemeTrial || gridManager.gameEnded || gridManager.IsBusy)
             return HintResult.NotNow;
 
         int cost = gameManager.Economy.HintRevealCost;
@@ -79,7 +79,7 @@ public class HintManager : MonoBehaviour
     /// <summary>Grey out up to three letters that are not in the word.</summary>
     public HintResult UseEliminate()
     {
-        if (gridManager.gameEnded || gridManager.IsBusy || keyboardManager == null)
+        if (gameManager.Mode == PlayMode.ThemeTrial || gridManager.gameEnded || gridManager.IsBusy || keyboardManager == null)
             return HintResult.NotNow;
 
         var picks = EliminateHint.Pick(gameManager.Words.TargetWord, gameManager.RoundLanguage, keyboardManager.KnownAbsent, rng);

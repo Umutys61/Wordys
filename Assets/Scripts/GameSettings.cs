@@ -57,6 +57,12 @@ public static class GameSettings
         set => Set(s => s.Music = value);
     }
 
+    public static bool ShowTileMarkers
+    {
+        get => Settings?.ShowTileMarkers ?? true;
+        set => Set(s => s.ShowTileMarkers = value);
+    }
+
     public static bool Haptics
     {
         get => Settings?.Haptics ?? true;

@@ -127,6 +127,26 @@ namespace Wordys.Core
     {
         public List<string> Owned = new List<string> { "klasik" };
         public string Selected = "klasik";
+        public Dictionary<string, ThemeTrialState> Trials = new Dictionary<string, ThemeTrialState>();
+    }
+
+    /// <summary>A single playable preview, saved independently of normal rounds.</summary>
+    public class ThemeTrialState
+    {
+        public const int WordLength = 5;
+        public GameLanguage Language;
+        public string Word;
+        public List<string> Guesses = new List<string>();
+        public bool Completed;
+
+        public void RecordGuess(string guess)
+        {
+            if (Completed)
+                return;
+
+            Guesses.Add(guess);
+            Completed = guess == Word || Guesses.Count >= LevelRules.NormalGuesses;
+        }
     }
 
     public class SettingsState
@@ -136,6 +156,7 @@ namespace Wordys.Core
         public bool Sound = true;
         public bool Music = true;
         public bool Haptics = true;
+        public bool ShowTileMarkers = true;
         /// <summary>Daily word reminders (local notifications).</summary>
         public bool Notifications = true;
         /// <summary>Target frames per second: 30, 60, or 0 = the highest the screen supports.</summary>
@@ -194,6 +215,10 @@ namespace Wordys.Core
             Ads ??= new AdState();
             Themes ??= new ThemeState();
             Themes.Owned ??= new List<string>();
+            Themes.Trials ??= new Dictionary<string, ThemeTrialState>();
+            foreach (var trial in Themes.Trials.Values)
+                if (trial != null)
+                    trial.Guesses ??= new List<string>();
             if (!Themes.Owned.Contains("klasik"))
                 Themes.Owned.Insert(0, "klasik");
             if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
