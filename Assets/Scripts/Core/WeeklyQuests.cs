@@ -15,7 +15,7 @@ using System.Linq;
 
 namespace Wordys.Core
 {
-    public enum QuestEvent { LevelWon, DailySolved, FreePlayWon, DayPlayed }
+    public enum QuestEvent { LevelWon, DailySolved, FreePlayWon, DayPlayed, ChainLinks }
 
     public enum QuestRoundKind { Journey, Daily, DailyArchive, FreePlay }
 
@@ -25,6 +25,7 @@ namespace Wordys.Core
         public bool UsedHint;
         public int Guesses;
         public int WordLength;
+        public int ChainLinks;
     }
 
     public sealed class QuestDef
@@ -81,7 +82,8 @@ namespace Wordys.Core
             new QuestDef("fast_win", 3, 150, (e, ctx) => IsWin(e) && ctx.Guesses >= 1 && ctx.Guesses <= 3),
             new QuestDef("free_play", 5, 150, (e, _) => e == QuestEvent.FreePlayWon),
             new QuestDef("long_word", 5, 200, (e, ctx) => IsWin(e) && ctx.WordLength >= 6, LevelRules.SixLetterUnlock),
-            new QuestDef("streak_days", 4, 150, (e, _) => e == QuestEvent.DayPlayed)
+            new QuestDef("streak_days", 4, 150, (e, _) => e == QuestEvent.DayPlayed),
+            new QuestDef("chain_links", 25, 150, (e, _) => e == QuestEvent.ChainLinks)
         });
 
         /// <summary>A continuous week number from Monday 0001-01-01. Zero denotes a fresh save.</summary>
@@ -146,7 +148,8 @@ namespace Wordys.Core
             {
                 var quest = GetDefinition(entry.Id);
                 if (!entry.Claimed && entry.Progress < quest.Target && quest.Matches(e, ctx))
-                    entry.Progress = Math.Max(0, entry.Progress) + 1;
+                    entry.Progress = Math.Min(quest.Target, Math.Max(0, entry.Progress)
+                        + (e == QuestEvent.ChainLinks ? Math.Max(0, Math.Min(quest.Target, ctx.ChainLinks)) : 1));
             }
         }
 
@@ -221,7 +224,7 @@ namespace Wordys.Core
 
         private static List<WeeklyQuestEntry> SelectEntries(int week, int highestLevel)
         {
-            var eligible = Pool.Where(quest => quest.MinLevel <= highestLevel).ToArray();
+            var eligible = Pool.Where(quest => quest.MinLevel <= highestLevel && quest.Id != "chain_links").ToArray();
             int count = eligible.Length;
             int combinations = count * (count - 1) * (count - 2) / 6;
             // Step 17 visits all trios in either current pool (35 or 56 combinations).
@@ -235,7 +238,7 @@ namespace Wordys.Core
                             {
                                 new WeeklyQuestEntry { Id = eligible[first].Id },
                                 new WeeklyQuestEntry { Id = eligible[second].Id },
-                                new WeeklyQuestEntry { Id = eligible[third].Id }
+                                new WeeklyQuestEntry { Id = week % 8 == 0 ? "chain_links" : eligible[third].Id }
                             };
 
             throw new InvalidOperationException("The weekly quest pool did not produce a trio.");
