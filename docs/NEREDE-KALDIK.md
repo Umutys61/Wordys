@@ -7,6 +7,14 @@ _Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 1 Ara (3) · Codex: tema denemesi + Kelime Zinciri incelendi
+- Dallar `codex/tema-denemesi` (b3b7ab9) ve `codex/kelime-zinciri` (3c3c38b) çakışmasız birleşiyor; testler 340 / 342 / birleşik 344 geçti.
+- Birleşik yerel dal `test/birlesik` (main'e ALINMADI) + geliştirici turu `FeatureTour.cs` (`-wordysFeatures <klasör>`, 3 kez çalıştır).
+  Windows derlemesinde: deneme süreç öldürülünce kayıtta kalıyor, devam ediyor, kazan/kaybet hakkı tüketiyor, tema geri geliyor,
+  kayıt farkı (altın/istatistik/görev/başarım) SIFIR. Zincir: I/İ, tekrar reddi, Yeni Zincir, küçük ekran, EN tamam.
+- Bulgu: deneme kelimesi 10 kolay kelimeden rastgele → iki deneme aynı kelimeyi verdi (BÜYÜK). Codex'e bildirilecek.
+- Telefon bağlı değildi: telefon klavyesi Gönder tuşu cihazda denenmedi.
+
 ## 1 Ara (2) · Telefon denemesi geri bildirimi (sürüm 2 listesi)
 - Hatalar: mağaza (IAP) entegrasyonu, reklamlar düzgün çalışmıyor, Başarımlar'da altın toplarken takılma,
   altın paketlerinde "En popüler / En avantajlı" etiket arka planı düzgün değil, Reklamları Kaldır simgesi yerine "ads/" yazısı.
