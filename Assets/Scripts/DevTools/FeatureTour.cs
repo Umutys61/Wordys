@@ -310,48 +310,37 @@ public class FeatureTour : MonoBehaviour
         yield return Shot("chain_start");
 
         var screen = (WordChainScreen)UI.Get(AppScreen.WordChain);
-        var input = Field<TMPro.TMP_InputField>(screen, "input");
-        var feedback = Field<TMPro.TMP_Text>(screen, "feedback");
-        var dict = Field<HashSet<string>>(screen, "dictionary");
-        Note($"chain dictionary: {dict.Count} words; IRMAK={dict.Contains("IRMAK")} KEDİ={dict.Contains("KEDİ")} İNCİ={dict.Contains("İNCİ")} İPEK={dict.Contains("İPEK")} KAPI={dict.Contains("KAPI")}");
-
-        // Force the example chain KAPI → IRMAK → KEDİ → İNCİ → İPEK.
-        typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance)
-            .SetValue(screen, new WordChainRound(GameLanguage.Turkish, "KAPI", dict));
-        typeof(WordChainScreen).GetMethod("Refresh", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(screen, null);
-        yield return Wait(0.3f);
-
-        foreach (var word in new[] { "inci", "ırmak", "kedi", "inci", "inci", "ipek" })
+        yield return Press(Buttons(screen, "Klasik")[0], "Klasik");
+        yield return Press(Buttons(screen, "Başla")[0], "Başla");
+        var round = Field<WordChainRound>(screen, "round");
+        string draft = Field<string>(screen, "draft");
+        Check(draft == round.NextLetter.ToString(), "first letter missing");
+        var dictionary = Field<HashSet<string>>(screen, "dictionary");
+        string next = null;
+        foreach (var word in dictionary)
         {
-            input.text = word; // fires onValueChanged like typing
-            yield return Wait(0.15f);
-            input.onSubmit.Invoke(input.text); // the keyboard's Done / Enter key
-            yield return Wait(0.4f);
-            Note($"typed '{word}' -> feedback '{feedback.text}', chain {string.Join(" → ", ((WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(screen)).Words)}");
-            yield return Shot("chain_" + word);
+            if (word[0] == round.NextLetter && word != round.Words[0] && word[word.Length - 1] != 'Ğ')
+            {
+                next = word;
+                break;
+            }
         }
-
-        yield return Wait(1.2f);
-        var restart = Buttons(screen, "Yeni Zincir");
-        Check(restart.Count == 1, "no 'Yeni Zincir' button");
-        if (restart.Count > 0)
+        Check(next != null, "no valid continuation");
+        if (next != null)
         {
-            Reveal(restart[0]);
-            yield return Wait(0.2f);
-            yield return Press(restart[0], "Yeni Zincir");
+            for (int i = 1; i < next.Length; i++)
+            {
+                var key = System.Array.Find(screen.GetComponentsInChildren<Button>(), b => b.name == next[i].ToString());
+                yield return Press(key, next[i].ToString());
+            }
+            yield return Press(Buttons(screen, "Ekle")[0], "Ekle");
+            Check(round.Words.Count == 2 && round.Words[1] == next, "on-screen keyboard submission failed");
+            yield return Shot("chain_added");
         }
-        yield return Wait(0.5f);
-        var fresh = (WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(screen);
-        Note($"new chain: {string.Join(",", fresh.Words)} input interactable={input.interactable}");
-        Check(fresh.Words.Count == 1 && fresh.Words[0] != "KAPI" && input.interactable, "Yeni Zincir did not start a fresh round");
-        yield return Shot("chain_new");
-
-        // A typed word with the wrong first letter and one not in the list.
-        input.text = "zzzz";
-        input.onSubmit.Invoke(input.text);
-        yield return Wait(0.3f);
-        Note($"zzzz -> '{feedback.text}'");
-        yield return Shot("chain_unknown");
+        UI.Show(AppScreen.Home);
+        UI.Show(AppScreen.WordChain);
+        yield return Press(Buttons(screen, "Süreli")[0], "Süreli");
+        yield return Press(Buttons(screen, "Başla")[0], "Başla");
 
         // Small 16:9 phone.
         Screen.SetResolution(540, 960, false);
@@ -371,6 +360,7 @@ public class FeatureTour : MonoBehaviour
         UI.Show(AppScreen.WordChain);
         yield return Wait(0.8f);
         var en = (WordChainScreen)UI.Get(AppScreen.WordChain);
+        yield return Press(Buttons(en, "Start")[0], "Start");
         var enRound = (WordChainRound)typeof(WordChainScreen).GetField("round", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(en);
         Note($"english chain starter: {string.Join(",", enRound.Words)}");
         yield return Shot("chain_english");

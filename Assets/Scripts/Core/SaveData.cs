@@ -190,6 +190,7 @@ namespace Wordys.Core
 
         public TrackedLoginState Login = new TrackedLoginState();
         public AdState Ads = new AdState();
+        public WordChainState WordChain = new WordChainState();
         public ThemeState Themes = new ThemeState();
         public SettingsState Settings = new SettingsState();
         public AchievementState Achievements = new AchievementState();
@@ -213,6 +214,8 @@ namespace Wordys.Core
             Daily ??= new Dictionary<string, DailyState>();
             (Login ??= new TrackedLoginState()).Repair();
             Ads ??= new AdState();
+            WordChain ??= new WordChainState();
+            WordChain.Records ??= new Dictionary<string, WordChainRecord>();
             Themes ??= new ThemeState();
             Themes.Owned ??= new List<string>();
             Themes.Trials ??= new Dictionary<string, ThemeTrialState>();

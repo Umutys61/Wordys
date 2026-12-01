@@ -37,8 +37,8 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `theme_trial_start` | Tema denemesi açıldığında veya sürdürüldüğünde. | `theme=kalp`, `origin=shop` veya `themes`, `resumed=false` | `GameManager.cs` |
 | `tutorial_done` | İlk Yolculuk turu (rehberli) bittiğinde, bir kez. | `won=true`, `guesses=4` | `GameManager.cs:479` |
 | `tutorial_step` | İlk açılışın her adımında. | `step`: `language_shown` (+`suggested=tr`), `language` (+`lang=tr`, `suggested=true`), `type`, `colors`, `keepgoing` | `AppUI/Popups/LanguagePopup.cs:26,43`, `AppUI/FirstRoundGuide.cs:141` |
-| `word_chain_end` | Zincirde en az bir kelime eklenmiş tur bittiğinde, Yeni Zincir'e basıldığında veya ekrandan çıkıldığında (tur başına bir kez). | `lang=tr`, `words=3`, `complete=false` | `AppUI/Screens/WordChainScreen.cs` |
-| `word_chain_start` | Yeni bir zincir başladığında. | `lang=en` | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_end` | Tur tamamlandığında veya ekrandan çıkıldığında, tur başına bir kez. | `lang=tr`, `mode=classic/timed/endless`, `words=3` (eklenen kelime), `complete=false`, `score=17`, `record=true` | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_start` | Yeni bir zincir başladığında. | `lang=en`, `mode=classic/timed/endless` | `AppUI/Screens/WordChainScreen.cs` |
 
 ## Altın kaynakları ve harcamaları
 
