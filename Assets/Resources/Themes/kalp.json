@@ -1,0 +1,21 @@
+{
+  "id": "kalp",
+  "names": { "tr": "Pembe Kalp", "en": "Sweetheart" },
+  "unlock": { "type": "premium", "coins": 12000, "productId": "theme_kalp" },
+  "colors": {
+    "background": "#FFF0F5", "surface": "#FFFAFC", "surfaceAlt": "#F9DFE9",
+    "textPrimary": "#360F24", "textSecondary": "#733950",
+    "accent": "#FF4F8B", "accentText": "#300B20", "coin": "#AD6300", "danger": "#AB2143",
+    "tileEmpty": "#FFFAFC", "tileBorder": "#AE728D", "tileFilledBorder": "#873354", "tileText": "#300B20",
+    "tileCorrect": "#D85A86", "tileWrongPlace": "#FFB84E", "tileAbsent": "#EDE5E9",
+    "keyDefault": "#FFE3EE", "keyText": "#300B20", "keyDisabled": "#EDE5E9"
+  },
+  "tile": { "shape": "rounded", "radius": 0.24, "empty": "outline", "reveal": "shine" },
+  "background": { "type": "solid" },
+  "decor": "hearts",
+  "winEffect": "hearts",
+  "sounds": "soft",
+  "buttons": { "style": "candy" },
+  "keys": { "style": "flat", "radius": 0.24, "rimColor": "#AE728D" },
+  "tiles": { "style": "candy", "rimWidth": 0, "text": "none" }
+}

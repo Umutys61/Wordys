@@ -275,6 +275,7 @@ public static class L
         { "theme_named",      new[] { "{0} Teması",            "{0} Theme" } },
         { "theme_desc_neon",  new[] { "Parlayan kutular, yıldızlar ve synth sesleri.", "Glowing tiles, stars and synth sounds." } },
         { "theme_desc_cini",  new[] { "İznik çinisi desenleri, kobalt mavisi ve turkuaz.", "Iznik tile patterns in cobalt blue and turquoise." } },
+        { "theme_desc_kalp",  new[] { "Pembe tonlar, süzülen kalpler ve kalp yağmuru.", "Rosy colors, floating hearts and a shower of hearts when you win." } },
         { "coin_packs",       new[] { "Altın Paketleri",       "Coin Packs" } },
         { "pack_popular",     new[] { "EN POPÜLER",            "POPULAR" } },
         { "pack_best",        new[] { "EN AVANTAJLI",          "BEST VALUE" } },

@@ -9,6 +9,7 @@ Play'de "tüketilebilir" seçimi yok; altın paketlerini kod tüketir. Simge ist
 | `starter_pack` | 79,99 TL |
 | `theme_neon` | 49,99 TL |
 | `theme_cini` | 49,99 TL |
+| `theme_kalp` | 49,99 TL |
 | `coins_1000` | 24,99 TL |
 | `coins_3000` | 59,99 TL |
 | `coins_8000` | 119,99 TL |
@@ -28,6 +29,11 @@ Play'de "tüketilebilir" seçimi yok; altın paketlerini kod tüketir. Simge ist
 ## theme_cini
 - TR · Çini Teması — İznik çinilerinden ilham alan mavi desenler ve yıldız süslemeleriyle oyuna zarif bir görünüm kazandır. Bir kez al, hep senin.
 - EN · Iznik Tile Theme — Elegant blue patterns and star motifs inspired by traditional Iznik tiles. Buy it once and keep it forever.
+
+## theme_kalp
+
+- TR · Pembe Kalp Teması — Pudra pembesi tahtada küçük kalpler süzülür. Kazandığında kalp yağmuru başlar. Bir kez al, hep senin.
+- EN · Sweetheart Theme — Little hearts drift across a blush-pink board. Win a round for a shower of hearts. Buy once, keep forever.
 
 ## coins_1000 / coins_3000 / coins_8000
 - TR · 1000 Altın — İpuçları ve temalar için kullanabileceğin 1000 altın, satın alır almaz hesabına eklenir.
