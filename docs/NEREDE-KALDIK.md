@@ -7,6 +7,12 @@ _Son güncelleme: 2026-11-30_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 1 Ara (2) · Telefon denemesi geri bildirimi (sürüm 2 listesi)
+- Hatalar: mağaza (IAP) entegrasyonu, reklamlar düzgün çalışmıyor, Başarımlar'da altın toplarken takılma,
+  altın paketlerinde "En popüler / En avantajlı" etiket arka planı düzgün değil, Reklamları Kaldır simgesi yerine "ads/" yazısı.
+- İstek: 4 harften 5'e ne zaman geçileceği görünsün (şu an 5 harf 31. seviyede — 30 seviye 4 harf, uzun) → etap etap yol göstergesi.
+- İstek: başarımlar çeşitlensin + yeni özellik önerileri. Öneriler Umut'a sunuldu, seçim bekleniyor.
+
 ## 1 Ara
 - Dahili test 1.0.0 (kod 1) yayında; telefonda "öğe bulunamadı" (yeni uygulama yayılma gecikmesi sanılıyor, PC'de katılım sayfası açılıyor). Ödeme profili + %15 dilim + 7 ürün + lisans testi tamam. Sıradaki: Umut telefonda dener, hatalar → sürüm 2 (EN "Reveal ×1" düzeltmesi hazır, EN 1. görsel yeniden çekilecek). Üretimden önce: herkese açık adres (sanal ofis) + GVK 20/B hesabı.
 

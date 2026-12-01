@@ -46,9 +46,12 @@ public class SaveStore : MonoBehaviour
             Debug.LogWarning("Save was corrupt with no backup; kept it as save.json.corrupt and started over.");
     }
 
-    public void MarkDirty()
+    /// <param name="saveDelay">Seconds to wait before writing, so a write does not land in the middle of an animation.</param>
+    public void MarkDirty(float saveDelay = 0f)
     {
         dirty = true;
+        if (saveDelay > 0f)
+            nextSaveAttempt = Mathf.Max(nextSaveAttempt, Time.unscaledTime + saveDelay);
         NotifyChanged();
     }
 

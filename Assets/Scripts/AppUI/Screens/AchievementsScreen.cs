@@ -84,7 +84,7 @@ public class AchievementsScreen : ScreenBase
 
     // ---- summary ---------------------------------------------------------------
 
-    private void Summary()
+    private RectTransform Summary()
     {
         var d = Data;
         int done = Achievements.UnlockedCount(d), total = Achievements.All.Length;
@@ -115,11 +115,12 @@ public class AchievementsScreen : ScreenBase
             card.GetComponent<VerticalLayoutGroup>().spacing = 22;
             Tween.Punch(all.transform, 0.06f, 0.5f, 0.2f);
         }
+        return card;
     }
 
     // ---- rows --------------------------------------------------------------------
 
-    private void Row(AchievementDef a, Category cat)
+    private RectTransform Row(AchievementDef a, Category cat)
     {
         var d = Data;
         var lang = GameSettings.Language;
@@ -180,6 +181,7 @@ public class AchievementsScreen : ScreenBase
             var text = UIKit.Label(reward, a.Reward.ToString(), 30, "textSecondary", style: FontStyles.Bold);
             text.textWrappingMode = TextWrappingModes.NoWrap;
         }
+        return card;
     }
 
     /// <summary>Bronze / silver / gold tag for achievements that come in tiers (same metric, rising targets).</summary>
@@ -215,7 +217,7 @@ public class AchievementsScreen : ScreenBase
         int added = Achievements.Claim(Data, a);
         if (added <= 0)
             return;
-        Collected(list.Find(a.Id) as RectTransform, added);
+        Collected(list.Find(a.Id) as RectTransform, added, a);
     }
 
     private void ClaimAll()
@@ -229,12 +231,35 @@ public class AchievementsScreen : ScreenBase
         Collected(list.Find("Summary") as RectTransform, added);
     }
 
-    private void Collected(RectTransform from, int added)
+    /// <summary>
+    /// Coins fly first; the save is written after they land, and only the touched rows are rebuilt
+    /// (rebuilding the whole list and writing the file in the same frame made the claim stutter on phones).
+    /// </summary>
+    private void Collected(RectTransform from, int added, AchievementDef single = null)
     {
-        SaveStore.Instance.MarkDirty();
+        SaveStore.Instance.MarkDirty(saveDelay: 1.2f);
         SfxPlayer.Instance?.Play(Sfx.Chest);
         if (from != null && AppUI.Instance.TopBar != null)
             Effects.CoinFly(from, AppUI.Instance.TopBar.CoinIcon, Mathf.Clamp(added / 25, 3, 12));
-        Rebuild();
+
+        if (single == null)
+        {
+            Rebuild();
+            return;
+        }
+        Replace(list.Find("Summary"), Summary);
+        var cat = Categories.FirstOrDefault(c => c.Metrics.Contains(single.Metric));
+        Replace(list.Find(single.Id), () => Row(single, cat));
+    }
+
+    /// <summary>Builds a new copy at the old one's place in the list, then removes the old one.</summary>
+    private static void Replace(Transform old, System.Func<RectTransform> build)
+    {
+        if (old == null)
+            return;
+        int index = old.GetSiblingIndex();
+        old.gameObject.SetActive(false);
+        Object.Destroy(old.gameObject);
+        build().SetSiblingIndex(index);
     }
 }
