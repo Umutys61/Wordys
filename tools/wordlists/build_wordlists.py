@@ -99,6 +99,16 @@ KARI EZİK ŞİŞKO AZGIN MORON BUNAK ENAYİ ÖZÜRLÜ UCUBE SİDİK İDRAR CİN
 İNTİHAR İŞKENCE TACİZ İDAM CESET CİNAYET SUİKAST TERÖR TETİKÇİ KANSER TÜMÖR
 AMİN VALLAHİ MÜBAREK HACI ŞEHİT
 KONDOM OSURUK SÜTYEN SADİST EMBESİL ŞILLIK YÜZYÜZE ÖLMEZ SARPA RUPİ
+LANET KATİL DAYAK KAÇIK SAKAT İNFAZ VELET SISKA
+ŞİŞMAN BUDALA OTOPSİ ŞAPŞAL FAŞİST MAKİNA PLANET MASTER DRAGON
+""".split())
+# Answers kept but moved to the end of their list (2026-12-01 review, Codex 15): fine for the game,
+# not for the early levels (5 letters now open at level 16, 6 letters at 61).
+TR_ANSWER_LATE = set("""
+SAVAŞ PEDER BOMBA REZİL MERMİ ZEHİR ALÇAK EVVEL MÖSYÖ İBLİS MEZAR AMBER TÜFEK TANIŞ YAVER PAPEL
+MÜHİM AYIRT FİDYE MALİK BELEŞ TABUT MAYIN GICIK
+TEĞMEN KURŞUN ŞİDDET CENAZE SOYGUN TRAVMA ŞANTAJ VAFTİZ TAKDİM REHİNE ZİYADE EZİYET PSİŞİK TEŞKİL
+YEGANE SÜVARİ PİYADE TEMYİZ MEÇHUL HANÇER TAHLİL PEKİYİ ŞAHİKA SİNYOR TASVİR MÜDDET VAZİFE ALAMET
 """.split())
 
 TR_SUFFIXES = ["lar", "ler", "ları", "leri", "dan", "den", "tan", "ten", "ında", "inde", "ından", "inden",
@@ -208,6 +218,12 @@ GYPSY VIRGIN AMEN
 BEER WINE VODKA WHISKEY BRANDY SCOTCH LIQUOR ALCOHOL CIGAR POKER CASINO DRUG
 CANCER TUMOR TERROR ASSAULT AUTOPSY GUNSHOT
 HONOUR COLOUR FAVOUR CENTRE THEATRE DEFENCE REALISE AUNTY
+LEAST WORST LOSER SLAVE ABUSE DUMMY REHAB PEOPLE
+INSANE LATEST FROZEN AUGUST BLONDE PROVEN KIDNAP
+""".split())
+EN_ANSWER_LATE = set("""
+DEATH CRAZY BLOOD GRAVE WOUND CURSE CHICK RIFLE DROWN BINGO CREEP FATAL CORPS HOWDY BELLE MAFIA CHOKE
+WEAPON BULLET POISON BEHALF TRAUMA BUREAU COFFIN WARDEN PAROLE PISTOL PLAGUE RASCAL RANSOM SAVAGE
 """.split())
 
 
@@ -392,12 +408,19 @@ def write_list(path, words, header=None):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def answers(lang, ranked, n):
+    """The shipped answers: the most frequent TARGETS[n], with the 'late' words moved to the end."""
+    late = TR_ANSWER_LATE if lang == "tr" else EN_ANSWER_LATE
+    ans = ranked[n][:TARGETS[n]]
+    return [w for w in ans if w not in late] + [w for w in ans if w in late]
+
+
 def emit(lang, ranked, allowed):
     d = OUT / lang
     d.mkdir(parents=True, exist_ok=True)
     counts = {}
     for n in LENGTHS:
-        ans = ranked[n][:TARGETS[n]]
+        ans = answers(lang, ranked, n)
         write_list(d / ("answers_%d.txt" % n), ans)
         al = sorted(set(allowed[n]) | set(ans))
         write_list(d / ("allowed_%d.txt" % n), al)
@@ -419,7 +442,7 @@ def write_review(ranked):
         "",
     ]
     for n in LENGTHS:
-        ans = ranked[n][:TARGETS[n]]
+        ans = answers("tr", ranked, n)
         lines.append("## %d harfli (%d kelime)" % (n, len(ans)))
         lines.append("")
         for i in range(0, len(ans), 15):

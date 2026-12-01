@@ -29,8 +29,9 @@ namespace Wordys.Core.Tests
             Assert.That(DailyWord.WordFor(-3, list), Is.EqualTo("KÖPEK"));
         }
 
-        [TestCase("en", "2C82BD7277312DD096BAF1DDD2EA1547A01525F8A05F9890292ED36DEAB8A159")]
-        [TestCase("tr", "8603568B80B1C41B14D457F9378EBA8B8C5CBE19D35ECBFD698D5BEA2023AAD2")]
+        // 1.0.1: 15 words removed in the Codex 15 review (days 8+ shifted; 1.0.0 was internal test only).
+        [TestCase("en", "0FAAAECAE92A18C4BEF07609F27C1351F67B83CB4F053E91822AFF84BCDC6DF8")]
+        [TestCase("tr", "90EAA4FA7DDE883F3E19768C88CB0B1A79C817DE7BB8DA4487CFE0EAB0B65605")]
         public void ShippedCalendar_PreservesEveryDateAssignment(string language, string expectedHash)
         {
             string text = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "DailyCalendars",
