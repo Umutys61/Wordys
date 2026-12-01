@@ -99,7 +99,7 @@ namespace Wordys.Core
             state.CoinsEarnedToday += earned;
             if (earned > 0)
                 CoinFlow.Earn(save, earned, "word_chain");
-            return (earned, available == earned, record);
+            return (earned, wanted > 0 && earned == available, record);
         }
 
         public Dictionary<string, WordChainRecord> Records = new Dictionary<string, WordChainRecord>();

@@ -3,9 +3,19 @@
 Bu dosya her oturumda güncellenir. Yeni bir oturuma başlarken önce bunu oku.
 Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, yayın adımları: `docs/release-checklist.md`.
 
-_Son güncelleme: 2026-11-30_
+_Son güncelleme: 2026-12-01_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
+
+## 1 Ara (5) · Codex 17+18 birleşti, mod seçimi Oyun Modları'nda (karar A)
+- `codex/zincir-3` (ce2a6fa, 17'yi içerir) → yerel dal `entegrasyon/zincir-17-18`, çakışmasız. 360 test, derleme 0 hata, analitik 0 hata. **main'e ALINMADI** (Umut onayı bekliyor).
+- **Karar A (Umut):** zincir modları ayrı lobi ekranında değil, doğrudan Oyun Modları penceresinin KELİME ZİNCİRİ bölümünde:
+  Günlük Zincir (oynandıysa "· Yarın yeni zincir", basınca sonuç + Paylaş), Klasik / Süreli / Sonsuz / Bilgisayara karşı (2×2).
+  `WordChainScreen.Open(mode)` turu hemen başlatır; ekrandaki mod menüsü kaldırıldı, kurallar tur başında ipucu satırında; sonuçta "Mod seç" → Ana Sayfa + Oyun Modları penceresi.
+- Düzeltmeler: ödül hakkı olmayan turda sınır mesajı çıkmıyor (`Settle` LimitReached); zincir başlığındaki dev geri düğmesi diğer ekranlar gibi.
+- FeatureTour zincir bölümü yeni akışa göre yazıldı: rakip düşünürken klavye kilitli, rakip hamlesi sonrası süre 15'e dönüyor, maçtan çıkış yenilgi,
+  Günlük hak tur başında diske yazılıyor, ikinci basışta sonuç + Paylaş, paylaşımda kelime yok. Tur 3 çalıştırmada FAIL yok.
+- Telefonda denenecek: klavye hissi, Günlük'ü uygulamayı kapatıp açınca tekrar açılmaması, paylaşım önizlemesi.
 
 ## 1 Ara (4) · Deneme sonu satın alma, analitik, Akıcılık, Codex 17-18
 - ✅ Umut onayıyla `entegrasyon/tema-zincir` main'e alındı (`964fa03`, 350 test, derleme 0 hata). Telefonda henüz denenmedi.

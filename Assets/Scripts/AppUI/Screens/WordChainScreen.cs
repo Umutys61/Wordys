@@ -10,17 +10,18 @@ public sealed class WordChainScreen : ScreenBase
     public override AppScreen Id => AppScreen.WordChain;
     public override bool ShowsNav => false;
 
-    private RectTransform menu, game, results, chain, keys;
+    private RectTransform game, results, chain, keys;
     private ScrollRect scroll;
     private CanvasGroup keyboardInput;
-    private Button play, again, shareResult, shareMenu, hint;
+    private Button again, shareResult, hint;
     private float thinkTime;
-    private int startDay, menuDay;
+    private int startDay;
+    private static WordChainMode? requested;
     private readonly System.Random computerRandom = new System.Random();
     private ILookup<char, string> answersByLetter;
     private List<string> answers;
     private static int Today => DailyWord.DayNumber(System.DateTime.Now);
-    private TMP_Text score, status, feedback, modeHint, best, resultText;
+    private TMP_Text score, status, feedback, resultText;
     private readonly TMP_Text[] entry = new TMP_Text[WordChainRound.MaxLength];
     private readonly HashSet<string> dictionary = new HashSet<string>();
     private List<string> starters;
@@ -38,21 +39,14 @@ public sealed class WordChainScreen : ScreenBase
     protected override void Build(RectTransform root)
     {
         var content = ContentArea(root);
-        var header = UIKit.HStack(content, 14);
+        var header = UIKit.HStack(content, 20, new RectOffset((int)UIKit.Margin, (int)UIKit.Margin, 0, 0), "Header",
+            TextAnchor.MiddleLeft, expandWidth: false);
         UIKit.Top(header, 90);
+        header.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
         UIKit.IconButton(header, Icon.Back, () => AppUI.Instance.Back());
-        UIKit.EqualWidth(UIKit.FitLabel(header, L.Get("word_chain"), 52));
-        menu = Page(content, "Modes");
+        UIKit.Size(UIKit.FitLabel(header, L.Get("word_chain"), 52, "textPrimary", TextAlignmentOptions.Left), flexibleWidth: 1);
         game = Page(content, "Round");
         results = Page(content, "Results");
-
-        foreach (WordChainMode choice in System.Enum.GetValues(typeof(WordChainMode)))
-            UIKit.Button(menu, L.Get("word_chain_" + choice.ToString().ToLowerInvariant()), () => SelectMode(choice),
-                "surfaceAlt", "textPrimary");
-        modeHint = UIKit.Label(menu, "", 34);
-        best = UIKit.Label(menu, "", 30, "textSecondary");
-        play = UIKit.Button(menu, L.Get("word_chain_play"), StartRound);
-        shareMenu = UIKit.Button(menu, L.Get("share"), ShareDaily, "surfaceAlt", "textPrimary");
 
         var bar = UIKit.HStack(game, 12);
         score = UIKit.FitLabel(bar, "", 38);
@@ -63,7 +57,7 @@ public sealed class WordChainScreen : ScreenBase
         scroll = UIKit.ScrollList(game, out chain, 6, new RectOffset(0, 0, 4, 4));
         UIKit.Size(scroll, height: 0, flexibleHeight: 1);
         feedback = UIKit.FitLabel(game, "", 30);
-        UIKit.Size(feedback, height: 52);
+        UIKit.Size(feedback, height: 64);
         var row = UIKit.HStack(game, 8, expandWidth: false);
         UIKit.Size(row, height: 84);
         for (int i = 0; i < entry.Length; i++)
@@ -75,7 +69,7 @@ public sealed class WordChainScreen : ScreenBase
         resultText = UIKit.Label(results, "", 42);
         again = UIKit.Button(results, L.Get("word_chain_again"), StartRound);
         shareResult = UIKit.Button(results, L.Get("share"), ShareDaily, "surfaceAlt", "textPrimary");
-        UIKit.Button(results, L.Get("word_chain_modes"), ShowMenu, "surfaceAlt", "textPrimary");
+        UIKit.Button(results, L.Get("word_chain_modes"), ShowModes, "surfaceAlt", "textPrimary");
     }
 
     private static RectTransform Page(Transform content, string name)
@@ -105,46 +99,46 @@ public sealed class WordChainScreen : ScreenBase
             BuildKeyboard();
             keyboardTheme = ThemeColors.Theme;
         }
-        mode = State.LastMode;
-        ShowMenu();
-    }
-
-    private void ShowMenu()
-    {
-        menu.gameObject.SetActive(true);
-        game.gameObject.SetActive(false);
-        results.gameObject.SetActive(false);
-        SelectMode(mode);
-    }
-
-    private void SelectMode(WordChainMode choice)
-    {
-        mode = choice;
-        if (State.LastMode != choice)
+        mode = requested ?? State.LastMode;
+        requested = null;
+        if (State.LastMode != mode)
         {
-            State.LastMode = choice;
+            State.LastMode = mode;
             SaveStore.Instance.MarkDirty();
         }
-        modeHint.text = L.Get("word_chain_" + ModeCode) + "\n" + L.Get("word_chain_rules_" + ModeCode);
-        var record = State.Best(language, mode);
-        best.text = L.Get("word_chain_best", record.Score, record.Length);
-        if (mode == WordChainMode.Versus)
-            best.text += "\n" + L.Get("word_chain_versus_record", State.VersusWins, State.VersusLosses);
-        RefreshDailyMenu();
+        if (mode == WordChainMode.Daily && !State.CanStartDaily(Today))
+            ShowDailyDone();
+        else
+            StartRound();
     }
 
-    private void RefreshDailyMenu()
+    /// <summary>Opens Word Chain straight into a mode; modes are picked in the Game Modes popup.</summary>
+    public static void Open(WordChainMode mode)
     {
-        menuDay = Today;
-        bool available = mode != WordChainMode.Daily || State.CanStartDaily(menuDay);
-        var label = UIKit.ButtonLabel(play);
-        string playText = L.Get(available ? "word_chain_play" : "word_chain_daily_used");
-        if (label.text != playText)
-            label.text = playText;
-        play.interactable = available;
-        bool canShare = mode == WordChainMode.Daily && State.DailyDay == menuDay;
-        if (shareMenu.gameObject.activeSelf != canShare)
-            shareMenu.gameObject.SetActive(canShare);
+        requested = mode;
+        AppUI.Instance.Show(AppScreen.WordChain);
+    }
+
+    private static void ShowModes()
+    {
+        AppUI.Instance.ShowHome();
+        AppUI.Instance.Popups.Show<GameModesPopup>();
+    }
+
+    private void ShowMessage(string text, bool canShare = false)
+    {
+        resultText.text = text;
+        again.gameObject.SetActive(false);
+        shareResult.gameObject.SetActive(canShare);
+        game.gameObject.SetActive(false);
+        results.gameObject.SetActive(true);
+    }
+
+    private void ShowDailyDone()
+    {
+        var state = State;
+        ShowMessage(L.Get("word_chain_daily") + "\n" + L.Get("word_chain_result", state.DailyScore, state.DailyLength + 1)
+            + "\n" + L.Get("word_chain_daily_used"), canShare: true);
     }
 
     private void ShareDaily()
@@ -184,7 +178,7 @@ public sealed class WordChainScreen : ScreenBase
     {
         if (starters.Count == 0)
         {
-            modeHint.text = L.Get("word_chain_unavailable");
+            ShowMessage(L.Get("word_chain_unavailable"));
             return;
         }
         startDay = Today;
@@ -195,13 +189,13 @@ public sealed class WordChainScreen : ScreenBase
             var before = (state.DailyDay, state.DailyFinished, state.DailyScore, state.DailyLength);
             if (!state.StartDaily(startDay))
             {
-                RefreshDailyMenu();
+                ShowDailyDone();
                 return;
             }
             if (!SaveStore.Instance.Save(flushToDisk: true))
             {
                 (state.DailyDay, state.DailyFinished, state.DailyScore, state.DailyLength) = before;
-                modeHint.text = L.Get("word_chain_start_error");
+                ShowMessage(L.Get("word_chain_start_error"));
                 return;
             }
             starter = WordChainState.DailyStarter(startDay, starters);
@@ -215,14 +209,13 @@ public sealed class WordChainScreen : ScreenBase
         round = new WordChainRound(language, starter, dictionary, mode, scoring);
         hint.gameObject.SetActive(mode != WordChainMode.Daily);
         hint.interactable = SaveStore.Instance.Data.HintTokens > 0;
-        menu.gameObject.SetActive(false);
         results.gameObject.SetActive(false);
         game.gameObject.SetActive(true);
         SetKeyboardEnabled(true);
         UIKit.Clear(chain);
         AddRow(round.Words[0], false);
         draft = round.NextLetter.ToString();
-        feedback.text = L.Get("word_chain_type");
+        feedback.text = L.Get("word_chain_rules_" + ModeCode);
         shownSeconds = -1;
         UpdateEntry();
         UpdateBar();
@@ -381,11 +374,7 @@ public sealed class WordChainScreen : ScreenBase
         if (paused)
             return;
         if (round == null)
-        {
-            if (menu.gameObject.activeSelf && mode == WordChainMode.Daily && Today != menuDay)
-                RefreshDailyMenu();
             return;
-        }
         if (mode == WordChainMode.Classic || mode == WordChainMode.Endless)
             return;
         if (skipResumeFrame)

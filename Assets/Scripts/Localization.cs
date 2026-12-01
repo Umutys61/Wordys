@@ -204,7 +204,7 @@ public static class L
         { "word_chain_lives", new[] { "{0} can", "{0} lives" } },
         { "word_chain_dead_end", new[] { "Bu kelimeden sonra devam edilemez.", "No word can follow this ending." } },
         { "word_chain_versus", new[] { "Bilgisayara karşı", "Versus Computer" } },
-        { "word_chain_daily", new[] { "Günlük", "Daily" } },
+        { "word_chain_daily", new[] { "Günlük Zincir", "Daily Chain" } },
         { "word_chain_rules_versus", new[] { "Sırayla kelime ekle. Her hamleye 15 saniye, toplam 3 hata hakkı.", "Take turns. You have 15 seconds per move and 3 chances." } },
         { "word_chain_rules_daily", new[] { "Her gün bir deneme. 90 saniye, her doğru kelime +3 saniye.", "One attempt per day. 90 seconds, plus 3 for each valid word." } },
         { "word_chain_daily_used", new[] { "Yarın yeni zincir", "New chain tomorrow" } },
