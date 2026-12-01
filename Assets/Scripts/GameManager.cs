@@ -63,6 +63,8 @@ public class GameManager : MonoBehaviour
     private DailyArchiveRound archiveRound;
     private ThemeTrialState themeTrial;
     public AppScreen TrialOrigin { get; private set; } = AppScreen.Themes;
+    /// <summary>Theme of the current (or last) theme trial.</summary>
+    public string TrialTheme { get; private set; }
     private RoundHints roundHints;
 
     public PlayMode Mode { get; private set; }
@@ -115,7 +117,8 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (saved == null || string.IsNullOrEmpty(saved.Word))
+        bool resumed = saved != null && !string.IsNullOrEmpty(saved.Word);
+        if (!resumed)
         {
             saved = new ThemeTrialState
             {
@@ -135,6 +138,9 @@ public class GameManager : MonoBehaviour
         }
 
         TrialOrigin = AppUI.Instance.Current == AppScreen.Shop ? AppScreen.Shop : AppScreen.Themes;
+        TrialTheme = id;
+        Services.Analytics?.Log("theme_trial_start", ("theme", id),
+            ("origin", TrialOrigin == AppScreen.Shop ? "shop" : "themes"), ("resumed", resumed));
         themeTrial = saved;
         archiveRound = null;
         CurrentLevel = null;
@@ -313,7 +319,11 @@ public class GameManager : MonoBehaviour
             themeTrial.RecordGuess(guess);
             SaveStore.Instance.MarkDirty();
             if (themeTrial.Completed)
+            {
                 SaveStore.Instance.Save(flushToDisk: true);
+                Services.Analytics?.Log("theme_trial_end", ("theme", TrialTheme),
+                    ("won", guess == themeTrial.Word), ("guesses", themeTrial.Guesses.Count));
+            }
             return;
         }
 

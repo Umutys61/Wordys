@@ -19,6 +19,7 @@ public sealed class WordChainScreen : ScreenBase
     private GameLanguage language;
     private WordChainRound round;
     private int starterIndex = -1;
+    private bool roundLogged;
 
     protected override void Build(RectTransform root)
     {
@@ -54,6 +55,12 @@ public sealed class WordChainScreen : ScreenBase
 
     public override void OnShow()
     {
+        var data = SaveStore.Instance.Data;
+        if (!data.Onboarding.WordChainSeen)
+        {
+            data.Onboarding.WordChainSeen = true;
+            SaveStore.Instance.MarkDirty();
+        }
         if (starters == null)
         {
             LoadDictionary();
@@ -61,7 +68,21 @@ public sealed class WordChainScreen : ScreenBase
         }
     }
 
-    public override void OnHide() => input.DeactivateInputField();
+    public override void OnHide()
+    {
+        input.DeactivateInputField();
+        LogRoundEnd();
+    }
+
+    /// <summary>One word_chain_end per round that got at least one new word: finished, restarted or left.</summary>
+    private void LogRoundEnd()
+    {
+        if (round == null || roundLogged || round.Words.Count < 2)
+            return;
+        roundLogged = true;
+        Services.Analytics?.Log("word_chain_end", ("lang", LanguageInfo.Code(language)),
+            ("words", round.Words.Count - 1), ("complete", round.Complete));
+    }
 
     private void LoadDictionary()
     {
@@ -94,7 +115,10 @@ public sealed class WordChainScreen : ScreenBase
 
         starterIndex = starters.Count == 1 || starterIndex < 0 ? Random.Range(0, starters.Count)
             : (starterIndex + Random.Range(1, starters.Count)) % starters.Count;
+        LogRoundEnd();
         round = new WordChainRound(language, starters[starterIndex], dictionary);
+        roundLogged = false;
+        Services.Analytics?.Log("word_chain_start", ("lang", LanguageInfo.Code(language)));
         input.SetTextWithoutNotify("");
         feedback.text = "";
         Refresh();
@@ -121,6 +145,7 @@ public sealed class WordChainScreen : ScreenBase
             {
                 input.DeactivateInputField();
                 SfxPlayer.Instance?.Play(Sfx.Win);
+                LogRoundEnd();
                 Effects.WinBurst(chain, ThemeManager.Instance.Current);
             }
             return;

@@ -1,6 +1,6 @@
 # Firebase Analytics olay sözlüğü
 
-İlk yazım `3076618` (Codex görev 04); Sprint 2 ve 3 olaylarıyla güncellendi (30 Kas). `python tools/check_analytics.py` sonucu **19 olay adı, 25 çağrı, 20 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
+İlk yazım `3076618` (Codex görev 04); Sprint 2 ve 3 olaylarıyla güncellendi (30 Kas); tema denemesi, Serbest Oyun seçimi ve Kelime Zinciri olayları eklendi (1 Ara). `python tools/check_analytics.py` sonucu **27 olay adı, 35 çağrı, 20 altın etiketi ve 0 hata**. Dört dinamik altın ifadesi aşağıdaki sabit kaynak ve harcama etiketlerini ileten sarmalayıcılardır. Dinamik olay adı veya parametre adı bulunmadı.
 
 Denetim, Firebase Android ad ve parametre sınırlarını, Google Analytics mobil ayrılmış adlarını ve görev kartındaki `app_open`, `ad_impression`, `screen_view` adlarını uygular. Son üçü Firebase'in tanımladığı kullanım biçimlerinde ayrıca desteklenir. [Firebase Android sınırları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics#logEvent(java.lang.String,android.os.Bundle)) · [Firebase Android olay adları](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event) · [Google Analytics adlandırma](https://support.google.com/analytics/answer/13316687?hl=en)
 
@@ -19,19 +19,26 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `daily_end` | Bugünün kelimesinin turu bitince. | `won=false`, `guesses=6` | `GameManager.cs:500` |
 | `dictionary_open` | İstatistik'te Sözlüğüm sekmesi açıldığında. | `lang=tr`, `words=42` | `AppUI/Screens/StatsScreen.cs:213` |
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
+| `free_play_pick` | Serbest Oyun penceresinde bir seçeneğe dokunulduğunda. | `mode=length` + `length=5`, veya `mode=word_chain` + `length=0` | `AppUI/Popups/FreePlayPopup.cs` |
 | `leaderboard_open` | İstatistik > Yolculuk'ta Sıralama düğmesine basıldığında. | `signed_in=true` | `AppUI/Screens/StatsScreen.cs` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
 | `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |
+| `purchase` | İşlem kimliği bulunan mağaza siparişi yeni hak teslim ettiğinde, ürün başına bir kez. | `product=coins_1000` | `Platform/Services.cs:86` |
 | `quest_complete` | Haftalık görevin ödülü pencereden alındığında. | `quest=daily_solve`, `reward=200` | `AppUI/Popups/WeeklyQuestsPopup.cs:146` |
 | `quest_week_done` | Üç görev alınıp hafta sandığı açıldığında. | Parametresiz | `AppUI/Popups/WeeklyQuestsPopup.cs:159` |
-| `purchase` | İşlem kimliği bulunan mağaza siparişi yeni hak teslim ettiğinde, ürün başına bir kez. | `product=coins_1000` | `Platform/Services.cs:86` |
 | `spend_virtual_currency` | Başarılı bir altın harcaması kaydedildiğinde. | `virtual_currency_name=coins`, `value=80`, `item_name=hint_reveal` | `Platform/Services.cs:47` |
 | `starter_pack_shown` | Başlangıç paketi teklifi ilk kez açıldığında. | Parametresiz | `AppUI/Screens/HomeScreen.cs:214` |
 | `starter_pack_tap` | Başlangıç paketi penceresindeki satın alma düğmesine dokunulduğunda. | `place=popup` | `AppUI/Popups/StarterPackPopup.cs:81` |
 | `streak_freeze_used` | Seri Kalkanı kaçırılan günde seriyi kurtardığında (Ana Sayfa'da bildirimle birlikte). | `shields=1`, `streak=12` | `AppUI/Screens/HomeScreen.cs:212` |
 | `streak_shield_get` | Seri Kalkanı altın veya reklam karşılığında kazanıldığında. | `method=coins` veya `ad` | `AppUI/Popups/DailyArchivePopup.cs:77,84` |
+| `theme_trial_bought` | Tema deneme sonucundan satın alınıp açıldığında. | `theme=neon`, `method=coins` veya `store` | `AppUI/Popups/ResultPopup.cs` |
+| `theme_trial_buy_tap` | Deneme sonucundaki satın alma düğmesine dokunulduğunda (sonuç ne olursa olsun). | `theme=neon`, `method=coins` veya `store` | `AppUI/Popups/ResultPopup.cs` |
+| `theme_trial_end` | Tema denemesi kazanılarak veya son hakla bittiğinde (hak tüketilir). | `theme=cini`, `won=true`, `guesses=4` | `GameManager.cs` |
+| `theme_trial_start` | Tema denemesi açıldığında veya sürdürüldüğünde. | `theme=kalp`, `origin=shop` veya `themes`, `resumed=false` | `GameManager.cs` |
 | `tutorial_done` | İlk Yolculuk turu (rehberli) bittiğinde, bir kez. | `won=true`, `guesses=4` | `GameManager.cs:479` |
 | `tutorial_step` | İlk açılışın her adımında. | `step`: `language_shown` (+`suggested=tr`), `language` (+`lang=tr`, `suggested=true`), `type`, `colors`, `keepgoing` | `AppUI/Popups/LanguagePopup.cs:26,43`, `AppUI/FirstRoundGuide.cs:141` |
+| `word_chain_end` | Zincirde en az bir kelime eklenmiş tur bittiğinde, Yeni Zincir'e basıldığında veya ekrandan çıkıldığında (tur başına bir kez). | `lang=tr`, `words=3`, `complete=false` | `AppUI/Screens/WordChainScreen.cs` |
+| `word_chain_start` | Yeni bir zincir başladığında. | `lang=en` | `AppUI/Screens/WordChainScreen.cs` |
 
 ## Altın kaynakları ve harcamaları
 

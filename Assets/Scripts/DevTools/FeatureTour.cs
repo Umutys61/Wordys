@@ -247,7 +247,49 @@ public class FeatureTour : MonoBehaviour
         ThemeManager.Instance.EndPreview();
         Data.Journey(GameLanguage.Turkish).CurrentGuesses.Clear();
 
+        // Finish the half trial from the Shop and buy the theme with coins from the result window.
+        string half = ids[2];
+        int coinsBefore = Data.Coins;
+        UI.Show(AppScreen.Shop);
+        yield return Wait(0.6f);
+        var again = Buttons(UI.Get(AppScreen.Shop), "Denemeye Devam Et");
+        if (again.Count > 0)
+            yield return Press(again[0], "Denemeye Devam Et");
+        yield return Wait(1.5f);
+        for (int i = UI.Game.Grid.CurrentRow; i < LevelRules.NormalGuesses; i++)
+        {
+            yield return Type(UI.Game.Grid, WrongGuess(UI.Game));
+            yield return Wait(2.6f);
+        }
+        yield return Wait(1.5f);
+        yield return Shot("trial_result_buy");
+        var price = ThemeManager.Instance.Catalog.Get(half).CoinPrice;
+        yield return PressPopup(price.ToString());
+        yield return Wait(1f);
+        Note($"bought {half}: owned={ThemeManager.Instance.Catalog.IsOwned(Data, half)} selected={Data.Themes.Selected} theme={ThemeNow} screen={UI.Current} coins {coinsBefore}->{Data.Coins}");
+        Check(ThemeManager.Instance.Catalog.IsOwned(Data, half) && Data.Themes.Selected == half && ThemeNow == half,
+            "buying from the trial result did not unlock and select the theme");
+        Check(UI.Current == AppScreen.Shop, "after buying, not back on the Shop");
+        Check(Data.Coins == coinsBefore - price, "coin price not charged exactly once");
+        yield return Shot("shop_after_trial_buy");
+        // Undo for the next tour run.
+        Data.Themes.Owned.Remove(half);
+        ThemeManager.Instance.Apply("orman");
+        Data.Coins = coinsBefore;
+        SaveStore.Instance.MarkDirty();
+
+        // The Free Play card says "new" until Word Chain is opened.
+        Data.Onboarding.WordChainSeen = false;
+        UI.Show(AppScreen.Settings);
+        UI.Show(AppScreen.Home);
+        yield return Wait(0.6f);
+        Check(Buttons(UI.Get(AppScreen.Home), "Yeni: Kelime Zinciri").Count >= 1, "Free Play card does not mention the new Word Chain");
+        yield return Shot("home_new_chain");
+
         yield return WordChain();
+        UI.Show(AppScreen.Home);
+        yield return Wait(0.4f);
+        Check(Data.Onboarding.WordChainSeen && Buttons(UI.Get(AppScreen.Home), "Yeni: Kelime Zinciri").Count == 0, "'new' note stays after opening Word Chain");
         Finish(kill: false);
     }
 
@@ -255,7 +297,7 @@ public class FeatureTour : MonoBehaviour
     {
         UI.Show(AppScreen.Home);
         yield return Wait(0.8f);
-        Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == 0, "Kelime Zinciri should no longer be a Home button");
+        Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == (Data.Onboarding.WordChainSeen ? 0 : 1), "Kelime Zinciri should no longer be a Home button");
         var free = Buttons(UI.Get(AppScreen.Home), "Serbest Oyun");
         Check(free.Count >= 1, "no 'Serbest Oyun' card on Home");
         if (free.Count > 0)

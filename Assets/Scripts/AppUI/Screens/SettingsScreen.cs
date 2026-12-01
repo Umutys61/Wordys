@@ -224,12 +224,15 @@ public class SettingsScreen : ScreenBase
         return row;
     }
 
-    /// <summary>Smoothness row: 30 / 60, plus the screen's top rate on 90-120 Hz phones; a short note below.</summary>
+    /// <summary>
+    /// Smoothness row: 30 / 60, plus the screen's top rate (capped at 120, as on phones) when it is above 60.
+    /// Plain numbers, no "Hz"; a short note below.
+    /// </summary>
     private void BuildFrameRate(Transform group)
     {
-        int max = GameSettings.MaxRefreshRate;
+        int max = GameSettings.TopFrameRate;
         frameRateValues = max > 60 ? new[] { 30, 60, 0 } : new[] { 30, 60 };
-        var labels = max > 60 ? new[] { "30", "60", max + " Hz" } : new[] { "30", "60 Hz" };
+        var labels = max > 60 ? new[] { "30", "60", max.ToString() } : new[] { "30", "60" };
         frameRate = UIKit.Segmented(Row(group, Icon.Bolt, Teal, L.Get("frame_rate"), max > 60 ? 360 : 260), labels, i =>
         {
             GameSettings.FrameRate = frameRateValues[i];

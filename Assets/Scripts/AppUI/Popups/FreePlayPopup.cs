@@ -34,6 +34,7 @@ public class FreePlayPopup : Popup
                 () =>
                 {
                     Close();
+                    Services.Analytics?.Log("free_play_pick", ("mode", "length"), ("length", n));
                     AppUI.Instance.Menu.OnFreePlay(n);
                 },
                 open ? "accent" : "surfaceAlt", open ? "accentText" : "textSecondary", icon: open ? Icon.Play : Icon.Lock);
@@ -45,6 +46,7 @@ public class FreePlayPopup : Popup
         UIKit.Button(card, L.Get("word_chain"), () =>
         {
             Close();
+            Services.Analytics?.Log("free_play_pick", ("mode", "word_chain"), ("length", 0));
             AppUI.Instance.Show(AppScreen.WordChain);
         }, "surfaceAlt", "textPrimary", icon: Icon.Swap);
 
