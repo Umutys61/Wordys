@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.umutys.wordys.privacy"
+          android:versionCode="1"
+          android:versionName="1.0">
+  <application>
+    <!-- Crashlytics stays off until FirebaseAnalyticsService.ApplyConsent opts in (privacy policy: no crash
+         reports in the EEA/UK/CH without consent). Without this, a crash before the consent check would be sent. -->
+    <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
+  </application>
+</manifest>

@@ -60,7 +60,7 @@ public class FirebaseAnalyticsService : IAnalytics
         if (storageGranted == granted)
             return;
         storageGranted = granted;
-        try { Crashlytics.IsCrashlyticsCollectionEnabled = granted; }
+        try { Crashlytics.IsCrashlyticsCollectionEnabled = granted; } // starts off via WordysPrivacy.androidlib
         catch (Exception e) { Debug.LogWarning($"Crashlytics switch failed: {e.Message}"); }
         var on = Firebase.Analytics.ConsentStatus.Granted;
         var off = Firebase.Analytics.ConsentStatus.Denied;
