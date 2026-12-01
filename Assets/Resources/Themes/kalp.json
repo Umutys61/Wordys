@@ -5,7 +5,7 @@
   "colors": {
     "background": "#FFF0F5", "surface": "#FFFAFC", "surfaceAlt": "#F9DFE9",
     "textPrimary": "#360F24", "textSecondary": "#733950",
-    "accent": "#FF4F8B", "accentText": "#300B20", "coin": "#AD6300", "danger": "#AB2143",
+    "accent": "#FF4F8B", "accentText": "#300B20", "coin": "#E39A16", "danger": "#AB2143",
     "tileEmpty": "#FFFAFC", "tileBorder": "#AE728D", "tileFilledBorder": "#873354", "tileText": "#300B20",
     "tileCorrect": "#D85A86", "tileWrongPlace": "#FFB84E", "tileAbsent": "#EDE5E9",
     "keyDefault": "#FFE3EE", "keyText": "#300B20", "keyDisabled": "#EDE5E9"

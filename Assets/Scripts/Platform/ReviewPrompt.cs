@@ -24,6 +24,27 @@ public static class ReviewPrompt
         return true;
     }
 
+    /// <summary>
+    /// The "Rate us" row in Settings: opens the game's Play Store page. The in-app sheet is not used here,
+    /// because Google may silently skip it (quota) and a tapped button must always do something.
+    /// </summary>
+    public static void OpenStorePage()
+    {
+        string id = Application.identifier;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        try
+        {
+            Application.OpenURL("market://details?id=" + id);
+            return;
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Play Store app not reachable: {e.Message}");
+        }
+#endif
+        Application.OpenURL("https://play.google.com/store/apps/details?id=" + id);
+    }
+
     private static void Request()
     {
 #if UNITY_ANDROID

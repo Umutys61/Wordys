@@ -319,6 +319,7 @@ public static class L
         { "privacy",          new[] { "Gizlilik politikası",   "Privacy policy" } },
         { "credits",          new[] { "Emeği geçenler ve lisanslar", "Credits & licences" } },
         { "terms",            new[] { "Kullanım koşulları",    "Terms of service" } },
+        { "rate_us",          new[] { "Bizi değerlendir",      "Rate us" } },
         { "contact",          new[] { "İletişim ve destek",    "Contact & support" } },
         { "version",          new[] { "Sürüm {0}",             "Version {0}" } },
         { "test_coins",       new[] { "+1000 altın (test)",    "+1000 coins (test)" } },

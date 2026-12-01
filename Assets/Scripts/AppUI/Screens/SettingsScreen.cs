@@ -97,6 +97,7 @@ public class SettingsScreen : ScreenBase
         var links = Group(list, "Links");
         Link(links, Icon.Help, Purple, L.Get("how_to_play_row"), () => AppUI.Instance.Popups.Show<HowToPlayPopup>());
         Divider(links);
+        Link(links, Icon.Star, Gold, L.Get("rate_us"), ReviewPrompt.OpenStorePage);
         Link(links, Icon.Mail, Teal, L.Get("contact"),
             () => Application.OpenURL($"mailto:{ContactEmail}?subject=Wordys%20{Application.version}"));
         Divider(links);
@@ -109,7 +110,7 @@ public class SettingsScreen : ScreenBase
             Link(links, Icon.Gear, Slate, L.Get("privacy_options"), () => Services.Ads.ShowPrivacyOptions());
         }
         Divider(links);
-        Link(links, Icon.Star, Gold, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>());
+        Link(links, Icon.Palette, Purple, L.Get("credits"), () => AppUI.Instance.Popups.Show<CreditsPopup>());
 
         var version = UIKit.Label(list, L.Get("version", Application.version), UIKit.CaptionSize, "textSecondary");
         UIKit.Size(version, height: 50);
