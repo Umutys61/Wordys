@@ -25,6 +25,22 @@ namespace Wordys.Core.Tests
             }
         }
 
+        [TestCase(4, 350, 900)]
+        [TestCase(5, 700, 1700)]
+        [TestCase(6, 550, 1400)]
+        [TestCase(7, 400, 1000)]
+        public void TurkishAnswersKeepTheV1OrderAndGrow(int length, int v1Count, int target)
+        {
+            string root = TestContext.CurrentContext.TestDirectory;
+            var v1 = WordListParser.Parse(File.ReadAllText(Path.Combine(root, "Fixtures", "tr_answers_v1", $"answers_{length}.txt")),
+                GameLanguage.Turkish, length).Words;
+            var now = WordListParser.Parse(File.ReadAllText(Path.Combine(root, "ChainAnswers", "tr", $"answers_{length}.txt")),
+                GameLanguage.Turkish, length).Words;
+            Assert.That(v1.Count, Is.EqualTo(v1Count));
+            Assert.That(now.Take(v1Count), Is.EqualTo(v1));
+            Assert.That(now.Count, Is.GreaterThan(v1Count).And.LessThanOrEqualTo(target));
+        }
+
         [Test]
         public void Parse_Turkish_UppercasesDottedAndDotlessI()
         {

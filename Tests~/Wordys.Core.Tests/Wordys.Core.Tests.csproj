@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Include="../../Assets/Scripts/Core/**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Update="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/tr_answers_v1/*.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Assets/Resources/Themes/*.json" Link="Themes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Assets/Resources/Words/**/daily_5.txt" Link="DailyCalendars/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Assets/Resources/Words/**/answers_?.txt" Link="ChainAnswers/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
