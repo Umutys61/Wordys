@@ -14,3 +14,56 @@ BENZİN	Ham petrolden elde edilen ve motorda yakıt olarak kullanılabilen bir h
 PATATES	Patlıcangillerden, toprak altındaki yumruları yenen bir bitki; bu bitkinin yumrusu.
 ŞEBEKE	Birbirine bağlı yollar, hatlar ya da kişilerden oluşan ağ.
 TROPİK	Ekvatorun iki yanındaki sıcak bölgeye ait olan.
+HOBİ	Boş zamanlarda zevk için yapılan uğraş.
+DART	Küçük okları yuvarlak bir hedefe atarak oynanan oyun.
+PİRE	Sıçrayarak ilerleyen, kan emen küçük bir böcek.
+MEŞE	Palamut veren, odunu sert ve dayanıklı bir orman ağacı.
+KROM	Paslanmaz çelik yapımında ve kaplamada kullanılan sert, parlak bir element.
+ALEM	Bayrak direği ya da kubbe tepesindeki süs; bayrak.
+ANIT	Önemli bir olayı ya da kişiyi anmak için yapılan büyük yapı.
+UĞUR	İyilik, şans getirdiğine inanılan şey ya da durum.
+KÜLT	Bir varlığa ya da kişiye gösterilen aşırı saygı ve bağlılık.
+BEYİT	Anlamca birbirine bağlı iki dizeden oluşan şiir parçası.
+ÇIRA	Reçineli, kolay tutuşan çam odunu parçası.
+MAZİ	Geçmiş zaman.
+TAPU	Taşınmazın kime ait olduğunu gösteren resmî belge.
+KARIŞ	Açık elde başparmak ile serçe parmağın uçları arasındaki uzaklık.
+BÖREK	İnce açılmış hamurun içine peynir, kıyma gibi şeyler konularak pişirilen yiyecek.
+YOSUN	Suda ya da nemli yerlerde yetişen, kökü ve çiçeği olmayan yeşil bitki.
+KAMIŞ	Sulak yerlerde yetişen, gövdesi boğumlu ve içi boş uzun bitki.
+BİTİK	Çok yorgun, gücü tükenmiş.
+ÇARPI	Çarpma işlemini gösteren işaret; birbirini kesen iki çizgi.
+BANDO	Üflemeli ve vurmalı çalgılardan oluşan müzik topluluğu.
+BAMBU	Sıcak ülkelerde yetişen, gövdesi sert ve boğumlu uzun bitki.
+KADRO	Bir kurumda ya da takımda görev alan kişilerin tümü.
+İPLİK	Pamuk, yün, ipek gibi liflerin bükülmesiyle yapılan ince bağ.
+YAYLA	Akarsularla yarılmış, çevresine göre yüksek ve geniş düzlük.
+SAMUR	Kürkü değerli, sansargillerden küçük bir hayvan.
+NOTER	Belge ve sözleşmelere resmiyet kazandıran yetkili görevli.
+KALAY	Kapları kaplamada ve alaşımlarda kullanılan, gümüş renginde yumuşak bir metal.
+FESİH	Bir sözleşmeyi ya da kurumu hükümsüz kılma, sona erdirme.
+LEHİM	Metal parçaları birbirine yapıştırmakta kullanılan, kolay eriyen alaşım.
+İHALE	Bir işi ya da malı, istekliler arasından en uygun teklifi verene bırakma.
+HİSAR	Küçük kale.
+MİSKET	Çocukların oynadığı küçük cam bilye.
+GÖLET	Küçük göl; sulama için suyun biriktirildiği yer.
+ÇALI	Dalları dibinden çatallanan, odunsu küçük bitki.
+KUZGUN	Kargagillerden, tüyleri parlak siyah, iri bir kuş.
+ABANOZ	Odunu ağır, sert ve siyah olan değerli bir ağaç.
+MERMER	Parlatılabilen, yapı ve heykel işlerinde kullanılan sert, damarlı taş.
+MUSLUK	Boru ya da kaptaki suyu açıp kapamaya yarayan araç.
+MERHEM	Deriye ya da yaraya sürülen yağlı ilaç.
+ATMACA	Küçük kuşları avlayan, doğana benzeyen yırtıcı bir kuş.
+BANJO	Yuvarlak gövdesine deri gerilmiş, gitara benzer telli çalgı.
+MIZIKA	Ağızla üflenerek çalınan küçük çalgı.
+FUKARA	Yoksul kimse.
+KAPMACA	Boşalan yeri kapmaya dayanan çocuk oyunu.
+MENGENE	Üzerinde çalışılan parçayı sıkıştırıp sabit tutan araç.
+PAPATYA	Ortası sarı, çevresi beyaz yapraklı kır çiçeği.
+KESTANE	Dikenli kabuk içinde yetişen, kavrularak ya da haşlanarak yenen meyve ve bunun ağacı.
+MUSİBET	Ansızın gelen büyük sıkıntı, bela.
+KORNER	Futbolda topun savunma oyuncusundan kale çizgisi dışına çıkması üzerine köşeden yapılan vuruş.
+KOZALAK	Çam gibi ağaçların tohumlarını taşıyan pullu yapı.
+PARAFİN	Mum yapımında kullanılan, petrolden elde edilen beyaz katı madde.
+KRİPTON	Havada çok az bulunan, aydınlatmada kullanılan soy bir gaz.
+YATIK	Dik durmayan, yana eğilmiş ya da yatırılmış.

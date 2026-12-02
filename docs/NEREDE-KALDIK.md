@@ -7,6 +7,15 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 3 Ara · DEVİR: kelime haznesi (başka oturumda devam)
+- Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok). Yürütme: Umut "kendin yap" (superpowers:executing-plans).
+- Task 1-4 BİTTİ ve commit'li (`8dfc773`'e kadar), 393/393 test: TR cevap 819/1700/1385/1000 (≈4.900, eski sıra korunuyor); tahmin olarak -lı/-sız/-lık/-cı türevleri + SELFİ/DİSK/İNTERNET; zincir rakibi her uzunluktan seçiyor. İngilizce ve Günün Kelimesi değişmedi.
+- Task 5 YARIM (commit'siz): anlamlar bir kez üretildi (4606/4905); sonra `tools/definitions/overrides_tr.txt`e elle düzeltmeler eklendi, yeniden üretim komutu durduruldu → `definitions.txt` düzeltmeleri henüz İÇERMİYOR.
+- Kalan: (1) `python -X utf8 -B tools/definitions/build_definitions.py --tr-only` (`-I` ile çalışmaz) ve HİSAR/MİSKET/BANJO kontrolü; (2) `check_release.py --last-code 2`, `check_localization.py`, `dotnet test`;
+  (3) `BuildScript.BuildWindowsTour` + FeatureTour (3 çalıştırma) + ReleaseTour (2), PC kaydı yedekle/geri yükle; (4) SOURCES.md (ek kabul ve türev kuralı) + commit + task-done 5; (5) bütün dalın bağımsız incelemesi, ledger'daki Ruling'ler Umut'a;
+  (6) Umut onayı → main'e birleştir → AAB 1.0.1 kod 3. Umut'a gösterilecek: `docs/wordlists/tr_yeni_cevaplar.md`.
+- Ayrıca bekleyen: mağaza görselleri onayı (`Builds/StoreDraft-1.0.1/ozet_tr.png`, `ozet_en.png`), Play'de theme_neon/cini/kalp ürün kontrolü.
+
 ## 3 Ara · Test edilen iş commit'lendi
 - Umut istedi: 2 Ara işi commit'lendi (387/387 test, `.dev` bundleId geri alındı). AAB 1.0.1 **kod 3** henüz derlenmedi.
 - Sırada (Umut): kelime haznesini genişletme (yasaklı kelime / özel isim kuralı korunacak), sonra mağaza görselleri (onaysız Play'e gitmez).
