@@ -7,13 +7,14 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
-## 3 Ara · DEVİR: kelime haznesi (başka oturumda devam)
-- Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok). Yürütme: Umut "kendin yap" (superpowers:executing-plans).
-- Task 1-4 BİTTİ ve commit'li (`8dfc773`'e kadar), 393/393 test: TR cevap 819/1700/1385/1000 (≈4.900, eski sıra korunuyor); tahmin olarak -lı/-sız/-lık/-cı türevleri + SELFİ/DİSK/İNTERNET; zincir rakibi her uzunluktan seçiyor. İngilizce ve Günün Kelimesi değişmedi.
-- Task 5 YARIM (commit'siz): anlamlar bir kez üretildi (4606/4905); sonra `tools/definitions/overrides_tr.txt`e elle düzeltmeler eklendi, yeniden üretim komutu durduruldu → `definitions.txt` düzeltmeleri henüz İÇERMİYOR.
-- Kalan: (1) `python -X utf8 -B tools/definitions/build_definitions.py --tr-only` (`-I` ile çalışmaz) ve HİSAR/MİSKET/BANJO kontrolü; (2) `check_release.py --last-code 2`, `check_localization.py`, `dotnet test`;
-  (3) `BuildScript.BuildWindowsTour` + FeatureTour (3 çalıştırma) + ReleaseTour (2), PC kaydı yedekle/geri yükle; (4) SOURCES.md (ek kabul ve türev kuralı) + commit + task-done 5; (5) bütün dalın bağımsız incelemesi, ledger'daki Ruling'ler Umut'a;
-  (6) Umut onayı → main'e birleştir → AAB 1.0.1 kod 3. Umut'a gösterilecek: `docs/wordlists/tr_yeni_cevaplar.md`.
+## 3 Ara (öğleden sonra) · Kelime haznesi: Task 5 bitti, sırada bağımsız inceleme
+- Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok).
+- Task 1-5 bitti: TR cevap 819/1700/1385/1000 (≈4.900, eski sıra korunuyor), türev tahminler, zincir rakibi her uzunluktan; anlamlar 4606/4905 (%93,9), 66 elle düzeltme (HİSAR, MİSKET, BANJO dahil).
+- Denetimler: 393/393 test, check_localization hata yok, FeatureTour 3 çalıştırma 0 FAIL (altın yetmeyen kayıtta tema satın alma adımları düşer; altınlı geçici kayıtla 35 PASS), ReleaseTour 2 çalıştırma 0 FAIL.
+  check_release `--last-code 2` tek HATA: ProjectSettings kodu 2; AAB `-versionCode 3` ile derlenirken geçer.
+- Ek düzeltme: tema denemesi sonuç penceresindeki altın fiyat düğmesinde simge yazı rengini alıyordu (Aydınlık/Klasik'te siyah); `iconRole: "coin"` verildi, turda sarı görüldü.
+- **PC kaydı yolu `%USERPROFILE%\AppData\LocalLow\Umutys\Wordys\save.json*`** (DefaultCompany eski). İlk tur yanlış klasörü yedekledi, gerçek kayıt 2 Ara 22:42 yedeğinden geri yüklendi (2450 altın, bölüm 32).
+- Sırada: (1) bütün dalın bağımsız incelemesi + bulguların düzeltilmesi, (2) Umut `docs/wordlists/tr_yeni_cevaplar.md` listesine göz gezdirir ve onaylar, (3) main'e birleştirme, (4) AAB 1.0.1 kod 3.
 - Ayrıca bekleyen: mağaza görselleri onayı (`Builds/StoreDraft-1.0.1/ozet_tr.png`, `ozet_en.png`), Play'de theme_neon/cini/kalp ürün kontrolü.
 
 ## 3 Ara · Test edilen iş commit'lendi
