@@ -44,7 +44,9 @@ public class HowToPlayPopup : Popup
     public override void Build(RectTransform card)
     {
         UIKit.Label(card, L.Get("how_to_play"), UIKit.TitleSize, "textPrimary", style: FontStyles.Bold);
-        UIKit.Label(card, L.Get("htp_intro", LevelRules.NormalGuesses), UIKit.BodySize - 2, "textSecondary");
+        var app = AppUI.Instance;
+        int guesses = app.Current == AppScreen.Game ? app.Game.CurrentMaxGuesses : LevelRules.NormalGuesses;
+        UIKit.Label(card, L.Get("htp_intro", guesses), UIKit.BodySize - 2, "textSecondary");
 
         var examples = GameSettings.Language == GameLanguage.Turkish ? Turkish : English;
         for (int i = 0; i < examples.Length; i++)

@@ -404,7 +404,17 @@ public class ButtonSkin : MonoBehaviour
         if (iconThemed != null && (themed == null || iconThemed.Role == themed.Role))
             iconThemed.FixedColor = tint;
         else if (iconThemed != null && Kind == SkinKind.Button)
-            iconThemed.FixedColor = ThemeColors.ReadableInk(fill, theme.Color(iconThemed.Role).ToColor(), theme);
+        {
+            // Gold coin where it stands out by brightness or by hue (gold on green); on a gold / orange
+            // face it takes the label's colour. Never a lone black disc.
+            Color own = theme.Color(iconThemed.Role).ToColor();
+            Color.RGBToHSV(fill, out float faceHue, out float faceSat, out _);
+            Color.RGBToHSV(own, out float ownHue, out _, out _);
+            float hueGap = Mathf.Abs(faceHue - ownHue);
+            hueGap = Mathf.Min(hueGap, 1f - hueGap) * 360f;
+            bool standsOut = ThemeColors.ReadableInk(fill, own, theme) == own || faceSat >= 0.25f && hueGap >= 45f;
+            iconThemed.FixedColor = standsOut ? own : tint ?? Label.color;
+        }
 
         var mat = Label.fontMaterial; // per-label material instance
         bool underlay = look.Text != "none";

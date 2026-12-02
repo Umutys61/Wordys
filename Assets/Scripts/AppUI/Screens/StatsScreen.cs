@@ -6,15 +6,13 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Statistics for the current language (spec §9): tabs for journey, daily word and free play;
-/// numbers in small tiles and the guess distribution with the most common row lit up.
-/// The fourth tab is Sözlüğüm: every solved word with its meaning, searchable, per language.
+/// Statistics and Word Chain records for the current language, plus the player's searchable dictionary.
 /// </summary>
 public class StatsScreen : ScreenBase
 {
     public override AppScreen Id => AppScreen.Stats;
 
-    private enum Tab { Journey, Daily, Free, Dictionary }
+    private enum Tab { Journey, Daily, Free, Chain, Dictionary }
 
     /// <summary>Entries drawn at once; past this the player narrows it down with the search box.</summary>
     private const int MaxEntries = 120;
@@ -38,7 +36,8 @@ public class StatsScreen : ScreenBase
         UIKit.Top(top, 210);
         var title = UIKit.Label(top, L.Get("statistics"), UIKit.TitleSize, "textPrimary", style: FontStyles.Bold);
         UIKit.Size(title, height: 90);
-        tabs = UIKit.Segmented(top, new[] { L.Get("tab_journey"), L.Get("tab_daily"), L.Get("tab_free"), L.Get("tab_dictionary") }, i =>
+        tabs = UIKit.Segmented(top, new[] { L.Get("tab_journey"), L.Get("tab_daily"), L.Get("tab_free"),
+            L.Get("tab_chain"), L.Get("tab_dictionary") }, i =>
         {
             if ((Tab)i == Tab.Dictionary && tab != Tab.Dictionary)
                 OpenDictionary();
@@ -91,9 +90,32 @@ public class StatsScreen : ScreenBase
                 FreePlay(journey);
                 break;
 
+            case Tab.Chain:
+                ChainRecords(lang);
+                break;
+
             case Tab.Dictionary:
                 Dictionary();
                 break;
+        }
+    }
+
+    private void ChainRecords(GameLanguage language)
+    {
+        var state = Data.WordChain;
+        var modes = new[] { WordChainMode.Timed, WordChainMode.Classic, WordChainMode.Endless, WordChainMode.Daily };
+        foreach (var mode in modes)
+        {
+            var record = state.Best(language, mode);
+            UIKit.SectionLabel(list, L.Get("word_chain_" + mode.ToString().ToLowerInvariant()));
+            if (record.Length < 2)
+            {
+                UIKit.Label(list, L.Get("word_chain_no_record"), 30, "textSecondary");
+                continue;
+            }
+            // Saved lengths include the starter; show only words the player added.
+            Tiles((record.Score.ToString(), "word_chain_best_score", Icon.Trophy, "accent"),
+                ((record.Length - 1).ToString(), "word_chain_best_words", null, "textPrimary"));
         }
     }
 

@@ -46,8 +46,8 @@ public class GameHud : ScreenBase
 
         var titles = UIKit.VStack(bar, 0, null, "Titles", TextAnchor.MiddleCenter);
         UIKit.Size(titles, flexibleWidth: 1);
-        title = UIKit.Label(titles, "", 42, "textPrimary", style: FontStyles.Bold);
-        title.textWrappingMode = TextWrappingModes.NoWrap;
+        title = UIKit.FitLabel(titles, "", 42, "textPrimary", style: FontStyles.Bold);
+        UIKit.Size(title, height: 54);
         // Hard level: a red badge with a flame under the title.
         var badgeRow = UIKit.HStack(titles, 0, null, "HardRow", TextAnchor.MiddleCenter, expandWidth: false);
         var badge = UIKit.Tag(badgeRow, "danger", "HardBadge", 16, 4, 6);

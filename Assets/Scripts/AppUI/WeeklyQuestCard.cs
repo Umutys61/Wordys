@@ -116,7 +116,7 @@ public class WeeklyQuestCard : MonoBehaviour
         // Right column, fixed width so the bars line up: count, "AL" or a tick.
         var end = UIKit.HStack(row, 0, null, "End", TextAnchor.MiddleRight, expandWidth: false);
         end.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
-        UIKit.Size(end, width: 112);
+        UIKit.Size(end, width: L.Get("weekly_claim").Length > 3 ? 168 : 112); // "CLAIM" needs more than "AL"
         if (entry.Claimed)
             UIKit.IconImage(end, Icon.Check, "accent", 34);
         else if (done)

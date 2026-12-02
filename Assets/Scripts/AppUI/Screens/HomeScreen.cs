@@ -141,13 +141,21 @@ public class HomeScreen : ScreenBase
         chapterNumber = UIKit.Label(titles, "", UIKit.CaptionSize, "accent", TextAlignmentOptions.Left, FontStyles.Bold);
         chapterNumberColor = chapterNumber.GetComponent<ThemedGraphic>();
         chapterTitle = UIKit.FitLabel(titles, "", UIKit.HeadingSize, "textPrimary", TextAlignmentOptions.Left);
-        chapterChest = UIKit.Label(titles, "", UIKit.CaptionSize, "textSecondary", TextAlignmentOptions.Left);
 
         chapterCount = UIKit.Label(header, "", 40, "textSecondary", TextAlignmentOptions.Right, FontStyles.Bold);
         chapterCount.textWrappingMode = TextWrappingModes.NoWrap;
 
-        UIKit.ProgressBar(card, out chapterFill, 40);
+        var progress = UIKit.HStack(card, 14, null, "ChestProgress", TextAnchor.MiddleLeft, expandWidth: false);
+        progress.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        var track = UIKit.ProgressBar(progress, out chapterFill, 34);
+        UIKit.Size(track, width: 0, flexibleWidth: 1);
         chapterFillColor = chapterFill.GetComponent<ThemedGraphic>();
+
+        var destination = UIKit.HStack(progress, 8, null, "ChestGoal", TextAnchor.MiddleRight, expandWidth: false);
+        destination.GetComponent<HorizontalLayoutGroup>().childForceExpandHeight = false;
+        chapterChest = UIKit.FitLabel(destination, "", UIKit.CaptionSize, "textPrimary", TextAlignmentOptions.Right);
+        UIKit.Size(chapterChest, width: 242);
+        UIKit.IconBadge(destination, Icon.Chest, "surfaceAlt", "textPrimary", 60);
 
         BuildLengthRoad(card);
     }
@@ -438,7 +446,9 @@ public class HomeScreen : ScreenBase
         chapterFillColor.FixedColor = color;
         chapterCount.text = $"{chapter.Done}/{chapter.Total}";
         UIKit.SetProgress(chapterFill, chapter.Done / (float)chapter.Total);
-        chapterChest.text = L.Get("levels_to_chest", chapter.LevelsToChest);
+        chapterChest.text = chapter.LevelsToChest == 1
+            ? L.Get("level_to_chest_one")
+            : L.Get("levels_to_chest", chapter.LevelsToChest);
         RefreshLengthRoad(journey.Level, color);
 
         UIKit.ButtonLabel(playButton).text = L.Get("play_level", journey.Level);

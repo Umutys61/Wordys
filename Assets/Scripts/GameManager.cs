@@ -71,6 +71,7 @@ public class GameManager : MonoBehaviour
     /// <summary>Journey mode only.</summary>
     public LevelSpec CurrentLevel { get; private set; }
     public int CurrentWordLength => wordLength;
+    public int CurrentMaxGuesses => gridManager.MaxRows;
     public int? DailyArchiveDay => archiveRound != null ? dailyDay : null;
     public EconomyConfig Economy => economy;
 
@@ -202,7 +203,7 @@ public class GameManager : MonoBehaviour
             return;
 
         var free = Data.FreePlayStats(language, wordLength);
-        if (free.CurrentWord == null || free.CurrentWord.Length != wordLength)
+        if (free.CurrentWord == null || free.CurrentWord.Length != wordLength || !wordManager.IsValidWord(free.CurrentWord))
         {
             free.ClearRound();
             wordManager.SelectRandomWord();

@@ -40,7 +40,8 @@ public enum Icon
     Target,
     Clock,
     NoAds,
-    Heart
+    Heart,
+    Chest
 }
 
 /// <summary>
@@ -135,6 +136,14 @@ public static class Icons
                     // Box and lid with a ribbon gap, plus a bow on top.
                     float body = Sub(Min(Box(x, y, 18, 12, 110, 70, 8), Box(x, y, 10, 72, 118, 94, 6)), Box(x, y, 58, 4, 70, 98, 0));
                     return Min(body, Min(Circle(x, y, 48, 104, 14), Circle(x, y, 80, 104, 14)));
+                };
+            case Icon.Chest:
+                return (x, y) =>
+                {
+                    float lid = Box(x, y, 10, 65, 118, 105, 15);
+                    float body = Box(x, y, 16, 21, 112, 59, 10);
+                    float clasp = Box(x, y, 53, 49, 75, 76, 5);
+                    return Sub(Min(Min(lid, body), clasp), Circle(x, y, 64, 63, 4));
                 };
             case Icon.Calendar:
                 return (x, y) => Min(Min(

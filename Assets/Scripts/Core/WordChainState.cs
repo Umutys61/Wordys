@@ -22,14 +22,14 @@ namespace Wordys.Core
 
         public bool CanStartDaily(int day) => !DailyDay.HasValue || day > DailyDay.Value;
 
-        public bool StartDaily(int day)
+        public bool StartDaily(int day, WordChainRound round)
         {
-            if (!CanStartDaily(day))
+            if (round.Mode != WordChainMode.Daily || round.PlayerLinks != 1 || !CanStartDaily(day))
                 return false;
             DailyDay = day;
             DailyFinished = false;
-            DailyScore = 0;
-            DailyLength = 0;
+            DailyScore = round.Score;
+            DailyLength = round.PlayerLinks;
             return true;
         }
 
@@ -65,7 +65,7 @@ namespace Wordys.Core
 
             if (mode == WordChainMode.Daily)
             {
-                if (state.DailyDay != startDay || state.DailyFinished)
+                if (links == 0 || state.DailyDay != startDay || state.DailyFinished)
                     return default;
                 state.DailyFinished = true;
                 state.DailyScore = round.Score;

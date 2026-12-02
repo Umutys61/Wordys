@@ -3,9 +3,29 @@
 Bu dosya her oturumda güncellenir. Yeni bir oturuma başlarken önce bunu oku.
 Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, yayın adımları: `docs/release-checklist.md`.
 
-_Son güncelleme: 2026-12-01_
+_Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
+
+## 3 Ara · Test edilen iş commit'lendi
+- Umut istedi: 2 Ara işi commit'lendi (387/387 test, `.dev` bundleId geri alındı). AAB 1.0.1 **kod 3** henüz derlenmedi.
+- Sırada (Umut): kelime haznesini genişletme (yasaklı kelime / özel isim kuralı korunacak), sonra mağaza görselleri (onaysız Play'e gitmez).
+
+## 2 Ara (gece) · Son görsel kontrol: kapalı teste aday, Umut'un telefon onayı bekleniyor
+- Güncel koddan: 387/387 test, Windows tur + mağaza derlemesi başarılı, ReleaseTour (2 aşama) 0 FAIL, ekran turu 70 kare ve mağaza çekimi hatasız. PC kaydı geri yüklendi.
+- Görseller Umut'a sunuldu: `Builds/SonDurum/` (7 sayfa + `magaza_ham/`). Test APK `Builds/Wordys-Test.apk` (2 Ara 21:16) güncel kodu içeriyor.
+- Sıra: Umut telefonda dener → onay → `AndroidResolverDependencies.xml` .dev satırı geri al → commit → AAB 1.0.1 **kod 3** (yerel AAB kod 2 eski) → kapalı test.
+- Açık: telefonda Kelime Zinciri / reklam / satın alma doğrulanmadı; Play'de `theme_neon`, `theme_cini`, `theme_kalp` ürünleri teyit edilecek; yeni mağaza görselleri Umut onayı olmadan Play'e gitmez.
+- Küçük görsel notlar (engel değil): TR ipucu "1 jeton" fiyat gibi okunabiliyor; Orman ipucu düğme yazısı ve Defter "Bugünkü kelime hazır" yazısı soluk.
+
+## 2 Ara (akşam) · Claude: Codex'in yeni işini test ediyor (AAB öncesi)
+- Girdi: `docs/claude-test-devir-raporu.md` (commit'siz: Neon klavye, düello arayüzü, Günlük Zincir çıkış onayı, zincir rekorları, Başarımlar).
+- Umut: önce test, onayı kendisi verecek; commit / AAB / Play yüklemesi onaydan SONRA. Telefon bağlı değil → PC testi.
+- PC testi bitti: 387/387 test; yeni `DevTools/ReleaseTour.cs` (`-wordysRelease <klasör>`, 2 çalıştırma) 57 PASS; ekran turu 70 kare hatasız;
+  FeatureTour yeni Günlük davranışına güncellendi (altın yetmeyen kayıtta satın alma adımı düşer; "clock not reset" eşiği zamanlamaya bağlı).
+- Düzeltilen 2 görsel hata: düello "Bu harfle başla" üstüne harf biniyordu; EN Ana Sayfa görev kartında "CLAIM" sığmıyordu.
+- AAB kuru denetim 1.0.1 / kod 3 (LastCode 2): 15 TAMAM. Güncel test APK derleniyor → Umut telefonda bakacak.
+- Açık küçük notlar: zincir sonuç ekranı başlangıç kelimesini sayıyor ("4 kelime"), İstatistik saymıyor ("3"); Aydınlık'ta "Al" düğmelerinde altın simgesi siyah.
 
 ## 2 Ara · GPT işi alındı: zincir sözlüğü, sözlük denetimi, Klasik düzeltmesi
 - GPT'nin commit'siz işi (Kelime Zinciri: her uzunlukta kelime + `chain_extra.txt`, çıkmaz kuralı `Blocked`, ipucu tekrarı, tema süsleri/efektleri) tek commit'te alındı.

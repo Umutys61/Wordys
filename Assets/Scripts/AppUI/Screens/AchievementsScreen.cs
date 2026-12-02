@@ -6,9 +6,7 @@ using UnityEngine.UI;
 using Wordys.Core;
 
 /// <summary>
-/// Achievements: a summary card (done count, overall bar, "claim all"), then the achievements in
-/// categories. Each category has its own icon colour; tiered ones (I, II, III) carry a bronze,
-/// silver or gold tag. Rows show a progress bar until done, then a claim button, then a check.
+/// Overall progress, rewards ready to claim and achievements grouped by category.
 /// </summary>
 public class AchievementsScreen : ScreenBase
 {
@@ -42,6 +40,8 @@ public class AchievementsScreen : ScreenBase
         new Category { Key = "ach_cat_explore", Icon = Icon.Star, Color = new Color32(0x7A, 0x4F, 0xD6, 255),
             Metrics = new[] { AchievementMetric.LengthsSolved, AchievementMetric.LongWins, AchievementMetric.FreePlayWins,
                 AchievementMetric.FreePlaySixWins, AchievementMetric.FreePlaySevenWins, AchievementMetric.Bilingual } },
+        new Category { Key = "word_chain", Icon = Icon.Grid, Color = new Color32(0x2F, 0x6F, 0xD8, 255),
+            Metrics = new[] { AchievementMetric.CompletedWordChains, AchievementMetric.LongestWordChain, AchievementMetric.WordChainVersusWins } },
         new Category { Key = "ach_cat_collection", Icon = Icon.Palette, Color = new Color32(0xC4, 0x4F, 0xB0, 255),
             Metrics = new[] { AchievementMetric.ThemesOwned, AchievementMetric.VocabularyWords } },
         new Category { Key = "ach_cat_secret", Icon = Icon.Lock, Color = new Color32(0x5A, 0x60, 0x78, 255),
@@ -54,7 +54,8 @@ public class AchievementsScreen : ScreenBase
 
     private const float BadgeSize = 88;
 
-    private RectTransform list;
+    private RectTransform list, readySection, readyRows;
+    private readonly Dictionary<string, RectTransform> categorySlots = new Dictionary<string, RectTransform>();
 
     private static SaveData Data => SaveStore.Instance.Data;
 
@@ -79,7 +80,12 @@ public class AchievementsScreen : ScreenBase
     private void Rebuild()
     {
         UIKit.Clear(list);
+        categorySlots.Clear();
         Summary();
+        readySection = UIKit.VStack(list, 18, null, "ReadyRewards");
+        UIKit.SectionLabel(readySection, L.Get("ach_ready_rewards"));
+        UIKit.Button(readySection, L.Get("claim_all"), ClaimAll, "accent", "accentText", BtnSize.Medium, Icon.Coin, "coin");
+        readyRows = UIKit.VStack(readySection, 18, null, "Rewards");
         foreach (var cat in Categories)
         {
             // In the category's metric order, then by target (tiers I, II, III one after another).
@@ -87,19 +93,36 @@ public class AchievementsScreen : ScreenBase
                 .OrderBy(a => System.Array.IndexOf(cat.Metrics, a.Metric)).ThenBy(a => a.Target).ToList();
             if (defs.Count == 0)
                 continue;
-            UIKit.SectionLabel(list, L.Get(cat.Key));
+            var group = UIKit.VStack(list, 18, null, cat.Key);
+            UIKit.SectionLabel(group, L.Get(cat.Key));
+            bool hasRows = false;
             foreach (var a in defs)
-                Row(a, cat);
+            {
+                if (Achievements.CanClaim(Data, a))
+                {
+                    Row(readyRows, a, cat);
+                    // Keep the original order for when the collected reward returns to its category.
+                    var slot = UIKit.Rect(group, a.Id);
+                    slot.gameObject.SetActive(false);
+                    categorySlots.Add(a.Id, slot);
+                }
+                else
+                {
+                    Row(group, a, cat);
+                    hasRows = true;
+                }
+            }
+            group.gameObject.SetActive(hasRows);
         }
+        readySection.gameObject.SetActive(categorySlots.Count > 0);
     }
 
     // ---- summary ---------------------------------------------------------------
 
-    private RectTransform Summary()
+    private void Summary()
     {
         var d = Data;
         int done = Achievements.UnlockedCount(d), total = Achievements.All.Length;
-        int waiting = Achievements.ClaimableCount(d);
 
         var card = UIKit.Card(list, "Summary", "surface", 0, 28);
         var row = UIKit.HStack(card, 26, null, "Row", TextAnchor.MiddleLeft, expandWidth: false);
@@ -115,23 +138,11 @@ public class AchievementsScreen : ScreenBase
         UIKit.FitLabel(texts, L.Get("ach_overall"), 38, "textPrimary", TextAlignmentOptions.Left);
         UIKit.ProgressBar(texts, out var fill, 28, "coin");
         UIKit.SetProgress(fill, done / (float)total);
-        UIKit.FitLabel(texts, waiting > 0 ? L.Get("ach_claimable", waiting) : L.Get("ach_progress", done, total), 28,
-            waiting > 0 ? "coin" : "textSecondary", TextAlignmentOptions.Left, FontStyles.Normal);
-
-        if (waiting > 0)
-        {
-            var all = UIKit.Button(card, L.Get("claim_all"), ClaimAll, "accent", "accentText", BtnSize.Medium, Icon.Coin, "coin");
-            UIKit.Size(all, height: 112);
-            ((RectTransform)all.transform).SetAsLastSibling();
-            card.GetComponent<VerticalLayoutGroup>().spacing = 22;
-            Tween.Punch(all.transform, 0.06f, 0.5f, 0.2f);
-        }
-        return card;
     }
 
     // ---- rows --------------------------------------------------------------------
 
-    private RectTransform Row(AchievementDef a, Category cat)
+    private RectTransform Row(Transform parent, AchievementDef a, Category cat)
     {
         var d = Data;
         var lang = GameSettings.Language;
@@ -140,7 +151,7 @@ public class AchievementsScreen : ScreenBase
         // Hidden achievements stay a mystery ("???", lock) until they are unlocked.
         bool secret = a.Hidden && !Achievements.IsUnlocked(d, a);
 
-        var card = UIKit.FlatCard(list, "surface", a.Id, alpha: claimed ? 0.55f : 1f);
+        var card = UIKit.FlatCard(parent, "surface", a.Id, alpha: claimed ? 0.55f : 1f);
         var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
         row.padding = new RectOffset(24, 24, 22, 22);
         row.spacing = 22;
@@ -184,7 +195,6 @@ public class AchievementsScreen : ScreenBase
         {
             var claim = UIKit.Button(card, "+" + a.Reward, () => Claim(a), "accent", "accentText", BtnSize.Small, Icon.Coin, "coin");
             UIKit.Size(claim, height: 96, width: 200);
-            Tween.Punch(claim.transform, 0.08f, 0.5f, 0.2f);
         }
         else if (claimed)
         {
@@ -234,49 +244,46 @@ public class AchievementsScreen : ScreenBase
         int added = Achievements.Claim(Data, a);
         if (added <= 0)
             return;
-        Collected(list.Find(a.Id) as RectTransform, added, a);
+        Collected(readyRows.Find(a.Id) as RectTransform, added, new[] { a });
     }
 
     private void ClaimAll()
     {
         int added = 0;
-        foreach (var a in Achievements.All.Where(x => Achievements.CanClaim(Data, x)).ToList())
+        var claimed = Achievements.All.Where(x => Achievements.CanClaim(Data, x)).ToList();
+        foreach (var a in claimed)
             added += Achievements.Claim(Data, a);
         if (added <= 0)
             return;
         Effects.Toast(L.Get("plus_n", added));
-        Collected(list.Find("Summary") as RectTransform, added);
+        Collected(readySection, added, claimed);
     }
 
     /// <summary>
     /// Coins fly first; the save is written after they land, and only the touched rows are rebuilt
     /// (rebuilding the whole list and writing the file in the same frame made the claim stutter on phones).
     /// </summary>
-    private void Collected(RectTransform from, int added, AchievementDef single = null)
+    private void Collected(RectTransform from, int added, IReadOnlyList<AchievementDef> claimed)
     {
         SaveStore.Instance.MarkDirty(saveDelay: 1.2f);
         SfxPlayer.Instance?.Play(Sfx.Chest);
         if (from != null && AppUI.Instance.TopBar != null)
             Effects.CoinFly(from, AppUI.Instance.TopBar.CoinIcon, Mathf.Clamp(added / 25, 3, 12));
 
-        if (single == null)
+        foreach (var a in claimed)
         {
-            Rebuild();
-            return;
-        }
-        Replace(list.Find("Summary"), Summary);
-        var cat = Categories.FirstOrDefault(c => c.Metrics.Contains(single.Metric));
-        Replace(list.Find(single.Id), () => Row(single, cat));
-    }
+            if (!categorySlots.Remove(a.Id, out var slot))
+                continue;
+            var ready = readyRows.Find(a.Id);
+            ready.gameObject.SetActive(false);
+            Object.Destroy(ready.gameObject);
 
-    /// <summary>Builds a new copy at the old one's place in the list, then removes the old one.</summary>
-    private static void Replace(Transform old, System.Func<RectTransform> build)
-    {
-        if (old == null)
-            return;
-        int index = old.GetSiblingIndex();
-        old.gameObject.SetActive(false);
-        Object.Destroy(old.gameObject);
-        build().SetSiblingIndex(index);
+            var cat = Categories.FirstOrDefault(c => c.Metrics.Contains(a.Metric));
+            var group = slot.parent;
+            Row(group, a, cat).SetSiblingIndex(slot.GetSiblingIndex());
+            Object.Destroy(slot.gameObject);
+            group.gameObject.SetActive(true);
+        }
+        readySection.gameObject.SetActive(categorySlots.Count > 0);
     }
 }

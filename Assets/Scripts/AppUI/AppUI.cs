@@ -336,6 +336,9 @@ public class AppUI : MonoBehaviour
             case AppScreen.Game:
                 Game.ReturnToMenu();
                 return;
+            case AppScreen.WordChain:
+                ((WordChainScreen)Get(Current)).Back();
+                return;
             case AppScreen.Settings:
                 Show(previous);
                 return;

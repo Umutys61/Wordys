@@ -217,7 +217,7 @@ public class ScreenshotTour : MonoBehaviour
             Wordys.Core.Vocabulary.Add(data, Wordys.Core.GameLanguage.Turkish, w);
         ui.Show(AppScreen.Stats);
         yield return Wait(0.4f);
-        PressSegment(3);
+        PressSegment(4);
         yield return Wait(0.6f);
         yield return Shot("stats_dictionary");
         var search = FindFirstObjectByType<TMPro.TMP_InputField>();
@@ -501,7 +501,7 @@ public class ScreenshotTour : MonoBehaviour
             // My words (alternative for 4 if the result shot is too busy).
             ui.Show(AppScreen.Stats);
             yield return Wait(0.4f);
-            PressSegment(3);
+            PressSegment(4);
             yield return Wait(0.6f);
             yield return Shot(code + "_4b_my_words");
             PressSegment(0);

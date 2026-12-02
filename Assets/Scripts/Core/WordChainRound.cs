@@ -88,8 +88,6 @@ namespace Wordys.Core
                 return null;
 
             var candidates = answers[NextLetter].Where(word => !used.Contains(word)).ToList();
-            if (candidates.Count == 0)
-                candidates = dictionary[NextLetter].Where(word => !used.Contains(word)).ToList();
             ComputerTurn = false;
             if (candidates.Count == 0)
             {

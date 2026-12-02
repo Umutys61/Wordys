@@ -117,16 +117,20 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
-        public void VersusUsesTheFullDictionaryWhenTheComputerHasNoCuratedReply()
+        public void VersusComputerLosesWhenOnlyThePlayerDictionaryHasAReply()
         {
-            var curated = ByFirstLetter(new[] { "CART", "TACO" });
-            var round = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(new[] { "TACO", "OX", "XYLOPHONE" }), WordChainMode.Versus);
-            Assert.That(round.TryAdd("TACO"), Is.EqualTo(WordChainMove.Added));
-            Assert.That(round.PlayComputer(curated, new Random(1)), Is.EqualTo("OX"));
+            var curated = ByFirstLetter(new[] { "CART", "TIDE", "ECHO" });
+            var dictionary = ByFirstLetter(new[] { "CART", "TIDE", "ECHO", "OX", "XYLOPHONE" });
+            var round = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Versus);
+            Assert.That(round.TryAdd("TIDE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.PlayComputer(curated, new Random(1)), Is.EqualTo("ECHO"));
             Assert.That(round.WonVersus, Is.False);
-            Assert.That(round.TryAdd("XYLOPHONE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd("OX"), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.PlayComputer(curated, new Random(1)), Is.Null);
             Assert.That(round.WonVersus, Is.True);
+            Assert.That(round.Complete, Is.True);
+            Assert.That(WordChainState.Settle(new SaveData(), round, GameLanguage.English, 1, DailyWord.Epoch).Coins,
+                Is.EqualTo(25));
         }
 
         [Test]
@@ -215,11 +219,40 @@ namespace Wordys.Core.Tests
             Assert.That(WordChainState.DailyStarter(DailyWord.DayNumber(DateTime.SpecifyKind(date.AddHours(12), DateTimeKind.Utc)), starters),
                 Is.EqualTo(WordChainState.DailyStarter(day, starters)));
             var save = SaveSerializer.Deserialize("{\"WordChain\":null}");
-            Assert.That(save.WordChain.StartDaily(day), Is.True);
+            var english = new WordChainRound(GameLanguage.English, "RAFT", ByFirstLetter(new[] { "TREE", "EAST" }), WordChainMode.Daily);
+            Assert.That(english.TryAdd("TREE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(save.WordChain.StartDaily(day, english), Is.True);
             save = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
-            Assert.That(save.WordChain.StartDaily(day), Is.False);
-            Assert.That(save.WordChain.StartDaily(day - 1), Is.False);
-            Assert.That(save.WordChain.StartDaily(day + 1), Is.True);
+            Assert.That(save.WordChain.DailyLength, Is.EqualTo(1));
+            Assert.That(save.WordChain.DailyScore, Is.EqualTo(english.Score));
+            var turkish = new WordChainRound(GameLanguage.Turkish, "KAPI", ByFirstLetter(new[] { "IRMAK", "KART" }), WordChainMode.Daily);
+            Assert.That(turkish.TryAdd("IRMAK"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(save.WordChain.StartDaily(day, turkish), Is.False);
+            Assert.That(save.WordChain.StartDaily(day - 1, turkish), Is.False);
+            Assert.That(save.WordChain.StartDaily(day + 1, turkish), Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DailyWithoutAnAcceptedWordLeavesTheAttemptAvailable(bool timedOut)
+        {
+            var save = new SaveData();
+            var dictionary = ByFirstLetter(new[] { "TREE", "EAST" });
+            var round = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Daily);
+            Assert.That(round.TryAdd("TOTO"), Is.EqualTo(WordChainMove.UnknownWord));
+            Assert.That(save.WordChain.StartDaily(1, round), Is.False);
+            if (timedOut)
+                round.Advance(90);
+
+            Assert.That(WordChainState.Settle(save, round, GameLanguage.English, 1, DailyWord.Epoch), Is.EqualTo((0, false, false)));
+            Assert.That(save.WordChain.DailyDay, Is.Null);
+            Assert.That(save.WordChain.CanStartDaily(1), Is.True);
+
+            var retry = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Daily);
+            Assert.That(retry.TryAdd("TREE"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(save.WordChain.StartDaily(1, retry), Is.True);
+            Assert.That(WordChainState.Settle(save, retry, GameLanguage.English, 1, DailyWord.Epoch).Coins, Is.Zero);
+            Assert.That(save.WordChain.CanStartDaily(1), Is.False);
         }
 
         [Test]
@@ -235,8 +268,14 @@ namespace Wordys.Core.Tests
             (int Coins, bool LimitReached, bool Record) Play(WordChainMode mode, DateTime date)
             {
                 var round = new WordChainRound(GameLanguage.English, "CART", words, mode);
+                if (mode == WordChainMode.Daily && !save.WordChain.CanStartDaily(day))
+                    return default;
                 foreach (string word in new[] { "TREE", "EAST", "TIDE", "ECHO" })
+                {
                     round.TryAdd(word);
+                    if (mode == WordChainMode.Daily && round.PlayerLinks == 1)
+                        Assert.That(save.WordChain.StartDaily(day, round), Is.True);
+                }
                 round.Advance(120);
                 var payout = WordChainState.Settle(save, round, GameLanguage.English, day, date);
                 Assert.That(WordChainState.Settle(save, round, GameLanguage.English, day, date).Coins, Is.Zero);
@@ -249,7 +288,6 @@ namespace Wordys.Core.Tests
             versus.TryAdd("TREE");
             versus.PlayComputer(Array.Empty<string>().ToLookup(word => word[0]), new Random(2));
             Assert.That(WordChainState.Settle(save, versus, GameLanguage.English, day, now).Coins, Is.EqualTo(25));
-            Assert.That(save.WordChain.StartDaily(day), Is.True);
             Assert.That(Play(WordChainMode.Daily, now).Coins, Is.EqualTo(30));
             Assert.That(Play(WordChainMode.Daily, now).Coins, Is.Zero);
             Assert.That(save.WordChain.DailyLength, Is.EqualTo(4));

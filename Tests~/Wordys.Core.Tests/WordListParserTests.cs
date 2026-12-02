@@ -1,3 +1,5 @@
+using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using Wordys.Core;
 
@@ -5,6 +7,24 @@ namespace Wordys.Core.Tests
 {
     public class WordListParserTests
     {
+        [Test]
+        public void ShippedTurkishWordListsExcludeReportedWords()
+        {
+            string root = TestContext.CurrentContext.TestDirectory;
+            string folder = Path.Combine(root, "ChainAnswers", "tr");
+            var files = Enumerable.Range(4, 4).SelectMany(length => new[]
+                { Path.Combine(folder, $"answers_{length}.txt"), Path.Combine(folder, $"allowed_{length}.txt") })
+                .Append(Path.Combine(folder, "chain_extra.txt"))
+                .Append(Path.Combine(root, "DailyCalendars", "tr", "daily_5.txt"));
+            foreach (string file in files)
+            {
+                var words = WordListParser.Parse(File.ReadAllText(file), GameLanguage.Turkish).Words;
+                Assert.That(words, Has.None.Matches<string>(word =>
+                    word == "AZGIN" || word == "AZGINCA" || word == "AZGINLIK" ||
+                    word == "TACİZ" || word == "TACİZCİ" || word == "TACİZCİLİK"), Path.GetFileName(file));
+            }
+        }
+
         [Test]
         public void Parse_Turkish_UppercasesDottedAndDotlessI()
         {

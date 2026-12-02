@@ -367,7 +367,8 @@ public class FeatureTour : MonoBehaviour
             yield return Shot("chain_versus_thinking");
             yield return Wait(2f);
             Check(!round.ComputerTurn && keyboard.interactable && round.Words.Count == 3, "computer did not answer");
-            Check(round.Seconds > 14f, $"clock not reset to 15 (was {round.Seconds:0.0})");
+            // The computer answers 0.8-1.5 s in and the clock runs again from 15 until this check.
+            Check(round.Seconds > 12.5f, $"clock not reset to 15 (was {round.Seconds:0.0})");
             yield return Shot("chain_versus_reply");
         }
         UI.Show(AppScreen.Home);
@@ -383,7 +384,16 @@ public class FeatureTour : MonoBehaviour
         Check(!Buttons(screen, "İpucu").Exists(b => b.gameObject.activeInHierarchy), "hint visible in daily");
         yield return Shot("chain_daily");
         var onDisk = SaveSerializer.Deserialize(System.IO.File.ReadAllText(System.IO.Path.Combine(Application.persistentDataPath, "save.json")));
-        Check(onDisk.WordChain.DailyDay == DailyWord.DayNumber(System.DateTime.Now), "daily attempt not on disk at start");
+        Check(onDisk.WordChain.DailyDay == null, "daily attempt used before the first valid word");
+        next = ChainWord(screen, round);
+        yield return TypeChain(screen, next);
+        onDisk = SaveSerializer.Deserialize(System.IO.File.ReadAllText(System.IO.Path.Combine(Application.persistentDataPath, "save.json")));
+        Check(onDisk.WordChain.DailyDay == DailyWord.DayNumber(System.DateTime.Now), "daily attempt not on disk after the first valid word");
+        UI.Back();
+        yield return Wait(0.5f);
+        yield return PressPopup(L.Get("word_chain_daily_exit_confirm"));
+        yield return Wait(0.5f);
+        UI.Popups.CloseAll();
         yield return OpenModes();
         Check(Buttons(GameObject.Find("Popups").transform, "Yarın yeni zincir").Count == 1, "popup does not show the daily as used");
         yield return Shot("game_modes_daily_used");
