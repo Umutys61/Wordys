@@ -374,7 +374,8 @@ public class ScreenshotTour : MonoBehaviour
         data.StarterOfferShown = true;
         data.Coins = 2450;
         data.HintTokens = 3;
-        ThemeManager.Instance.Preview("klasik");
+        // Selected, not previewed: leaving the Themes screen ends a preview and the PC save's theme would come back.
+        ThemeManager.Instance.Apply("klasik");
 
         foreach (var lang in new[] { Wordys.Core.GameLanguage.Turkish, Wordys.Core.GameLanguage.English })
         {
