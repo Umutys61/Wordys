@@ -155,6 +155,37 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void ComputerUsesEveryLengthAndFavoursCommonWords()
+        {
+            // 50 words per length 4..7, all K...A, most common first within each length (as in the answer files).
+            var pool = new List<string>();
+            for (int length = 4; length <= 7; length++)
+                for (int i = 0; i < 50; i++)
+                    pool.Add("K" + (char)('B' + i / 25) + (char)('B' + i % 25) + new string('O', length - 4) + "A");
+            Assert.That(pool.Distinct().Count(), Is.EqualTo(200));
+            var answers = pool.ToLookup(word => word[0]);
+            var dictionary = pool.Concat(new[] { "SAAT", "TEK" }).ToLookup(word => word[0]);
+            var scoring = new WordChainScoring(pool);
+            var lengths = new Dictionary<int, int>();
+            int firstHalf = 0, secondHalf = 0;
+            var picked = new HashSet<string>();
+            for (int seed = 0; seed < 2000; seed++)
+            {
+                var round = new WordChainRound(GameLanguage.English, "SAAT", dictionary, WordChainMode.Versus, scoring);
+                Assert.That(round.TryAdd("TEK"), Is.EqualTo(WordChainMove.Added));
+                string pick = round.PlayComputer(answers, new Random(seed));
+                lengths[pick.Length] = lengths.TryGetValue(pick.Length, out int n) ? n + 1 : 1;
+                int rank = pool.IndexOf(pick) % 50;
+                if (rank < 25) firstHalf++; else secondHalf++;
+                picked.Add(pick);
+            }
+            Assert.That(lengths.Keys, Is.EquivalentTo(new[] { 4, 5, 6, 7 }));
+            Assert.That(lengths.Values.Min(), Is.GreaterThan(2000 * 0.15));
+            Assert.That(firstHalf, Is.GreaterThan(secondHalf));
+            Assert.That(picked.Count, Is.GreaterThan(100));
+        }
+
+        [Test]
         public void ComputerSkipsUsedWordsAndWinsOrLosesOnTheCorrectTurn()
         {
             var words = new[] { "CART", "TACO", "OATH", "HOME", "ECHO", "ONCE", "OTTER", "ROAD" };
