@@ -42,6 +42,19 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
+        public void TurkishListsAcceptEverydayRootsButNotInflectionsOrNames()
+        {
+            string folder = Path.Combine(TestContext.CurrentContext.TestDirectory, "ChainAnswers", "tr");
+            var all = Enumerable.Range(4, 4).Select(length => Path.Combine(folder, $"allowed_{length}.txt"))
+                .Append(Path.Combine(folder, "chain_extra.txt"))
+                .SelectMany(file => WordListParser.Parse(File.ReadAllText(file), GameLanguage.Turkish).Words)
+                .ToHashSet();
+            Assert.That(all, Does.Contain("ABİ").And.Contain("SELFİ"));
+            Assert.That(all, Has.None.Matches<string>(w =>
+                w == "EVLER" || w == "GELDİ" || w == "BENİM" || w == "OLDU" || w == "ALYA" || w == "REMZİ"));
+        }
+
+        [Test]
         public void Parse_Turkish_UppercasesDottedAndDotlessI()
         {
             var r = WordListParser.Parse("kedi\nılık", GameLanguage.Turkish, 4);

@@ -166,6 +166,31 @@ EFKAR SONAT
 VAKAR
 AKKOR
 """.split())
+# Everyday roots missing from the dictionaries (hand-written, 2026-12-03). Accepted guesses only.
+TR_EXTRA_ALLOWED = """
+SELFİ DİSK İNTERNET
+""".split()
+# Derived words (noun + -lI / -sIz / -lIk / -CI) that are inflections, misspellings, pronoun forms, crude,
+# drink / gambling / religious, or otherwise unfit. Reviewed 2026-12-03; the rest are accepted guesses.
+TR_DERIVED_BLOCK = set("""
+YOLU AMACI KATİLİ AĞACI İLACI BORCU KURALI BASINCI SÜRECİ MODELİ KANALI SAHİLİ İNANCI YARGICI MASALI DALI SAKALI
+PİLİ GENCİ FİLİ FELCİ ÜNCÜ HARCI FALI GÜVECİ KİLİ JELİ ÖZELİ GENELİ YAMACI KIRBACI KISKACI YENGECİ KOŞULU DİRENCİ
+ÇOĞULU DALGICI DOĞALI ASİLİ ECELİ HARACI PÜSKÜLÜ SAYACI MANDALI SARMALI ÇAKILI KAZANCI AĞILI DEMECİ KAZILI ÇEKİLİ
+SERİLİ SEÇİLİ SARILI ÖRÜLÜ YAPILI DELİLİ BİLELİ ÇİZİLİ GÖRÜLÜ DUYULU KABZALI EKŞİLİ
+EDİCİ GİDİCİ KOYUCU GELELİ EDELİ VERELİ GEÇELİ DEMELİ ÇIKMALI DÖNMELİ AÇMALI YAZMALI ÇEKMELİ ÇALMALI KESMELİ
+DEĞMELİ GÖMMELİ BASMALI DOĞMALI BURMALI İNMELİ
+SENSİZ BENSİZ ONSUZ BİZSİZ SİZSİZ BUNSUZ SENLİK BİZLİK SENLİ SİZLİ BİZLİ BENLİ NEYLİ ŞEYLİ ŞEYSİZ
+AKİLLİ ŞARKİCİ PAHALLI ŞANSIZ ESLİK ESSİZ İSÇİ ALİCİ İSSİZ SEKLİ TRAŞLI MEYVALI ÇİPLİ KİTLİ BEKLİ ALALI HANAYLI
+PİNELLİ GİNELİ FAKLI VARLI MAİLİ MİZACI VASİLİ SARALI ÜÇERLİ ANALI ANLI AYSIZ YANCI EFSUNCU TURLU ARKALI ALEMCİ
+NEDENLİ İŞLİ YOLLU TEKELİ ALLI EVCİ SAPANCI İSLİK MİSLİ MİLLİK
+ÇÜKLÜ ÇÜKSÜZ KIÇLI POPOLU GÖĞÜSLÜ ÜSTSÜZ KÜLOTLU SİDİKLİ SÜMÜKLÜ ÇİŞLİ İFFETLİ SALYALI DONLU GEYLİK EŞEKLİK
+ÖKÜZLÜK İTLİK OĞLANCI ZİNACI KUMARCI BAHİSÇİ BAHİSLİ İÇKİLİ İÇKİCİ İÇKİSİZ BİRACI BİRALI ŞARAPÇI ŞARAPLI VİSKİLİ
+VOTKALI LİKÖRLÜ HAPÇI TORBACI CİHATÇI İNFAZCI DAYAKÇI HAÇLI İMANSIZ İMANLI DİNSİZ DUACI CİNLİ İNCİLİ AZİZLİK
+PAPALIK NURLU IRKLI GASPÇI FİDYECİ KAZIKÇI ARAKÇI LEŞÇİ DİKİZCİ ÇETECİ KILIKLI MARSLI SUDANLI PERSLİ GÜRCÜ
+RUPİLİK PENİLİK VOLTLUK VATLIK İNÇLİK KARELİK SAYILIK ATIMLIK CİLTLİK KÜFELİK İÇİMLİK PUANLIK ADIMLIK BLOKLUK
+İSİMLİK ASKILIK KILLIK MALLIK MAÇLIK FİLMLİK SETLİK BİTLİK TURLUK KURULUK SAKELİK MÜZELİK ÜSTLÜK GÜVELİK KUŞLUK
+YENLİK
+""".split())
 # Words that start with a blocked word but are unrelated to it.
 TR_PREFIX_OK = set("""
 KARIŞ
@@ -455,6 +480,8 @@ def build_turkish():
         if freq.get(w, 0) < 30:
             continue
         ranked[n].append(w)
+    for w in tr_extra_guesses(set(entries) - block, freq):
+        allowed.setdefault(len(w), []).append(w)
     for n in LENGTHS:
         ranked[n].sort(key=lambda w: (-freq[w], w))
         # Past the frozen 1.0.0 block only TDK headwords: the other dictionary is mostly misspellings and English.
@@ -462,6 +489,40 @@ def build_turkish():
         ranked[n] = ranked[n][:f] + [w for w in ranked[n][f:] if w in tdk]
         allowed[n].sort()
     return ranked, allowed
+
+
+TR_DERIVATIONS = [c + v for v in "IİUÜ" for c in ("L", "C", "Ç")] + ["S%sZ" % v for v in "IİUÜ"] + ["L%sK" % v for v in "IİUÜ"]
+TR_FOUR = {"A": "I", "I": "I", "O": "U", "U": "U", "E": "İ", "İ": "İ", "Ö": "Ü", "Ü": "Ü"}
+
+
+def tr_derived(word, base):
+    """True if word = a known word + a vowel-harmonic -lI / -sIz / -lIk / -CI (c/ç after the right consonant)."""
+    for suf in TR_DERIVATIONS:
+        stem = word[:-len(suf)]
+        if not word.endswith(suf) or len(stem) < 2 or stem not in base:
+            continue
+        vowels = [c for c in stem if c in TR_FOUR]
+        if not vowels or suf[1] != TR_FOUR[vowels[-1]]:
+            continue
+        hard = stem[-1] in "ÇFHKPSŞT"
+        if (suf[0] == "Ç" and not hard) or (suf[0] == "C" and hard):
+            continue
+        return True
+    return False
+
+
+def tr_extra_guesses(base, freq):
+    """Accepted guesses beyond the dictionaries: TR_EXTRA_ALLOWED plus derived words seen at least 30 times in the
+    frequency list (an attestation filter, like the ranking). Never answers."""
+    names, block = tr_names(), tr_block()
+    extra = [tr_upper(tr_lower(w)) for w in TR_EXTRA_ALLOWED]
+    bad = [w for w in extra if w in block or w in names or any(st in base for st in tr_stems(w)) or tr_verb_form(w, base)]
+    if bad:
+        raise SystemExit("TR_EXTRA_ALLOWED: engelli, isim ya da çekimli: " + " ".join(bad))
+    derived = [w for w, n in freq.items()
+               if n >= 30 and w not in base and w not in block and w not in names and w not in TR_DERIVED_BLOCK
+               and all(c in TR_ALPHABET for c in w) and tr_derived(w, base)]
+    return sorted(set(extra) | set(derived))
 
 
 def tr_block():
