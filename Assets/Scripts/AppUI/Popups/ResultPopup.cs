@@ -244,7 +244,7 @@ public class ResultPopup : Popup
                 SaveStore.Instance.MarkDirty();
                 SfxPlayer.Instance?.Play(Sfx.Coin);
                 KeepTrialTheme(id, "coins");
-            }, icon: Icon.Coin);
+            }, icon: Icon.Coin, iconRole: "coin");
 
         if (!string.IsNullOrEmpty(t.ProductId))
         {
