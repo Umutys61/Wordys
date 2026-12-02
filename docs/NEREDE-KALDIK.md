@@ -10,6 +10,9 @@ _Son güncelleme: 2026-12-03_
 ## 3 Ara · Test edilen iş commit'lendi
 - Umut istedi: 2 Ara işi commit'lendi (387/387 test, `.dev` bundleId geri alındı). AAB 1.0.1 **kod 3** henüz derlenmedi.
 - Sırada (Umut): kelime haznesini genişletme (yasaklı kelime / özel isim kuralı korunacak), sonra mağaza görselleri (onaysız Play'e gitmez).
+- Mağaza görsel taslağı hazır: `Builds/StoreDraft-1.0.1/` (özet: `ozet_tr.png`, `ozet_en.png`), hepsi Klasik, 12 tema yazısı. UMUT ONAYI BEKLİYOR; onaylı eskiler `docs/store/final/` duruyor.
+  Düzeltme (commit'siz): `ScreenshotTour` mağaza çekiminde Klasik artık seçiliyor (Temalar ekranından çıkınca PC kaydının teması sızıyordu); `compose_store.py` 12 tema. PC kaydı geri yüklendi.
+- Kelime haznesi: Umut'a neden/ne istediği soruldu. Tespit: ALYA/REMZİ hiçbir listede yok (özel isimler kapalı); cevap havuzunda yedek aday çok ama gözden geçirilmemiş.
 
 ## 2 Ara (gece) · Son görsel kontrol: kapalı teste aday, Umut'un telefon onayı bekleniyor
 - Güncel koddan: 387/387 test, Windows tur + mağaza derlemesi başarılı, ReleaseTour (2 aşama) 0 FAIL, ekran turu 70 kare ve mağaza çekimi hatasız. PC kaydı geri yüklendi.
