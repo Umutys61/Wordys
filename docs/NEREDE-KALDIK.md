@@ -7,6 +7,14 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 3 Ara (akşam) · Mağaza görsellerine Kelime Zinciri, dal main'e, AAB 1.0.1 kod 3
+- Umut sordu: zincir yeni mağaza görsellerinde yoktu (çekim listesi zincirden önceki 8 sahneydi). `ScreenshotTour` mağaza çekimine 9. sahne eklendi:
+  bilgisayara karşı düello, 4 hamle + yarım yazılmış kelime; rakip ve başlangıç kelimesi sabit tohumla (her çekim aynı, TR SÜRE…KALAY / EN MEAN…YOUNG).
+  `compose_store.py`: zincir 2. görsel ("Kelime Zinciri'nde yarış" / "Play Word Chain"); Play en fazla 8 telefon görseli aldığı için Haftalık görevler çıktı (çekimde duruyor).
+  Yeni taslak `Builds/StoreDraft-1.0.1/` (ozet_tr / ozet_en) → UMUT ONAYI BEKLİYOR.
+- Dal incelemesi (Claude): 1.0.0 cevap sırası 8 listede de ön ek olarak aynı, daily_5 değişmedi, 393/393 test. Engel yok.
+  Umut `tr_yeni_cevaplar.md` listesine bakmadı; "eksik yoksa AAB" dedi → main'e alındı, AAB derlendi.
+
 ## 3 Ara (öğleden sonra) · Kelime haznesi: Task 5 bitti, sırada bağımsız inceleme
 - Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok).
 - Task 1-5 bitti: TR cevap 819/1700/1385/1000 (≈4.900, eski sıra korunuyor), türev tahminler, zincir rakibi her uzunluktan; anlamlar 4606/4905 (%93,9), 66 elle düzeltme (HİSAR, MİSKET, BANJO dahil).
