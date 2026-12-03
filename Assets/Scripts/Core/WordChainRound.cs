@@ -100,9 +100,11 @@ namespace Wordys.Core
                 : candidates.Where(word => !scoring.IsRareEnding(word)).ToList();
             if (preferred.Count == 0)
                 preferred = candidates;
-            // Answer lists are ordered by frequency within each length. Keep the five shortest/commonest.
-            var shortlist = preferred.OrderBy(word => word.Length).Take(5).ToList();
-            string pick = shortlist[rng.Next(shortlist.Count)];
+            // Any length is equally likely; within a length (ordered by frequency) u² favours the common words.
+            var byLength = preferred.GroupBy(word => word.Length).ToList();
+            var group = byLength[rng.Next(byLength.Count)].ToList();
+            double u = rng.NextDouble();
+            string pick = group[(int)(group.Count * u * u)];
             used.Add(pick);
             words.Add(pick);
             Seconds = 15;

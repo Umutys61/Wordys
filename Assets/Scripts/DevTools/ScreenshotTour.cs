@@ -9,7 +9,7 @@ using UnityEngine;
 /// Automated visual check (development builds only). Started with the command-line flag
 /// "-wordysTour <folder>": walks through every screen, plays one round, saves a screenshot
 /// of each step and every logged error/exception to errors.txt, then quits.
-/// "-wordysStore <folder>" instead takes the Play Store screenshots (8 scenes, Turkish then English,
+/// "-wordysStore <folder>" instead takes the Play Store screenshots (9 scenes, Turkish then English,
 /// 1080x2340) from a non-development build (BuildScript.BuildWindowsStore), so no watermark shows.
 /// </summary>
 public class ScreenshotTour : MonoBehaviour
@@ -374,7 +374,8 @@ public class ScreenshotTour : MonoBehaviour
         data.StarterOfferShown = true;
         data.Coins = 2450;
         data.HintTokens = 3;
-        ThemeManager.Instance.Preview("klasik");
+        // Selected, not previewed: leaving the Themes screen ends a preview and the PC save's theme would come back.
+        ThemeManager.Instance.Apply("klasik");
 
         foreach (var lang in new[] { Wordys.Core.GameLanguage.Turkish, Wordys.Core.GameLanguage.English })
         {
@@ -498,6 +499,38 @@ public class ScreenshotTour : MonoBehaviour
             yield return Shot(code + "_7_free_play");
             ui.Popups.CloseAll();
 
+            // 9 · Word Chain: a match against the computer, a few moves in.
+            UnityEngine.Random.InitState(lang == Wordys.Core.GameLanguage.English ? 11 : 7); // same starter word every run
+            WordChainScreen.Open(Wordys.Core.WordChainMode.Versus);
+            yield return Wait(1.2f);
+            var chain = (WordChainScreen)ui.Get(AppScreen.WordChain);
+            // Same computer moves on every run, so the store picture can be checked once and kept.
+            typeof(WordChainScreen).GetField("computerRandom", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(chain, new System.Random(lang == Wordys.Core.GameLanguage.English ? 11 : 7));
+            for (int move = 0; move < 4; move++)
+            {
+                var chainRound = Private<Wordys.Core.WordChainRound>(chain, "round");
+                string word = chainRound == null || chainRound.Complete ? null : ChainWord(chain, chainRound);
+                if (word == null)
+                    break;
+                foreach (char c in word)
+                    chain.SendMessage("TypeLetter", c);
+                yield return Wait(0.3f);
+                chain.SendMessage("Submit");
+                yield return Wait(2.4f); // the computer answers 0.8-1.5 s in
+            }
+            // The next word half typed, so the entry box shows a word being written.
+            var lastRound = Private<Wordys.Core.WordChainRound>(chain, "round");
+            string nextWord = lastRound == null || lastRound.Complete ? null : ChainWord(chain, lastRound);
+            if (nextWord != null)
+                for (int k = 0; k < Math.Min(3, nextWord.Length - 1); k++)
+                    chain.SendMessage("TypeLetter", nextWord[k]);
+            yield return Wait(1.5f); // let the letter trail effect finish
+            yield return Shot(code + "_9_chain");
+            ui.Show(AppScreen.Home);
+            yield return Wait(0.4f);
+            ui.Popups.CloseAll();
+
             // My words (alternative for 4 if the result shot is too busy).
             ui.Show(AppScreen.Stats);
             yield return Wait(0.4f);
@@ -512,6 +545,20 @@ public class ScreenshotTour : MonoBehaviour
         File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
         yield return Wait(0.5f);
         Application.Quit();
+    }
+
+    private static T Private<T>(object target, string name) =>
+        (T)target.GetType().GetField(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(target);
+
+    /// <summary>A 4-6 letter answer for the chain that the computer can still reply to (a showcase chain, not a dead end).</summary>
+    private static string ChainWord(WordChainScreen screen, Wordys.Core.WordChainRound round)
+    {
+        var answers = Private<System.Linq.ILookup<char, string>>(screen, "answersByLetter");
+        foreach (var word in answers[round.NextLetter])
+            if (word.Length >= 4 && word.Length <= 6 && !System.Linq.Enumerable.Contains(round.Words, word)
+                && System.Linq.Enumerable.Any(answers[word[word.Length - 1]], reply => reply != word && !System.Linq.Enumerable.Contains(round.Words, reply)))
+                return word;
+        return null;
     }
 
     /// <summary>A second guess sharing more letters with the answer than the first (a board getting close).</summary>

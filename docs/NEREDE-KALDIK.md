@@ -7,9 +7,30 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 3 Ara (akşam) · Mağaza görsellerine Kelime Zinciri, dal main'e, AAB 1.0.1 kod 3
+- Umut sordu: zincir yeni mağaza görsellerinde yoktu (çekim listesi zincirden önceki 8 sahneydi). `ScreenshotTour` mağaza çekimine 9. sahne eklendi:
+  bilgisayara karşı düello, 4 hamle + yarım yazılmış kelime; rakip ve başlangıç kelimesi sabit tohumla (her çekim aynı, TR SÜRE…KALAY / EN MEAN…YOUNG).
+  `compose_store.py`: zincir 2. görsel ("Kelime Zinciri'nde yarış" / "Play Word Chain"); Play en fazla 8 telefon görseli aldığı için Haftalık görevler çıktı (çekimde duruyor).
+  Yeni taslak `Builds/StoreDraft-1.0.1/` (ozet_tr / ozet_en) → UMUT ONAYI BEKLİYOR.
+- Dal incelemesi (Claude): 1.0.0 cevap sırası 8 listede de ön ek olarak aynı, daily_5 değişmedi, 393/393 test. Engel yok.
+  Umut `tr_yeni_cevaplar.md` listesine bakmadı; "eksik yoksa AAB" dedi → main'e alındı, AAB derlendi.
+
+## 3 Ara (öğleden sonra) · Kelime haznesi: Task 5 bitti, sırada bağımsız inceleme
+- Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok).
+- Task 1-5 bitti: TR cevap 819/1700/1385/1000 (≈4.900, eski sıra korunuyor), türev tahminler, zincir rakibi her uzunluktan; anlamlar 4606/4905 (%93,9), 66 elle düzeltme (HİSAR, MİSKET, BANJO dahil).
+- Denetimler: 393/393 test, check_localization hata yok, FeatureTour 3 çalıştırma 0 FAIL (altın yetmeyen kayıtta tema satın alma adımları düşer; altınlı geçici kayıtla 35 PASS), ReleaseTour 2 çalıştırma 0 FAIL.
+  check_release `--last-code 2` tek HATA: ProjectSettings kodu 2; AAB `-versionCode 3` ile derlenirken geçer.
+- Ek düzeltme: tema denemesi sonuç penceresindeki altın fiyat düğmesinde simge yazı rengini alıyordu (Aydınlık/Klasik'te siyah); `iconRole: "coin"` verildi, turda sarı görüldü.
+- **PC kaydı yolu `%USERPROFILE%\AppData\LocalLow\Umutys\Wordys\save.json*`** (DefaultCompany eski). İlk tur yanlış klasörü yedekledi, gerçek kayıt 2 Ara 22:42 yedeğinden geri yüklendi (2450 altın, bölüm 32).
+- Sırada: (1) bütün dalın bağımsız incelemesi + bulguların düzeltilmesi, (2) Umut `docs/wordlists/tr_yeni_cevaplar.md` listesine göz gezdirir ve onaylar, (3) main'e birleştirme, (4) AAB 1.0.1 kod 3.
+- Ayrıca bekleyen: mağaza görselleri onayı (`Builds/StoreDraft-1.0.1/ozet_tr.png`, `ozet_en.png`), Play'de theme_neon/cini/kalp ürün kontrolü.
+
 ## 3 Ara · Test edilen iş commit'lendi
 - Umut istedi: 2 Ara işi commit'lendi (387/387 test, `.dev` bundleId geri alındı). AAB 1.0.1 **kod 3** henüz derlenmedi.
 - Sırada (Umut): kelime haznesini genişletme (yasaklı kelime / özel isim kuralı korunacak), sonra mağaza görselleri (onaysız Play'e gitmez).
+- Mağaza görsel taslağı hazır: `Builds/StoreDraft-1.0.1/` (özet: `ozet_tr.png`, `ozet_en.png`), hepsi Klasik, 12 tema yazısı. UMUT ONAYI BEKLİYOR; onaylı eskiler `docs/store/final/` duruyor.
+  Düzeltme (commit'siz): `ScreenshotTour` mağaza çekiminde Klasik artık seçiliyor (Temalar ekranından çıkınca PC kaydının teması sızıyordu); `compose_store.py` 12 tema. PC kaydı geri yüklendi.
+- Kelime haznesi: Umut'a neden/ne istediği soruldu. Tespit: ALYA/REMZİ hiçbir listede yok (özel isimler kapalı); cevap havuzunda yedek aday çok ama gözden geçirilmemiş.
 
 ## 2 Ara (gece) · Son görsel kontrol: kapalı teste aday, Umut'un telefon onayı bekleniyor
 - Güncel koddan: 387/387 test, Windows tur + mağaza derlemesi başarılı, ReleaseTour (2 aşama) 0 FAIL, ekran turu 70 kare ve mağaza çekimi hatasız. PC kaydı geri yüklendi.

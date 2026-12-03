@@ -3,6 +3,8 @@
 Answer and accepted-guess lists are produced by `tools/wordlists/build_wordlists.py` (run with `python -I`). Raw downloads live in
 `tools/wordlists/sources/<name>/` (git-ignored except LICENSE files); the download URLs are in the script header.
 
+Turkish extra accepted words (`TR_EXTRA_ALLOWED`) are hand-written in the script. Derived words (noun + -lI / -sIz / -lIk / -CI, vowel-harmonic, attested in the frequency ranking, minus the reviewed `TR_DERIVED_BLOCK`) are accepted as guesses only, never as answers. The frequency data only checks attestation; no word is copied from it.
+
 Word Chain also loads `chain_extra.txt` for dictionary entries outside the 4–7 letter lists. The generator applies the same accepted-guess filters to these entries.
 
 ## Daily calendars

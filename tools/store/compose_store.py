@@ -98,19 +98,20 @@ def feature(tagline, out_name, art="feature-art-1.png"):
 
 
 # (shot number in Builds/StoreShots, TR title, TR subtitle, EN title, EN subtitle) — store order.
+# Play takes at most 8 phone screenshots; "5_weekly" (weekly quests) is shot but left out for Word Chain.
 CAPTIONS = [
     ("1_game", "Gizli kelimeyi bul", "6 tahmin, renkli ipuçları, bol kelime keyfi",
      "Find the Hidden Word", "Six guesses, colorful clues, endless word fun"),
+    ("9_chain", "Kelime Zinciri'nde yarış", "Son harften devam et, bilgisayarı yen",
+     "Play Word Chain", "Continue from the last letter and beat the computer"),
     ("2_daily", "Her gün yeni kelime", "Serini sürdür, sonucunu arkadaşlarınla paylaş",
      "A New Word Daily", "Keep your streak and share your results"),
     ("3_journey", "Kelime yolculuğuna çık", "Seviyeleri geç, bölüm sandıklarını aç",
      "Your Word Journey", "Complete levels and unlock chapter chests"),
     ("4_meaning", "Her kelime bir keşif", "Anlamları öğren, kendi sözlüğünü oluştur",
      "Discover New Words", "Learn meanings and build your own dictionary"),
-    ("5_weekly", "Haftalık görevleri tamamla", "Her pazartesi 3 yeni görev ve bir sandık",
-     "Weekly Challenges", "Three new tasks every Monday, plus rewards"),
-    ("6_themes", "Tarzını sen seç", "11 farklı temayla oyununu kişiselleştir",
-     "Play Your Way", "Make the game yours with 11 themes"),
+    ("6_themes", "Tarzını sen seç", "12 farklı temayla oyununu kişiselleştir",
+     "Play Your Way", "Make the game yours with 12 themes"),
     ("7_free_play", "Zorluğunu sen seç", "Açtığın uzunluklarda sınırsız oyun",
      "Choose Your Challenge", "Unlimited games in every length you unlock"),
     ("8_hints", "Takıldığında ipucu al", "Harf göster, harf ele, tahminini güçlendir",

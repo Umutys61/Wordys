@@ -26,7 +26,12 @@ OUT = ROOT / "Assets" / "Resources" / "Words"
 DOCS = ROOT / "docs" / "wordlists"
 
 LENGTHS = (4, 5, 6, 7)
-TARGETS = {4: 350, 5: 700, 6: 550, 7: 400}
+# The 1.0.0 answer counts. Their order is frozen: new answers are appended after them (old saves, early levels).
+V1_TARGETS = {4: 350, 5: 700, 6: 550, 7: 400}
+# Upper limits; a list stays shorter when the reviewed pool runs out (2026-12-03, Umut).
+# The shipped size of each frozen block: the 1 Dec 2026 audit took HELL out of the English 4-letter answers (349).
+FROZEN = {"tr": dict(V1_TARGETS), "en": {**V1_TARGETS, 4: 349}}
+TARGETS = {"tr": {4: 900, 5: 1700, 6: 1400, 7: 1000}, "en": dict(FROZEN["en"])}
 # Turkish verb infinitives (-mek/-mak) are valid guesses but not answers (see SOURCES/notes).
 TR_VERBS_IN_ANSWERS = False
 
@@ -110,6 +115,86 @@ AMİN VALLAHİ MÜBAREK HACI ŞEHİT
 KONDOM OSURUK SÜTYEN SADİST EMBESİL ŞILLIK YÜZYÜZE ÖLMEZ SARPA RUPİ
 LANET KATİL DAYAK KAÇIK SAKAT İNFAZ VELET SISKA
 ŞİŞMAN BUDALA OTOPSİ ŞAPŞAL FAŞİST MAKİNA PLANET MASTER DRAGON FONDİP GAYRİ
+""".split())
+# Review of the answers added on 2026-12-03 (past the 1.0.0 block). Answers only: these stay valid guesses.
+TR_ANSWER_REVIEW_BLOCK_2 = set("""
+AMOR ATİK AYLA AZİZE BADİ BAPTİST BARAK BARAN BAZAN BEGÜM BİBİ BROKER BURCU CANAN CEMAL CEMİLE CENK CENTER CHANGE
+CHARTER CHAT CİHAT DAYE DİNK ELGİN ELİF ERİKA FİTNESS GALE GANG GANİ GUARD HALUK HARE HAREM HORST IŞIL KABİL KANT
+KARAKAŞ KAYZER KEREM KIRMIZ LEVENT MAZHAR MELİKE MOUSE MURAT NAME NAZIM NAZİR NEZİH NİSA PATRİK PUZZLE RAHMAN RAHMET
+RAST REVAN SABA SAFİR SAKE SELANİK SEMA SEMAVİ SENA SERVER SİNGLE SUNA TEVFİK TOLGA TURGAY VERTİGO ZAHİR ZEVAL İFFET
+ORUÇ EFLATUN EFSUN SALIK TEKMİL UMMAN İÇKİN ŞAPEL HARE ARIK FANTOM MARİNE AHİT
+CEREN DUDU FLOR SUFİ PELİN
+ZİNA POPO UĞRA NOVA VAİZ GAMA EDNA ŞEYH CANİ DİNE ANAL MİRA GINA MORG FIRT BİNİ İMAN SAKİ NAİL KOŞA TOTO CAMİ ABUK RİKA PEPE CEBE YUNA BOCA BURA MAİN SAKA SARİ EHLİ BİŞİ SURE ŞAŞI MENİ AYET MAKİ FİNK BATİ YOGİ AVAL BULA REMİ ÇAĞA KARİ PEZO FLOŞ RİNA CAKA GIDI BAKİ BİLİ DANG APIŞ BİDE AMİT RAKI PENA PİPİ GELE UTKU SLİP FİŞE CEZP DONE YOMA BÖLE KEKE HOŞT RAMİ ISIN OMUR HAİL PUNÇ BASI VERE RİTM NAİP ANÜS GÖÇÜ STEN ABRA BLUM SAYA GATO MİSO ZERK MİNK TAKA EMMİ ECEL MÖNÜ ASAP ENİK FORA FERİ KANİ SELE SOBE SİYA ALIK SEKİ RİYA REVÜ BAĞA DÜZE ÖKSE CIRT CÜZİ GÜME BARK LAİN LOLO SUAL SADA HUŞU SOFU ÖZGE MEŞK HARA KOÇU MİKA SİNE GABİ DANK KEZA İMDİ İLLE KRON SAĞI LİNÇ TART PİPO META CELP İMAM BEKA BERK VUKU LORT İCAP BELİ ADAK TÜRE OBEZ TAAM OPUS İLMİ KUMA HARP
+ŞİLİN LİKÖR ZİHNİ DEVRİ HÖDÜK BÜCÜR UYMAZ CUBUR HAKAN MİYAV CİNSİ DIŞKI DEŞİK TRANS YURDU SÜMÜK NONOŞ SALYA SAÇIK LİRET ŞABAN HAŞAT ÇOLUK VICIK VAROŞ KERİM NAMAZ DEFİN GEYŞA KADEM RUHEN YAĞCI CEMİL FONDA İHSAN SUFLE ÇAKRA RULET HARAM SEÇİK ÇEKİK BUZLA CİCİM ANGUT DENYO LAVUK SABUK SAĞCI SOLCU MİRZA İSMET NAZIR HOPPA MUSKA NEŞİR MABET ELELE KANİŞ FAHİŞ FİİLİ HUMMA LADEN DİREN FETİŞ İFRİT MAVAL YOSMA HACET AKEMİ GIDIM GÜDÜK MEYAN ŞEBEK TELİN MATAH SUBUK MERET DİNCİ GAUSS ŞAHIM NASİR KERİZ SEYİS HİDRA AZMAN MUHİT KEFEN AHKAM KULUN MOLLA MEMAT FANTA LAGOS TAMAH YOBAZ BIDIK CEBİN LİBRE HODRİ TÜRÜM SEVAP LİMBO BORDA SEYİT ESTER KOPEK HARBE MUKUS İSMEN KODES MELUN KANTO TONGA LAVAJ PAÇOZ GAREZ BİJON MANYA PİŞİK KÜKRE KURUT MEVZİ METİL GAVUR PALAS TEREK SOFTA AVRAT KİRİK TÜRBE ÖZENİ ASİDE ÜÇLER İĞDİŞ BANÇO BORAT NAKDİ TIRIS MÜBAH NAKİP AKLEN LADES TAYIN PAGAN PİNES VAHİY PÜSKÜ LARGO KUMLA LANDO OTİZM KISAS HERTZ EPEYİ MASÖZ
+SUTYEN SAPKIN SÜNNET NAMINA EZBERE BRENDİ BULLAK ÖYLESİ DEMİRİ FRENGİ YAMYAM CEMAAT KORUCU BİLEĞİ MAKTUL METRES TESTİS KARİNA KAZAĞI YALAKA MÜDİRE YANDIK ATEİST AVANAK MAHŞER ENSEST CİNNET HAŞHAŞ BOMBOK YİYİCİ MİSTER HİLKAT KANKAN LANDON PSİKOZ AFOROZ JİGOLO TERASA ENTÜBE MADARA MÜSHİL MANGIR ÜŞÜTÜK HINZIR GAMMAZ BASTIK KANATA BİNBİR MEZHEP NAPALM YAYLIM FERSAH FLORİN ZİHNEN YENGEN SÜMSÜK RUHBAN BALGAM TERANE FAŞİZM TIBBEN HİKMET PAYTON BARBUT AŞÜFTE GERDEK DERVİŞ LAVMAN VİKONT TAKDİS ORDÖVR LAKLAK İKİNDİ ZIPZIP AHİRET KESENE HÜKMEN BEDDUA MENFUR ZİBİDİ SEVİCİ BANGIR BÖLÜCÜ KARİNE VERMUT HALİFE KANYAK MANİTA CİKLET ŞERİAT HAYHAY RAKİBE PELTEK KALBEN ABAZAN DANSÖZ FRİJİT ÇİRKEF FİLİZİ DİŞLEK SÜNEPE ÇİFTER ZIKKIM EVLİYA SARSAK YANDAŞ OLANCA AKTÖRE BAKARA SAFFET UĞRAŞI BEZELİ KANTON PÖRÇÜK CİLLOP HALHAL MÜCRİM NEVALE AHESTE GULDEN KEMERE ÇARİÇE MALAGA KODEİN MİTRAL TÖHMET ÇARMIH GEÇKİN ŞEVKET ABDEST KURSAK MÜRVER SEZYUM EPİTEL KABALA TAHNİT BOĞASI ENFİYE YALÇIN YELLOZ TÜRBAN GANYAN ARSLAN DÜMBÜK REKTUM MANTRA TALYUM TEKBİR NAKLEN ÇAĞRIM ÇEVREN PESETA TESPİH BAZUKA KEKEME AYBAŞI BURHAN GERİCİ MİKADO MANDAR SARMAN ZEVZEK FİİLEN MEMURE EVVELA SOKMAN CARİYE CELLAT VAHŞET MAHREM LÖSEMİ SENSEN ŞİRRET
+SİYANÜR YIĞINLA TAHLİLİ NAZARAN TOMBALA SABIRLA YERİDİR YARABBİ KEFARET UĞRUNDA KANUNEN AİLECEK SIHHİYE ELEKTRO GİYİNİK PISIRIK ZAMPARA PROSTAT BEKARET OTİSTİK EVCİLİK ATROPİN MENZİLE DEMİNKİ HÜKUMET YAKIŞIK BAHRİYE ZÜHREVİ ÇEKEMEZ KETAMİN KORONER BEDENEN HOPPALA UZADIYA AYDEMİR MEYHANE ZIRDELİ AHLAKEN TAKİBEN SPASTİK CIRTLAK BORAZAN STEYŞIN DEKOLTE KERHANE TASVİRİ GİNSENG SATSUMA ARŞİDÜK KILIBIK TELEKIZ KRUPİYE PEDOFİL SİNAGOG LENFOMA EPSİLON HOVARDA LİMİTED ÇAPULCU BİLLAHİ HUKUKEN MECAZEN HAŞARAT DİYAKOZ KOMODOR ÖĞLENDE PEŞİNEN HANUMAN EFEMİNE EVVELSİ DOKUZLU HİPOFİZ GUDUBET FEMİNEN YILIŞIK BİNİNCİ SALİMEN İZMARİT CEVABEN AKLINCA ARDARDA KARADUL İSTİFRA MAGANDA EROTİZM VELAKİN ADİLANE BİTTABİ FOTONİK GEÇENDE ÖTANAZİ ENCÜMEN KAMAROT MUAYYEN DÜZEYLİ FORSEPS PNÖMONİ PESPAYE İZDİVAÇ PÖRTLEK VOYVODA JOGGİNG İRİDYUM İYİCENE ANDAVAL CADALOZ KÖTÜRÜM SÜRATLE KADAVRA SIKIYSA NİTEKİM ÖĞLEYİN KENEVİR MEZBAHA MENOPOZ GİYOTİN NARGİLE TAVERNA İNADINA
+AFRA AKABE AMİL ATIF BAHA BOLD BUSE CAİZ DARU DİYA GREN KASEM KAYRA KOZAK MATRİKS MAİLE MÜGE MÜMİN MÜRİT NAFİ NESİM NİYAZ PEYDA RATİNG SABİ SELA SPRİNT STİCKER SİESTA TAFRA TECELLİ UÇMAN VAKİ YEKTA YUMUK ZAMİR ÇERİ İCABET İHYA İNAYET ŞAİRE ŞEHADET
+HURİ RATE SAİR SEMİ ŞULE
+SURA İNİK FRAK SAVA AFİS ETİL KUKA AMAL BACI İBİS BETİ SOFİ TAYA İŞBU AHÇI SONE CART LOTA İDEA VENA BANİ KADI GARK ŞASE HERK HAİZ KORA KÖRE ACEP EKLİ PROB AMME GRES ZİYA BİAT KİLE RACA YAFA KOKA LEVA ORSA DEBİ AKÇA ATAŞ TRAP MİRİ SLAP MEAL ARAZ VİRA EHEM DELK LİET SIPA APNE ARAK ROZA ÜVEZ PARE RODA ÇUHA LİKA VAMP ÇAÇA NECİ KAİN ÇIKI LAME AKÇE ESEF DENİ NAAŞ ŞİST DORE TINI ŞENİ ÜZGÜ AMEL MASK SERE SEZİ TAPA EPER FLOK VİYA ÇIĞA GONK
+ÇİROZ DELGİ İĞFAL MEREK REFİK DAĞLI MEŞUM RANDA FİGAN MAKAT HAPŞU ŞİLEP GEÇEK KORUN HAFIZ TARİK ZLOTİ ABLAK HASPA MUŞTA İPSİZ BOYNA KESİF MARYA NİFAK RUNİK SECDE TÜRÜZ MAVİŞ MEVTA İSTİM CİNAS FAZIL RÜSVA SABIK EFTEN EKİLİ NEDİM SARIK BAZAL BÜZÜK MAKUS ÜRYAN ŞEKEL MARKE PARYA CARTA IRGAT KOKOŞ MANİA VULVA ÇOPUR ARGIN EVGİN MANEN MUCUK HIRBO
+PAVYON SÜBYAN TARTIŞ ETİLEN SADİZM PRESTO DANSLI FETTAN GLİKOL SEPSİS ATAMAN EKECEK LAKTİK CEZİRE EMBOLİ TORYUM MARSIK RAVENT DESTUR GLOKOM MÜMTAZ VODVİL GRANDİ MAKYÖZ CEVABİ DEYYUS FANFAN HİCRET HİDRAT KAPARİ MUNDAR DOYMAZ GERMEN İÇTİMA MİHRAP LİBİDO PROMİL ROZBİF KARPİT ARMONİ PASPAL TAYYAR IŞINIM TENDER DÖRDÜN KAPARO KAZAEN ZANGOÇ MUKOZA TORTUL MİHVER BALAST BONJUR ASETAT PASTİS PEYDAH SERGİN TESBİH MESNET ATEİZM LOMBAR NEVROZ USULEN DRAHMİ FLORÜR HIMBIL KAYGIN MANGAN
+BLOKAJ LAEDRİ TAHRİR BİLFİİL KORUNAK SKLEROZ LAMBADA NİRENGİ ARBALET ASKINTI GRANDÜK DEKLARE SEFAHAT DELALET MÜCAHİT SİNTİNE DANDİNİ KRETASE NEKAHET CERAHAT KARAKUŞ TRİPOLİ YAYINIM ENSÜLİN KALİPSO MAKOSEN HANÇERE MEYDANİ AMFİBİK AMFİZEM LATERAL PÜRİTEN BALABAN KARABAŞ ADAMOTU TIPKISI
+BELGİN CİVELEK HARİS KOSTER MUTA NECİP NİDA SEMİH ZUHUR ÖNCEL ÖZDEN İKBAL ŞEFAAT
+HÜLYA PRİNT
+ORYA ÇEÇE GÜRZ MARN BAKI PARS DUKA MESH DAĞİ MAZI TVİST YEZİT BULUĞ HEDER NAZAL PÜSÜR İZZET AFAZİ CUNTA KAFUR KIRKI KOLCU LENTO METİS İHZAR DÜŞEŞ GIRLA SÜMEN UÇKUR BEDİR FETVA RİYAL SESÇİ SÜREK YİYİM ÇAPUT BUĞRA DEVİM GUSTO CELİL BÜRÜN DENSİZ TERSİM VAKVAK İTİKAT DEMANS HALLAÇ MEŞREP NEKROZ SEYRAN UTERUS APSENT CAMGÖZ CANGIL GLUKOZ SÜLFİT VAGİNA BLUCİN DEVREN FİSTÜL KODEKS KORNET PÖRSÜK TAHKİK ANAFOR EKSPER PEŞKEŞ TAMTAM DOMDOM KURADA LOKAVT MOZOLE NÜDİST TASHİH ÇETENE FİBULA GÜVEYİ KOSTİK MECZUP PANDİK TEKSİR PERİTON TAHARET BALTACI CENABET İSTİNAT BIÇAKÇI İŞTİGAL ANDANTE
+BARDO FÜSUN HAZIM KATİBE MİHRACE NEŞET YEKSAN ÇOLAK
+KIMIL HAYIT SIRIM TARET MELİK MEŞİN MUBAH NANİK RACON SAPAK SİLİS ÇARKA FİTNE KAYSER SİNGİN ZIRLAK BASARİ GEZMEN KİTABE PÜRMÜZ TEHCİR AMİLAZ BİRARA HAVHAV MİNARE NAMERT HACAMAT PİSUVAR ALTIŞAR FATİHA
+ATTAR POLAT ZABİT
+LODER TANEN AVARA EGALE TAKKE İLHAN ALİZE GUANO RİBAUND
+LİKEN SAGAR SEKİL SUARE NODÜL
+AJİTE
+""".split())
+# Dictionary words that are also names (Zemberek name lists) and are fine as answers.
+TR_NAME_OK = set("""
+ABORJİN AHENK AKARSU AKSAK AKTAR AKİL ANDAÇ ARDIÇ ASAL ASALET ATIL AYRIK BAKİYE BAĞLAM BENT BESTE BEYAN BORA BURUK
+BURÇ BUYRUK BİLDİK CAZİBE CİLVE CİRİT DALGIÇ DEFİNE DERNEK DESTAN DESTE DEVA DORUK DİNÇ DİRENÇ EMEL EMSAL ETAP EZGİ
+FANATİK FAZİLET FAİZ FETİH FİLİZ FİRE GANİMET GAYE GEDİK GÖRKEM GÜZİDE HAKİ HALEF HASRET HATIR HATİP HAYA HAZİN
+HAŞMET HOLDİNG HÜNER HÜNKAR HÜRMET IRMAK IŞIN KABAK KAFİ KAFİYE KAHYA KAMİL KAPSAM KARAMEL KAVRAM KAVİS KAİDE KAİNAT
+KAŞİF KEBAP KIVANÇ KIVRAK KIYAS KIYMET KOALA KURA KÖKEN KÜTÜK LATİF LATİFE LAVANTA LAİK LİSAN MAHİR MAHŞER MAKBUL
+MANA MATKAP MAUN MAZLUM MECNUN MEHTAP MERT MÜHÜR MÜJDE MÜKAFAT MÜŞFİK MİMOZA MİNE NADİDE NAFİLE NALBANT NAMUS NUTUK
+OKTAN ORKİDE ORİGAMİ PADİŞAH PALA PALAMUT PARSA PEYZAJ PLATİN PLAZA RAGBİ REFAH REFAKAT REVA RIZA RİAYET SAFİ SAHRA
+SAHİBE SAYMAN SAZAN SAĞDIÇ SEBAT SEDA SEDEF SEHER SERA SERAMİK SERAP SEVDA SEYREK SEZGİ SOLAK SUDOKU SİMA SİMGE SİREN
+TALAŞ TALİH TAYFUN TERİM TETİK TOHUM TOMBİK TUGAY TUTKUN TÜREV TİNER UFUK UNSUR UYGAR UĞRAŞ VAHA VAKIF VAKUR VARİS
+VASİ VEFAKAR VESİLE YALIN YAMAÇ YANKI YASEMİN YEŞİM YORDAM YOSUN YİĞİT ZARAFET ZÜMRÜT ZİNDE ZİRAAT ÇELENK ÇEVİK ÖVÜNÇ
+ÖZLEM ÖĞÜN ÖĞÜT ÜNLEM ÜÇER İBRET İFTİHAR İHTİŞAM İKLİM İKSİR İLKE İLKİN İLMİ İMGE İRADE İRFAN İSTEM ŞAHESER ŞAKRAK
+ŞAYAN
+BUKLE FUNDA GÜLEÇ SELVİ TONER TUNÇ YEKPARE
+AZAMET AÇELYA BİLLUR DORU EBRU GAMZE GONCA HABİTAT HAZAN KAMELYA KIRAÇ KOLAJEN KREATİF LİYAKAT MANOLYA MEZİYET MUTEBER PAYE PERT RAKIM SAFA TARHUN TAYF TÖRE TÜZÜK ZİYNET İHTİMAM ŞAKAYIK
+ERKİN
+GAZEL NAĞME SİLÜET VASIF ŞİVE ÇÖLYAK
+EFKAR SONAT
+VAKAR
+AKKOR
+""".split())
+# Everyday roots missing from the dictionaries (hand-written, 2026-12-03). Accepted guesses only.
+TR_EXTRA_ALLOWED = """
+SELFİ DİSK İNTERNET
+""".split()
+# Derived words (noun + -lI / -sIz / -lIk / -CI) that are inflections, misspellings, pronoun forms, crude,
+# drink / gambling / religious, or otherwise unfit. Reviewed 2026-12-03; the rest are accepted guesses.
+TR_DERIVED_BLOCK = set("""
+YOLU AMACI KATİLİ AĞACI İLACI BORCU KURALI BASINCI SÜRECİ MODELİ KANALI SAHİLİ İNANCI YARGICI MASALI DALI SAKALI
+PİLİ GENCİ FİLİ FELCİ ÜNCÜ HARCI FALI GÜVECİ KİLİ JELİ ÖZELİ GENELİ YAMACI KIRBACI KISKACI YENGECİ KOŞULU DİRENCİ
+ÇOĞULU DALGICI DOĞALI ASİLİ ECELİ HARACI PÜSKÜLÜ SAYACI MANDALI SARMALI ÇAKILI KAZANCI AĞILI DEMECİ KAZILI ÇEKİLİ
+SERİLİ SEÇİLİ SARILI ÖRÜLÜ YAPILI DELİLİ BİLELİ ÇİZİLİ GÖRÜLÜ DUYULU KABZALI EKŞİLİ
+EDİCİ GİDİCİ KOYUCU GELELİ EDELİ VERELİ GEÇELİ DEMELİ ÇIKMALI DÖNMELİ AÇMALI YAZMALI ÇEKMELİ ÇALMALI KESMELİ
+DEĞMELİ GÖMMELİ BASMALI DOĞMALI BURMALI İNMELİ
+SENSİZ BENSİZ ONSUZ BİZSİZ SİZSİZ BUNSUZ SENLİK BİZLİK SENLİ SİZLİ BİZLİ BENLİ NEYLİ ŞEYLİ ŞEYSİZ
+AKİLLİ ŞARKİCİ PAHALLI ŞANSIZ ESLİK ESSİZ İSÇİ ALİCİ İSSİZ SEKLİ TRAŞLI MEYVALI ÇİPLİ KİTLİ BEKLİ ALALI HANAYLI
+PİNELLİ GİNELİ FAKLI VARLI MAİLİ MİZACI VASİLİ SARALI ÜÇERLİ ANALI ANLI AYSIZ YANCI EFSUNCU TURLU ARKALI ALEMCİ
+NEDENLİ İŞLİ YOLLU TEKELİ ALLI EVCİ SAPANCI İSLİK MİSLİ MİLLİK
+ÇÜKLÜ ÇÜKSÜZ KIÇLI POPOLU GÖĞÜSLÜ ÜSTSÜZ KÜLOTLU SİDİKLİ SÜMÜKLÜ ÇİŞLİ İFFETLİ SALYALI DONLU GEYLİK EŞEKLİK
+ÖKÜZLÜK İTLİK OĞLANCI ZİNACI KUMARCI BAHİSÇİ BAHİSLİ İÇKİLİ İÇKİCİ İÇKİSİZ BİRACI BİRALI ŞARAPÇI ŞARAPLI VİSKİLİ
+VOTKALI LİKÖRLÜ HAPÇI TORBACI CİHATÇI İNFAZCI DAYAKÇI HAÇLI İMANSIZ İMANLI DİNSİZ DUACI CİNLİ İNCİLİ AZİZLİK
+PAPALIK NURLU IRKLI GASPÇI FİDYECİ KAZIKÇI ARAKÇI LEŞÇİ DİKİZCİ ÇETECİ KILIKLI MARSLI SUDANLI PERSLİ GÜRCÜ
+RUPİLİK PENİLİK VOLTLUK VATLIK İNÇLİK KARELİK SAYILIK ATIMLIK CİLTLİK KÜFELİK İÇİMLİK PUANLIK ADIMLIK BLOKLUK
+İSİMLİK ASKILIK KILLIK MALLIK MAÇLIK FİLMLİK SETLİK BİTLİK TURLUK KURULUK SAKELİK MÜZELİK ÜSTLÜK GÜVELİK KUŞLUK
+YENLİK
+""".split())
+# Words that start with a blocked word but are unrelated to it.
+TR_PREFIX_OK = set("""
+KARIŞ
+SEKSEK
 """.split())
 # Answers kept but moved to the end of their list (2026-12-01 review, Codex 15): fine for the game,
 # not for the early levels (5 letters now open at level 16, 6 letters at 61).
@@ -311,6 +396,7 @@ def build_turkish():
 
     # entries: word(upper) -> set of POS tags ("Noun" default); verbs flagged by -mek/-mak
     entries = {}
+    tdk = set()  # headwords of the TDK-based master dictionary (new answers come only from these)
     obsolete = set()
     for line in read_lines(zd / "tdk-obsolete.dict"):
         h, _ = head_and_attrs(line)
@@ -350,6 +436,8 @@ def build_turkish():
                 continue
             w = tr_upper(h)
             entries.setdefault(w, set()).add(pos)
+            if not tagged_ext:
+                tdk.add(w)
             if tagged_ext:
                 entries[w].add("_ext")
 
@@ -366,11 +454,7 @@ def build_turkish():
         if 4 <= len(w) <= 7:
             freq[w] = freq.get(w, 0) + int(parts[1])
 
-    block = set(TR_EXTRA_BLOCK) | set(TR_AUDIT_BLOCK)
-    for l in read_lines(SRC / "blocklist" / "tr.txt"):
-        l = l.strip()
-        if l:
-            block.add(tr_upper(tr_lower(l)))
+    block = tr_block()
     prop_block = set(TR_PROPER_BLOCK)
 
     allowed, ranked = {n: [] for n in LENGTHS}, {n: [] for n in LENGTHS}
@@ -384,7 +468,7 @@ def build_turkish():
         if n not in LENGTHS:
             continue
         # answer eligibility
-        if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS or w in TR_ANSWER_REVIEW_BLOCK:
+        if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS or w in TR_ANSWER_REVIEW_BLOCK                 or w in TR_ANSWER_REVIEW_BLOCK_2:
             continue
         if any(st in entries and entries[st] - {"_ext"} - {"Verb"} for st in tr_stems(w)) or            tr_verb_form(w, entries) or            any((st + "MAK" in entries or st + "MEK" in entries) for st in tr_stems(w)):
             continue
@@ -396,10 +480,83 @@ def build_turkish():
         if freq.get(w, 0) < 30:
             continue
         ranked[n].append(w)
+    for w in tr_extra_guesses(set(entries) - block, freq):
+        allowed.setdefault(len(w), []).append(w)
     for n in LENGTHS:
         ranked[n].sort(key=lambda w: (-freq[w], w))
+        # Past the frozen 1.0.0 block only TDK headwords: the other dictionary is mostly misspellings and English.
+        f = FROZEN["tr"][n]
+        ranked[n] = ranked[n][:f] + [w for w in ranked[n][f:] if w in tdk]
         allowed[n].sort()
     return ranked, allowed
+
+
+TR_DERIVATIONS = [c + v for v in "IİUÜ" for c in ("L", "C", "Ç")] + ["S%sZ" % v for v in "IİUÜ"] + ["L%sK" % v for v in "IİUÜ"]
+TR_FOUR = {"A": "I", "I": "I", "O": "U", "U": "U", "E": "İ", "İ": "İ", "Ö": "Ü", "Ü": "Ü"}
+
+
+def tr_derived(word, base):
+    """True if word = a known word + a vowel-harmonic -lI / -sIz / -lIk / -CI (c/ç after the right consonant)."""
+    for suf in TR_DERIVATIONS:
+        stem = word[:-len(suf)]
+        if not word.endswith(suf) or len(stem) < 2 or stem not in base:
+            continue
+        vowels = [c for c in stem if c in TR_FOUR]
+        if not vowels or suf[1] != TR_FOUR[vowels[-1]]:
+            continue
+        hard = stem[-1] in "ÇFHKPSŞT"
+        if (suf[0] == "Ç" and not hard) or (suf[0] == "C" and hard):
+            continue
+        return True
+    return False
+
+
+def tr_extra_guesses(base, freq):
+    """Accepted guesses beyond the dictionaries: TR_EXTRA_ALLOWED plus derived words seen at least 30 times in the
+    frequency list (an attestation filter, like the ranking). Never answers."""
+    names, block = tr_names(), tr_block()
+    extra = [tr_upper(tr_lower(w)) for w in TR_EXTRA_ALLOWED]
+    bad = [w for w in extra if w in block or w in names or any(st in base for st in tr_stems(w)) or tr_verb_form(w, base)]
+    if bad:
+        raise SystemExit("TR_EXTRA_ALLOWED: engelli, isim ya da çekimli: " + " ".join(bad))
+    derived = [w for w, n in freq.items()
+               if n >= 30 and w not in base and w not in block and w not in names and w not in TR_DERIVED_BLOCK
+               and all(c in TR_ALPHABET for c in w) and tr_derived(w, base)]
+    return sorted(set(extra) | set(derived))
+
+
+def tr_block():
+    """Words removed from every Turkish list."""
+    block = set(TR_EXTRA_BLOCK) | set(TR_AUDIT_BLOCK)
+    for l in read_lines(SRC / "blocklist" / "tr.txt"):
+        l = l.strip()
+        if l:
+            block.add(tr_upper(tr_lower(l)))
+    return block
+
+
+def tr_names():
+    """Person names and capitalised corpus names (Zemberek), upper-case."""
+    names = set()
+    for name in ("person-names.dict", "proper-from-corpus.dict"):
+        for line in read_lines(SRC / "zemberek" / name):
+            line = line.strip()
+            if line and not line.startswith("#"):
+                names.add(tr_upper(tr_lower(line.split(" ")[0])))
+    return names
+
+
+def tr_audit(words):
+    """Words that need a decision: a name (not in TR_NAME_OK) or starting with a blocked word (not in TR_PREFIX_OK)."""
+    names = tr_names()
+    roots = sorted(w for w in tr_block() if len(w) >= 4)
+    bad = []
+    for w in words:
+        if w in names and w not in TR_NAME_OK:
+            bad.append(w + " (isim)")
+        elif w not in TR_PREFIX_OK and any(w.startswith(r) and w != r for r in roots):
+            bad.append(w + " (engelli kök)")
+    return bad
 
 
 # ---------------------------------------------------------------- English build
@@ -449,10 +606,15 @@ def write_list(path, words, header=None):
 
 
 def answers(lang, ranked, n):
-    """The shipped answers: the most frequent TARGETS[n], with the 'late' words moved to the end."""
+    """The shipped answers: the 1.0.0 block (most frequent V1_TARGETS[n]) then the newer block up to TARGETS,
+    each with its 'late' words moved to its own end, so the 1.0.0 order never changes."""
     late = TR_ANSWER_LATE if lang == "tr" else EN_ANSWER_LATE
-    ans = ranked[n][:TARGETS[n]]
-    return [w for w in ans if w not in late] + [w for w in ans if w in late]
+
+    def block(words):
+        return [w for w in words if w not in late] + [w for w in words if w in late]
+
+    frozen = FROZEN[lang][n]
+    return block(ranked[n][:frozen]) + block(ranked[n][frozen:max(frozen, TARGETS[lang][n])])
 
 
 def emit_chain_words(lang, allowed):
@@ -501,13 +663,35 @@ def write_review(ranked):
     (DOCS / "tr_answers_review.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
+def new_answers(lang, ranked):
+    """The answers after the frozen 1.0.0 block, by length."""
+    return {n: answers(lang, ranked, n)[FROZEN[lang][n]:] for n in LENGTHS}
+
+
+def write_new_answers(ranked):
+    new = new_answers("tr", ranked)
+    lines = ["# Yeni Türkçe cevaplar (3 Ara 2026)", "",
+             "> 1.0.0 cevaplarından sonra eklenenler, uzunluk başına sıklık sırasıyla (listenin sonuna eklendiler).",
+             "> Çıkarılması gerekenleri `tools/wordlists/build_wordlists.py` içindeki `TR_ANSWER_REVIEW_BLOCK_2` kümesine ekleyin.", ""]
+    for n in LENGTHS:
+        lines += ["## %d harfli: %d yeni kelime" % (n, len(new[n])), ""]
+        for i in range(0, len(new[n]), 15):
+            lines.append("%d. %s  " % (i + 1, " ".join(new[n][i:i + 15])))
+        lines.append("")
+    (DOCS / "tr_yeni_cevaplar.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
 def main():
     tr_r, tr_a = build_turkish()
+    bad = tr_audit(sorted({w for ws in new_answers("tr", tr_r).values() for w in ws}))
+    if bad:
+        raise SystemExit("Karar gereken yeni cevaplar (%d):\n%s" % (len(bad), " ".join(bad)))
     en_r, en_a = build_english()
     for lang, r, a in (("tr", tr_r, tr_a), ("en", en_r, en_a)):
         c = emit(lang, r, a)
         print(lang, {k: v for k, v in c.items()}, "ranked pool:", {n: len(r[n]) for n in LENGTHS})
     write_review(tr_r)
+    write_new_answers(tr_r)
 
 
 if __name__ == "__main__":
