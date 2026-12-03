@@ -6,7 +6,7 @@ namespace Wordys.Core
     /// <summary>What the first-launch experience has already done (1.0 Sprint 2, A).</summary>
     public class OnboardingState
     {
-        /// <summary>The player picked the game language on the first screen.</summary>
+        /// <summary>Unused since the game starts in the phone's language; kept so older saves round-trip.</summary>
         public bool LanguageChosen;
         /// <summary>The guided first round ended (or the player already knew the game).</summary>
         public bool GuideDone;
@@ -17,13 +17,11 @@ namespace Wordys.Core
     }
 
     /// <summary>
-    /// First launch: pick the language (the device's one suggested), play the first level with a guide that
+    /// First launch (in the phone's language, changed in Settings): play the first level with a guide that
     /// suggests a first guess and explains the colours on it, then a welcome gift when that round ends.
     /// </summary>
     public static class Onboarding
     {
-        public static bool NeedsLanguage(SaveData d) => !d.Onboarding.LanguageChosen;
-
         /// <summary>The guide runs on journey level 1 until the first round ends.</summary>
         public static bool ShouldGuide(SaveData d, int journeyLevel) => !d.Onboarding.GuideDone && journeyLevel == 1;
 

@@ -10,10 +10,9 @@ namespace Wordys.Core.Tests
         private static readonly EconomyConfig C = EconomyConfig.Default;
 
         [Test]
-        public void NewPlayer_PicksLanguageAndGetsTheGuideOnLevelOne()
+        public void NewPlayer_GetsTheGuideOnLevelOne()
         {
             var d = new SaveData().Repair();
-            Assert.That(Onboarding.NeedsLanguage(d), Is.True);
             Assert.That(Onboarding.ShouldGuide(d, 1), Is.True);
             Assert.That(Onboarding.ShouldGuide(d, 2), Is.False);
         }
@@ -37,7 +36,6 @@ namespace Wordys.Core.Tests
             var d = new SaveData();
             d.Journey(GameLanguage.Turkish).Played = 3;
             d.Repair();
-            Assert.That(Onboarding.NeedsLanguage(d), Is.False);
             Assert.That(Onboarding.ShouldGuide(d, 1), Is.False);
             Assert.That(Onboarding.FinishFirstRound(d, C), Is.Zero);
         }
@@ -49,7 +47,7 @@ namespace Wordys.Core.Tests
             d.Onboarding.LanguageChosen = true;
             d.Settings.Language = GameLanguage.English;
             var loaded = SaveSerializer.Deserialize(SaveSerializer.Serialize(d));
-            Assert.That(Onboarding.NeedsLanguage(loaded), Is.False);
+            Assert.That(loaded.Settings.Language, Is.EqualTo(GameLanguage.English));
             Assert.That(Onboarding.ShouldGuide(loaded, 1), Is.True, "restarting mid-guide keeps the guide");
         }
 

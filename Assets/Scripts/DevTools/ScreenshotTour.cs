@@ -57,12 +57,6 @@ public class ScreenshotTour : MonoBehaviour
         var ui = AppUI.Instance;
         var data = SaveStore.Instance.Data;
 
-        // First launch: the language window (forced; the tour's save has usually played already).
-        ui.Popups.CloseAll();
-        ui.Popups.Show<LanguagePopup>();
-        yield return Wait(0.6f);
-        yield return Shot("first_language");
-        data.Onboarding.LanguageChosen = true;
         ui.Popups.CloseAll();
         ui.Show(AppScreen.Settings);
         ui.Show(AppScreen.Home);

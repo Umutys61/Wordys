@@ -272,18 +272,11 @@ public class HomeScreen : ScreenBase
         SaveStore.Instance.OnChanged += QueueBannerUpdate;
         Refresh();
         AnimateLogo();
-        AchievementToast.Check(0.6f);
+        LaunchScreen.WhenGone(() => AchievementToast.Check(0.6f));
+        LaunchScreen.WhenGone(QueueBannerUpdate);
 
         int highest = Data.Journey(GameSettings.Language).HighestLevel;
         var save = SaveStore.Instance;
-
-        // First launch: the language comes before everything else (1.0 Sprint 2, A).
-        if (Onboarding.NeedsLanguage(Data))
-        {
-            if (!AppUI.Instance.Popups.Has<LanguagePopup>())
-                AppUI.Instance.Popups.Show<LanguagePopup>();
-            return;
-        }
 
         // A streak shield saved the daily streak in the last round: say so once.
         var daily = Data.DailyFor(GameSettings.Language);
@@ -312,7 +305,8 @@ public class HomeScreen : ScreenBase
 
         if (AppUI.Instance.FirstHomeShow && (save.WritesBlocked || save.RecoveredBackup || save.DiscardedCorrupt))
         {
-            Effects.Toast(L.Get(save.WritesBlocked ? "save_read_only" : save.RecoveredBackup ? "save_recovered" : "save_reset"));
+            string warning = save.WritesBlocked ? "save_read_only" : save.RecoveredBackup ? "save_recovered" : "save_reset";
+            LaunchScreen.WhenGone(() => Effects.Toast(L.Get(warning)));
             return;
         }
 
@@ -361,7 +355,7 @@ public class HomeScreen : ScreenBase
         if (Services.Ads == null)
             return;
         // Native banners draw above the UI, so hide it while a popup is open.
-        bool request = !Data.AdsRemoved && isActiveAndEnabled && !AppUI.Instance.Popups.IsOpen;
+        bool request = !Data.AdsRemoved && isActiveAndEnabled && !AppUI.Instance.Popups.IsOpen && !LaunchScreen.IsShowing;
         bool show = request && Services.Ads.BannerReady;
         float height = 0;
         if (show)

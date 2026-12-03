@@ -138,7 +138,6 @@ namespace Wordys.Core.Tests
                 Assert.That(save.Onboarding.LanguageChosen, Is.EqualTo(alreadyPlayed));
                 Assert.That(save.Onboarding.GuideDone, Is.EqualTo(alreadyPlayed));
                 Assert.That(save.Onboarding.WelcomeGiven, Is.EqualTo(alreadyPlayed));
-                Assert.That(Onboarding.NeedsLanguage(save), Is.EqualTo(!alreadyPlayed));
                 Assert.That(Onboarding.ShouldGuide(save, 1), Is.EqualTo(!alreadyPlayed));
             });
         }

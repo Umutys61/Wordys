@@ -43,7 +43,7 @@ namespace Wordys.EditorTools
             PlayerSettings.SetIl2CppCodeGeneration(android, Il2CppCodeGeneration.OptimizeSize);
             PlayerSettings.SetIl2CppCompilerConfiguration(android, Il2CppCompilerConfiguration.Release);
 
-            // No "Made with Unity" splash: the game opens straight onto its own home screen
+            // No "Made with Unity" splash: the game's own opening (LaunchScreen) leads into the home screen
             // (Android 12+ still shows the system's icon splash for a moment, as for every app).
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.SplashScreen.showUnityLogo = false;

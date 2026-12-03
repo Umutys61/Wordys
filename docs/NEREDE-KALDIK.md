@@ -7,6 +7,15 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara · Açılış ekranı + dil sorusu kaldırıldı (COMMIT'SİZ)
+- Umut kararı: dil sorulmaz, telefonun diliyle başlar, Ayarlar'dan değişir; köşe TR/EN düğmesi yok. `LanguagePopup` silindi.
+- Yeni `AppUI/LaunchScreen.cs` + `Resources/Brand/logo_w.png`: W işareti, WORDYS kutuları, KELİME BULMACA / WORD PUZZLE; ~2 sn, dokununca geçer. Banner, başarım ve kayıt uyarıları ekran gidince.
+- PC'de görüntülendi (temiz kayıtta Ana Sayfa'ya pencere olmadan geçiyor), 400/400 test, PC kaydı geri yüklendi. Telefonda denenmedi; Android simge ekranından geçiş orada bakılacak.
+- Yeni test APK derlendi: `Builds/Wordys-Test.apk` (4 Ara 00:27, açılış ekranı dahil). Umut telefonda deneyecek; beğenirse commit.
+
+## 3 Ara (gece, 23:50) · Test APK derlendi
+- `Builds/Wordys-Test.apk` (`6a34076`, derleme 0 hata). `.dev` satırı geri alındı. Sırada (Umut): telefonda zincir, açılış hızı, ödüllü reklam; sorun yoksa AAB kararı.
+
 ## 3 Ara (gece) · Kelime Zinciri düzeltmeleri oyun içinde doğrulandı (commit'li)
 - Kapatılan: Ğ (TR) ve X (EN düello) ile tek hamlede kazanma, Ğ ile günlük hakkın yanması (`DeadEnding`: can götürmez, sayılmaz).
 - Yeni: rekor satırı, ortada açılan sonuç penceresi (`Popups/ChainResultPopup.cs`), zincir ekranında ⚙ yok.

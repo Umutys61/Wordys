@@ -86,6 +86,8 @@ public class AppUI : MonoBehaviour
         GameSettings.ApplyFrameRate();
         Services.Init();
 
+        LaunchScreen.Show(transform);
+
         // The starter pack's hours count from the first launch of this version on.
         var data = SaveStore.Instance.Data;
         if (data.FirstLaunchUnixSeconds <= 0)
@@ -324,6 +326,9 @@ public class AppUI : MonoBehaviour
     /// <summary>Android back (Escape): popup → sub screen → game → home; nothing on home.</summary>
     public void Back()
     {
+        if (LaunchScreen.IsShowing)
+            return;
+
         if (Popups.IsOpen)
         {
             Popups.CloseTop();
