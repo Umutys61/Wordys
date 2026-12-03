@@ -14,6 +14,7 @@ _Son güncelleme: 2026-12-03_
   Yeni taslak `Builds/StoreDraft-1.0.1/` (ozet_tr / ozet_en) → UMUT ONAYI BEKLİYOR.
 - Dal incelemesi (Claude): 1.0.0 cevap sırası 8 listede de ön ek olarak aynı, daily_5 değişmedi, 393/393 test. Engel yok.
   Umut `tr_yeni_cevaplar.md` listesine bakmadı; "eksik yoksa AAB" dedi → main'e alındı, AAB derlendi.
+- ✅ AAB `Builds/Wordys-1.0.1-3.aab` (main `8cfb193`, 15 TAMAM / 0 HATA). Sırada (Umut): görsel onayı, kapalı/dahili teste yükleme, telefonda zincir/reklam/satın alma, Play'de theme_neon/cini/kalp.
 
 ## 3 Ara (öğleden sonra) · Kelime haznesi: Task 5 bitti, sırada bağımsız inceleme
 - Dal `kelime-haznesi` (main'e ALINMADI). Plan: `docs/superpowers/plans/2026-12-03-kelime-haznesi.md`, ledger: `.superpowers/sdd/2026-12-03-kelime-haznesi/progress.md` (git'te yok).
