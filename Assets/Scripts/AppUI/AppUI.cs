@@ -291,6 +291,7 @@ public class AppUI : MonoBehaviour
         var screen = Get(id);
         bool inGame = id == AppScreen.Game;
         TopBar.gameObject.SetActive(!inGame);
+        TopBar.ShowSettings(id != AppScreen.WordChain);
         Nav.gameObject.SetActive(!inGame && (screen == null || screen.ShowsNav));
         Nav.Select(id);
 

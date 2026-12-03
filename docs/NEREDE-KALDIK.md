@@ -7,6 +7,16 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 3 Ara (gece) · Kelime Zinciri düzeltmeleri oyun içinde doğrulandı (commit'li)
+- Kapatılan: Ğ (TR) ve X (EN düello) ile tek hamlede kazanma, Ğ ile günlük hakkın yanması (`DeadEnding`: can götürmez, sayılmaz).
+- Yeni: rekor satırı, ortada açılan sonuç penceresi (`Popups/ChainResultPopup.cs`), zincir ekranında ⚙ yok.
+- Turda bulunup düzeltilen: süre bitince sayaç "1 sn"de kalıyordu; "Kelimeyi Bildir" bildirimi sonuç penceresinin üstüne biniyordu.
+- Doğrulama (PC): 400/400 test; geçici QA turu zincir 18, tema 96, serbest oyun 24 PASS; ReleaseTour (2 çalıştırma) 60 PASS, 0 FAIL.
+  Genel akış turu 560 sn sınırında yarıda kesildi (256 PASS; zor seviyede ek satır beklentisi yanlıştı, normal seviyede ayrıca geçti; bir kez görülen 4 harf serbest oyun FAIL'i 24 tekrarda çıkmadı).
+- PC kaydı yedekten geri yüklendi. Geçici `TempQaTour.cs` projeden çıkarıldı.
+- Açık: Defter temasında sonuç pencerelerinin sarı başlığı beyazda zor okunuyor (kelime oyununda da öyle) → Umut'a soruldu.
+- Sırada: AAB kararı en sona bırakıldı (Umut). AAB 1.0.1-3 bu değişiklikleri İÇERMİYOR (yeni AAB gerekirse kod 4 olabilir, kod 3 Play'e yüklendiyse). Telefonda denenmedi.
+
 ## 3 Ara (akşam) · Mağaza görsellerine Kelime Zinciri, dal main'e, AAB 1.0.1 kod 3
 - Umut sordu: zincir yeni mağaza görsellerinde yoktu (çekim listesi zincirden önceki 8 sahneydi). `ScreenshotTour` mağaza çekimine 9. sahne eklendi:
   bilgisayara karşı düello, 4 hamle + yarım yazılmış kelime; rakip ve başlangıç kelimesi sabit tohumla (her çekim aynı, TR SÜRE…KALAY / EN MEAN…YOUNG).

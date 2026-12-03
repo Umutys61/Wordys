@@ -95,14 +95,57 @@ namespace Wordys.Core.Tests
         [Test]
         public void AValidWordWithNoContinuationEndsClassicWithoutCompletionReward()
         {
-            var round = new WordChainRound(GameLanguage.Turkish, "ŞİMDİDEN", ByFirstLetter(new[] { "NE", "EĞ" }));
+            var round = new WordChainRound(GameLanguage.Turkish, "SAN", ByFirstLetter(new[] { "NE", "EN" }));
             Assert.That(round.TryAdd("NE"), Is.EqualTo(WordChainMove.Added));
-            Assert.That(round.TryAdd("EĞ"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd("EN"), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.Blocked && round.Complete, Is.True);
             Assert.That(round.Lives, Is.EqualTo(3));
             var save = new SaveData();
             Assert.That(WordChainState.Settle(save, round, GameLanguage.Turkish, 1, DailyWord.Epoch).Coins, Is.Zero);
             Assert.That(save.WordChain.CompletedChains, Is.Zero);
+        }
+
+        [TestCase(WordChainMode.Classic)]
+        [TestCase(WordChainMode.Timed)]
+        [TestCase(WordChainMode.Endless)]
+        [TestCase(WordChainMode.Daily)]
+        [TestCase(WordChainMode.Versus)]
+        public void AWordEndingOnALetterNothingStartsWithIsRejectedWithoutPenalty(WordChainMode mode)
+        {
+            var words = new[] { "KARA", "ADAĞ", "ARPA", "AKMA" };
+            var round = new WordChainRound(GameLanguage.Turkish, "KARA", ByFirstLetter(words), mode,
+                computerAnswers: ByFirstLetter(words));
+            float seconds = round.Seconds;
+            Assert.That(round.TryAdd("adağ"), Is.EqualTo(WordChainMove.DeadEnding));
+            Assert.That(round.Complete, Is.False);
+            Assert.That((round.Lives, round.Score, round.Seconds, round.Words.Count), Is.EqualTo((3, 0, seconds, 1)));
+            Assert.That(round.TryAdd("arpa"), Is.EqualTo(WordChainMove.Added));
+        }
+
+        [Test]
+        public void VersusRejectsAnEndingTheComputerCanNeverAnswerButOtherModesAllowIt()
+        {
+            var answers = ByFirstLetter(new[] { "CART", "TIDE", "ECHO" });
+            var dictionary = ByFirstLetter(new[] { "CART", "TAX", "XYLEM", "TIDE", "ECHO", "MAT" });
+            var versus = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Versus, computerAnswers: answers);
+            Assert.That(versus.TryAdd("TAX"), Is.EqualTo(WordChainMove.DeadEnding));
+            Assert.That(versus.ComputerTurn, Is.False);
+            var timed = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Timed, computerAnswers: answers);
+            Assert.That(timed.TryAdd("TAX"), Is.EqualTo(WordChainMove.Added));
+        }
+
+        [Test]
+        public void TheComputerAndTheHintNeverOfferADeadEnding()
+        {
+            var answers = ByFirstLetter(new[] { "EĞ", "ECHO", "OĞ", "OPEN", "NE" });
+            var dictionary = ByFirstLetter(new[] { "SAKE", "EĞ", "ECHO", "OĞ", "OPEN", "NE" });
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var round = new WordChainRound(GameLanguage.Turkish, "SAKE", dictionary, WordChainMode.Versus, computerAnswers: answers);
+                Assert.That(round.HintWord(answers), Is.EqualTo("ECHO"));
+                Assert.That(round.TryAdd("ECHO"), Is.EqualTo(WordChainMove.Added));
+                Assert.That(round.PlayComputer(answers, new Random(seed)), Is.EqualTo("OPEN"));
+            }
         }
 
         [Test]
@@ -119,13 +162,13 @@ namespace Wordys.Core.Tests
         [Test]
         public void VersusComputerLosesWhenOnlyThePlayerDictionaryHasAReply()
         {
-            var curated = ByFirstLetter(new[] { "CART", "TIDE", "ECHO" });
-            var dictionary = ByFirstLetter(new[] { "CART", "TIDE", "ECHO", "OX", "XYLOPHONE" });
-            var round = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Versus);
+            var curated = ByFirstLetter(new[] { "CART", "TIDE", "ECHO", "OAT" });
+            var dictionary = ByFirstLetter(new[] { "CART", "TIDE", "ECHO", "OAT", "TOMATO" });
+            var round = new WordChainRound(GameLanguage.English, "CART", dictionary, WordChainMode.Versus, computerAnswers: curated);
             Assert.That(round.TryAdd("TIDE"), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.PlayComputer(curated, new Random(1)), Is.EqualTo("ECHO"));
             Assert.That(round.WonVersus, Is.False);
-            Assert.That(round.TryAdd("OX"), Is.EqualTo(WordChainMove.Added));
+            Assert.That(round.TryAdd("OAT"), Is.EqualTo(WordChainMove.Added));
             Assert.That(round.PlayComputer(curated, new Random(1)), Is.Null);
             Assert.That(round.WonVersus, Is.True);
             Assert.That(round.Complete, Is.True);
@@ -164,7 +207,7 @@ namespace Wordys.Core.Tests
                     pool.Add("K" + (char)('B' + i / 25) + (char)('B' + i % 25) + new string('O', length - 4) + "A");
             Assert.That(pool.Distinct().Count(), Is.EqualTo(200));
             var answers = pool.ToLookup(word => word[0]);
-            var dictionary = pool.Concat(new[] { "SAAT", "TEK" }).ToLookup(word => word[0]);
+            var dictionary = pool.Concat(new[] { "SAAT", "TEK", "ASK" }).ToLookup(word => word[0]);
             var scoring = new WordChainScoring(pool);
             var lengths = new Dictionary<int, int>();
             int firstHalf = 0, secondHalf = 0;
@@ -315,7 +358,7 @@ namespace Wordys.Core.Tests
             Assert.That(Play(WordChainMode.Classic, now).Coins, Is.EqualTo(15));
             Assert.That(Play(WordChainMode.Timed, now).Coins, Is.EqualTo(1));
             Assert.That(Play(WordChainMode.Endless, now).Coins, Is.EqualTo(1));
-            var versus = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(new[] { "CART", "TREE" }), WordChainMode.Versus);
+            var versus = new WordChainRound(GameLanguage.English, "CART", ByFirstLetter(new[] { "CART", "TREE", "EAST" }), WordChainMode.Versus);
             versus.TryAdd("TREE");
             versus.PlayComputer(Array.Empty<string>().ToLookup(word => word[0]), new Random(2));
             Assert.That(WordChainState.Settle(save, versus, GameLanguage.English, day, now).Coins, Is.EqualTo(25));

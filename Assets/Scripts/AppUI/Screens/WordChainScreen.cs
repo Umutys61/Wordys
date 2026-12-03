@@ -11,7 +11,7 @@ public sealed class WordChainScreen : ScreenBase
     public override bool ShowsNav => false;
 
     private RectTransform game, results, chain, keys;
-    private RectTransform standardBar, duelBar, entryRow, letterPrompt, duelResult;
+    private RectTransform standardBar, duelBar, entryRow, letterPrompt;
     private ScrollRect scroll;
     private CanvasGroup keyboardInput;
     private Button again, shareResult, hint, submit;
@@ -23,7 +23,8 @@ public sealed class WordChainScreen : ScreenBase
     private static int Today => DailyWord.DayNumber(System.DateTime.Now);
     private TMP_Text screenTitle, screenSubtitle, score, status, feedback, resultText, entry, nextLetter, hintLabel;
     private TMP_Text duelScore, duelTurn, duelClock, duelLetter, duelLetterCaption, opponentLabel;
-    private TMP_Text duelOutcome, duelReason, duelFinalScore, duelFinalWords, duelBest, duelReward;
+    private TMP_Text recordLine;
+    private int bestBefore;
     private List<string> starters;
     private WordChainScoring scoring;
     private GameLanguage language;
@@ -65,6 +66,8 @@ public sealed class WordChainScreen : ScreenBase
         UIKit.EqualWidth(status);
         UIKit.Size(standardBar, height: 68);
         BuildDuelBar();
+        recordLine = UIKit.FitLabel(game, "", 32, "textSecondary", style: FontStyles.Bold);
+        UIKit.Size(recordLine, height: 44);
         scroll = UIKit.ScrollList(game, out chain, 6, new RectOffset(0, 0, 4, 4));
         UIKit.Size(scroll, height: 0, flexibleHeight: 1);
         feedback = UIKit.FitLabel(game, "", 30);
@@ -94,7 +97,6 @@ public sealed class WordChainScreen : ScreenBase
         hintLabel = hint.GetComponentInChildren<TMP_Text>();
         keys = UIKit.VStack(game, 6, null, "Keyboard");
         keyboardInput = keys.gameObject.AddComponent<CanvasGroup>();
-        BuildDuelResult();
         resultText = UIKit.Label(results, "", 42);
         again = UIKit.Button(results, L.Get("word_chain_again"), StartRound);
         shareResult = UIKit.Button(results, L.Get("share"), ShareDaily, "surfaceAlt", "textPrimary");
@@ -123,24 +125,6 @@ public sealed class WordChainScreen : ScreenBase
 
         opponentLabel = UIKit.FitLabel(row, L.Get("word_chain_computer"), 32);
         UIKit.EqualWidth(opponentLabel);
-    }
-
-    private void BuildDuelResult()
-    {
-        duelResult = UIKit.Card(game, "DuelResult", "surface", 10, 22);
-        duelOutcome = UIKit.FitLabel(duelResult, "", 58);
-        UIKit.Size(duelOutcome, height: 70);
-        duelReason = UIKit.Label(duelResult, "", 31, "textSecondary");
-        var stats = UIKit.HStack(duelResult, 10);
-        duelFinalScore = UIKit.FitLabel(stats, "", 39);
-        duelFinalWords = UIKit.FitLabel(stats, "", 39);
-        UIKit.EqualWidth(duelFinalScore);
-        UIKit.EqualWidth(duelFinalWords);
-        UIKit.Size(stats, height: 53);
-        duelBest = UIKit.FitLabel(duelResult, "", 28, "textSecondary");
-        duelReward = UIKit.FitLabel(duelResult, "", 29);
-        UIKit.Button(duelResult, L.Get("word_chain_again"), StartRound);
-        UIKit.Button(duelResult, L.Get("word_chain_modes"), ShowModes, "surfaceAlt", "textPrimary", BtnSize.Small);
     }
 
     private static RectTransform Page(Transform content, string name)
@@ -284,11 +268,12 @@ public sealed class WordChainScreen : ScreenBase
                 : (starterIndex + Random.Range(1, starters.Count)) % starters.Count;
             starter = starters[starterIndex];
         }
-        round = new WordChainRound(language, starter, dictionary, mode, scoring);
+        round = new WordChainRound(language, starter, dictionary, mode, scoring, answersByLetter);
+        bestBefore = State.Best(language, mode).Score;
+        recordLine.gameObject.SetActive(bestBefore > 0);
         standardBar.gameObject.SetActive(!IsDuel);
         duelBar.gameObject.SetActive(IsDuel);
         opponentLabel.GetComponent<ThemedGraphic>().Role = OpponentRole;
-        duelResult.gameObject.SetActive(false);
         feedback.gameObject.SetActive(true);
         entryRow.gameObject.SetActive(true);
         keys.gameObject.SetActive(true);
@@ -483,6 +468,8 @@ public sealed class WordChainScreen : ScreenBase
                     ui.Popups.Show<WordReportPopup>(popup => popup.Setup(rejectedWord, rejectedLanguage));
             });
         }
+        else if (move == WordChainMove.DeadEnding)
+            feedback.text = L.Get("word_chain_dead_ending", draft[draft.Length - 1]);
         else
             feedback.text = move == WordChainMove.WrongLetter ? L.Get("word_chain_wrong_letter", round.NextLetter)
                 : L.Get("already_guessed");
@@ -596,6 +583,7 @@ public sealed class WordChainScreen : ScreenBase
     private void UpdateBar()
     {
         shownSeconds = Mathf.CeilToInt(round.Seconds);
+        UpdateRecordLine(round.Score);
         if (IsDuel)
         {
             duelScore.text = L.Get("word_chain_score", round.Score);
@@ -621,6 +609,19 @@ public sealed class WordChainScreen : ScreenBase
                 : L.Get("word_chain_progress", round.Words.Count, WordChainRound.Target);
         status.GetComponent<ThemedGraphic>().Role = (mode == WordChainMode.Timed || mode == WordChainMode.Daily) && shownSeconds <= 10
             ? "danger" : "textPrimary";
+    }
+
+    /// <summary>The score to beat, and the moment it is beaten.</summary>
+    private void UpdateRecordLine(int score)
+    {
+        if (bestBefore <= 0)
+            return;
+        bool beaten = score > bestBefore;
+        recordLine.text = beaten ? L.Get("word_chain_record") : L.Get("word_chain_duel_best", bestBefore);
+        var style = recordLine.GetComponent<ThemedGraphic>();
+        string role = beaten ? "coin" : "textSecondary";
+        if (style.Role != role)
+            style.Role = role;
     }
 
     private void Update()
@@ -662,10 +663,10 @@ public sealed class WordChainScreen : ScreenBase
             return;
         }
         round.Advance(Time.unscaledDeltaTime);
+        if (shownSeconds != Mathf.CeilToInt(round.Seconds))
+            UpdateBar(); // also on the last tick, so the clock behind the result reads 0
         if (round.Complete)
             Finish(true);
-        else if (shownSeconds != Mathf.CeilToInt(round.Seconds))
-            UpdateBar();
     }
 
     private void OnApplicationPause(bool value)
@@ -709,55 +710,39 @@ public sealed class WordChainScreen : ScreenBase
         if (!showResult)
             return;
 
+        UpdateRecordLine(finished.Score);
+        SetKeyboardEnabled(false);
+        hint.interactable = false;
         if (IsDuel)
         {
-            ShowDuelResult(finished, payout);
-            return;
+            HighlightKey(null);
+            duelTurn.text = L.Get("word_chain_match_ended");
+            duelTurn.GetComponent<ThemedGraphic>().Role = "textPrimary";
+            duelClock.text = "";
         }
-
-        // Counts only the words the player added, like the Statistics tab (saved lengths include the starter).
-        var high = State.Best(language, mode);
-        resultText.text = L.Get("word_chain_" + ModeCode) + "\n" + L.Get("word_chain_result", finished.Score, finished.PlayerLinks)
-            + "\n" + L.Get("word_chain_best", high.Score, Mathf.Max(0, high.Length - 1));
-        if (finished.Blocked)
-            resultText.text += "\n" + L.Get("word_chain_dead_end", finished.NextLetter);
-        if (payout.Record)
-            resultText.text += "\n" + L.Get("word_chain_record");
-        if (payout.Coins > 0)
-            resultText.text += "\n" + L.Get("word_chain_coins", payout.Coins);
-        if (payout.LimitReached)
-            resultText.text += "\n" + L.Get("word_chain_coin_limit");
-        again.gameObject.SetActive(mode != WordChainMode.Daily);
-        shareResult.gameObject.SetActive(mode == WordChainMode.Daily);
-        game.gameObject.SetActive(false);
-        results.gameObject.SetActive(true);
+        var result = new ChainResult
+        {
+            Mode = finished.Mode,
+            Complete = finished.Complete,
+            Blocked = finished.Blocked,
+            WonVersus = finished.WonVersus,
+            TimedOut = finished.Seconds <= 0,
+            NextLetter = finished.NextLetter,
+            Score = finished.Score,
+            Words = finished.PlayerLinks,
+            PreviousBest = bestBefore,
+            Record = payout.Record,
+            Coins = payout.Coins,
+            CoinLimit = payout.LimitReached
+        };
+        StartCoroutine(ShowResultSoon(result));
     }
 
-    private void ShowDuelResult(WordChainRound finished, (int Coins, bool LimitReached, bool Record) payout)
+    /// <summary>A moment to see the last word first. Leaving the screen stops this.</summary>
+    private System.Collections.IEnumerator ShowResultSoon(ChainResult result)
     {
-        HighlightKey(null);
-        feedback.gameObject.SetActive(false);
-        entryRow.gameObject.SetActive(false);
-        hint.gameObject.SetActive(false);
-        keys.gameObject.SetActive(false);
-        duelTurn.text = L.Get("word_chain_match_ended");
-        duelTurn.GetComponent<ThemedGraphic>().Role = "textPrimary";
-        duelClock.text = "";
-        duelOutcome.text = L.Get(finished.WonVersus ? "word_chain_versus_won" : "word_chain_versus_lost");
-        duelOutcome.GetComponent<ThemedGraphic>().Role = finished.WonVersus ? "accent" : "textPrimary";
-        duelReason.text = finished.WonVersus ? L.Get("word_chain_computer_no_reply", finished.NextLetter)
-            : finished.Blocked ? L.Get("word_chain_dead_end", finished.NextLetter)
-            : L.Get(finished.Seconds <= 0 ? "word_chain_out_of_time" : "word_chain_out_of_lives");
-        duelFinalScore.text = L.Get("word_chain_score", finished.Score);
-        duelFinalWords.text = L.Get(finished.PlayerLinks == 1 ? "word_chain_one_word" : "word_chain_word_count", finished.PlayerLinks);
-        int best = State.Best(language, mode).Score;
-        duelBest.text = payout.Record ? L.Get("word_chain_record") : L.Get("word_chain_duel_best", best);
-        duelBest.gameObject.SetActive(best > 0);
-        duelReward.text = payout.Coins > 0 ? L.Get("word_chain_coins", payout.Coins) : "";
-        if (payout.LimitReached)
-            duelReward.text += (payout.Coins > 0 ? " · " : "") + L.Get("word_chain_coin_limit");
-        duelReward.gameObject.SetActive(duelReward.text.Length > 0);
-        duelResult.gameObject.SetActive(true);
-        ScrollToLatest();
+        yield return new WaitForSecondsRealtime(0.7f);
+        AppUI.Instance.DismissToastAction(); // "report word" cannot be used over the window
+        AppUI.Instance.Popups.Show<ChainResultPopup>(popup => popup.Setup(result, StartRound, ShowModes, ShareDaily));
     }
 }

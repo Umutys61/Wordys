@@ -8,6 +8,7 @@ public class TopBar : MonoBehaviour
     public const float Height = 140;
 
     private TMP_Text coinText;
+    private GameObject gear;
     private TMP_Text streakText;
     private GameObject streakPill;
     private ThemedGraphic streakIcon;
@@ -45,8 +46,11 @@ public class TopBar : MonoBehaviour
         var spacer = UIKit.Rect(row, "Spacer");
         UIKit.Size(spacer, flexibleWidth: 1);
 
-        UIKit.IconButton(row, Icon.Gear, () => AppUI.Instance.Show(AppScreen.Settings));
+        gear = UIKit.IconButton(row, Icon.Gear, () => AppUI.Instance.Show(AppScreen.Settings)).gameObject;
     }
+
+    /// <summary>Hidden during a word chain: leaving for Settings would silently end the round.</summary>
+    public void ShowSettings(bool visible) => gear.SetActive(visible);
 
     private void OnEnable()
     {

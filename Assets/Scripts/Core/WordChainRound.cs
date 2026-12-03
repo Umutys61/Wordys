@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Wordys.Core
 {
-    public enum WordChainMove { Added, WrongLetter, UnknownWord, Repeated, Complete }
+    public enum WordChainMove { Added, WrongLetter, UnknownWord, Repeated, Complete, DeadEnding }
 
     /// <summary>Tracks linked words, score and the end condition of the selected mode.</summary>
     public sealed class WordChainRound
@@ -12,6 +12,7 @@ namespace Wordys.Core
         public const int Target = 5;
         private readonly GameLanguage language;
         private readonly ILookup<char, string> dictionary;
+        private readonly ILookup<char, string> computerAnswers;
         private readonly List<string> words = new List<string>();
 
         public IReadOnlyList<string> Words => words;
@@ -43,10 +44,12 @@ namespace Wordys.Core
         public char NextLetter => words[words.Count - 1][words[words.Count - 1].Length - 1];
 
         public WordChainRound(GameLanguage language, string starter, ILookup<char, string> dictionary,
-            WordChainMode mode = WordChainMode.Classic, WordChainScoring scoring = null)
+            WordChainMode mode = WordChainMode.Classic, WordChainScoring scoring = null,
+            ILookup<char, string> computerAnswers = null)
         {
             this.language = language;
             this.dictionary = dictionary;
+            this.computerAnswers = computerAnswers;
             Mode = mode;
             Seconds = mode == WordChainMode.Versus ? 15 : 90;
             this.scoring = scoring ?? new WordChainScoring(dictionary.SelectMany(group => group));
@@ -68,6 +71,9 @@ namespace Wordys.Core
                 return Mistake(WordChainMove.UnknownWord);
             if (used.Contains(word))
                 return Mistake(WordChainMove.Repeated);
+            // A real word, so no life is lost; it just cannot be played.
+            if (IsDeadEnding(word))
+                return WordChainMove.DeadEnding;
 
             used.Add(word);
             Score += scoring.Points(word);
@@ -87,7 +93,7 @@ namespace Wordys.Core
             if (!ComputerTurn || Complete || Settled)
                 return null;
 
-            var candidates = answers[NextLetter].Where(word => !used.Contains(word)).ToList();
+            var candidates = answers[NextLetter].Where(word => !used.Contains(word) && !IsDeadEnding(word)).ToList();
             ComputerTurn = false;
             if (candidates.Count == 0)
             {
@@ -113,8 +119,18 @@ namespace Wordys.Core
         }
 
         public string HintWord(ILookup<char, string> answers) =>
-            answers[NextLetter].FirstOrDefault(word => !used.Contains(word))
-            ?? dictionary[NextLetter].FirstOrDefault(word => !used.Contains(word));
+            answers[NextLetter].FirstOrDefault(word => !used.Contains(word) && !IsDeadEnding(word))
+            ?? dictionary[NextLetter].FirstOrDefault(word => !used.Contains(word) && !IsDeadEnding(word));
+
+        /// <summary>
+        /// No word starts with the last letter at all (Turkish Ğ); against the computer, none it could
+        /// ever answer with (also English X). Such a word would end or win the round on the spot.
+        /// </summary>
+        private bool IsDeadEnding(string word)
+        {
+            char last = word[word.Length - 1];
+            return !dictionary[last].Any() || Mode == WordChainMode.Versus && computerAnswers != null && !computerAnswers[last].Any();
+        }
 
         private WordChainMove Mistake(WordChainMove move)
         {

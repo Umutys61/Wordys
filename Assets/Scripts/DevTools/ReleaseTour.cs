@@ -238,13 +238,15 @@ public class ReleaseTour : MonoBehaviour
         yield return Shot("timed_three");
         int score = round.Score;
         round.Advance(1000);
-        yield return Wait(0.8f);
+        yield return Wait(1.5f);
         var best = Data.WordChain.Best(GameLanguage.Turkish, WordChainMode.Timed);
         Check(best.Length - 1 == 3 && best.Score == score, $"timed record words={best.Length - 1} score={best.Score}/{score}");
-        string result = Field<TMPro.TMP_Text>(Chain, "resultText").text;
-        Check(result.Contains(L.Get("word_chain_result", score, 3)) && result.Contains(L.Get("word_chain_best", score, 3)),
-            "result screen counts 3 words like Statistics: " + result.Replace('\n', '|'));
+        string result = PopupText();
+        Check(UI.Popups.Has<ChainResultPopup>() && result.Contains(L.Get("word_chain_score", score))
+              && result.Contains(L.Get("word_chain_word_count", 3)),
+            "result window counts 3 words like Statistics: " + result.Replace('\n', '|'));
         yield return Shot("timed_result");
+        UI.Popups.CloseAll();
 
         foreach (var mode in new[] { WordChainMode.Classic, WordChainMode.Endless })
         {
@@ -315,24 +317,24 @@ public class ReleaseTour : MonoBehaviour
             int wins = Data.WordChain.VersusWins;
             yield return TypeChain(NextWord(round));
             Set(Chain, "answersByLetter", new string[0].ToLookup(w => w[0]));
-            yield return Wait(2.2f);
+            yield return Wait(3f);
             Set(Chain, "answersByLetter", answers);
             Check(round.WonVersus && Data.WordChain.VersusWins == wins + 1, theme + ": win when the computer has no reply");
             yield return Shot($"duel_{theme}_won");
 
             // Again, then lose on time.
-            yield return Press(Buttons(Chain, L.Get("word_chain_again")).First(), "again");
+            yield return Press(Buttons(UI.Popups, L.Get("word_chain_again")).First(), "again");
             yield return Wait(0.8f);
             round = Round;
             Check(round != null && round.Words.Count == 1, theme + ": 'again' opens a new match");
             int losses = Data.WordChain.VersusLosses;
             round.Advance(100);
-            yield return Wait(0.8f);
+            yield return Wait(1.5f);
             Check(Data.WordChain.VersusLosses == losses + 1, theme + ": timeout is a loss");
             yield return Shot($"duel_{theme}_timeout");
 
             // Lose all lives.
-            yield return Press(Buttons(Chain, L.Get("word_chain_again")).First(), "again");
+            yield return Press(Buttons(UI.Popups, L.Get("word_chain_again")).First(), "again");
             yield return Wait(0.8f);
             round = Round;
             losses = Data.WordChain.VersusLosses;
@@ -342,10 +344,11 @@ public class ReleaseTour : MonoBehaviour
                 Invoke(Chain, "Submit");
                 yield return Wait(0.3f);
             }
-            UI.Popups.CloseAll();
-            yield return Wait(0.6f);
+            yield return Wait(1.2f);
+            Check(UI.Popups.Has<ChainResultPopup>(), theme + ": result window in the middle");
             Check(round.Complete && Data.WordChain.VersusLosses == losses + 1, theme + ": running out of lives is a loss");
             yield return Shot($"duel_{theme}_lives");
+            UI.Popups.CloseAll();
             UI.Show(AppScreen.Home);
             yield return Wait(0.4f);
         }
@@ -362,7 +365,7 @@ public class ReleaseTour : MonoBehaviour
         yield return Wait(2f);
         yield return Shot("duel_short_en");
         en.Advance(100);
-        yield return Wait(0.8f);
+        yield return Wait(1.5f);
         yield return Shot("duel_short_en_result");
         UI.Show(AppScreen.Home);
         yield return Wait(0.5f);
