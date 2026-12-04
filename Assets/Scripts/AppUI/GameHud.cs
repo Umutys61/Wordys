@@ -66,8 +66,8 @@ public class GameHud : ScreenBase
         UIKit.Top(hintRow, HintRowHeight, BarHeight + 10);
         revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Bulb);
         eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Eraser);
-        revealPrice = UIKit.PriceTag(revealButton, BtnSize.Small, "coin");
-        eliminatePrice = UIKit.PriceTag(eliminateButton, BtnSize.Small, "coin");
+        revealPrice = UIKit.PriceTag(revealButton, BtnSize.Small, "textPrimary");
+        eliminatePrice = UIKit.PriceTag(eliminateButton, BtnSize.Small, "textPrimary");
         freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", BtnSize.Small, Icon.Video);
         foreach (var b in new[] { revealButton, eliminateButton, freeHintButton })
             UIKit.EqualWidth(b);
