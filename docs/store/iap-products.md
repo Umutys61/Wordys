@@ -19,8 +19,8 @@ Play'de "tüketilebilir" seçimi yok; altın paketlerini kod tüketir. Simge ist
 - EN · Remove Ads — No more banners or interstitial ads, just uninterrupted play. Optional rewarded ads stay available for extra rewards.
 
 ## starter_pack
-- TR · Başlangıç Paketi — Reklamsız oyun, 2000 altın ve Yıldızlı Gece teması tek pakette. Yalnızca ilk 72 saat boyunca sunulan tek seferlik teklif.
-- EN · Starter Pack — Ad-free play, 2000 coins and the Starry Night theme in one bundle. A one-time offer available only during your first 72 hours.
+- TR · Başlangıç Paketi — Reklamsız oyun, 800 altın ve Yıldızlı Gece teması tek pakette. Yalnızca ilk 72 saat boyunca sunulan tek seferlik teklif.
+- EN · Starter Pack — Ad-free play, 800 coins and the Starry Night theme in one bundle. A one-time offer available only during your first 72 hours.
 
 ## theme_neon
 - TR · Neon Teması — Koyu zemin üzerinde parlayan neon çizgilerle oyuna gece ışıltısı kat. Bir kez al, her zaman senin olsun.
@@ -36,6 +36,6 @@ Play'de "tüketilebilir" seçimi yok; altın paketlerini kod tüketir. Simge ist
 - EN · Sweetheart Theme — Little hearts drift across a blush-pink board. Win a round for a shower of hearts. Buy once, keep forever.
 
 ## coins_1000 / coins_3000 / coins_8000
-- TR · 1000 Altın — İpuçları ve temalar için kullanabileceğin 1000 altın, satın alır almaz hesabına eklenir.
-- EN · 1000 Coins — 1000 coins added to your balance right away, ready to spend on hints and themes.
-- (3000 ve 8000 için yalnızca sayı değişir.)
+- TR · 400 Altın — İpuçları ve temalar için kullanabileceğin 400 altın, satın alır almaz hesabına eklenir.
+- EN · 400 Coins — 400 coins added to your balance right away, ready to spend on hints and themes.
+- (`coins_3000` = 1200, `coins_8000` = 3500; yalnızca sayı değişir. Ürün kimlikleri eski adlarıyla kalır. 4 Ara 2026 ekonomi ayarı: Play Console metinleri güncellenmeli.)
