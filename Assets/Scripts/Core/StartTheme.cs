@@ -17,7 +17,8 @@ namespace Wordys.Core
             if (d.Settings.StartThemeChecked)
                 return false;
             d.Settings.StartThemeChecked = true;
-            bool fresh = !d.Settings.TutorialSeen && d.Themes.Selected == ThemeCatalog.DefaultId &&
+            bool fresh = !d.Settings.TutorialSeen && !d.Onboarding.GuideDone && !d.Onboarding.WordChainSeen &&
+                         d.Themes.Selected == ThemeCatalog.DefaultId &&
                          d.Journeys.Values.All(j => j == null || j.Level <= 1 && j.Played == 0);
             if (fresh && phoneIsLight == true)
                 d.Themes.Selected = LightId;

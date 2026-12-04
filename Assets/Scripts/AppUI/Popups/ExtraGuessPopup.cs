@@ -36,6 +36,9 @@ public class ExtraGuessPopup : Popup
 
         var buy = UIKit.Button(card, L.Get("extra_guess_buy", cost), Buy, size: BtnSize.Large, icon: Icon.Coin, iconRole: "coin");
         buy.interactable = canAfford;
+        // The round stays saved with its rows used up: coming back to the level offers the extra guess again.
+        if (!canAfford)
+            UIKit.Button(card, L.Get("go_shop"), NoCoinsPopup.GoToShop, "surfaceAlt", "textPrimary", icon: Icon.Shop);
 
         adButton = UIKit.Button(card, L.Get("extra_guess_ad"), WatchAd, "coin", "background", icon: Icon.Video);
         RefreshAdButton();

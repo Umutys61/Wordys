@@ -40,7 +40,9 @@ Tur başı sert sınır yerine aynı turda artan fiyat (para harcayan engellenme
 | Altın paketleri | 1000/3000/8000 | 400/1200/3500 |
 | Başlangıç paketi altını | 2000 | 800 |
 
-Değişmeyen: hoş geldin hediyesi 50, zor seviye ×2, seri çarpanı, ek tahmin 80, Seri Kalkanı 300, arşiv günü 100,
+Sonradan (aynı gün) giderler de uyarlandı: ek tahmin 80 → 150, Seri Kalkanı 300 → 150, arşiv günü 100 → 60. Tema altın fiyatları tema dosyalarındadır.
+
+Değişmeyen: hoş geldin hediyesi 50, zor seviye ×2, seri çarpanı,
 reklamlı ipucu (günde 5), ürün kimlikleri (`coins_1000` adı kalır, miktar değişir), gerçek para fiyatları.
 
 İpucu jetonu kaçıncı kullanım olursa olsun bir ipucunu karşılar ve o turun sayacını artırır.

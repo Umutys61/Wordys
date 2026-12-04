@@ -26,8 +26,6 @@ namespace Wordys.Core
         public int HintRevealCost = 120;
         public int HintEliminateCost = 80;
         public int ExtraGuessCost = 150;
-        /// <summary>Neon / Çini for coins (their real-money price stays); the theme files carry the same number.</summary>
-        public int PremiumThemeCoinCost = 6000;
         /// <summary>A past daily word beyond the free one of the day (or a rewarded ad).</summary>
         public int ArchiveDayCost = 60;
         /// <summary>Streak shield: keeps the daily streak over one missed day.</summary>

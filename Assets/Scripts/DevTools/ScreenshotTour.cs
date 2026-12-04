@@ -72,6 +72,11 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(0.8f);
         yield return Shot("shield_no_coins");
         ui.Popups.CloseAll();
+        ui.Popups.Show<ExtraGuessPopup>(p => p.Setup(Wordys.Core.EconomyConfig.Default.ExtraGuessCost, false,
+            () => false, done => done(false), () => { }));
+        yield return Wait(0.8f);
+        yield return Shot("extra_guess_no_coins");
+        ui.Popups.CloseAll();
         ui.Popups.Show<HowToPlayPopup>();
         yield return Wait(2.5f);
         yield return Shot("how_to_play_hints");
