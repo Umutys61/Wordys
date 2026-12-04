@@ -7,13 +7,13 @@ _Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
-## 4 Ara (7) · Altın dengesi giderlere de uygulandı + bağımsız inceleme (dal `altin-dengesi-her-yerde`, main'e ALINMADI)
+## 4 Ara (7) · Altın dengesi giderlere de uygulandı + bağımsız inceleme (Umut onayladı, main'de)
 - Ek tahmin 150, Seri Kalkanı 150, arşiv günü 60. Tema satın alma / deneme sonu / kalkan / arşiv / ek tahmin: altın yetmeyince "Mağazaya git". Nasıl oynanır'da artan ipucu fiyatı.
 - Opus incelemesi (bugünkü tüm kod): kritik hata yok; düzeltilen 3: yalnız günlük/zincir oynamış oyuncunun teması açığa dönüyordu, ek tahminde mağaza yoktu, hiç okunmayan `PremiumThemeCoinCost` kaldırıldı.
 - Yayın öncesi listeye: Remote Config `economy` boş olmalı; Play ürün adlarındaki altın miktarları yayını engeller.
 - Doğrulama (PC): 422 test, derleme / yerelleştirme 0 hata, ekran turu hatasız, PC kaydı geri yüklendi. "Mağazaya git" düğmelerine turda basılmadı. Telefonda denenmedi.
 - Açık (Umut seçmedi): zincirde jetonsuz oyuncuya ipucu penceresi, Defter sarı başlığı, "1 jeton" yazısı.
-- Sırada (Umut): `Builds/AltinDengesi/ozet.png` onayı → main'e.
+- ⚠ HER SÜRÜM YÜKLEMESİ / YAYIN ÖNCESİ Umut'a hatırlat: `docs/release-checklist.md` › Yayından önce unutma (Play ürün adları!). Push yok.
 
 ## 4 Ara (6) · Altın yetmiyor penceresi + Büyük klavye + açık modda açık tema (Umut onayladı, main'de)
 - Umut: "hepsini yapalım sırayla". Tasarım: `docs/superpowers/specs/2026-12-04-ipucu-penceresi-klavye-tema-design.md`.
