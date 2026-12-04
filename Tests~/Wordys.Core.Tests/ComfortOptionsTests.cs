@@ -58,6 +58,12 @@ namespace Wordys.Core.Tests
             var picked = new SaveData().Repair();
             picked.Themes.Owned.Add("defter");
             picked.Themes.Selected = "defter";
+            var chainOnly = new SaveData().Repair();
+            chainOnly.Onboarding.WordChainSeen = true;
+            var known = new SaveData().Repair(); // e.g. only daily or free-play rounds: the guide was skipped
+            known.Onboarding.GuideDone = true;
+            Assert.That(StartTheme.Apply(chainOnly, true) && StartTheme.Apply(known, true), Is.True);
+            Assert.That((chainOnly.Themes.Selected, known.Themes.Selected), Is.EqualTo(("klasik", "klasik")));
             foreach (var save in new[] { seen, levelled, picked })
             {
                 string before = save.Themes.Selected;

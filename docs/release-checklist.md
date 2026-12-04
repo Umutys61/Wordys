@@ -4,7 +4,8 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 ☐ = sen (hesap/tıklama işi), ✅ = kodda hazır.
 
 ## Yayından önce unutma (4 Ara 2026 ekonomi + tema değişikliği)
-- [ ] Play Console ürün ad/açıklamaları: altın paketleri 400 / 1200 / 3500, başlangıç paketi 800 altın (`docs/store/iap-products.md`). Yeni sürümle birlikte.
+- [ ] Firebase Remote Config `economy` parametresi boş ya da yeni rakamlarla uyumlu (eski değer yeni dengeyi ezer).
+- [ ] **Yayını engeller** (yapılmazsa oyuncu "8000 altın" yazan üründen 3500 alır): Play Console ürün ad/açıklamaları: altın paketleri 400 / 1200 / 3500, başlangıç paketi 800 altın (`docs/store/iap-products.md`). Yeni sürümle birlikte.
 - [ ] Altın paketi ürün görselleri (`docs/store/final/iap/coins_*.png`) yeni miktarlarla hazırlanır; Umut onayı.
 - [ ] Mağaza açıklaması (13 tema, `docs/store/listing.md`) ve ekran görüntüleri (Klasik Aydınlık, 13 tema yazısı) yenilenir; Umut onayı.
 - [ ] İpucu düğmesindeki yeni fiyat (120 / 240 / 480) telefonda gözle kontrol edilir.

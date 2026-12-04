@@ -241,7 +241,7 @@ public class ThemesScreen : ScreenBase
     {
         if (!Catalog.BuyWithCoins(Data, id))
         {
-            Effects.Toast(L.Get("not_enough_coins"));
+            NoCoinsPopup.ForPurchase(Catalog.Get(id).CoinPrice);
             return;
         }
         SaveStore.Instance.MarkDirty();

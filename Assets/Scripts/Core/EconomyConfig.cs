@@ -25,13 +25,11 @@ namespace Wordys.Core
         // Spending
         public int HintRevealCost = 120;
         public int HintEliminateCost = 80;
-        public int ExtraGuessCost = 80;
-        /// <summary>Neon / Çini for coins (their real-money price stays); the theme files carry the same number.</summary>
-        public int PremiumThemeCoinCost = 6000;
+        public int ExtraGuessCost = 150;
         /// <summary>A past daily word beyond the free one of the day (or a rewarded ad).</summary>
-        public int ArchiveDayCost = 100;
+        public int ArchiveDayCost = 60;
         /// <summary>Streak shield: keeps the daily streak over one missed day.</summary>
-        public int StreakShieldCost = 300;
+        public int StreakShieldCost = 150;
         public int MaxStreakShields = 2;
 
         // Starter pack (starter_pack): remove ads + coins + a theme, offered in the first hours only.

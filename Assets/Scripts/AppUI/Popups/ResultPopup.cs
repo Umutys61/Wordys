@@ -238,7 +238,7 @@ public class ResultPopup : Popup
                 Services.Analytics?.Log("theme_trial_buy_tap", ("theme", id), ("method", "coins"));
                 if (!catalog.BuyWithCoins(data, id))
                 {
-                    Effects.Toast(L.Get("not_enough_coins"));
+                    NoCoinsPopup.ForPurchase(t.CoinPrice);
                     return;
                 }
                 SaveStore.Instance.MarkDirty();

@@ -61,6 +61,29 @@ public class ScreenshotTour : MonoBehaviour
         yield return Wait(0.8f);
         yield return Shot("hint_no_coins");
         ui.Popups.CloseAll();
+        ui.Show(AppScreen.Themes);
+        yield return Wait(0.5f);
+        NoCoinsPopup.ForPurchase(800);
+        yield return Wait(0.8f);
+        yield return Shot("theme_no_coins");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<UnlockPopup>(p => p.Setup(L.Get("shield_name"), L.Get("shield_offer"),
+            Wordys.Core.EconomyConfig.Default.StreakShieldCost, () => false, "streak_shield", () => { }, Icon.Gift, Color.yellow));
+        yield return Wait(0.8f);
+        yield return Shot("shield_no_coins");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<ExtraGuessPopup>(p => p.Setup(Wordys.Core.EconomyConfig.Default.ExtraGuessCost, false,
+            () => false, done => done(false), () => { }));
+        yield return Wait(0.8f);
+        yield return Shot("extra_guess_no_coins");
+        ui.Popups.CloseAll();
+        ui.Popups.Show<HowToPlayPopup>();
+        yield return Wait(2.5f);
+        yield return Shot("how_to_play_hints");
+        ui.Popups.CloseAll();
+        ui.Show(AppScreen.Home);
+        ui.Menu.OnPlayJourney();
+        yield return Wait(1f);
         GameSettings.LargeKeys = true;
         yield return Wait(0.8f);
         yield return Shot("game_large_keys");
