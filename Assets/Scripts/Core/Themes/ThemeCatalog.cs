@@ -7,6 +7,8 @@ namespace Wordys.Core
     public class ThemeCatalog
     {
         public const string DefaultId = "klasik";
+        /// <summary>Themes everyone has without them being in the save's owned list (the save repair keeps them selected).</summary>
+        public static readonly ICollection<string> FreeIds = new HashSet<string> { DefaultId, "klasik_aydinlik" };
 
         private readonly Dictionary<string, ThemeDefinition> byId = new Dictionary<string, ThemeDefinition>();
 

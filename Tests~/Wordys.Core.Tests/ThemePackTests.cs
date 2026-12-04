@@ -16,9 +16,9 @@ namespace Wordys.Core.Tests
         private static ThemeDefinition Theme(string id) => All().Single(t => t.Id == id);
 
         [Test]
-        public void TwelveThemesShip() =>
+        public void ThirteenThemesShip() =>
             Assert.That(All().Select(t => t.Id), Is.EquivalentTo(new[]
-                { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik", "kalp" }));
+                { "klasik", "orman", "gece", "neon", "defter", "okyanus", "uzay", "cini", "harf", "gunbatimi", "aydinlik", "kalp", "klasik_aydinlik" }));
 
         private static string[] ThemeIds => All().Select(theme => theme.Id).ToArray();
 
@@ -44,6 +44,25 @@ namespace Wordys.Core.Tests
             save.Settings.ShowTileMarkers = false;
             Assert.That(SaveSerializer.Deserialize(SaveSerializer.Serialize(save)).Settings.ShowTileMarkers, Is.False);
         }
+
+        [Test]
+        public void LightClassic_IsFreeForEveryone_AndListedNextToClassic()
+        {
+            var catalog = new ThemeCatalog(All());
+            var save = new SaveData().Repair();
+            Assert.That(Theme("klasik_aydinlik").UnlockType, Is.EqualTo("free"));
+            Assert.That(catalog.All.Take(2).Select(t => t.Id), Is.EqualTo(new[] { "klasik", "klasik_aydinlik" }));
+            Assert.That(catalog.Select(save, "klasik_aydinlik"), Is.True);
+            var back = SaveSerializer.Deserialize(SaveSerializer.Serialize(save));
+            Assert.That(catalog.Selected(back).Id, Is.EqualTo("klasik_aydinlik"));
+            // A light theme: white-ish ground with dark text.
+            Assert.That(Luminance(Theme("klasik_aydinlik").Color("background")), Is.GreaterThan(0.85));
+            Assert.That(Contrast(Theme("klasik_aydinlik").Color("textSecondary"), Theme("klasik_aydinlik").Color("surfaceAlt")), Is.GreaterThanOrEqualTo(4.5));
+        }
+
+        [Test]
+        public void FreeIds_MatchTheFreeThemeFiles() =>
+            Assert.That(ThemeCatalog.FreeIds, Is.EquivalentTo(All().Where(t => t.UnlockType == "free").Select(t => t.Id)));
 
         [Test]
         public void ExtraThemes_ForCoins()
@@ -121,6 +140,7 @@ namespace Wordys.Core.Tests
 
         [TestCase("kalp", "candy")]
         [TestCase("klasik", "rim")]
+        [TestCase("klasik_aydinlik", "rim")]
         [TestCase("aydinlik", "flat")]
         [TestCase("defter", "sticker")]
         [TestCase("harf", "candy")]

@@ -231,7 +231,8 @@ namespace Wordys.Core
                     trial.Guesses ??= new List<string>();
             if (!Themes.Owned.Contains("klasik"))
                 Themes.Owned.Insert(0, "klasik");
-            if (string.IsNullOrEmpty(Themes.Selected) || !Themes.Owned.Contains(Themes.Selected))
+            if (string.IsNullOrEmpty(Themes.Selected) ||
+                !Themes.Owned.Contains(Themes.Selected) && !ThemeCatalog.FreeIds.Contains(Themes.Selected))
                 Themes.Selected = "klasik";
             Settings ??= new SettingsState();
             if (Settings.FrameRate != 0 && Settings.FrameRate != 30 && Settings.FrameRate != 60)
