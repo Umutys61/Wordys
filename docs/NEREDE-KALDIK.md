@@ -7,6 +7,11 @@ _Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara (5) · İlk yorumlar (karar aşamasında, kod değişmedi)
+- Yorumlar: (1) açık + koyu tema isteniyor → Umut: Klasik'in yanına beyaz-yeşil aydınlık tema; (2) altın çok hızlı kazanılıyor, başta her bölüm ipucuyla geçiliyor; (3) klavye boyutu → Umut kararsız, beklemede.
+- İnceleme: açık tema yalnızca ücretli (Aydınlık 1000 altın). Orta profil ilk gün 833 altın / 8 bölüm (385'i başarım, 198'i bölüm), "Harf göster" 50 ve tur başına sınırı yok.
+- Sırada: Umut'a altın hedefi soruldu → yaklaşım seçimi → kısa tasarım onayı.
+
 ## 4 Ara (4) · Mağaza görselleri onaylandı → AAB 1.0.1 kod 5
 - Umut `Builds/StoreDraft-1.0.1/` görsellerini onayladı.
 - ✅ AAB `Builds/Wordys-1.0.1-5.aab` (`6b571d2`, yayın denetimi 15 TAMAM / 0 HATA). Kod 4 yerine bunu yükle. Telefonda denenmedi.
