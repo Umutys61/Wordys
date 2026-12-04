@@ -21,7 +21,8 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 | `earn_virtual_currency` | Pozitif bir altın hareketi kaydedildiğinde. | `virtual_currency_name=coins`, `value=30`, `source=level_win` | `Platform/Services.cs:45` |
 | `free_play_pick` | Oyun Modları penceresinde bir seçeneğe dokunulduğunda. | `mode=length` + `length=5`, veya `mode=word_chain` + `length=0` | `AppUI/Popups/GameModesPopup.cs` |
 | `hint_no_coins` | İpucuna altın yetmeyince pencere açıldığında. | `kind=hint_reveal`, `cost=120` | `AppUI/GameHud.cs` |
-| `hint_no_coins_shop` | O pencereden mağazaya gidildiğinde. | Parametresiz | `AppUI/GameHud.cs` |
+| `no_coins` | Tema satın almaya (Temalar ya da deneme sonu) altın yetmeyince. | `cost=800` | `AppUI/Popups/NoCoinsPopup.cs` |
+| `no_coins_shop` | Altın yetmiyor pencerelerinden mağazaya gidildiğinde. | Parametresiz | `AppUI/Popups/NoCoinsPopup.cs` |
 | `leaderboard_open` | İstatistik > Yolculuk'ta Sıralama düğmesine basıldığında. | `signed_in=true` | `AppUI/Screens/StatsScreen.cs` |
 | `level_end` | Yolculuk seviyesi veya Serbest Oyun turu sonunda. | `mode=Journey` veya `FreePlay`, `level=20`, `length=4`, `won=true`, `guesses=3` | `GameManager.cs:502` |
 | `meaning_shown` | Sonuç penceresinde kelimenin anlamı gösterildiğinde (kayıtlı günlük sonuç yeniden açılınca değil). | `lang=tr`, `won=true` | `AppUI/Popups/ResultPopup.cs:50` |
@@ -87,6 +88,6 @@ Tablodaki kaynak yolları `Assets/Scripts/` ile başlar. Firebase katmanı Boole
 ## İpucu fiyatını veriyle ayarlamak (4 Aralık 2026)
 
 Testçiler birkaç gün oynadıktan sonra bakılacaklar: `level_end` sayısına karşı `spend_virtual_currency` (`item_name=hint_reveal` / `hint_eliminate`),
-`hint_no_coins` sıklığı, ardından `ad_rewarded` (`kind=free_hint`) ve `hint_no_coins_shop`. Hedef: reklamsız oyuncuda yaklaşık 5-6 bölümde bir ipucu.
+`hint_no_coins` sıklığı, ardından `ad_rewarded` (`kind=free_hint`) ve `no_coins_shop`. Hedef: reklamsız oyuncuda yaklaşık 5-6 bölümde bir ipucu.
 Fiyat ve bölüm ödülü güncelleme yayınlamadan Remote Config `economy` parametresiyle değişir, ör. `{"HintRevealCost":100,"HintEliminateCost":70,"WinBase":6}`.
 Başarım, görev ve tema fiyatları bu yolla değişmez.

@@ -43,6 +43,8 @@ public class UnlockPopup : Popup
 
         var coins = UIKit.Button(card, L.Get("pay_coins", cost), PayCoins, size: BtnSize.Large, icon: Icon.Coin, iconRole: "coin");
         coins.interactable = SaveStore.Instance.Data.Coins >= cost;
+        if (!coins.interactable)
+            UIKit.Button(card, L.Get("go_shop"), NoCoinsPopup.GoToShop, "surfaceAlt", "textPrimary", icon: Icon.Shop);
 
         if (adKind != null)
         {

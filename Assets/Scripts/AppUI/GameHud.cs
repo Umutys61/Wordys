@@ -299,15 +299,11 @@ public class GameHud : ScreenBase
             return;
         var data = SaveStore.Instance.Data;
         Services.Analytics?.Log("hint_no_coins", ("kind", kind), ("cost", cost));
-        AppUI.Instance.Popups.Show<NoCoinsPopup>(p => p.Setup(cost, data.Coins,
+        AppUI.Instance.Popups.Show<NoCoinsPopup>(p => p.Setup(L.Get("no_coins_text", cost, data.Coins),
             game.Mode != PlayMode.Daily,
             !AdPolicy.CanWatchFreeHintAd(game.Economy, data.Ads, DateTime.Now),
             OnFreeHintAd,
-            () =>
-            {
-                Services.Analytics?.Log("hint_no_coins_shop");
-                AppUI.Instance.Show(AppScreen.Shop);
-            }));
+            NoCoinsPopup.GoToShop));
     }
 
     /// <summary>For the screenshot tour.</summary>

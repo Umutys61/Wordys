@@ -299,6 +299,7 @@ public static class L
         { "no_coins_text",    new[] { "Bu ipucu {0} altın, sende {1} var.", "This hint costs {0} coins, you have {1}." } },
         { "no_coins_ad",      new[] { "REKLAM İZLE · +1 İPUCU", "WATCH AN AD · +1 HINT" } },
         { "go_shop",          new[] { "MAĞAZAYA GİT",          "GO TO SHOP" } },
+        { "no_coins_buy",     new[] { "{0} altın gerekiyor, sende {1} var.", "You need {0} coins, you have {1}." } },
         { "keyboard_size",    new[] { "Klavye",                "Keyboard" } },
         { "keyboard_normal",  new[] { "Normal",                "Normal" } },
         { "keyboard_large",   new[] { "Büyük",                 "Large" } },
@@ -347,8 +348,8 @@ public static class L
         { "htp_wrong_place",  new[] { "<b>{0}</b> kelimede var ama başka yerde.", "<b>{0}</b> is in the word, but in another spot." } },
         { "htp_absent",       new[] { "<b>{0}</b> kelimede yok.",  "<b>{0}</b> is not in the word." } },
         { "htp_hard",         new[] { "Her 10. seviye <b>zor seviye</b>: {0} hak, 2× altın.", "Every 10th level is a <b>hard level</b>: {0} tries, 2× coins." } },
-        { "htp_hints",        new[] { "<b>Göster</b> bir harfi yerine koyar, <b>Ele</b> yanlış harfleri klavyeden siler.",
-                                      "<b>Reveal</b> places one letter, <b>Remove</b> clears wrong letters from the keyboard." } },
+        { "htp_hints",        new[] { "<b>Göster</b> bir harfi yerine koyar, <b>Ele</b> yanlış harfleri klavyeden siler. Aynı turda her kullanımda fiyat iki katına çıkar (en çok dört katı).",
+                                      "<b>Reveal</b> places one letter, <b>Remove</b> clears wrong letters from the keyboard. In the same round the price doubles with each use (up to four times)." } },
         { "got_it",           new[] { "ANLADIM",               "GOT IT" } },
 
         // Themes and shop

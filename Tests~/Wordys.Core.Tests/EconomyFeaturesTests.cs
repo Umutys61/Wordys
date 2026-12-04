@@ -211,7 +211,9 @@ namespace Wordys.Core.Tests
         {
             Assert.That(C.DailyWordWin, Is.EqualTo(25));
             Assert.That(C.PremiumThemeCoinCost, Is.EqualTo(6000));
-            Assert.That((C.StreakShieldCost, C.MaxStreakShields, C.ArchiveDayCost), Is.EqualTo((300, 2, 100)));
+            Assert.That((C.StreakShieldCost, C.MaxStreakShields, C.ArchiveDayCost), Is.EqualTo((150, 2, 60)));
+            // Help in a round costs more than a collectable: an extra guess is worth more than any single hint.
+            Assert.That(C.ExtraGuessCost, Is.EqualTo(150).And.GreaterThan(C.HintRevealCost));
             Assert.That((C.StarterPackCoins, C.StarterPackTheme, C.StarterPackHours), Is.EqualTo((800, "gece", 72)));
         }
     }
