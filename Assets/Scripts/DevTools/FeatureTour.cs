@@ -332,12 +332,13 @@ public class FeatureTour : MonoBehaviour
         Check(Buttons(UI.Get(AppScreen.Home), "Kelime Zinciri").Count == (Data.Onboarding.WordChainSeen ? 0 : 1), "Kelime Zinciri should no longer be a Home button");
         yield return OpenModes();
         yield return Shot("game_modes_popup");
-        yield return PressPopup("Klasik");
+        Check(Buttons(GameObject.Find("Popups").transform, "Klasik").Count == 0, "Klasik should be gone from Game Modes");
+        yield return PressPopup("Sonsuz");
         yield return Wait(0.8f);
-        Check(UI.Current == AppScreen.WordChain, "Klasik button did not open Word Chain");
+        Check(UI.Current == AppScreen.WordChain, "Sonsuz button did not open Word Chain");
         var screen = (WordChainScreen)UI.Get(AppScreen.WordChain);
         var round = Field<WordChainRound>(screen, "round");
-        Check(round != null && round.Mode == WordChainMode.Classic, "Klasik did not start a classic round straight away");
+        Check(round != null && round.Mode == WordChainMode.Endless, "Sonsuz did not start an endless round straight away");
         yield return Shot("chain_start");
         Check(Field<string>(screen, "draft") == "", "draft should be empty before typing");
         string next = ChainWord(screen, round);

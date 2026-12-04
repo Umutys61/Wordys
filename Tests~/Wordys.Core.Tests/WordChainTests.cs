@@ -80,6 +80,9 @@ namespace Wordys.Core.Tests
 
         [TestCase(GameLanguage.Turkish, "DANS", "SU", "ULUSLARARASI")]
         [TestCase(GameLanguage.English, "KNEE", "EX", "XYLOPHONE")]
+        // RAY / TIP: real words that Zemberek also lists as abbreviations; they used to be dropped.
+        [TestCase(GameLanguage.Turkish, "KAR", "RAY", "YARDIMSEVER")]
+        [TestCase(GameLanguage.Turkish, "SAAT", "TIP", "PEYGAMBER")]
         public void ShippedDictionaryAcceptsShortAndLongPlayerWords(GameLanguage language, string starter, string shortWord, string longWord)
         {
             string path = Path.Combine(TestContext.CurrentContext.TestDirectory, "ChainAnswers", LanguageInfo.Code(language), "chain_extra.txt");

@@ -49,12 +49,11 @@ public class GameModesPopup : Popup
         ChainButton(card, WordChainMode.Daily,
             dailyOpen ? L.Get("word_chain_daily") : $"{L.Get("word_chain_daily")} · {L.Get("word_chain_daily_used")}",
             dailyOpen ? "accent" : "surfaceAlt", dailyOpen ? "accentText" : "textSecondary", Icon.Calendar);
-        var row1 = UIKit.HStack(card, 12);
-        ChainButton(row1, WordChainMode.Classic, L.Get("word_chain_classic"), "surfaceAlt", "textPrimary", null, half: true);
-        ChainButton(row1, WordChainMode.Timed, L.Get("word_chain_timed"), "surfaceAlt", "textPrimary", null, half: true);
-        var row2 = UIKit.HStack(card, 12);
-        ChainButton(row2, WordChainMode.Endless, L.Get("word_chain_endless"), "surfaceAlt", "textPrimary", null, half: true);
-        ChainButton(row2, WordChainMode.Versus, L.Get("word_chain_versus"), "surfaceAlt", "textPrimary", null, half: true);
+        // Classic (five words, no clock) was dropped from the menu: too easy to matter. The mode stays in Core for old saves.
+        var row = UIKit.HStack(card, 12);
+        ChainButton(row, WordChainMode.Timed, L.Get("word_chain_timed"), "surfaceAlt", "textPrimary", null, half: true);
+        ChainButton(row, WordChainMode.Versus, L.Get("word_chain_versus"), "surfaceAlt", "textPrimary", null, half: true);
+        ChainButton(card, WordChainMode.Endless, L.Get("word_chain_endless"), "surfaceAlt", "textPrimary", null);
 
         UIKit.Button(card, L.Get("close"), Close, "surfaceAlt", "textPrimary");
     }

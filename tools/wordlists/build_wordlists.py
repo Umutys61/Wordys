@@ -167,6 +167,12 @@ VAKAR
 AKKOR
 """.split())
 # Everyday roots missing from the dictionaries (hand-written, 2026-12-03). Accepted guesses only.
+# Real TDK words that Zemberek also lists as abbreviations (Ray, Tıp, Tema...). Without this the abbreviation
+# filter drops them from every list. Guesses and chain words only, never answers (the answer order stays frozen).
+TR_ABBREV_OK = set("""
+AB AK AR AÇ AŞ UN KAP POS RAM RAY ROM TAB TIP TİM MİT PER DİSK TEMA
+""".split())
+
 TR_EXTRA_ALLOWED = """
 SELFİ DİSK İNTERNET
 """.split()
@@ -462,10 +468,10 @@ def build_turkish():
         n = len(w)
         if not w or not valid(w, TR_ALPHABET, n):
             continue
-        if w in block or w in abbrev or (pos <= bad_pos):
+        if w in block or (w in abbrev and w not in TR_ABBREV_OK) or (pos <= bad_pos):
             continue
         allowed.setdefault(n, []).append(w)
-        if n not in LENGTHS:
+        if n not in LENGTHS or w in abbrev:
             continue
         # answer eligibility
         if w in obsolete or w in informal or w in prop_block or w in proper or w in TR_STOPWORDS or w in TR_ANSWER_REVIEW_BLOCK                 or w in TR_ANSWER_REVIEW_BLOCK_2:

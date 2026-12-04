@@ -248,7 +248,7 @@ public class ReleaseTour : MonoBehaviour
         yield return Shot("timed_result");
         UI.Popups.CloseAll();
 
-        foreach (var mode in new[] { WordChainMode.Classic, WordChainMode.Endless })
+        foreach (var mode in new[] { WordChainMode.Endless })
         {
             WordChainScreen.Open(mode);
             yield return Wait(0.8f);

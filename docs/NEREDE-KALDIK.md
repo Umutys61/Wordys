@@ -7,6 +7,16 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara (2) · RAY düzeltmesi + Klasik zincir kaldırıldı (DEVAM EDİYOR, commit'siz)
+- Umut: zincirde RAY kabul edilmiyor; Klasik zincir saçma → kaldır; oyunu yayına hazırla.
+- Kök neden: Zemberek `abbreviations.dict` "Ray", "Tıp", "Tema"… içeriyor, derleyici bunları her listeden atıyordu.
+  `build_wordlists.py`: `TR_ABBREV_OK` (AB AK AR AÇ AŞ UN KAP POS RAM RAY ROM TAB TIP TİM MİT PER DİSK TEMA) → tahmin/zincir kelimesi olur, cevap OLMAZ (cevap listeleri değişmedi).
+  Sonuç: chain_extra +16, allowed_4 +TEMA. Test eklendi (RAY, TIP). 402/402.
+- Klasik: Oyun Modları'ndan çıktı (Süreli | Bilgisayara karşı, altında Sonsuz), İstatistik'te Klasik rekoru gösterilmiyor; enum Core'da duruyor (eski kayıtlar).
+  FeatureTour Klasik yerine Sonsuz'a basıyor, ReleaseTour sadece Sonsuz.
+- `docs/store/listing.md` 11 tema → 12 tema. Mağaza görseli 7 (Oyun Modları) "Klasik" gösteriyor → yeniden çekilecek.
+- Sırada: Windows tur derlemesi + FeatureTour/ReleaseTour, mağaza yeniden çekim, commit, AAB 1.0.1 kod 4. PC kaydı yedeği: scratchpad `savebak`.
+
 ## 4 Ara · Açılış ekranı + dil sorusu kaldırıldı (commit'li)
 - Umut kararı: dil sorulmaz, telefonun diliyle başlar, Ayarlar'dan değişir; köşe TR/EN düğmesi yok. `LanguagePopup` silindi.
 - Yeni `AppUI/LaunchScreen.cs` + `Resources/Brand/logo_w.png`: W işareti, WORDYS kutuları, KELİME BULMACA / WORD PUZZLE; ~2 sn, dokununca geçer. Banner, başarım ve kayıt uyarıları ekran gidince.

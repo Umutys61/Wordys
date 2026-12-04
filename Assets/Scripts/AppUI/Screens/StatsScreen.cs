@@ -103,7 +103,7 @@ public class StatsScreen : ScreenBase
     private void ChainRecords(GameLanguage language)
     {
         var state = Data.WordChain;
-        var modes = new[] { WordChainMode.Timed, WordChainMode.Classic, WordChainMode.Endless, WordChainMode.Daily };
+        var modes = new[] { WordChainMode.Timed, WordChainMode.Endless, WordChainMode.Daily };
         foreach (var mode in modes)
         {
             var record = state.Best(language, mode);
