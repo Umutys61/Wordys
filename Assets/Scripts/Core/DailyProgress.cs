@@ -35,7 +35,9 @@ namespace Wordys.Core
                     {
                         Used = s.Hints.Used,
                         RevealedColumns = new List<int>(s.Hints.RevealedColumns),
-                        EliminatedLetters = s.Hints.EliminatedLetters
+                        EliminatedLetters = s.Hints.EliminatedLetters,
+                        RevealUses = s.Hints.RevealUses,
+                        EliminateUses = s.Hints.EliminateUses
                     }
                 };
             return null;

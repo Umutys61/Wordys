@@ -67,6 +67,10 @@ public class GameManager : MonoBehaviour
     public string TrialTheme { get; private set; }
     private RoundHints roundHints;
 
+    /// <summary>What the next hint of each kind costs in coins in this round.</summary>
+    public int RevealCost => HintPricing.Cost(economy.HintRevealCost, roundHints?.RevealUses ?? 0);
+    public int EliminateCost => HintPricing.Cost(economy.HintEliminateCost, roundHints?.EliminateUses ?? 0);
+
     public PlayMode Mode { get; private set; }
     /// <summary>Journey mode only.</summary>
     public LevelSpec CurrentLevel { get; private set; }
@@ -355,12 +359,14 @@ public class GameManager : MonoBehaviour
     {
         roundHints.Used = true;
         roundHints.RevealedColumns.Add(column);
+        roundHints.RevealUses++;
     }
 
     public void RecordEliminatedLetters(IReadOnlyList<char> letters)
     {
         roundHints.Used = true;
         roundHints.EliminatedLetters += string.Concat(letters);
+        roundHints.EliminateUses++;
     }
 
     private void BeginRound(int maxGuesses, RoundHints savedHints = null)

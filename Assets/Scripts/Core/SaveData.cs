@@ -19,12 +19,19 @@ namespace Wordys.Core
         public bool Used;
         public List<int> RevealedColumns = new List<int>();
         public string EliminatedLetters = "";
+        /// <summary>Hints taken this round; the price rises with them (RevealedColumns is cleared on every guess).</summary>
+        public int RevealUses;
+        public int EliminateUses;
 
         public void Repair()
         {
             RevealedColumns ??= new List<int>();
             EliminatedLetters ??= "";
             Used |= RevealedColumns.Count > 0 || EliminatedLetters.Length > 0;
+            // Rounds saved before the counters existed.
+            RevealUses = Math.Max(RevealUses, RevealedColumns.Count);
+            if (EliminateUses < 1 && EliminatedLetters.Length > 0)
+                EliminateUses = 1;
         }
     }
 
