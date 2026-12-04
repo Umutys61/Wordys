@@ -34,6 +34,8 @@ public sealed class WordChainScreen : ScreenBase
     private int starterIndex = -1, shownSeconds;
     private ThemeDefinition keyboardTheme;
     private bool duelKeyboard;
+    private bool largeKeyboard;
+    private static float KeyHeight => GameSettings.LargeKeys ? 118 : 90;
     private readonly Dictionary<char, ButtonSkin> letterKeys = new Dictionary<char, ButtonSkin>();
     private char? highlightedKey;
     private bool paused, skipResumeFrame;
@@ -150,11 +152,12 @@ public sealed class WordChainScreen : ScreenBase
         }
         mode = requested ?? State.LastMode;
         requested = null;
-        if (keyboardTheme != ThemeColors.Theme || duelKeyboard != IsDuel)
+        if (keyboardTheme != ThemeColors.Theme || duelKeyboard != IsDuel || largeKeyboard != GameSettings.LargeKeys)
         {
             BuildKeyboard();
             keyboardTheme = ThemeColors.Theme;
             duelKeyboard = IsDuel;
+            largeKeyboard = GameSettings.LargeKeys;
         }
         screenTitle.text = L.Get(IsDuel ? "word_chain_versus" : "word_chain");
         screenSubtitle.gameObject.SetActive(IsDuel);
@@ -309,13 +312,13 @@ public sealed class WordChainScreen : ScreenBase
             if (hasActions)
             {
                 submit = UIKit.Button(row, L.Get("word_chain_add"), Submit, size: BtnSize.Small);
-                UIKit.Size(submit, height: 90, width: 133);
+                UIKit.Size(submit, height: KeyHeight, width: 133);
             }
             foreach (char letter in rows[index])
             {
                 var key = UIKit.Rect(row, letter.ToString());
                 var image = key.gameObject.AddComponent<Image>();
-                var label = UIKit.FitLabel(key, letter.ToString(), 44, "keyText");
+                var label = UIKit.FitLabel(key, letter.ToString(), GameSettings.LargeKeys ? 54 : 44, "keyText");
                 UIKit.Stretch(label.rectTransform);
                 var button = key.gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
@@ -325,13 +328,13 @@ public sealed class WordChainScreen : ScreenBase
                 if (IsDuel)
                     letterKeys.Add(letter, skin);
                 button.onClick.AddListener(() => TypeLetter(letter));
-                UIKit.Size(key, height: 90, width: 0, flexibleWidth: 1);
+                UIKit.Size(key, height: KeyHeight, width: 0, flexibleWidth: 1);
             }
             if (hasActions)
             {
                 var delete = UIKit.IconButton(row, Icon.Backspace, Delete);
                 delete.name = "Delete";
-                UIKit.Size(delete, height: 90, width: 104);
+                UIKit.Size(delete, height: KeyHeight, width: 104);
             }
         }
         if (IsDuel)

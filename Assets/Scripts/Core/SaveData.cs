@@ -170,6 +170,10 @@ namespace Wordys.Core
         public int FrameRate = 60;
         /// <summary>"How to play" was shown once (it opens by itself until then).</summary>
         public bool TutorialSeen;
+        /// <summary>The bigger keyboard (word game and Word Chain).</summary>
+        public bool LargeKeys;
+        /// <summary>The first-start light / dark choice was made (StartTheme).</summary>
+        public bool StartThemeChecked;
     }
 
     /// <summary>Everything the game remembers, in one versioned file (spec §13).</summary>

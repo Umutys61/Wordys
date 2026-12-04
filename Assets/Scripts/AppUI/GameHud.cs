@@ -276,7 +276,7 @@ public class GameHud : ScreenBase
             Effects.Toast(L.Get("nothing_to_reveal"));
             return;
         }
-        Report(result);
+        Report(result, "hint_reveal", game.RevealCost);
         Refresh();
     }
 
@@ -289,13 +289,27 @@ public class GameHud : ScreenBase
             Effects.Toast(L.Get("nothing_to_eliminate"));
             return;
         }
-        Report(result);
+        Report(result, "hint_eliminate", game.EliminateCost);
         Refresh();
     }
 
-    private static void Report(HintResult result)
+    private void Report(HintResult result, string kind, int cost)
     {
-        if (result == HintResult.NotEnoughCoins)
-            Effects.Toast(L.Get("not_enough_coins"));
+        if (result != HintResult.NotEnoughCoins || AppUI.Instance.Popups.Has<NoCoinsPopup>())
+            return;
+        var data = SaveStore.Instance.Data;
+        Services.Analytics?.Log("hint_no_coins", ("kind", kind), ("cost", cost));
+        AppUI.Instance.Popups.Show<NoCoinsPopup>(p => p.Setup(cost, data.Coins,
+            game.Mode != PlayMode.Daily,
+            !AdPolicy.CanWatchFreeHintAd(game.Economy, data.Ads, DateTime.Now),
+            OnFreeHintAd,
+            () =>
+            {
+                Services.Analytics?.Log("hint_no_coins_shop");
+                AppUI.Instance.Show(AppScreen.Shop);
+            }));
     }
+
+    /// <summary>For the screenshot tour.</summary>
+    public Button RevealButton => revealButton;
 }
