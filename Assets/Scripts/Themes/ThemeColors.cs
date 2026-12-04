@@ -20,6 +20,25 @@ public static class ThemeColors
         return surface / 0.05f >= 1.05f / surface ? Color.black : Color.white;
     }
 
+    /// <summary>
+    /// The preferred colour, darkened (light face) or lightened (dark face) just enough to reach minContrast,
+    /// so a highlight keeps its hue instead of turning plain black or white. 3:1 suits large bold text (WCAG).
+    /// </summary>
+    public static Color TintedInk(Color face, Color preferred, ThemeDefinition theme, float minContrast = 3f)
+    {
+        Color background = Color.Lerp(theme.Color("background").ToColor(), face, face.a);
+        float surface = Luminance(background) + 0.05f;
+        Color target = surface / 0.05f >= 1.05f / surface ? Color.black : Color.white;
+        for (float t = 0f; t < 1f; t += 0.05f)
+        {
+            Color ink = Color.Lerp(preferred, target, t);
+            float l = Luminance(ink) + 0.05f;
+            if (Mathf.Max(surface, l) / Mathf.Min(surface, l) >= minContrast)
+                return ink;
+        }
+        return target;
+    }
+
     private static float Luminance(Color color) =>
         0.2126f * Mathf.GammaToLinearSpace(color.r) +
         0.7152f * Mathf.GammaToLinearSpace(color.g) +

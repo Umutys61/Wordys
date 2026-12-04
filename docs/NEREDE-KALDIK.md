@@ -3,9 +3,21 @@
 Bu dosya her oturumda güncellenir. Yeni bir oturuma başlarken önce bunu oku.
 Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, yayın adımları: `docs/release-checklist.md`.
 
-_Son güncelleme: 2026-12-03_
+_Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
+
+## 4 Ara (3) · Zincirde bilgisayarın harfleri renkli + temalı mağaza görselleri
+- Umut: bilgisayarın kelimelerinde ilk/son harf görünmüyordu (beyazdı) → yeşil olmalı; mağaza görselleri tek tema olmasın, Neon öne çıksın,
+  bir sayfada 3 tema (tanıtım videosundaki gibi: `umutys-media/src/videos/wordys/ThemesScene.tsx`).
+- `WordChainScreen.AddDuelRow`: iki tarafta da vurgu rengi; yeni `ThemeColors.TintedInk` (3:1, renk tonunu koruyup koyulaştırır/açar).
+  Okyanus'ta turuncu 4,4 kontrastla eskiden oyuncunun harfleri de beyaza düşüyordu; açık temalarda (Aydınlık/Defter/Kalp) siyaha düşüyordu.
+- `ScreenshotTour` mağaza çekimi: sahne başına tema (`UseTheme`, çekim için sahiplik verir, Temalar ekranından önce geri alır):
+  oyun Neon, zincir Klasik, günlük Günbatımı, sandık Uzay, anlam Orman, serbest oyun Çini, ipucu Neon; + aynı tahta Klasik/Kalp/Neon.
+  `compose_store.py themes_trio`: 6. görsel 3 telefon yelpaze (ortada Neon), Temalar listesi yerine.
+- Çekim `Builds/StoreShots-tema/`, taslak `Builds/StoreDraft-1.0.1/` (ozet_tr/ozet_en). Önceki tek temalı taslak `StoreDraft-1.0.1-tek-tema`. UMUT ONAYI BEKLİYOR.
+- Doğrulama: 402/402 test, derleme 0 hata, yerelleştirme 0 hata; çekim hatasız; PC kaydı geri yüklendi (2450). Açık temalardaki koyulaşmış renk ekranda görülmedi.
+- AAB 1.0.1-4 bu düzeltmeyi İÇERMİYOR → görsel onayından sonra AAB kod 5.
 
 ## 4 Ara (2) · RAY düzeltmesi + Klasik zincir kaldırıldı → AAB 1.0.1 kod 4 (commit'li: 3962b2b)
 - Umut: zincirde RAY kabul edilmiyor; Klasik zincir saçma → kaldır; oyunu yayına hazırla.

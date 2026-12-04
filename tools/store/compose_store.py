@@ -72,6 +72,62 @@ def screen(shot_name, title, subtitle, out_name, bg_name="bg-screens-1.png"):
     canvas.convert("RGB").save(OUT / out_name)
 
 
+def phone(shot, sh):
+    """A real screenshot of height sh inside a dark bezel (RGBA, rounded)."""
+    sw = round(shot.width * sh / shot.height)
+    shot = shot.resize((sw, sh), Image.LANCZOS)
+    bez = max(10, sh // 85)
+    pw, ph = sw + bez * 2, sh + bez * 2
+    r = round(pw * 0.11)
+    body = Image.new("RGBA", (pw, ph), (24, 24, 28, 255))
+    ImageDraw.Draw(body).rounded_rectangle((0, 0, pw - 1, ph - 1), r, outline=(70, 72, 80, 255), width=3)
+    body.paste(shot, (bez, bez), rounded_mask((sw, sh), r - bez))
+    out = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    out.paste(body, (0, 0), rounded_mask((pw, ph), r))
+    return out
+
+
+def themes_trio(lang, names, title, subtitle, out_name, bg_name="bg-screens-1.png"):
+    """Three themes side by side like the promo video: Neon in front, the others tilted and dimmed behind."""
+    W, H = 1080, 1920
+    canvas = cover(Image.open(AI / bg_name).convert("RGB"), (W, H)).convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    centered(d, 70, title, font("Baloo2-ExtraBold.ttf", 92), (255, 255, 255), W)
+    centered(d, 190, subtitle, font("Baloo2-Medium.ttf", 50), (205, 214, 210), W)
+
+    label_font = font("Baloo2-ExtraBold.ttf", 44)
+    # (theme key, x centre, angle, height, dim) — back phones first, Neon last so it sits on top.
+    layout = [("klasik", 225, 6, 1080, 0.78), ("kalp", 855, -6, 1080, 0.78), ("neon", 540, 0, 1250, 1.0)]
+    top = 380
+    for key, cx, angle, sh, dim in layout:
+        p = phone(Image.open(SHOTS / shot_file(lang, "1_game_" + key)).convert("RGB"), sh)
+        if dim < 1:
+            rgb = p.convert("RGB").point(lambda v: round(v * dim))
+            p = Image.merge("RGBA", (*rgb.split(), p.getchannel("A")))
+        p = p.rotate(angle, resample=Image.BICUBIC, expand=True)
+        y = top + (1250 - sh) // 2 + (0 if dim == 1 else 30) - (p.height - sh) // 2
+        x = cx - p.width // 2
+        shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        sm = Image.new("RGBA", p.size, (0, 0, 0, 170))
+        shadow.paste(sm, (x + 10, y + 30), p.getchannel("A"))
+        canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(28)))
+        canvas.alpha_composite(p, (x, y))
+
+    # Theme names in pills under the phones.
+    d = ImageDraw.Draw(canvas)
+    for key, cx, _, _, _ in layout:
+        name = names[key]
+        w = d.textlength(name, font=label_font)
+        bx0, by0 = cx - w / 2 - 30, 1745
+        d.rounded_rectangle((bx0, by0, bx0 + w + 60, by0 + 78), 39,
+                            fill=(46, 204, 140, 255) if key == "neon" else (30, 32, 40, 235),
+                            outline=(255, 255, 255, 60), width=2)
+        d.text((cx, by0 + 39), name, font=label_font, fill=(255, 255, 255), anchor="mm")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    canvas.convert("RGB").save(OUT / out_name)
+
+
 def tile(size, color, letter, f):
     t = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(t)
@@ -119,12 +175,20 @@ CAPTIONS = [
 ]
 
 
+TRIO_NAMES = {"tr": {"klasik": "Klasik", "neon": "Neon", "kalp": "Pembe Kalp"},
+              "en": {"klasik": "Classic", "neon": "Neon", "kalp": "Sweetheart"}}
+
+
 def shot_file(lang, key):
     return next(p.name for p in SHOTS.glob(f"*_{lang}_{key}.png"))
 
 
 if __name__ == "__main__":
     for i, (key, tr_t, tr_s, en_t, en_s) in enumerate(CAPTIONS, 1):
+        if key == "6_themes":  # three themed boards instead of the theme list
+            themes_trio("tr", TRIO_NAMES["tr"], tr_t, tr_s, f"tr_{i:02d}.png")
+            themes_trio("en", TRIO_NAMES["en"], en_t, en_s, f"en_{i:02d}.png")
+            continue
         screen(shot_file("tr", key), tr_t, tr_s, f"tr_{i:02d}.png")
         screen(shot_file("en", key), en_t, en_s, f"en_{i:02d}.png")
     feature("Kelime Bulmaca", "feature_tr.png")

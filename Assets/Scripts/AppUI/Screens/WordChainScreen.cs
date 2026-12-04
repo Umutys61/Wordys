@@ -555,8 +555,8 @@ public sealed class WordChainScreen : ScreenBase
         UIKit.Size(chip, height: 66);
         var theme = ThemeColors.Theme;
         Color face = ThemeColors.Get(computer ? "surfaceAlt" : "surface");
-        string ink = ColorUtility.ToHtmlStringRGB(ThemeColors.ReadableInk(face,
-            ThemeColors.Get(computer ? OpponentRole : "accent"), theme));
+        // Bağlantı harfleri iki tarafta da vurgu renginde: zincirin nereden sürdüğü görünsün ; açık temalarda ton koyulaşır.
+        string ink = ColorUtility.ToHtmlStringRGB(ThemeColors.TintedInk(face, ThemeColors.Get("accent"), theme));
         string last = $"<color=#{ink}>{word[word.Length - 1]}</color>";
         string display = word.Length == 1 ? last : linked
             ? $"<color=#{ink}>{word[0]}</color>{word.Substring(1, word.Length - 2)}{last}"

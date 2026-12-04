@@ -356,7 +356,7 @@ public class ScreenshotTour : MonoBehaviour
 
     /// <summary>
     /// Play Store screenshots, the eight scenes of docs/gorevler/sohbet-02 in order, in Turkish then English,
-    /// Klasik theme, from a tidy save (no first-launch guide, no pop-ups opening by themselves).
+    /// a mix of themes (Neon first), from a tidy save (no first-launch guide, no pop-ups opening by themselves).
     /// </summary>
     private IEnumerator StoreShots()
     {
@@ -415,9 +415,18 @@ public class ScreenshotTour : MonoBehaviour
             round.Grid.AddLetter(target[0]);
             round.Grid.AddLetter(target[1]);
             yield return Wait(0.4f);
+            // The same board in three themes for the "Play your way" picture (tiles re-skin live).
+            foreach (var theme in new[] { "klasik", "kalp", "neon" })
+            {
+                UseTheme(theme);
+                yield return Wait(0.8f);
+                yield return Shot(code + "_1_game_" + theme);
+            }
             yield return Shot(code + "_1_game");
 
             // 4 · Meanings: win the round; the result shows the meaning and "added to My words".
+            UseTheme("orman");
+            yield return Wait(0.6f);
             round.Grid.RemoveLetter();
             round.Grid.RemoveLetter();
             yield return Type(round.Grid, target);
@@ -426,6 +435,7 @@ public class ScreenshotTour : MonoBehaviour
             ui.Popups.CloseAll();
 
             // 8 · Hints: the next level, one scored row, letters ruled out and one revealed.
+            UseTheme("neon");
             ui.Show(AppScreen.Home);
             yield return Wait(0.4f);
             ui.Popups.CloseAll();
@@ -448,6 +458,7 @@ public class ScreenshotTour : MonoBehaviour
             data.Coins = 2450;
 
             // 2 · Daily word with the streak.
+            UseTheme("gunbatimi");
             ui.Show(AppScreen.Home);
             yield return Wait(0.6f);
             ui.Popups.CloseAll();
@@ -457,6 +468,8 @@ public class ScreenshotTour : MonoBehaviour
             ui.Popups.CloseAll();
 
             // 3 · Journey: the chapter chest opening.
+            UseTheme("uzay");
+            yield return Wait(0.6f);
             ui.Popups.Show<ChestPopup>(p => p.Setup(Wordys.Core.Chests.ForChapter(2), 2));
             yield return Wait(0.8f);
             FindFirstObjectByType<ChestPopup>().OnBack();
@@ -465,6 +478,7 @@ public class ScreenshotTour : MonoBehaviour
             ui.Popups.CloseAll();
 
             // 5 · Weekly quests: one quest ready, one half way.
+            UseTheme("klasik");
             var quests = data.Quests;
             quests.Week = 0;
             Wordys.Core.WeeklyQuests.EnsureWeek(quests, DateTime.Now, Wordys.Core.QuestRewards.HighestLevel(data));
@@ -479,12 +493,17 @@ public class ScreenshotTour : MonoBehaviour
             yield return Shot(code + "_5_weekly");
             ui.Popups.CloseAll();
 
-            // 6 · Themes.
+            // 6 · Themes: the player's own list, so the themes granted for the shots go back first.
+            UseTheme("klasik");
+            foreach (var granted in grantedThemes)
+                data.Themes.Owned.Remove(granted);
+            grantedThemes.Clear();
             ui.Show(AppScreen.Themes);
             yield return Wait(0.8f);
             yield return Shot(code + "_6_themes");
 
             // 7 · Free play.
+            UseTheme("cini");
             ui.Show(AppScreen.Home);
             yield return Wait(0.6f);
             ui.Popups.CloseAll();
@@ -494,6 +513,7 @@ public class ScreenshotTour : MonoBehaviour
             ui.Popups.CloseAll();
 
             // 9 · Word Chain: a match against the computer, a few moves in.
+            UseTheme("klasik");
             UnityEngine.Random.InitState(lang == Wordys.Core.GameLanguage.English ? 11 : 7); // same starter word every run
             WordChainScreen.Open(Wordys.Core.WordChainMode.Versus);
             yield return Wait(1.2f);
@@ -526,6 +546,7 @@ public class ScreenshotTour : MonoBehaviour
             ui.Popups.CloseAll();
 
             // My words (alternative for 4 if the result shot is too busy).
+            UseTheme("klasik");
             ui.Show(AppScreen.Stats);
             yield return Wait(0.4f);
             PressSegment(4);
@@ -534,11 +555,28 @@ public class ScreenshotTour : MonoBehaviour
             PressSegment(0);
         }
 
+        foreach (var granted in grantedThemes)
+            data.Themes.Owned.Remove(granted);
+        ThemeManager.Instance.Apply("klasik");
         ThemeManager.Instance.EndPreview();
         GameSettings.Language = Wordys.Core.GameLanguage.Turkish;
         File.WriteAllText(Path.Combine(folder, "errors.txt"), errors.Length == 0 ? "no errors" : errors.ToString());
         yield return Wait(0.5f);
         Application.Quit();
+    }
+
+    private readonly System.Collections.Generic.List<string> grantedThemes = new System.Collections.Generic.List<string>();
+
+    /// <summary>Select a theme for a store scene, owning it for the shot (taken back before the Themes screen and at the end).</summary>
+    private void UseTheme(string id)
+    {
+        var owned = SaveStore.Instance.Data.Themes.Owned;
+        if (!ThemeManager.Instance.Catalog.IsOwned(SaveStore.Instance.Data, id))
+        {
+            owned.Add(id);
+            grantedThemes.Add(id);
+        }
+        ThemeManager.Instance.Apply(id);
     }
 
     private static T Private<T>(object target, string name) =>
