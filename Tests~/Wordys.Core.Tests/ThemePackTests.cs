@@ -48,19 +48,19 @@ namespace Wordys.Core.Tests
         [Test]
         public void ExtraThemes_ForCoins()
         {
-            Assert.That((Theme("aydinlik").UnlockType, Theme("aydinlik").CoinPrice), Is.EqualTo(("coins", 1000)));
-            Assert.That((Theme("harf").UnlockType, Theme("harf").CoinPrice), Is.EqualTo(("coins", 2500)));
-            Assert.That((Theme("gunbatimi").UnlockType, Theme("gunbatimi").CoinPrice), Is.EqualTo(("coins", 4500)));
+            Assert.That((Theme("aydinlik").UnlockType, Theme("aydinlik").CoinPrice), Is.EqualTo(("coins", 400)));
+            Assert.That((Theme("harf").UnlockType, Theme("harf").CoinPrice), Is.EqualTo(("coins", 1000)));
+            Assert.That((Theme("gunbatimi").UnlockType, Theme("gunbatimi").CoinPrice), Is.EqualTo(("coins", 1800)));
         }
 
         [Test]
         public void NewThemes_UnlockAsAgreed()
         {
-            Assert.That((Theme("defter").UnlockType, Theme("defter").CoinPrice), Is.EqualTo(("coins", 2000)));
+            Assert.That((Theme("defter").UnlockType, Theme("defter").CoinPrice), Is.EqualTo(("coins", 800)));
             Assert.That((Theme("okyanus").UnlockType, Theme("okyanus").UnlockChapter), Is.EqualTo(("chapter", 8)));
-            Assert.That((Theme("uzay").UnlockType, Theme("uzay").CoinPrice), Is.EqualTo(("coins", 6000)));
+            Assert.That((Theme("uzay").UnlockType, Theme("uzay").CoinPrice), Is.EqualTo(("coins", 2400)));
             var cini = Theme("cini");
-            Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 12000, "theme_cini")));
+            Assert.That((cini.UnlockType, cini.CoinPrice, cini.ProductId), Is.EqualTo(("premium", 6000, "theme_cini")));
         }
 
         [Test]
@@ -68,7 +68,7 @@ namespace Wordys.Core.Tests
         {
             var theme = new ThemeCatalog(All()).ThemeForProduct("theme_kalp");
             Assert.That(theme, Is.Not.Null);
-            Assert.That((theme.Id, theme.UnlockType, theme.CoinPrice), Is.EqualTo(("kalp", "premium", 12000)));
+            Assert.That((theme.Id, theme.UnlockType, theme.CoinPrice), Is.EqualTo(("kalp", "premium", 6000)));
             Assert.That((theme.Decor, theme.WinEffect), Is.EqualTo(("hearts", "hearts")));
             foreach (var role in new[] { "tileCorrect", "tileWrongPlace", "tileAbsent" })
                 Assert.That(Contrast(theme.Color("tileText"), Face(theme, role)), Is.GreaterThanOrEqualTo(4.5), role);

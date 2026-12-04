@@ -1,7 +1,7 @@
 {
   "id": "aydinlik",
   "names": { "tr": "Aydınlık", "en": "Daylight" },
-  "unlock": { "type": "coins", "coins": 1000 },
+  "unlock": { "type": "coins", "coins": 400 },
   "colors": {
     "background": "#FBF4E6", "surface": "#FFFFFF", "surfaceAlt": "#F1E8D8",
     "textPrimary": "#2D2A24", "textSecondary": "#7A705E",

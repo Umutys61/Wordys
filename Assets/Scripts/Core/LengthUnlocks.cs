@@ -10,7 +10,7 @@ namespace Wordys.Core
         // so it is not congratulated for them again.
         private const int OldFive = 31, OldSix = 101, OldSeven = 251;
 
-        public static int Reward(int length) => length switch { 5 => 100, 6 => 150, 7 => 200, _ => 0 };
+        public static int Reward(int length) => length switch { 5 => 30, 6 => 40, 7 => 50, _ => 0 };
 
         /// <summary>The length to celebrate now, or 0. Fills CelebratedLength for saves made before it existed.</summary>
         public static int Pending(JourneyState j)

@@ -81,11 +81,11 @@ namespace Wordys.Core.Tests
             Assert.That(orman.UnlockChapter, Is.EqualTo(4));
             var neon = ThemeParser.Parse(ThemeJson("neon"));
             Assert.That(neon.UnlockType, Is.EqualTo("premium"));
-            Assert.That(neon.CoinPrice, Is.EqualTo(12000));
+            Assert.That(neon.CoinPrice, Is.EqualTo(6000));
             Assert.That(neon.ProductId, Is.EqualTo("theme_neon"));
             var gece = ThemeParser.Parse(ThemeJson("gece"));
             Assert.That(gece.UnlockType, Is.EqualTo("coins"));
-            Assert.That(gece.CoinPrice, Is.EqualTo(3500));
+            Assert.That(gece.CoinPrice, Is.EqualTo(1400));
             Assert.That(gece.Decor, Is.EqualTo("night"));
         }
 
@@ -96,7 +96,7 @@ namespace Wordys.Core.Tests
         [Test]
         public void CoinTheme_BuyWithCoins()
         {
-            var d = new SaveData { Coins = 3500 };
+            var d = new SaveData { Coins = 1400 };
             Assert.That(Shipped().BuyWithCoins(d, "gece"), Is.True);
             Assert.That(d.Coins, Is.EqualTo(0));
             Assert.That(d.Themes.Owned, Does.Contain("gece"));
@@ -136,7 +136,7 @@ namespace Wordys.Core.Tests
         public void BuyWithCoins_DeductsAndOwns()
         {
             var cat = Shipped();
-            var d = new SaveData { Coins = 12000 };
+            var d = new SaveData { Coins = 6000 };
             Assert.That(cat.CanBuyWithCoins(d, "neon"), Is.True);
             Assert.That(cat.BuyWithCoins(d, "neon"), Is.True);
             Assert.That(d.Coins, Is.EqualTo(0));
@@ -147,9 +147,9 @@ namespace Wordys.Core.Tests
         [Test]
         public void BuyWithCoins_NotEnough_ReturnsFalse()
         {
-            var d = new SaveData { Coins = 11999 };
+            var d = new SaveData { Coins = 5999 };
             Assert.That(Shipped().BuyWithCoins(d, "neon"), Is.False);
-            Assert.That(d.Coins, Is.EqualTo(11999));
+            Assert.That(d.Coins, Is.EqualTo(5999));
         }
 
         [Test]

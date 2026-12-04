@@ -1,7 +1,7 @@
 {
   "id": "neon",
   "names": { "tr": "Neon", "en": "Neon" },
-  "unlock": { "type": "premium", "coins": 12000, "productId": "theme_neon" },
+  "unlock": { "type": "premium", "coins": 6000, "productId": "theme_neon" },
   "colors": {
     "background": "#0B0614", "surface": "#150B24", "surfaceAlt": "#22143A",
     "textPrimary": "#F5E9FF", "textSecondary": "#A898C8",

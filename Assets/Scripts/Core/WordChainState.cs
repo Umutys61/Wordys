@@ -13,7 +13,7 @@ namespace Wordys.Core
 
     public sealed class WordChainState
     {
-        public const int DailyCoinLimit = 120;
+        public const int DailyCoinLimit = 60;
         public WordChainMode LastMode;
         public int VersusWins, VersusLosses, CompletedChains, LongestPlayerChain;
         public int? DailyDay, RewardDay;
@@ -83,10 +83,10 @@ namespace Wordys.Core
             bool record = state.Record(language, mode, round.Score, round.Words.Count);
             int wanted = mode switch
             {
-                WordChainMode.Classic => round.Complete && !round.Blocked ? 15 : 0,
-                WordChainMode.Versus => round.WonVersus ? 25 : 0,
-                WordChainMode.Daily => round.Seconds <= 0 && links > 0 ? 30 : 0,
-                _ => Math.Min(40, round.Score / 10)
+                WordChainMode.Classic => round.Complete && !round.Blocked ? 7 : 0,
+                WordChainMode.Versus => round.WonVersus ? 12 : 0,
+                WordChainMode.Daily => round.Seconds <= 0 && links > 0 ? 15 : 0,
+                _ => Math.Min(20, round.Score / 20)
             };
             int day = DailyWord.DayNumber(now);
             if (!state.RewardDay.HasValue || day > state.RewardDay.Value)

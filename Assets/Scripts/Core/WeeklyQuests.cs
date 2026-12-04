@@ -68,22 +68,22 @@ namespace Wordys.Core
     public static class WeeklyQuests
     {
         public const int QuestsPerWeek = 3;
-        public const int ChestCoins = 300;
+        public const int ChestCoins = 80;
         public const int ChestHints = 1;
         private const long TicksPerWeek = 7 * TimeSpan.TicksPerDay;
         private static readonly int LastWeek = WeekNumber(DateTime.MaxValue);
 
         public static readonly IReadOnlyList<QuestDef> Pool = Array.AsReadOnly(new[]
         {
-            new QuestDef("win_levels", 15, 150, (e, _) => e == QuestEvent.LevelWon),
-            new QuestDef("win_hard", 3, 200, (e, ctx) => e == QuestEvent.LevelWon && ctx.Hard),
-            new QuestDef("daily_solve", 5, 200, (e, _) => e == QuestEvent.DailySolved),
-            new QuestDef("no_hint", 8, 200, (e, ctx) => e == QuestEvent.LevelWon && !ctx.UsedHint),
-            new QuestDef("fast_win", 3, 150, (e, ctx) => IsWin(e) && ctx.Guesses >= 1 && ctx.Guesses <= 3),
-            new QuestDef("free_play", 5, 150, (e, _) => e == QuestEvent.FreePlayWon),
-            new QuestDef("long_word", 5, 200, (e, ctx) => IsWin(e) && ctx.WordLength >= 6, LevelRules.SixLetterUnlock),
-            new QuestDef("streak_days", 4, 150, (e, _) => e == QuestEvent.DayPlayed),
-            new QuestDef("chain_links", 25, 150, (e, _) => e == QuestEvent.ChainLinks)
+            new QuestDef("win_levels", 15, 40, (e, _) => e == QuestEvent.LevelWon),
+            new QuestDef("win_hard", 3, 50, (e, ctx) => e == QuestEvent.LevelWon && ctx.Hard),
+            new QuestDef("daily_solve", 5, 50, (e, _) => e == QuestEvent.DailySolved),
+            new QuestDef("no_hint", 8, 50, (e, ctx) => e == QuestEvent.LevelWon && !ctx.UsedHint),
+            new QuestDef("fast_win", 3, 40, (e, ctx) => IsWin(e) && ctx.Guesses >= 1 && ctx.Guesses <= 3),
+            new QuestDef("free_play", 5, 40, (e, _) => e == QuestEvent.FreePlayWon),
+            new QuestDef("long_word", 5, 50, (e, ctx) => IsWin(e) && ctx.WordLength >= 6, LevelRules.SixLetterUnlock),
+            new QuestDef("streak_days", 4, 40, (e, _) => e == QuestEvent.DayPlayed),
+            new QuestDef("chain_links", 25, 40, (e, _) => e == QuestEvent.ChainLinks)
         });
 
         /// <summary>A continuous week number from Monday 0001-01-01. Zero denotes a fresh save.</summary>

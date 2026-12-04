@@ -19,9 +19,9 @@ namespace Wordys.Core
     {
         public static readonly IReadOnlyList<CoinPack> All = new[]
         {
-            new CoinPack { ProductId = "coins_1000", Coins = 1000 },
-            new CoinPack { ProductId = "coins_3000", Coins = 3000, Ribbon = "pack_popular" },
-            new CoinPack { ProductId = "coins_8000", Coins = 8000, Ribbon = "pack_best" },
+            new CoinPack { ProductId = "coins_1000", Coins = 400 },
+            new CoinPack { ProductId = "coins_3000", Coins = 1200, Ribbon = "pack_popular" },
+            new CoinPack { ProductId = "coins_8000", Coins = 3500, Ribbon = "pack_best" },
         };
 
         public static bool IsPack(string productId) => Get(productId) != null;
