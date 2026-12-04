@@ -7,6 +7,12 @@ _Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara (4) · Mağaza görselleri onaylandı → AAB 1.0.1 kod 5
+- Umut `Builds/StoreDraft-1.0.1/` görsellerini onayladı.
+- ✅ AAB `Builds/Wordys-1.0.1-5.aab` (`6b571d2`, yayın denetimi 15 TAMAM / 0 HATA). Kod 4 yerine bunu yükle. Telefonda denenmedi.
+- Umut Play'de: kapalı test (Alpha) sürümü 1.0.1 (kod 5; taslaktaki kod 2 paketi çıkarılacaktı), Türkiye, "Wordys test" listesi; onaylı görselleri mağaza girişine yükledi.
+- Sırada (Umut): Yayın özetinde incelemeye gönderimi kontrol et, onaydan sonra katılım bağlantısını testçilere yolla, telefonda zincir/reklam/satın alma, kapalı test 12 kişi × 14 gün, üretimden önce yasal adres.
+
 ## 4 Ara (3) · Zincirde bilgisayarın harfleri renkli + temalı mağaza görselleri
 - Umut: bilgisayarın kelimelerinde ilk/son harf görünmüyordu (beyazdı) → yeşil olmalı; mağaza görselleri tek tema olmasın, Neon öne çıksın,
   bir sayfada 3 tema (tanıtım videosundaki gibi: `umutys-media/src/videos/wordys/ThemesScene.tsx`).
