@@ -50,7 +50,7 @@ namespace Wordys.Core.Tests
         }
 
         [Test]
-        public void ClaimChestGives300CoinsAndOneHint()
+        public void ClaimChestGives80CoinsAndOneHint()
         {
             var d = NewSave();
             Assert.That(QuestRewards.ClaimChest(d, Monday), Is.Null, "not ready before the quests");
@@ -61,12 +61,12 @@ namespace Wordys.Core.Tests
             var chest = QuestRewards.ClaimChest(d, Monday);
 
             Assert.That(chest, Is.Not.Null);
-            Assert.That(chest.Coins, Is.EqualTo(300));
+            Assert.That(chest.Coins, Is.EqualTo(80));
             Assert.That(chest.HintTokens, Is.EqualTo(1));
-            Assert.That(d.Coins, Is.EqualTo(coins + 300));
+            Assert.That(d.Coins, Is.EqualTo(coins + 80));
             Assert.That(d.HintTokens, Is.EqualTo(hints + 1));
             Assert.That(QuestRewards.ClaimChest(d, Monday), Is.Null);
-            Assert.That(d.Coins, Is.EqualTo(coins + 300));
+            Assert.That(d.Coins, Is.EqualTo(coins + 80));
         }
 
         [Test]

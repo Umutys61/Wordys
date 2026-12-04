@@ -10,7 +10,7 @@ namespace Wordys.Core.Tests
         public void ThreePacks_AsAgreed()
         {
             Assert.That(CoinPacks.All.Select(p => (p.ProductId, p.Coins)),
-                Is.EqualTo(new[] { ("coins_1000", 1000), ("coins_3000", 3000), ("coins_8000", 8000) }));
+                Is.EqualTo(new[] { ("coins_1000", 400), ("coins_3000", 1200), ("coins_8000", 3500) }));
             Assert.That(CoinPacks.IsPack("coins_3000"), Is.True);
             Assert.That(CoinPacks.IsPack("theme_neon"), Is.False);
         }
@@ -21,9 +21,9 @@ namespace Wordys.Core.Tests
             var d = new SaveData().Repair();
             Assert.That(Entitlements.Apply(d, null, "coins_1000"), Is.True);
             Assert.That(Entitlements.Apply(d, null, "coins_1000"), Is.True);
-            Assert.That(d.Coins, Is.EqualTo(2000));
+            Assert.That(d.Coins, Is.EqualTo(800));
             Entitlements.Apply(d, null, "coins_8000");
-            Assert.That(d.Coins, Is.EqualTo(10000));
+            Assert.That(d.Coins, Is.EqualTo(4300));
         }
 
         [Test]

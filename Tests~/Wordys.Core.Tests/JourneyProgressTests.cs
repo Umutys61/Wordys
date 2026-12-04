@@ -26,8 +26,8 @@ namespace Wordys.Core.Tests
 
             var j = d.Journey(Tr);
             Assert.That(j.Level, Is.EqualTo(2));
-            Assert.That(outcome.Coins, Is.EqualTo(35));
-            Assert.That(d.Coins, Is.EqualTo(35));
+            Assert.That(outcome.Coins, Is.EqualTo(10));
+            Assert.That(d.Coins, Is.EqualTo(10));
             Assert.That(j.Used(4), Does.Contain("KEDİ"));
             Assert.That(j.CurrentWord, Is.Null);
             Assert.That(j.Streak, Is.EqualTo(1));
@@ -128,7 +128,7 @@ namespace Wordys.Core.Tests
             var outcome = JourneyProgress.ApplyWin(d, Tr, LevelRules.Get(2), "KEDİ", 7, C);
             Assert.That(d.Journey(Tr).GuessDistribution[5], Is.Zero);
             Assert.That(d.Journey(Tr).GuessDistribution[6], Is.EqualTo(1));
-            Assert.That(outcome.Coins, Is.EqualTo(10));
+            Assert.That(outcome.Coins, Is.EqualTo(5));
         }
     }
 }

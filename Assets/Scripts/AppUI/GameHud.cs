@@ -193,10 +193,9 @@ public class GameHud : ScreenBase
             return;
 
         int tokens = data.HintTokens;
-        var economy = game.Economy;
-        // With hint tokens the button says how many are left; otherwise "Reveal [coin] 50".
-        SetHintLabel(revealButton, revealPrice, tokens, "hint_reveal_token", "hint_reveal_name", economy.HintRevealCost);
-        SetHintLabel(eliminateButton, eliminatePrice, tokens, "hint_eliminate_token", "hint_eliminate_name", economy.HintEliminateCost);
+        // With hint tokens the button says how many are left; otherwise "Reveal [coin] price".
+        SetHintLabel(revealButton, revealPrice, tokens, "hint_reveal_token", "hint_reveal_name", game.RevealCost);
+        SetHintLabel(eliminateButton, eliminatePrice, tokens, "hint_eliminate_token", "hint_eliminate_name", game.EliminateCost);
         eliminateButton.interactable = hints == null || hints.CanEliminate();
         RefreshRewardedHint();
     }
@@ -278,6 +277,7 @@ public class GameHud : ScreenBase
             return;
         }
         Report(result);
+        Refresh();
     }
 
     private void OnEliminate()

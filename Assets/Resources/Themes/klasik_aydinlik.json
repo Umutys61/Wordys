@@ -1,0 +1,21 @@
+{
+  "id": "klasik_aydinlik",
+  "names": { "tr": "Klasik Aydınlık", "en": "Classic Light" },
+  "unlock": { "type": "free" },
+  "colors": {
+    "background": "#F7FBF9", "surface": "#FFFFFF", "surfaceAlt": "#E6F2EC",
+    "textPrimary": "#0E2219", "textSecondary": "#4A6156",
+    "accent": "#0D8355", "accentText": "#FFFFFF", "coin": "#D99A0B", "danger": "#D32F45",
+    "tileEmpty": "#FFFFFF", "tileBorder": "#CFE0D7", "tileFilledBorder": "#6F8C7E", "tileText": "#0A1F15",
+    "tileCorrect": "#35C185", "tileWrongPlace": "#F7AE2E", "tileAbsent": "#C2CEC8",
+    "keyDefault": "#FFFFFF", "keyText": "#14291F", "keyDisabled": "#DCE6E1"
+  },
+  "tile": { "shape": "rounded", "radius": 0.22, "empty": "outline" },
+  "background": { "type": "solid" },
+  "decor": "none",
+  "winEffect": "confetti",
+  "sounds": "soft",
+  "buttons": { "style": "rim", "face": "flat", "darken": 0, "rimColor": "dark", "glow": 0.25, "innerGlow": 0, "text": "none", "tintText": false },
+  "keys": { "style": "flat", "radius": 0.24, "rimWidth": 1.5, "rimColor": "#BFD6CA" },
+  "tiles": { "style": "flat", "radius": 0.22 }
+}

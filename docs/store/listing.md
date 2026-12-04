@@ -22,7 +22,7 @@ NELER VAR?
 • Günün Kelimesi: herkes için aynı kelime. Sonucunu arkadaşlarınla paylaş!
 • Oyun Modları: açtığın kelime uzunluklarında sınırsız Serbest Oyun ve son harften devam ettiğin Kelime Zinciri.
 • İki ipucu: harf göster veya yanlış harfleri ele.
-• 12 tema: Klasik'ten parlayan Neon'a, Çini'den Uzay'a. Oyunun görünümünü sen seç.
+• 13 tema: Klasik'ten parlayan Neon'a, Çini'den Uzay'a. Oyunun görünümünü sen seç.
 • Haftalık görevler: her hafta yeni görevler ve hafta sandığı.
 • Sözlüğüm: bulduğun kelimeler anlamlarıyla birlikte kendi sözlüğünde.
 • Türkçe ve İngilizce: her dilin kendi yolculuğu.
@@ -49,7 +49,7 @@ WHAT'S INSIDE
 • Daily Word: the same word for everyone. Share your result with friends!
 • Game Modes: unlimited Free Play in the word lengths you have unlocked, and Word Chain, where each word starts with the last letter of the one before.
 • Two hints: reveal a letter or eliminate wrong letters.
-• 12 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
+• 13 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
 • Weekly quests: new goals every week and a weekly chest.
 • My words: every word you find, with its meaning, in your own dictionary.
 • English and Turkish: each language has its own journey.
@@ -76,6 +76,6 @@ Kaynak: ChatGPT (S2 kartı) önerileri; Türkçe başlıklar cümle düzeninde, 
 | 3 | Kelime yolculuğuna çık | Seviyeleri geç, bölüm sandıklarını aç | Your Word Journey | Complete levels and unlock chapter chests |
 | 4 | Her kelime bir keşif | Anlamları öğren, kendi sözlüğünü oluştur | Discover New Words | Learn meanings and build your own dictionary |
 | 5 | Haftalık görevleri tamamla | Her pazartesi 3 yeni görev ve bir sandık | Weekly Challenges | Three new tasks every Monday, plus rewards |
-| 6 | Tarzını sen seç | 12 farklı temayla oyununu kişiselleştir | Play Your Way | Make the game yours with 12 themes |
+| 6 | Tarzını sen seç | 13 farklı temayla oyununu kişiselleştir | Play Your Way | Make the game yours with 13 themes |
 | 7 | Zorluğunu sen seç | Açtığın uzunluklarda sınırsız oyun | Choose Your Challenge | Unlimited games in every length you unlock |
 | 8 | Takıldığında ipucu al | Harf göster, harf ele, tahminini güçlendir | A Little Help | Reveal or eliminate letters to keep going |

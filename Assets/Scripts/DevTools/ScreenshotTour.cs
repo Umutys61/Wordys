@@ -240,13 +240,13 @@ public class ScreenshotTour : MonoBehaviour
         // Themes: preview Orman and Neon on the home screen.
         ui.Popups.CloseAll();
         ui.Show(AppScreen.Home);
-        foreach (var theme in new[] { "aydinlik", "defter", "harf", "orman", "okyanus", "gece", "gunbatimi", "uzay", "neon", "cini", "kalp" })
+        foreach (var theme in new[] { "klasik_aydinlik", "aydinlik", "defter", "harf", "orman", "okyanus", "gece", "gunbatimi", "uzay", "neon", "cini", "kalp" })
         {
             ThemeManager.Instance.Preview(theme);
             yield return Wait(1f);
             yield return Shot("home_" + theme);
         }
-        foreach (var theme in new[] { "aydinlik", "defter", "harf", "orman", "okyanus", "gece", "gunbatimi", "uzay", "neon", "cini", "kalp" })
+        foreach (var theme in new[] { "klasik_aydinlik", "aydinlik", "defter", "harf", "orman", "okyanus", "gece", "gunbatimi", "uzay", "neon", "cini", "kalp" })
         {
             ThemeManager.Instance.Preview(theme);
             // A fresh board each time (the tour's own save), so guesses never pile up into a lost round.

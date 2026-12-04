@@ -23,7 +23,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
   - `remove_ads` — Reklamları Kaldır / Remove Ads — temel fiyat ≈ 2,99 USD
   - `theme_neon` — Neon Teması / Neon Theme — temel fiyat ≈ 1,99 USD
   - `theme_cini` — Çini Teması / Iznik Tile Theme — temel fiyat ≈ 1,99 USD
-  - `starter_pack` — Başlangıç Paketi / Starter Pack — temel fiyat ≈ 2,99 USD (tek seferlik: Reklamsız + 2000 altın +
+  - `starter_pack` — Başlangıç Paketi / Starter Pack — temel fiyat ≈ 2,99 USD (tek seferlik: Reklamsız + 800 altın (4 Ara 2026; Play metni güncellenecek) +
     Yıldızlı Gece teması; oyunda yalnızca ilk 72 saat görünür). Kod 1.0 Sprint 1'de eklenecek.
   - Altın paketleri (**tüketilebilir / consumable** olarak oluştur): `coins_1000` ≈ 0,99 USD · `coins_3000` ≈ 2,49 USD · `coins_8000` ≈ 4,99 USD
   - Ülke fiyatlarını **elle** düşür (Türkiye ve düşük alım gücü olan ülkeler); otomatik kura bırakma.

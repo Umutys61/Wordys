@@ -1,7 +1,7 @@
 {
   "id": "kalp",
   "names": { "tr": "Pembe Kalp", "en": "Sweetheart" },
-  "unlock": { "type": "premium", "coins": 12000, "productId": "theme_kalp" },
+  "unlock": { "type": "premium", "coins": 6000, "productId": "theme_kalp" },
   "colors": {
     "background": "#FFF0F5", "surface": "#FFFAFC", "surfaceAlt": "#F9DFE9",
     "textPrimary": "#360F24", "textSecondary": "#733950",

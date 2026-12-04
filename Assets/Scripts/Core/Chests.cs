@@ -24,7 +24,7 @@ namespace Wordys.Core
         {
             return new ChestContent
             {
-                Coins = 100 + (chapter * 37) % 101,
+                Coins = 40 + (chapter * 37) % 41,
                 HintTokens = chapter % 3 == 0 ? 2 : 1,
                 ThemeId = ChapterThemes.TryGetValue(chapter, out var theme) ? theme : null
             };
@@ -32,7 +32,7 @@ namespace Wordys.Core
 
         public static ChestContent ForLoginDay7()
         {
-            return new ChestContent { Coins = 150, HintTokens = 1 };
+            return new ChestContent { Coins = 60, HintTokens = 1 };
         }
 
         /// <summary>

@@ -43,7 +43,7 @@ namespace Wordys.Core.Tests
             var reloaded = SaveSerializer.Deserialize(saved);
             Assert.That(Entitlements.Deliver(reloaded, catalog, products, transaction, () => false, out bool changed), Is.True);
             Assert.That(changed, Is.False);
-            Assert.That(reloaded.Coins, Is.EqualTo(2040));
+            Assert.That(reloaded.Coins, Is.EqualTo(840));
             Assert.That(reloaded.AdsRemoved, Is.True);
             Assert.That(reloaded.Themes.Owned, Does.Contain("neon"));
         }

@@ -9,15 +9,15 @@ namespace Wordys.Core.Tests
 
         [Test]
         public void LevelWin_FirstTryNormal() =>
-            Assert.That(RewardCalculator.LevelWin(C, 6, 1, false, 1), Is.EqualTo(35));
+            Assert.That(RewardCalculator.LevelWin(C, 6, 1, false, 1), Is.EqualTo(10));
 
         [Test]
         public void LevelWin_LastTry() =>
-            Assert.That(RewardCalculator.LevelWin(C, 6, 6, false, 1), Is.EqualTo(10));
+            Assert.That(RewardCalculator.LevelWin(C, 6, 6, false, 1), Is.EqualTo(5));
 
         [Test]
         public void LevelWin_Hard() =>
-            Assert.That(RewardCalculator.LevelWin(C, 5, 2, true, 1), Is.EqualTo(50));
+            Assert.That(RewardCalculator.LevelWin(C, 5, 2, true, 1), Is.EqualTo(16));
 
         [TestCase(1, 1.0)]
         [TestCase(2, 1.0)]
@@ -32,6 +32,6 @@ namespace Wordys.Core.Tests
 
         [Test]
         public void LevelWin_WithStreak() =>
-            Assert.That(RewardCalculator.LevelWin(C, 6, 3, false, 5), Is.EqualTo(31));
+            Assert.That(RewardCalculator.LevelWin(C, 6, 3, false, 5), Is.EqualTo(10));
     }
 }

@@ -13,8 +13,8 @@ public enum HintResult
 }
 
 /// <summary>
-/// The two hints (spec §7.3): reveal a letter (50) and eliminate three wrong letters (30).
-/// A hint token pays for either one; otherwise coins. Nothing is charged if the hint cannot act.
+/// The two hints (spec §7.3): reveal a letter and eliminate three wrong letters; prices rise within a round
+/// (HintPricing). A hint token pays for either one; otherwise coins. Nothing is charged if the hint cannot act.
 /// </summary>
 public class HintManager : MonoBehaviour
 {
@@ -62,7 +62,7 @@ public class HintManager : MonoBehaviour
         if (gameManager.Mode == PlayMode.ThemeTrial || gridManager.gameEnded || gridManager.IsBusy)
             return HintResult.NotNow;
 
-        int cost = gameManager.Economy.HintRevealCost;
+        int cost = gameManager.RevealCost;
         if (!CanPay(cost))
             return HintResult.NotEnoughCoins;
 
@@ -86,7 +86,7 @@ public class HintManager : MonoBehaviour
         if (picks.Count == 0)
             return HintResult.NothingLeft;
 
-        int cost = gameManager.Economy.HintEliminateCost;
+        int cost = gameManager.EliminateCost;
         if (!CanPay(cost))
             return HintResult.NotEnoughCoins;
 

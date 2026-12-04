@@ -69,7 +69,7 @@ namespace Wordys.Core.Tests
         public void ForChapter_CoinsInRange()
         {
             for (int chapter = 1; chapter <= 200; chapter++)
-                Assert.That(Chests.ForChapter(chapter).Coins, Is.InRange(100, 200));
+                Assert.That(Chests.ForChapter(chapter).Coins, Is.InRange(40, 80));
         }
 
         [Test]
@@ -83,7 +83,7 @@ namespace Wordys.Core.Tests
         public void ForLoginDay7_IsFixed()
         {
             var chest = Chests.ForLoginDay7();
-            Assert.That(chest.Coins, Is.EqualTo(150));
+            Assert.That(chest.Coins, Is.EqualTo(60));
             Assert.That(chest.HintTokens, Is.EqualTo(1));
         }
     }

@@ -65,13 +65,13 @@ namespace Wordys.Core.Tests
             Assert.That(seen, Has.Count.EqualTo(56));
         }
 
-        [TestCase("win_levels", QuestEvent.LevelWon, QuestEvent.FreePlayWon, 15, 150)]
-        [TestCase("win_hard", QuestEvent.LevelWon, QuestEvent.FreePlayWon, 3, 200)]
-        [TestCase("daily_solve", QuestEvent.DailySolved, QuestEvent.LevelWon, 5, 200)]
-        [TestCase("no_hint", QuestEvent.LevelWon, QuestEvent.DailySolved, 8, 200)]
-        [TestCase("fast_win", QuestEvent.FreePlayWon, QuestEvent.DayPlayed, 3, 150)]
-        [TestCase("free_play", QuestEvent.FreePlayWon, QuestEvent.LevelWon, 5, 150)]
-        [TestCase("long_word", QuestEvent.LevelWon, QuestEvent.DayPlayed, 5, 200)]
+        [TestCase("win_levels", QuestEvent.LevelWon, QuestEvent.FreePlayWon, 15, 40)]
+        [TestCase("win_hard", QuestEvent.LevelWon, QuestEvent.FreePlayWon, 3, 50)]
+        [TestCase("daily_solve", QuestEvent.DailySolved, QuestEvent.LevelWon, 5, 50)]
+        [TestCase("no_hint", QuestEvent.LevelWon, QuestEvent.DailySolved, 8, 50)]
+        [TestCase("fast_win", QuestEvent.FreePlayWon, QuestEvent.DayPlayed, 3, 40)]
+        [TestCase("free_play", QuestEvent.FreePlayWon, QuestEvent.LevelWon, 5, 40)]
+        [TestCase("long_word", QuestEvent.LevelWon, QuestEvent.DayPlayed, 5, 50)]
         public void MatchingEventsAdvanceUpToTargetAndRewardIsPaidOnce(
             string id, QuestEvent matching, QuestEvent unrelated, int target, int reward)
         {
@@ -149,7 +149,7 @@ namespace Wordys.Core.Tests
             WeeklyQuests.Record(state, day.AddDays(5), QuestEvent.DayPlayed, default);
             WeeklyQuests.Record(state, day.AddDays(6), QuestEvent.DayPlayed, default);
             Assert.That(state.Entries.Single(entry => entry.Id == id).Progress, Is.EqualTo(4));
-            Assert.That(WeeklyQuests.Claim(state, day.AddDays(6), id), Is.EqualTo(150));
+            Assert.That(WeeklyQuests.Claim(state, day.AddDays(6), id), Is.EqualTo(40));
         }
 
         [Test]
@@ -169,7 +169,7 @@ namespace Wordys.Core.Tests
 
             var chest = WeeklyQuests.ClaimWeekChest(state, sunday);
             Assert.That(chest, Is.Not.Null);
-            Assert.That(chest.Coins, Is.EqualTo(300));
+            Assert.That(chest.Coins, Is.EqualTo(80));
             Assert.That(chest.HintTokens, Is.EqualTo(1));
             Assert.That(chest.ThemeId, Is.Null);
 

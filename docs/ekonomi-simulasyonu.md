@@ -118,3 +118,16 @@ Her hücre ilk / üçüncü altın temasının alındığı günü gösteriyor. 
 306 çekirdek testi geçti. Her süre için tohum 1 ile yapılan iki koşunun çıktısı birebir eşleşti. Sonuçlar tek tohum ve sabit oyuncu profillerine dayanıyor.
 
 **Öneri A.** Kapalı teste mevcut fiyatlarla başlayalım, çünkü ilk tema hafif oyuncuda yalnızca bir gün öne geliyor ve fiyatları %50 artırmak üçüncü temayı 12 gün geciktiriyor.
+
+## 4 Aralık 2026 · İlk yorumlardan sonra sıkı ekonomi
+
+`dotnet run --project Tests~/Wordys.EconomySim -- --days 60 --seed 1` (rakamlar: `superpowers/specs/2026-12-04-yorumlar-ekonomi-acik-tema-design.md`). Yukarıdaki tablolar eski rakamlarladır.
+
+| Profil | İlk gün altını | 60 günde toplam | İlk altın teması (gün) | Uzay (2400) |
+| --- | ---: | ---: | ---: | --- |
+| Hafif (reklamsız) | 126 | 6.411 | 3 | alınmadı |
+| Orta (günde 2 reklam) | 309 | 13.094 | 4 | 59. gün |
+| Ağır | 487 | 24.212 | 7 | alınmadı (altın ipucuna gidiyor) |
+
+Orta oyuncu reklam ikiye katlamaları çıkınca deneme başına yaklaşık 24 altın kazanıyor: 120'lik ipucu yaklaşık 5 bölümde bir.
+İlk gün 309, tasarımdaki 220-280 aralığının biraz üstünde (başarım ve görev ödülleri); kapalı test geri bildirimiyle ayarlanır.

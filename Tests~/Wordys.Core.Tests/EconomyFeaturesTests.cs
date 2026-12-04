@@ -209,10 +209,10 @@ namespace Wordys.Core.Tests
         [Test]
         public void Economy_ReviewNumbers()
         {
-            Assert.That(C.DailyWordWin, Is.EqualTo(50));
-            Assert.That(C.PremiumThemeCoinCost, Is.EqualTo(12000));
+            Assert.That(C.DailyWordWin, Is.EqualTo(25));
+            Assert.That(C.PremiumThemeCoinCost, Is.EqualTo(6000));
             Assert.That((C.StreakShieldCost, C.MaxStreakShields, C.ArchiveDayCost), Is.EqualTo((300, 2, 100)));
-            Assert.That((C.StarterPackCoins, C.StarterPackTheme, C.StarterPackHours), Is.EqualTo((2000, "gece", 72)));
+            Assert.That((C.StarterPackCoins, C.StarterPackTheme, C.StarterPackHours), Is.EqualTo((800, "gece", 72)));
         }
     }
 }

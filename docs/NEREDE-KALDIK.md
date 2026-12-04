@@ -7,6 +7,13 @@ _Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara (5) · İlk yorumlar uygulandı (dal `yorumlar-ekonomi-acik-tema`, main'e ALINMADI)
+- Umut onayladı: geliri sert kıs + fiyatı artır + altın paketleri de dengelensin. Tasarım/plan: `docs/superpowers/{specs,plans}/2026-12-04-yorumlar-ekonomi-acik-tema*.md`.
+- Ödüller kısıldı; ipucu 120/80, aynı turda 2× ve 4×; temalar 400-2400, premium 6000; paketler 400/1200/3500; başlangıç paketi 800.
+- Yeni ücretsiz tema `klasik_aydinlik`. Düzeltme: kayıt onarımı ücretsiz tema seçimini Klasik'e döndürecekti.
+- Doğrulama (PC): 415 test, derleme 0 hata, yerelleştirme 0 hata, ekran turu hatasız, PC kaydı geri yüklendi. İpucu düğmesinde yeni fiyat ekranda görülmedi (turda jeton vardı). Bağımsız inceleme yapılmadı. Telefonda denenmedi.
+- Sırada (Umut): `Builds/KlasikAydinlik/ozet.png` onayı → main'e birleştirme → (istenirse) test APK / AAB. Play Console'da altın paketi + başlangıç paketi metinlerindeki miktarlar; paket ürün görselleri yeniden hazırlanıp onaylanacak. Klavye boyutu beklemede.
+
 ## 4 Ara (4) · Mağaza görselleri onaylandı → AAB 1.0.1 kod 5
 - Umut `Builds/StoreDraft-1.0.1/` görsellerini onayladı.
 - ✅ AAB `Builds/Wordys-1.0.1-5.aab` (`6b571d2`, yayın denetimi 15 TAMAM / 0 HATA). Kod 4 yerine bunu yükle. Telefonda denenmedi.
