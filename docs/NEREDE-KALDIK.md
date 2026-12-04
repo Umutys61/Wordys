@@ -7,7 +7,7 @@ _Son güncelleme: 2026-12-03_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
-## 4 Ara (2) · RAY düzeltmesi + Klasik zincir kaldırıldı (DEVAM EDİYOR, commit'siz)
+## 4 Ara (2) · RAY düzeltmesi + Klasik zincir kaldırıldı → AAB 1.0.1 kod 4 (commit'li: 3962b2b)
 - Umut: zincirde RAY kabul edilmiyor; Klasik zincir saçma → kaldır; oyunu yayına hazırla.
 - Kök neden: Zemberek `abbreviations.dict` "Ray", "Tıp", "Tema"… içeriyor, derleyici bunları her listeden atıyordu.
   `build_wordlists.py`: `TR_ABBREV_OK` (AB AK AR AÇ AŞ UN KAP POS RAM RAY ROM TAB TIP TİM MİT PER DİSK TEMA) → tahmin/zincir kelimesi olur, cevap OLMAZ (cevap listeleri değişmedi).
@@ -15,7 +15,12 @@ _Son güncelleme: 2026-12-03_
 - Klasik: Oyun Modları'ndan çıktı (Süreli | Bilgisayara karşı, altında Sonsuz), İstatistik'te Klasik rekoru gösterilmiyor; enum Core'da duruyor (eski kayıtlar).
   FeatureTour Klasik yerine Sonsuz'a basıyor, ReleaseTour sadece Sonsuz.
 - `docs/store/listing.md` 11 tema → 12 tema. Mağaza görseli 7 (Oyun Modları) "Klasik" gösteriyor → yeniden çekilecek.
-- Sırada: Windows tur derlemesi + FeatureTour/ReleaseTour, mağaza yeniden çekim, commit, AAB 1.0.1 kod 4. PC kaydı yedeği: scratchpad `savebak`.
+- Doğrulama (PC): 402/402 test, derleme 0 hata, yerelleştirme 0 hata; ReleaseTour 2 çalıştırma 58 PASS / 0 FAIL;
+  FeatureTour 3 çalıştırma 52 PASS / 0 FAIL (50.000 altınlı geçici kayıtla; gerçek kayıtta 2450 altın Neon'u alamayınca deneme penceresi açık kalıyor,
+  zincir saati o yüzden duruyor → bilinen tur sınırı, oyun hatası değil). PC kaydı geri yüklendi (2450 altın).
+- Mağaza görselleri yeniden çekildi: `Builds/StoreDraft-1.0.1/` (ozet_tr/ozet_en; 7. görselde Klasik yok). Eski taslak `StoreDraft-1.0.1-eski`. UMUT ONAYI BEKLİYOR.
+- ✅ AAB `Builds/Wordys-1.0.1-4.aab` (15 TAMAM / 0 HATA). Kod 3 yerine bunu yükle. Telefonda denenmedi.
+- Sırada (Umut): görsel onayı → Play'e yükleme (dahili/kapalı test), telefonda zincir/reklam/satın alma, kapalı test 12 kişi × 14 gün, üretimden önce yasal adres.
 
 ## 4 Ara · Açılış ekranı + dil sorusu kaldırıldı (commit'li)
 - Umut kararı: dil sorulmaz, telefonun diliyle başlar, Ayarlar'dan değişir; köşe TR/EN düğmesi yok. `LanguagePopup` silindi.
