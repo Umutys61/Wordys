@@ -8,6 +8,7 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 - [ ] Altın paketi ürün görselleri (`docs/store/final/iap/coins_*.png`) yeni miktarlarla hazırlanır; Umut onayı.
 - [ ] Mağaza açıklaması (13 tema, `docs/store/listing.md`) ve ekran görüntüleri (Klasik Aydınlık, 13 tema yazısı) yenilenir; Umut onayı.
 - [ ] İpucu düğmesindeki yeni fiyat (120 / 240 / 480) telefonda gözle kontrol edilir.
+- [ ] Telefonda: altın yetmiyor penceresinde reklam ve mağaza düğmeleri; yeni kurulumda açık modda Klasik Aydınlık; Büyük klavye.
 
 ## 0. Bir kez karar ver
 - ✅ **Paket adı:** `com.umutys.wordys` (onaylandı 2026-11-28; Firebase ve Play Games ayarları da bu ada bağlı). Play'e ilk AAB yüklenince **asla değişmez**.
