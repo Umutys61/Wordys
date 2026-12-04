@@ -75,6 +75,8 @@ public class ThemeManager : MonoBehaviour
         }
 
         Catalog = new ThemeCatalog(themes);
+        if (SaveStore.Instance != null && StartTheme.Apply(SaveStore.Instance.Data, DeviceTheme.IsLight))
+            SaveStore.Instance.MarkDirty();
         Current = SaveStore.Instance != null ? Catalog.Selected(SaveStore.Instance.Data) : Catalog.Get(ThemeCatalog.DefaultId);
         SfxPlayer.Instance?.SetPreset(Current.SoundPreset);
         MusicPlayer.Instance?.SetPreset(Current.SoundPreset);

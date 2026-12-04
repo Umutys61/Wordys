@@ -66,8 +66,8 @@ public class GameHud : ScreenBase
         UIKit.Top(hintRow, HintRowHeight, BarHeight + 10);
         revealButton = UIKit.Button(hintRow, "", OnReveal, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Bulb);
         eliminateButton = UIKit.Button(hintRow, "", OnEliminate, "surfaceAlt", "textPrimary", BtnSize.Small, Icon.Eraser);
-        revealPrice = UIKit.PriceTag(revealButton, BtnSize.Small, "coin");
-        eliminatePrice = UIKit.PriceTag(eliminateButton, BtnSize.Small, "coin");
+        revealPrice = UIKit.PriceTag(revealButton, BtnSize.Small, "textPrimary");
+        eliminatePrice = UIKit.PriceTag(eliminateButton, BtnSize.Small, "textPrimary");
         freeHintButton = UIKit.Button(hintRow, L.Get("hint_free_ad"), OnFreeHintAd, "coin", "background", BtnSize.Small, Icon.Video);
         foreach (var b in new[] { revealButton, eliminateButton, freeHintButton })
             UIKit.EqualWidth(b);
@@ -276,7 +276,7 @@ public class GameHud : ScreenBase
             Effects.Toast(L.Get("nothing_to_reveal"));
             return;
         }
-        Report(result);
+        Report(result, "hint_reveal", game.RevealCost);
         Refresh();
     }
 
@@ -289,13 +289,27 @@ public class GameHud : ScreenBase
             Effects.Toast(L.Get("nothing_to_eliminate"));
             return;
         }
-        Report(result);
+        Report(result, "hint_eliminate", game.EliminateCost);
         Refresh();
     }
 
-    private static void Report(HintResult result)
+    private void Report(HintResult result, string kind, int cost)
     {
-        if (result == HintResult.NotEnoughCoins)
-            Effects.Toast(L.Get("not_enough_coins"));
+        if (result != HintResult.NotEnoughCoins || AppUI.Instance.Popups.Has<NoCoinsPopup>())
+            return;
+        var data = SaveStore.Instance.Data;
+        Services.Analytics?.Log("hint_no_coins", ("kind", kind), ("cost", cost));
+        AppUI.Instance.Popups.Show<NoCoinsPopup>(p => p.Setup(cost, data.Coins,
+            game.Mode != PlayMode.Daily,
+            !AdPolicy.CanWatchFreeHintAd(game.Economy, data.Ads, DateTime.Now),
+            OnFreeHintAd,
+            () =>
+            {
+                Services.Analytics?.Log("hint_no_coins_shop");
+                AppUI.Instance.Show(AppScreen.Shop);
+            }));
     }
+
+    /// <summary>For the screenshot tour.</summary>
+    public Button RevealButton => revealButton;
 }

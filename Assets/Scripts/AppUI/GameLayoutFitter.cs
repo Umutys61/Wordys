@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Wordys.Core;
 
 /// <summary>
 /// Sizes the scene's grid and keyboard for the actual screen: keys share the full width
@@ -10,8 +11,6 @@ using UnityEngine.UI;
 /// </summary>
 public class GameLayoutFitter : MonoBehaviour
 {
-    private const float SideMargin = 14;
-    private const float KeyGap = 10;
     private const float RowGap = 14;
     private const float BottomMargin = 28;
     private const float GridKeyboardGap = 36;
@@ -63,6 +62,7 @@ public class GameLayoutFitter : MonoBehaviour
             h = h * 31 + Screen.safeArea.GetHashCode();
             h = h * 31 + Mathf.RoundToInt(layout.rect.height);
             h = h * 31 + layoutGroup.padding.top;
+            h = h * 31 + (GameSettings.LargeKeys ? 1 : 0);
             foreach (var row in rows)
                 if (row != null)
                     h = h * 31 + ActiveCount(row);
@@ -87,13 +87,12 @@ public class GameLayoutFitter : MonoBehaviour
             return;
 
         // ---- keyboard: equal letter keys; Enter / Backspace fill what is left of the last row.
-        float rowWidth = width - 2 * SideMargin;
         int maxLetters = 1;
         foreach (var row in rows)
             if (row != null)
                 maxLetters = Mathf.Max(maxLetters, LetterCount(row));
-        float keyWidth = (rowWidth - (maxLetters - 1) * KeyGap) / maxLetters;
-        float keyHeight = Mathf.Clamp(keyWidth * 1.42f, 110f, 150f);
+        var (keyWidth, keyHeight, side, gap) = KeyboardMetrics.Fit(width, maxLetters, GameSettings.LargeKeys);
+        float rowWidth = width - 2 * side;
 
         foreach (var row in rows)
         {
@@ -102,7 +101,7 @@ public class GameLayoutFitter : MonoBehaviour
             var h = row.GetComponent<HorizontalLayoutGroup>();
             if (h != null)
             {
-                h.spacing = KeyGap;
+                h.spacing = gap;
                 h.childForceExpandWidth = false;
                 h.childAlignment = TextAnchor.MiddleCenter;
             }
@@ -111,7 +110,7 @@ public class GameLayoutFitter : MonoBehaviour
             int letters = LetterCount(row);
             int specials = ActiveCount(row) - letters;
             float specialWidth = specials > 0
-                ? Mathf.Max(keyWidth, (rowWidth - letters * keyWidth - (letters + specials - 1) * KeyGap) / specials)
+                ? Mathf.Max(keyWidth, (rowWidth - letters * keyWidth - (letters + specials - 1) * gap) / specials)
                 : keyWidth;
 
             for (int i = 0; i < row.childCount; i++)

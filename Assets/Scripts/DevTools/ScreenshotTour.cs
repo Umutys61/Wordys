@@ -46,6 +46,39 @@ public class ScreenshotTour : MonoBehaviour
             errors.Append('[').Append(type).Append("] ").AppendLine(message).AppendLine(stack);
     }
 
+    /// <summary>The not-enough-coins window and the large keyboard; puts the tour's save back afterwards.</summary>
+    private IEnumerator ComfortTour(AppUI ui, Wordys.Core.SaveData data)
+    {
+        int coins = data.Coins, tokens = data.HintTokens;
+        data.Coins = 45;
+        data.HintTokens = 0;
+        ui.Popups.CloseAll();
+        ui.Show(AppScreen.Home);
+        ui.Menu.OnPlayJourney();
+        yield return Wait(1.5f);
+        yield return Shot("hint_prices");
+        FindFirstObjectByType<GameHud>().RevealButton.onClick.Invoke();
+        yield return Wait(0.8f);
+        yield return Shot("hint_no_coins");
+        ui.Popups.CloseAll();
+        GameSettings.LargeKeys = true;
+        yield return Wait(0.8f);
+        yield return Shot("game_large_keys");
+        ui.Show(AppScreen.Settings);
+        yield return Wait(0.6f);
+        yield return Shot("settings_large_keys");
+        ui.Show(AppScreen.WordChain);
+        yield return Wait(1.5f);
+        yield return Shot("chain_large_keys");
+        ui.Popups.CloseAll();
+        GameSettings.LargeKeys = false;
+        data.Coins = coins;
+        data.HintTokens = tokens;
+        ui.Show(AppScreen.Home);
+        yield return Wait(0.5f);
+        ui.Popups.CloseAll();
+    }
+
     private IEnumerator Start()
     {
         if (store)
@@ -226,6 +259,7 @@ public class ScreenshotTour : MonoBehaviour
         PressSegment(0);
 
         yield return WeeklyQuestsTour(ui, data);
+        yield return ComfortTour(ui, data);
 
         // Home card in a later chapter (name and colour change per chapter).
         var journey = SaveStore.Instance.Data.Journey(Wordys.Core.GameLanguage.Turkish);

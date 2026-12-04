@@ -19,6 +19,20 @@ public static class GameSettings
     private static GameLanguage DeviceLanguage =>
         LanguageInfo.FromSystemLanguage(Application.systemLanguage.ToString());
 
+    public static bool LargeKeys
+    {
+        get => Settings?.LargeKeys == true;
+        set
+        {
+            var s = Settings;
+            if (s == null || s.LargeKeys == value)
+                return;
+            s.LargeKeys = value;
+            SaveStore.Instance.MarkDirty();
+            OnSettingsChanged?.Invoke();
+        }
+    }
+
     public static GameLanguage Language
     {
         get

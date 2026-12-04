@@ -35,7 +35,7 @@ public class SettingsScreen : ScreenBase
     private Button tileMarkers, sound, music, haptics, notifications;
     private GameObject blockedNotificationRow, permissionNotificationRow;
     private float nextNotificationRefresh;
-    private Button[] language, frameRate;
+    private Button[] language, frameRate, keyboard;
     private int[] frameRateValues;
     private TMP_Text profileTitle, profileSub, levelValue, streakValue, coinValue;
 
@@ -97,6 +97,13 @@ public class SettingsScreen : ScreenBase
         permissionNotificationRow = Link(prefs, Icon.Bell, Slate, L.Get("notif_allow"), NotificationScheduler.Ask);
         blockedNotificationRow.SetActive(false);
         permissionNotificationRow.SetActive(false);
+        Divider(prefs);
+        keyboard = UIKit.Segmented(Row(prefs, Icon.Grid, Blue, L.Get("keyboard_size"), 360),
+            new[] { L.Get("keyboard_normal"), L.Get("keyboard_large") }, i =>
+            {
+                GameSettings.LargeKeys = i == 1;
+                Refresh();
+            });
         Divider(prefs);
         BuildFrameRate(prefs);
 
@@ -269,6 +276,7 @@ public class SettingsScreen : ScreenBase
         var lang = GameSettings.Language;
         UIKit.SetSegment(language, lang == GameLanguage.Turkish ? 0 : 1);
         UIKit.SetSwitch(tileMarkers, GameSettings.ShowTileMarkers);
+        UIKit.SetSegment(keyboard, GameSettings.LargeKeys ? 1 : 0);
         UIKit.SetSwitch(sound, GameSettings.Sound);
         UIKit.SetSwitch(music, GameSettings.Music);
         UIKit.SetSwitch(haptics, GameSettings.Haptics);

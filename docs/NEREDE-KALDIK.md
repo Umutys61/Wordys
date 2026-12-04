@@ -7,6 +7,13 @@ _Son güncelleme: 2026-12-04_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
+## 4 Ara (6) · Altın yetmiyor penceresi + Büyük klavye + açık modda açık tema (dal `ipucu-penceresi-klavye-tema`, main'e ALINMADI)
+- Umut: "hepsini yapalım sırayla". Tasarım: `docs/superpowers/specs/2026-12-04-ipucu-penceresi-klavye-tema-design.md`.
+- `NoCoinsPopup` (reklam +1 ipucu / mağaza), Ayarlar › Klavye Normal/Büyük (kelime oyunu + zincir), yeni kayıtta telefon açık moddaysa Klasik Aydınlık, `hint_no_coins` olayları + ayar rehberi (`docs/analitik-olaylar.md`).
+- Düzeltme: ipucu fiyatı açık düğmede sarı yazıyla okunmuyordu → yazı rengi (altın simgesi sarı). Bu son düzeltme ekranda görülmedi.
+- Doğrulama (PC): 422 test, derleme 0 hata, yerelleştirme/analitik 0 hata, ekran turu hatasız, PC kaydı geri yüklendi. Telefonda denenmedi (açık mod algılama yalnız cihazda çalışır; reklam düğmesi PC'de sönük).
+- Sırada (Umut): `Builds/IpucuKlavye/ozet.png` onayı → main'e. Veriyle ekonomi ayarı testçi verisi gelince.
+
 ## 4 Ara (5) · İlk yorumlar uygulandı ve main'e alındı (`ba1c767`, 415 test)
 - Umut onayladı: geliri sert kıs + fiyatı artır + altın paketleri de dengelensin. Tasarım/plan: `docs/superpowers/{specs,plans}/2026-12-04-yorumlar-ekonomi-acik-tema*.md`.
 - Ödüller kısıldı; ipucu 120/80, aynı turda 2× ve 4×; temalar 400-2400, premium 6000; paketler 400/1200/3500; başlangıç paketi 800.
