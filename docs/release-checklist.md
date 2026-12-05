@@ -42,10 +42,12 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 
 ## 4. AdMob
 - ✅ AdMob uygulaması eklendi (Android). Play'de yayınlanınca AdMob › Uygulama ayarları'ndan mağaza kaydına **bağla**.
-- ✅ 3 reklam birimi ve uygulama kimliği `Assets/Resources/ads_config.json`'da. Editör ve geliştirme derlemeleri otomatik olarak Google'ın **test** birimlerini kullanır; gerçek reklamlar sadece Play derlemesinde.
-- ☐ Kendi telefonunu AdMob › Ayarlar › **Test cihazları**'na ekle: Play'den kurduğun sürümde gerçek reklama tıklarsan hesap askıya alınabilir.
-- ☐ AdMob › Gizlilik ve mesajlaşma › GDPR (AB rıza) mesajını oluştur ve yayınla (rıza formu bu mesajdan gelir).
-- ☐ `app-ads.txt`: `google.com, pub-8768835915949156, DIRECT, f08c47fec0942fa0` satırı geliştirici sitesinin **kök** adresinde olmalı (ör. `umutys61.github.io/app-ads.txt` → ayrı `umutys61.github.io` deposu gerekir). Play Console'daki web sitesi adresiyle aynı alan adı olmalı.
+- ✅ 3 reklam birimi ve uygulama kimliği `Assets/Resources/ads_config.json`'da.
+- ✅ (5 Ara 2026) **Reklam modu derlemede seçilir** (`AdUnitPolicy`): `build_android.ps1 -Ads test` (varsayılan) → `…-test-ads.aab`, yalnızca Google test reklamı (dahili/kapalı test). `-Ads live` → `…-live-ads.aab`, gerçek reklam, **yalnızca üretim**. Gerçek reklam için ayrıca: geliştirme derlemesi değil, paket `com.umutys.wordys`, kimlikler geçerli ve aynı yayıncıya ait olmalı; biri tutmazsa test reklamına düşer. Betik derlemeden sonra AAB'nin içini `tools/check_aab_ads.py` ile okur, mod tutmazsa durur.
+- ☐ Kendi telefonunu AdMob › Ayarlar › **Test cihazları**'na ekle (test-ads AAB'de gerek yok ama üretim sürümünü kendi telefonunda açacağın gün için). Gerçek reklama asla tıklama.
+- ✅ (1 Ara 2026) AdMob › Gizlilik ve mesajlaşma › GDPR (AB rıza) mesajı yayında.
+- ✅ (1 Ara 2026) `app-ads.txt` `https://umutys61.github.io/app-ads.txt` adresinde yayında (5 Ara'da 200 döndüğü görüldü). ☐ Play Console'daki geliştirici web sitesi `https://umutys61.github.io` olmalı; AdMob doğrulaması üretimden sonra gelir.
+- Elle yapılacakların tamamı: `docs/admob-play-manuel-kontrol.md`.
 
 ## 5. Mağaza sayfası ve politikalar
 - ✅ GitHub Pages açık (`main` / `/docs`, 29 Kas 2026): gizlilik https://umutys61.github.io/Wordys/privacy/ · koşullar https://umutys61.github.io/Wordys/terms/ — sayfalar `docs/` değişince push ile güncellenir.
@@ -55,12 +57,13 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 ## 6. Kapalı test (14 gün sayacı)
 - ☐ Test › Kapalı test › yeni kanal, ≥ 12 test kullanıcısının Gmail adreslerini ekle, aynı AAB'yi (veya yenisini) yayınla.
 - ☐ Test kullanıcıları katılım bağlantısıyla kurup **14 gün boyunca** yüklü tutsun.
-- ✅ Yeni sürüm: `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 2 -LastCode 1` (ilk yükleme için `-LastCode 0`. Sonraki sürümlerde Play Console’da son yüklenen kodu gir ve `VersionCode` değerini artır). Yayın denetimi için Python 3.11+ `python` komutuyla erişilebilir olmalı.
+- ✅ Yeni sürüm (kapalı test, test reklamı): `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.1 -VersionCode 6 -LastCode 5` → `Builds/Wordys-1.0.1-6-test-ads.aab` (ilk yükleme için `-LastCode 0`. Sonraki sürümlerde Play Console’da son yüklenen kodu gir ve `VersionCode` değerini artır). Yayın denetimi için Python 3.11+ `python` komutuyla erişilebilir olmalı.
 
 ## 7. Üretim
 - ☐ **Üretimden ÖNCE:** para kazanan geliştiricinin yasal adresi Play'de herkese açık görünür. Ev adresi yerine sanal ofis / şahıs şirketi adresine geç (mali müşavir; GVK 20/B %15 stopaj hesabı aynı görüşmede), Play Console'da yasal adresi ve herkese açık telefonu güncelle.
 - ✅ `ads_config.json` gerçek AdMob kimlikleriyle (29 Kas 2026).
 - ☐ 14 gün dolunca Play Console › Üretime erişim başvurusu → üretim sürümü.
+- ☐ **Üretim AAB'si ayrı derlenir:** `build_android.ps1 … -Ads live` → `…-live-ads.aab`. Kapalı testteki test-ads AAB'yi üretime **terfi ettirme** (gelir getirmez). Yüklemeden önce `python tools\check_aab_ads.py <aab> --expect live`.
 
 ## Kodda bekleyenler
 - Firebase Analytics (spec §13): Firebase projesi açıp `google-services.json` dosyasını verirsen eklenir; şimdilik olaylar sadece geliştirme derlemesinde konsola yazılır.

@@ -16,6 +16,7 @@ from urllib.request import urlopen
 PLAY_MIN_TARGET = 36
 PACKAGE = "com.umutys.wordys"
 GOOGLE_TEST_PUBLISHER = "3940256099942544"
+LIVE_ADS_DEFINE = "WORDYS_LIVE_ADS"
 PRIVACY_URL = "https://umutys61.github.io/Wordys/privacy/"
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -88,7 +89,20 @@ def check_settings(report, last_code):
         report("TAMAM", "AndroidKeystoreName depo dışında ve dosya mevcut")
 
 
-def check_ads(report):
+def check_ads(report, ads_mode):
+    settings = (ROOT / "ProjectSettings/ProjectSettings.asset").read_text(encoding="utf-8-sig")
+    defines = re.search(r"^  scriptingDefineSymbols:[ \t]*\n((?:^ {4}[^\n]*\n?)*)", settings, re.M)
+    android_defines = scalar(defines[1], "Android", indent=4).split(";") if defines else []
+    if LIVE_ADS_DEFINE in android_defines:
+        report("HATA", f"{LIVE_ADS_DEFINE} ProjectSettings'e kaydedilmiş: her derleme gerçek reklam ister; "
+                       "yalnızca derleme betiğinin -Ads live seçeneği eklemeli")
+    else:
+        report("TAMAM", f"{LIVE_ADS_DEFINE} kalıcı ayarlarda yok (yalnızca -Ads live ile derlemeye girer)")
+    if ads_mode == "live":
+        report("UYARI", "Reklam modu GERÇEK: bu AAB yalnızca üretim kanalına yüklenmeli")
+    elif ads_mode == "test":
+        report("TAMAM", "Reklam modu TEST: AAB yalnızca Google test reklamları gösterir (kapalı/dahili test)")
+
     config = json.loads((ROOT / "Assets/Resources/ads_config.json").read_text(encoding="utf-8-sig"))
     if not isinstance(config, dict):
         report("HATA", "ads_config.json bir JSON nesnesi olmalı")
@@ -159,6 +173,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--last-code", type=int, metavar="N", help="Play Console'a son yüklenen sürüm kodu")
     parser.add_argument("--online", action="store_true", help="Yayındaki gizlilik sayfasını da denetle")
+    parser.add_argument("--ads", choices=("test", "live"),
+                        help="Derlenecek AAB'nin reklam modu (build_android.ps1 -Ads)")
     args = parser.parse_args()
     totals = dict.fromkeys(("TAMAM", "UYARI", "HATA"), 0)
 
@@ -168,7 +184,7 @@ def main():
 
     checks = (
         ("Proje ayarları", lambda: check_settings(report, args.last_code)),
-        ("AdMob", lambda: check_ads(report)),
+        ("AdMob", lambda: check_ads(report, args.ads)),
         ("Git", lambda: check_tracked_files(report)),
         ("Gizlilik metni", lambda: check_privacy(report)),
         ("Alt denetimler", lambda: check_scripts(report)),

@@ -1,43 +1,46 @@
 # Wordys 1.0 — Yayın öncesi uyumluluk denetimi
 
-Tarih: 2026-11-28 · Kapsam: Android (Google Play), TR + EN, AdMob + Google Play Billing (Unity IAP 5.6), hesap yok, sunucu yok.
+İlk sürüm: 2026-11-28 · **Güncelleme: 2026-12-05** (AdMob hesap reddi sonrası denetim; değişen satırlarda "5 Ara" yazar).
+Kapsam: Android (Google Play), TR + EN, AdMob + Google Play Billing (Unity IAP 5.6) + Firebase (Analytics, Crashlytics, Remote Config), hesap yok, sunucu yok.
 Durum: **PASS** karşılanıyor · **PARTIAL** kısmen · **FAIL** karşılanmıyor · **N/A** geçerli değil · **UNVERIFIED** doğrulanamadı.
 Risk: Y = yüksek (yayını engeller / yaptırım), O = orta, D = düşük. Hukuki maddeler hukuki görüş değildir; resmi kaynaktan doğrulanmalı.
 
-Teknik kanıtların çoğu imzalı derlemenin Gradle çıktısından alındı (`Library/Bee/Android/Prj/IL2CPP/Gradle`, 2026-11-28):
-birleştirilmiş manifest `launcher/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml`.
+Teknik kanıtlar (5 Ara): Play'deki AAB `Builds/Wordys-1.0.1-5.aab` açılarak okundu (`base/manifest/AndroidManifest.xml`, oyun verisi).
+İlk sürümün kanıtı imzalı derlemenin Gradle çıktısıydı (`Library/Bee/Android/Prj/IL2CPP/Gradle`, 28 Kas).
+İlgili belgeler: elle yapılacaklar `docs/admob-play-manuel-kontrol.md`, gizlilik/KVKK planı `docs/gizlilik-kvkk-plani.md`.
 
-## Önce yapılması gerekenler (en riskliden)
-1. **Y — Gizlilik politikası ve kullanım koşulları henüz herkese açık değil** (#1, #2, #75). GitHub Pages açılmadan Play gizlilik URL'sini kabul etmez. → Depo › Settings › Pages › `main` / `/docs`.
-2. **Y — Wordle benzerliği** (#60, #62). Klasik temanın renkleri (`#538D4E`, `#B59F3B`, `#3A3A3C`) Wordle'ın birebir renkleri; ikon ve tanıtım görseli de bu renkleri kullanıyor. Oyun mekaniği korunmaz ama NYT, Wordle'ın görünümüne çok benzeyen uygulamalara mağazalar üzerinden kaldırma talebi gönderiyor. → Klasik paletini ayırt edici yapmayı öneririm (karar senin).
-3. **O — Türkiye'deki kullanıcılar için kişiselleştirilmiş reklam rızası** (#3, #6, #25). UMP rıza formu yalnızca AEA/BK/İsviçre'de çıkıyor; Türkiye'de reklam kimliği açık rıza sorulmadan Google'a (yurt dışına) gidiyor. → Seçenekler: TR'de kişiselleştirilmemiş reklam iste, ya da AdMob'da tüm bölgeler için rıza mesajı yayınla (gelir etkisi var; karar senin).
-4. **O — Satın alma doğrulaması yok** (#53). Root'lu cihazda sahte satın alma mümkün. → Unity IAP yerel makbuz doğrulaması (Google Play public key) eklenebilir.
-5. **O — AdMob konsolu işleri** (#24, #31): GDPR mesajını yayınla; `app-ads.txt` geliştirici sitesinin **kök** alanında olmalı (`umutys61.github.io` adlı ayrı bir depo gerekir).
-6. **O — Tacir durumu** (#78): Reklam + satın alma ile para kazanan geliştirici AB'de büyük olasılıkla "tacir" sayılır; adres/telefon Play'de herkese açık görünür.
+## Önce yapılması gerekenler (en riskliden, 5 Ara)
+1. **Y — AdMob hesabı onaylanmadı (2 kez)** (#101-#104). Ret sebebi yalnızca AdMob'un "Your application status" e-postasında ve Politika Merkezi'nde; koddan bilinemez. Sebep bulunmadan yeniden başvurulmaz. → `docs/admob-play-manuel-kontrol.md` A.
+2. **Y — Play'deki 1.0.1 (kod 5) gerçek reklam istiyor, testçiler tanıdık** (#28, #105). Geçersiz trafik riski. → 5 Ara: derlemede reklam modu eklendi; kapalı test için test-ads AAB (kod 6) yüklenecek.
+3. **O — Türkiye'de kişiselleştirilmiş reklam rızası, veri sorumlusunun adı, yurt dışı aktarım dayanağı** (#3, #5, #6, #9, #25). → Hukukçu görüşü: `docs/gizlilik-kvkk-plani.md`.
+4. **O — Banner alt menüye bitişikti** (#22). → 5 Ara: 48 birimlik boş şerit eklendi; telefonda gözle kontrol edilecek.
+5. **O — Satın alma doğrulaması yok** (#53). Root'lu cihazda sahte satın alma mümkün. → Unity IAP yerel makbuz doğrulaması (Google Play public key) eklenebilir.
+6. **O — Tacir durumu** (#78): Reklam + satın alma ile para kazanan geliştirici AB'de büyük olasılıkla "tacir" sayılır; adres/telefon Play'de herkese açık görünür. Üretimden önce.
+- Kapananlar: gizlilik ve koşullar sayfaları yayında (5 Ara: ikisi de HTTP 200); `app-ads.txt` kökte yayında; AB GDPR mesajı yayında (1 Ara); Klasik tema artık Wordle renklerini kullanmıyor (5 Ara: `Assets/Resources/Themes` içinde `#538D4E/#B59F3B/#3A3A3C` yok — marka araması #60 hâlâ yapılmadı).
 
 ## 1. Gizlilik ve yasal uyumluluk
 | # | Madde | Durum | Risk | Kanıt / dosya | Çözüm |
 |---|---|---|---|---|---|
-| 1 | Gizlilik politikası | PARTIAL | Y | `docs/privacy/index.html` (TR+EN, AdMob, IAP, saklama, haklar) | GitHub Pages'i aç; URL: `https://umutys61.github.io/Wordys/privacy/` |
-| 2 | Kullanım koşulları | PARTIAL | D | `docs/terms/index.html`; Ayarlar'da menü | Pages ile yayınla |
-| 3 | KVKK uyumluluğu | PARTIAL | O | Geliştirici veri toplamıyor (save yalnızca cihazda: `Assets/Scripts/Save/SaveStore.cs`); AdMob reklam kimliği işliyor | Öncelik listesi madde 3 |
-| 4 | GDPR uyumluluğu | PARTIAL | O | UMP: `Assets/Scripts/Platform/AdMobAdService.cs` (`ConsentInformation.Update` → `LoadAndShowConsentFormIfRequired` → `CanRequestAds`) | AdMob'da GDPR mesajını yayınla; cihazda AB test cihazıyla dene |
-| 5 | KVKK aydınlatma metni | PARTIAL | O | `docs/privacy/index.html#kvkk` | Veri sorumlusu olarak **ad soyad** ekle (KVKK kimlik ister); yayınla |
-| 6 | Açık rıza metni | PARTIAL | O | AEA'da UMP; TR'de yok | Öncelik listesi madde 3 |
+| 1 | Gizlilik politikası | PASS | D | 5 Ara: `https://umutys61.github.io/Wordys/privacy/` HTTP 200; TR+EN, AdMob, Firebase (Analytics/Crashlytics/Remote Config), bildirimler, IAP | Metin değişiklikleri KVKK planına bağlı |
+| 2 | Kullanım koşulları | PASS | D | 5 Ara: `https://umutys61.github.io/Wordys/terms/` HTTP 200; Ayarlar'da menü | — |
+| 3 | KVKK uyumluluğu | PARTIAL | O | Geliştirici veri toplamıyor (save yalnızca cihazda); AdMob ve Firebase cihaz kimliği işliyor | `docs/gizlilik-kvkk-plani.md` K1-K7 |
+| 4 | GDPR uyumluluğu | PASS | O | UMP: `Assets/Scripts/Platform/AdMobAdService.cs` (`ConsentInformation.Update` → `LoadAndShowConsentFormIfRequired` → `CanRequestAds` → `MobileAds.Initialize`); AB mesajı yayında (1 Ara); Firebase reklam izinleri hep kapalı, analitik AB'de rızaya bağlı (`FirebaseAnalyticsService.ApplyConsent`) | Cihazda AB test coğrafyasıyla bir kez dene |
+| 5 | KVKK aydınlatma metni | PARTIAL | O | `docs/privacy/index.html#kvkk`: veri sorumlusu "Wordys geliştiricisi (gerçek kişi)", ad soyad yok | KVKK planı K1 (Umut kararı) |
+| 6 | Açık rıza metni | PARTIAL | O | AEA'da UMP; TR'de yok | KVKK planı K2 (hukukçu) |
 | 7 | Kullanıcı verilerinin silinmesi | PASS | D | Hesap yok; veri cihazda, kaldırınca silinir; politika bunu söylüyor | — |
 | 8 | Rızanın geri alınabilmesi | PARTIAL | D | Ayarlar › "Gizlilik seçenekleri" (`SettingsScreen.cs`, UMP `ShowPrivacyOptionsForm`) yalnızca gerektiğinde görünür | Cihazda AEA test cihazıyla doğrula |
-| 9 | Yurt dışına veri aktarımı | PARTIAL | O | Politika ve KVKK metni Google'a (ABD/AB) aktarımı açıklıyor | KVKK m.9 (2024 değişikliği) şartları için hukukçuya danış |
-| 10 | VERBİS kaydı | UNVERIFIED | D | Gerçek kişi, çalışan yok, veri işleme ana faaliyet değil → büyük olasılıkla muaf | VERBİS muafiyet kararlarından teyit et |
+| 9 | Yurt dışına veri aktarımı | PARTIAL | O | Politika ve KVKK metni Google'a (ABD/AB) aktarımı açıklıyor; aktarım dayanağı yazmıyor | KVKK planı K3 (m.9, 7499 sayılı Kanun) — hukukçu |
+| 10 | VERBİS kaydı | UNVERIFIED | D | Doğrulanmadı | KVKK planı K4 |
 | 11 | Saklama ve imha süreleri | PASS | D | Politika "Saklama süreleri" bölümü | — |
 | 12 | Geliştirici iletişim bilgisi | PASS | D | `umutys.games@gmail.com` politika, koşullar, `docs/store/listing.md`, Ayarlar › İletişim | Play Console'a da gir |
 
 ## 2. Cihaz izinleri
-Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`, `com.android.vending.BILLING`, `WAKE_LOCK`, `FOREGROUND_SERVICE` (androidx.work 2.7.0 — AdMob bağımlılığı), `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Hepsi kurulumda verilen normal izinler; çalışma zamanında sorulan izin yok.
+5 Ara, AAB 1.0.1-5 manifestindeki izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`, `com.android.vending.BILLING`, `WAKE_LOCK`, `FOREGROUND_SERVICE` (AdMob bağımlılığı), `POST_NOTIFICATIONS` (günlük bildirim), `BIND_GET_INSTALL_REFERRER_SERVICE` (Firebase), `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Kamera, mikrofon, konum, dosya, rehber izni yok. Çalışma zamanında yalnızca bildirim izni sorulur (3. seviyeden sonra).
 
 | # | Madde | Durum | Risk | Kanıt | Çözüm |
 |---|---|---|---|---|---|
-| 13 | Bildirim izni | N/A | — | `POST_NOTIFICATIONS` yok, bildirim yok | — |
-| 14 | Reklam kimliği kullanımı | PARTIAL | O | `AD_ID` var (AdMob için gerekli) | Play Console › Uygulama içeriği › "Reklam kimliği" beyanı: Evet, Reklam |
+| 13 | Bildirim izni | PASS | D | `POST_NOTIFICATIONS` (Unity Mobile Notifications); izin 3. seviyeden sonra, bir kez soruluyor; gizlilikte "bildirimler" bölümü | — |
+| 14 | Reklam kimliği kullanımı | PASS | O | `AD_ID` var (AdMob için gerekli); Play "Reklam kimliği" beyanı yapıldı (1 Ara) | — |
 | 15 | Kamera | N/A | — | Manifestte yok | — |
 | 16 | Mikrofon | N/A | — | Manifestte yok | — |
 | 17 | Konum | N/A | — | Manifestte yok | — |
@@ -49,16 +52,17 @@ Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, 
 ## 3. Reklam sistemi
 | # | Madde | Durum | Risk | Kanıt | Çözüm |
 |---|---|---|---|---|---|
-| 22 | AdMob politikaları | PARTIAL | O | Banner ayrılmış alanda (`HomeScreen.cs`), pencere açıkken gizli; geçiş reklamı yalnızca sonuç ekranından sonra | Cihazda banner'ın alt menüye çok yakın olmadığını kontrol et (yanlışlıkla tıklama kuralı) |
+| 22 | AdMob yerleşim politikaları | PARTIAL | O | Banner yalnızca Ana Sayfa'da, pencere açıkken gizli; geçiş reklamı yalnızca yolculuk sonuç ekranından sonra. 5 Ara: banner ile alt menü arasında ve banner ile kartlar arasında 48 birimlik boş, tıklanamaz şerit (`HomeScreen.BannerGap`); önceden alt menüye bitişikti | Telefonda gözle kontrol (PC'de banner görünmüyor) |
 | 23 | Unity Ads | N/A | — | Paket yok, `UnityAdsSettings.m_Enabled: 0` | — |
-| 24 | UMP / CMP | PARTIAL | O | `AdMobAdService.cs` | AdMob'da mesajı yayınla; cihazda doğrula |
-| 25 | Kişiselleştirilmiş reklam tercihleri | PARTIAL | O | AEA'da UMP | Öncelik listesi madde 3 |
+| 24 | UMP / CMP | PASS | O | `AdMobAdService.cs`; AB mesajı yayında (1 Ara); Ayarlar › Gizlilik seçenekleri (UMP gerektirdiğinde) | — |
+| 25 | Kişiselleştirilmiş reklam tercihleri | PARTIAL | O | AEA'da UMP; TR'de yok | KVKK planı K2 |
 | 26 | Reklam rızasını geri alma | PARTIAL | D | #8 ile aynı | — |
-| 27 | Sıklık ve yerleşim | PASS | D | `Core/AdPolicy.cs` + `Tests~/.../AdPolicyTests.cs`: seviye 15 sonrası, 4 seviyede bir, ödüllüden sonra 120 sn yok, Günün Kelimesi'nde hiç; banner yalnızca Ana Sayfa | — |
-| 28 | Geliştirmede test reklamları | PASS | D | `Assets/Resources/ads_config.json` Google test kimlikleri; editörde sahte servis | Üretimden önce gerçek kimlikler |
-| 29 | Ödüllü reklam kuralları | PASS | D | İsteğe bağlı düğmeler "(reklam)" etiketli; ödül yalnızca `ShowRewarded` kazanıldı geri çağrısında (`AdMobAdService.cs`), bir kez (`RewardedRules`, testli) | — |
-| 30 | Çocuklara uygun reklam | N/A | D | Hedef kitle 13+; çocuklara yönelik değil | AdMob'da maks. reklam içerik derecesi "T" veya "PG" önerilir |
-| 31 | app-ads.txt | FAIL | O | Yok | Öncelik listesi madde 5 |
+| 27 | Sıklık ve yerleşim | PASS | D | `Core/AdPolicy.cs` + `AdPolicyTests.cs`: seviye 15 sonrası, 4 seviyede bir, ödüllüden sonra 120 sn yok, Günün Kelimesi'nde hiç; banner yalnızca Ana Sayfa (5 Ara: değişmedi) | — |
+| 28 | Test ve gerçek reklam ayrımı | PASS | O | 5 Ara: `Core/AdUnitPolicy.cs` (+ 26 test). Gerçek birimler yalnızca `-Ads live` ile derlenen (`WORDYS_LIVE_ADS`), geliştirme olmayan, paketi `com.umutys.wordys` olan ve kimlikleri geçerli + aynı yayıncıya ait derlemede; aksi her durumda Google test birimleri. Varsayılan derleme test. `check_release.py` bayrağın ProjectSettings'e sızmasını HATA sayar; `check_aab_ads.py` AAB içinden modu okur. ⚠ Play'deki kod 5 bu sistemden önce: gerçek reklam istiyor | Kapalı teste test-ads AAB (kod 6); üretimde ayrı live AAB |
+| 29 | Ödüllü reklam kuralları | PASS | D | İsteğe bağlı düğmeler "(reklam)" etiketli; ödül yalnızca kazanıldı geri çağrısında (`AdMobAdService.ShowRewarded`), bir kez; ipucu reklamı günde en fazla 5 | — |
+| 30 | Çocuklara uygun reklam | N/A | D | Hedef kitle 13+; çocuklara yönelik değil | AdMob'da maks. reklam içerik derecesi "T" veya "PG" (manuel liste D1) |
+| 31 | app-ads.txt | PASS | O | 5 Ara: `https://umutys61.github.io/app-ads.txt` HTTP 200, satır doğru (`google.com, pub-8768835915949156, DIRECT, f08c47fec0942fa0`) | Play web sitesi = `https://umutys61.github.io`; AdMob doğrulaması üretimden sonra |
+| 31a | Banner gizliyken gösterim | PASS | D | 5 Ara: eklentinin Android köprüsü (`googlemobileads-unity.aar`, `Banner.hide`) görünümü INVISIBLE yapıp `pause()` ediyor → gizliyken yenilenmez. AdMob gösterimi "en az bir piksel ekranda görününce" sayar (AdMob sözlüğü); aracı ağ (mediation) kullanılmıyor. Yine de banner yüklenirken gizli: `AdMobAdService` artık gizliyken kaydedilen gösterimi logcat'e "banner impression recorded while HIDDEN" diye yazar | Telefonda logcat ile bir kez bak |
 
 ## 4. Kullanıcı ve veri güvenliği
 | # | Madde | Durum | Risk | Kanıt | Çözüm |
@@ -71,17 +75,17 @@ Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, 
 | 37 | Veritabanı güvenliği | N/A | — | Sunucu/veritabanı yok | — |
 | 38 | Yerel kayıt dosyası güvenliği | PARTIAL | D | `save.json` uygulamanın özel klasöründe, şifresiz | Root'lu cihazda altın düzenlenebilir — kabul edilmiş risk (spec §13); satın almalar açılışta Google Play'den yeniden alınır |
 | 39 | PlayerPrefs | PASS | D | Yeni veri PlayerPrefs'e yazılmıyor; yalnızca eski kayıt bir kez taşınıyor (`Save/LegacyMigration.cs`) | — |
-| 40 | Firebase veri toplama | N/A | — | Firebase eklenmedi (`play-services-measurement-sdk-api` yalnızca AdMob'un API bağımlılığı, kendi başına veri toplamaz) | Firebase eklenirse Veri güvenliği formu güncellenir |
-| 41 | Analitik veri toplama | PASS | D | `LogAnalytics` yalnızca geliştirme derlemesinde konsola yazar; Unity Analytics kapalı; Unity Engine Diagnostics **kapatıldı** (`ProjectSettings/UnityConnectSettings.asset`) | — |
-| 42 | Üçüncü taraf SDK'lar | PARTIAL | O | AdMob 25.5.0 (veri topluyor, `docs/store/data-safety.md`'de beyan), Billing 9.0.0, Unity IAP 5.6.0 (UGS başlatılmıyor) | Formu Google'ın AdMob beyan rehberiyle son kez karşılaştır |
-| 43 | Güvenlik açığı / bağımlılık taraması | UNVERIFIED | D | Sürümler güncel (GMA Unity 11.7.0, Billing 9) ama CVE taraması yapılmadı | Yayından önce Play Console "SDK Index" uyarılarına bak |
+| 40 | Firebase veri toplama | PASS | O | 5 Ara: Firebase Analytics, Crashlytics, Remote Config 14.2.0 (Android). Crashlytics rıza kontrolüne kadar kapalı (`WordysPrivacy.androidlib` manifesti), Analytics AB'de rızaya bağlı; gizlilikte bölümleri var; veri güvenliği notunda kilitlenme günlükleri ve uygulama örneği kimliği var | Play formunun nota uyduğunu kontrol et (manuel liste E4) |
+| 41 | Analitik veri toplama | PASS | D | Firebase Analytics adsız oyun olayları (`docs/analitik-olaylar.md`); Unity Analytics kapalı | — |
+| 42 | Üçüncü taraf SDK'lar | PARTIAL | O | AdMob (GMA Android 25.5.0, UMP 4.0.0), Firebase (Analytics/Crashlytics/Remote Config), Billing 9.0.0 / Unity IAP 5.6.0 (UGS başlatılmıyor), Play Review 2.0.2, Unity Mobile Notifications 2.4.2 | Veri güvenliği formunu Google'ın AdMob beyan rehberiyle son kez karşılaştır |
+| 43 | Güvenlik açığı / bağımlılık taraması | UNVERIFIED | D | 5 Ara: GMA Unity 11.7.0 GitHub'daki en son sürüm; CVE taraması yapılmadı | Yayından önce Play Console "SDK Index" uyarılarına bak |
 | 44 | Veri ihlali bildirim süreci | N/A | — | Geliştiricide kişisel veri yok | — |
 
 ## 5. Çocuk güvenliği
 | # | Madde | Durum | Risk | Kanıt | Çözüm |
 |---|---|---|---|---|---|
-| 45 | Yaş derecelendirmesi (IARC) | PARTIAL | O | Yanıtlar `docs/store/data-safety.md` | Play Console'da anketi doldur |
-| 46 | Hedef kitle | PARTIAL | O | 13+ kararı (spec §14) | Play Console'da beyan et |
+| 45 | Yaş derecelendirmesi (IARC) | PASS | D | Play'de dolduruldu (30 Kas): PEGI 3 | — |
+| 46 | Hedef kitle | UNVERIFIED | O | 13+ kararı (spec §14); Play'de girildiği yazılı kayıtta yok | Manuel liste E1: 13 yaş altı seçili olmasın |
 | 47 | COPPA | N/A | — | 13 yaş altına yönelik değil | Hedef kitleye 13 altını ekleme |
 | 48 | Google Families | N/A | — | Families programında değil | — |
 | 49 | Ebeveyn onayı | N/A | — | — | — |
@@ -118,11 +122,11 @@ Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, 
 ## 8. Google Play Store
 | # | Madde | Durum | Risk | Kanıt | Çözüm |
 |---|---|---|---|---|---|
-| 71 | Veri güvenliği formu | PARTIAL | O | Yanıtlar `docs/store/data-safety.md` | Play Console'da doldur |
-| 72 | Reklam içeriyor beyanı | PARTIAL | D | Evet | Play Console'da işaretle |
-| 73 | IARC | PARTIAL | O | #45 | — |
-| 74 | Hedef kitle beyanı | PARTIAL | O | #46 | — |
-| 75 | Herkese açık gizlilik URL'si | FAIL | Y | Pages kapalı | Öncelik listesi madde 1 |
+| 71 | Veri güvenliği formu | PARTIAL | O | Gönderildi (30 Kas), Firebase sonrası güncellendi (1 Ara); yanıtlar `docs/store/data-safety.md` | Manuel liste E4 |
+| 72 | Reklam içeriyor beyanı | PASS | D | Evet (30 Kas) | — |
+| 73 | IARC | PASS | D | #45 | — |
+| 74 | Hedef kitle beyanı | UNVERIFIED | O | #46 | — |
+| 75 | Herkese açık gizlilik URL'si | PASS | D | 5 Ara HTTP 200 | — |
 | 76 | Hassas izin beyanları | PARTIAL | D | Yalnızca reklam kimliği beyanı gerekiyor; `FOREGROUND_SERVICE` tipsiz (tip beyanı istemez) | Play Console sorarsa reklam kimliği formunu doldur |
 | 77 | Geliştirici kimlik doğrulaması | UNVERIFIED | O | Hesap senin | Play Console'daki doğrulama adımlarını tamamla |
 | 78 | Tacir durumu | UNVERIFIED | O | — | Öncelik listesi madde 6 |
@@ -130,8 +134,8 @@ Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, 
 | 80 | 64-bit | PASS | D | `arm64-v8a` + `armeabi-v7a` | — |
 | 81 | 16 KB bellek sayfası | PASS | D | Tüm arm64 `.so` dosyalarında `PT_LOAD` hizalaması 16384 (libunity, libil2cpp, libmain, libgame, libc++_shared, lib_burst_generated, libswappywrapper) | — |
 | 82 | Play App Signing | PARTIAL | D | Yükleme anahtarı hazır (`tools/build_android.ps1`) | İlk yüklemede Play App Signing'i kabul et |
-| 83 | AAB | PASS | D | `Builds/Wordys-1.0.0-1.aab`, imzalı | — |
-| 84 | Kapalı test | PARTIAL | O | Plan `docs/release-checklist.md` §6 | 12 kişi × 14 gün |
+| 83 | AAB | PASS | D | Play'de `Builds/Wordys-1.0.1-5.aab` (gerçek reklam, işaretsiz eski sistem). Sonraki: `-test-ads` / `-live-ads` adlı AAB'ler | Kapalı teste kod 6 test-ads |
+| 84 | Kapalı test | PARTIAL | O | Kapalı test (Alpha) 1.0.1 kod 5, Türkiye (4 Ara) | 12 kişi × 14 gün |
 | 85 | Üretim erişimi | FAIL | — | Kapalı testten sonra | — |
 | 86 | Yanıltıcı açıklama/görsel | PARTIAL | D | Metinler doğru (dil başına ~2000 seviye, internetsiz oynanır) | Ekran görüntüleri gerçek oyundan alınmalı |
 
@@ -143,9 +147,23 @@ Birleştirilmiş manifestteki tüm izinler: `INTERNET`, `ACCESS_NETWORK_STATE`, 
 ## 10. Oyun içi yasal menüler (Ayarlar ekranı, `Assets/Scripts/AppUI/Screens/SettingsScreen.cs`)
 | # | Madde | Durum | Risk | Not |
 |---|---|---|---|---|
-| 95 | Gizlilik politikası | PARTIAL | Y | Düğme var; sayfa Pages açılınca çalışır |
-| 96 | Kullanım koşulları | PARTIAL | D | Düğme var; sayfa Pages açılınca çalışır |
+| 95 | Gizlilik politikası | PASS | D | Düğme var; sayfa yayında |
+| 96 | Kullanım koşulları | PASS | D | Düğme var; sayfa yayında |
 | 97 | Reklam tercihleri | PASS | D | "Gizlilik seçenekleri", UMP gerektirdiğinde görünür (Google'ın önerdiği davranış) |
-| 98 | Analitik tercihleri | N/A | — | Analitik veri toplanmıyor |
+| 98 | Analitik tercihleri | PARTIAL | D | AB'de UMP rızası Firebase'i de yönetiyor; TR'de ayrı tercih yok (KVKK planı K2) |
 | 99 | Lisanslar ve üçüncü taraflar | PASS | D | "Emeği geçenler ve lisanslar" |
 | 100 | İletişim ve destek | PASS | D | "İletişim ve destek" → e-posta |
+
+## 11. AdMob hesap ve uygulama onayı (5 Ara)
+Hesap onayı ile uygulama onayı ayrıdır. Ret sebebi kesin bilinmiyor: Google sebebi "Your application status" e-postasında ve Politika Merkezi'nde verir (https://support.google.com/admob/answer/9905175). Aşağıdakiler tahmin değil, kontrol edilecek noktalardır.
+
+| # | Madde | Durum | Risk | Kanıt | Çözüm |
+|---|---|---|---|---|---|
+| 101 | Hesap: ret e-postası ve Politika Merkezi | UNVERIFIED | Y | 2 ret ("Hesabınız onaylanmadı. AdMob program politikalarının şartlarını karşılayın.") | Manuel liste A1-A2 |
+| 102 | Hesap: yinelenen AdMob/AdSense hesabı | UNVERIFIED | Y | Google yayıncı başına tek hesaba izin verir | Manuel liste A3, A6 |
+| 103 | Hesap: ödeme profili bilgileri kimlikle aynı mı | UNVERIFIED | Y | Google "eksik veya doğrulanamaz bilgi"yi ret sebebi sayar | Manuel liste A4-A5 |
+| 104 | Hesap: sebep bilinmeden yeniden başvuru | — | O | Google sorun giderilmeden gönderilmemesini istiyor | Manuel liste A7 |
+| 105 | Geçersiz trafik (kendi/testçi cihazlarında gerçek reklam) | PARTIAL | O | Kod 5 gerçek reklam istiyor; test cihazı listesi boş (`GoogleMobileAdsSettings.asset`). 5 Ara: test-ads derleme modu hazır (#28). Retle bağlantısı kanıtlanmadı | Kod 6 test-ads AAB; manuel liste B |
+| 106 | Uygulama: mağazaya bağlama ve inceleme | FAIL (beklenen) | O | Google: uygulama yayınlanmış ve herkese açık olmalı, özel Play uygulamaları bağlanamaz (https://support.google.com/admob/answer/10564477, https://support.google.com/admob/answer/10037806). Kapalı testte → "İnceleme gerekli". Hesap doğrulanmadan uygulamalar "Hazırlanıyor"da kalır | Üretimden sonra bağla (manuel liste C) |
+| 107 | Paket kimliği eşleşmesi | PASS | D | `com.umutys.wordys`: ProjectSettings ve AAB manifesti aynı | Bağlarken aynı paketi seç |
+| 108 | AdMob SDK ve uygulama kimliği | PASS | D | GMA Unity 11.7.0; AAB manifestinde `APPLICATION_ID` `…~7436738820` = `ads_config.json` = `GoogleMobileAdsSettings.asset` | — |

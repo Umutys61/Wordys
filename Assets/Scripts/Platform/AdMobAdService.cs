@@ -26,6 +26,8 @@ public class AdMobAdService : IAdService
     private bool bannerLoaded;
     private bool bannerLoading;
     private bool bannerRetryPending;
+    /// <summary>True only between ShowBanner and the next Hide: the banner is on screen.</summary>
+    private bool bannerOnScreen;
     private float bannerRetry = FirstRetry;
     private float rewardedRetry = FirstRetry;
     private float interstitialRetry = FirstRetry;
@@ -192,8 +194,18 @@ public class AdMobAdService : IAdService
         if (requested && BannerReady && screenArea.width > 0 && screenArea.height > 0)
             ShowBanner(screenArea);
         else
-            banner?.Hide();
+            HideBanner();
         LoadBannerIfNeeded();
+    }
+
+    /// <summary>
+    /// The plugin's Hide makes the view invisible and pauses it, so a hidden banner does not refresh
+    /// (checked in googlemobileads-unity.aar, Banner.hide → setVisibility(INVISIBLE) + pause).
+    /// </summary>
+    private void HideBanner()
+    {
+        bannerOnScreen = false;
+        banner?.Hide();
     }
 
     private void LoadBannerIfNeeded()
@@ -211,16 +223,25 @@ public class AdMobAdService : IAdService
                 bannerRetry = FirstRetry;
                 if (bannerLoaded)
                     return;
-                banner.Hide();
+                HideBanner();
                 bannerLoaded = true;
                 Changed();
+            });
+            // AdMob counts an impression once a pixel is on screen, so this should only fire while shown.
+            // A warning here in logcat means an impression was recorded for a hidden banner: fix before release.
+            banner.OnAdImpressionRecorded += () => MainThread.Post(() =>
+            {
+                if (bannerOnScreen)
+                    Debug.Log("Ads: banner impression recorded while on screen");
+                else
+                    Debug.LogWarning("Ads: banner impression recorded while HIDDEN");
             });
             banner.OnBannerAdLoadFailed += error => MainThread.Post(() =>
             {
                 Debug.LogWarning($"Banner load failed: {error}");
                 bannerLoading = false;
                 bannerLoaded = false;
-                banner.Hide();
+                HideBanner();
                 bannerRetryPending = true;
                 MainThread.Delay(bannerRetry, () =>
                 {
@@ -232,7 +253,7 @@ public class AdMobAdService : IAdService
             });
         }
         bannerLoading = true;
-        banner.Hide();
+        HideBanner();
         banner.LoadAd(new AdRequest());
     }
 
@@ -257,6 +278,7 @@ public class AdMobAdService : IAdService
 
         banner.SetPosition(x, y);
         banner.Show();
+        bannerOnScreen = true;
     }
 
     #endregion

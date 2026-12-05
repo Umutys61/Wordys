@@ -207,6 +207,46 @@ namespace Wordys.Core.Tests
             });
         }
 
+        /// <summary>
+        /// v2_kod5_odeyen.json was written by the Core of Play code 5 (commit 6b571d2) for a paying player: premium
+        /// themes, no ads, claimed achievements, a streak shield, a round in progress with hints. Code 6 changed prices
+        /// and rewards; opening that file (repair + first-start theme check on a light phone) must not change any value
+        /// that was on disk, only add the new fields.
+        /// </summary>
+        [Test]
+        public void CodeFiveSaveKeepsEveryStoredValue()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "v2_kod5_odeyen.json");
+            string before = File.ReadAllText(path);
+            var save = SaveSerializer.Deserialize(before);
+            Assert.That(save, Is.Not.Null);
+            StartTheme.Apply(save, phoneIsLight: true);
+            var after = Newtonsoft.Json.Linq.JToken.Parse(SaveSerializer.Serialize(save));
+
+            var changed = new System.Collections.Generic.List<string>();
+            foreach (var leaf in Newtonsoft.Json.Linq.JToken.Parse(before).SelectTokens("$..*"))
+                if (!leaf.HasValues && !Newtonsoft.Json.Linq.JToken.DeepEquals(leaf, after.SelectToken(leaf.Path)))
+                    changed.Add(leaf.Path);
+            Assert.That(changed, Is.Empty, "values changed on load");
+
+            var journey = save.Journeys["tr"];
+            Assert.Multiple(() =>
+            {
+                Assert.That(save.Coins, Is.EqualTo(4321));
+                Assert.That(save.HintTokens, Is.EqualTo(6));
+                Assert.That(save.AdsRemoved && save.StarterPackDelivered, Is.True);
+                Assert.That(save.Themes.Owned, Is.EqualTo(new[] { "klasik", "gece", "orman", "neon", "cini" }));
+                Assert.That(save.Themes.Selected, Is.EqualTo("neon"));
+                Assert.That(save.Achievements.Claimed, Has.Count.EqualTo(5));
+                Assert.That(save.Daily["tr"].Shields, Is.EqualTo(1));
+                Assert.That((journey.Level, journey.HighestLevel), Is.EqualTo((40, 76)));
+                // The saved round's hints count toward the new rising price.
+                Assert.That((journey.Hints.RevealUses, journey.Hints.EliminateUses), Is.EqualTo((1, 1)));
+                Assert.That(HintPricing.Cost(EconomyConfig.Default.HintRevealCost, journey.Hints.RevealUses), Is.EqualTo(240));
+                Assert.That(save.Settings.StartThemeChecked && !save.Settings.LargeKeys, Is.True);
+            });
+        }
+
         private static SaveData Load(string fixture)
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", fixture + ".json");

@@ -3,9 +3,28 @@
 Bu dosya her oturumda güncellenir. Yeni bir oturuma başlarken önce bunu oku.
 Ayrıntılı kararlar: `docs/superpowers/specs/2026-11-27-wordys-v1-design.md`, yayın adımları: `docs/release-checklist.md`.
 
-_Son güncelleme: 2026-12-04_
+_Son güncelleme: 2026-12-05_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
+
+## 5 Ara · AdMob hesabı 2. kez reddedildi → denetim + test reklamı modu (COMMIT'SİZ, Umut'un onayı bekleniyor)
+- Umut: "Hesabınız onaylanmadı. AdMob program politikalarının şartlarını karşılayın." (2. ret). Denetim: ret sebebi koddan bilinemez,
+  AdMob'un "Your application status" e-postasında / Politika Merkezi'nde. Kodda ihlal bulunmadı. Uygulama onayı ise kapalı testte zaten bloke
+  (Google: herkese açık olmayan Play uygulaması bağlanamaz). Ayrıntı: `docs/compliance-audit.md` §11.
+- Yapılanlar (Umut kabul etti; mekanik/ekonomi/reklam sıklığı DEĞİŞMEDİ):
+  - `Core/AdUnitPolicy.cs` (+26 test): gerçek reklam yalnızca `-Ads live` derlemesi + geliştirme değil + paket `com.umutys.wordys` + kimlikler geçerli ve aynı yayıncı. Aksi her durumda Google test birimleri.
+  - `AdsConfig` bu kurala bağlandı; logcat'e "Ads: Test/Live units (sebep; WORDYS_ADS_BUILD=…)" yazar.
+  - `BuildScript` `-ads test|live` (varsayılan test; `WORDYS_LIVE_ADS` yalnızca o derlemeye girer, ProjectSettings'ten silinir), AAB adı `…-test-ads.aab` / `…-live-ads.aab`.
+  - `build_android.ps1 -Ads test|live`; derlemeden sonra `tools/check_aab_ads.py` AAB içinden modu okur, tutmazsa durur. `check_release.py --ads`: bayrak ProjectSettings'e sızarsa HATA.
+  - Banner ile alt menü / kartlar arasında 48 birim boş şerit (`HomeScreen.BannerGap`).
+  - Gizliyken banner: eklenti `hide` = INVISIBLE + `pause()` (aar'dan okundu), AdMob gösterimi 1 piksel görününce sayar → risk düşük. Gizliyken gösterim olursa logcat uyarısı eklendi.
+  - Belgeler: `docs/admob-play-manuel-kontrol.md` (Umut'un listesi), `docs/gizlilik-kvkk-plani.md` (hukukçuya 4 soru; metin DEĞİŞMEDİ), `compliance-audit.md` güncellendi, `release-checklist.md` AdMob + derleme komutları.
+- Doğrulama: 448/448 test; Unity derleme kontrolü 0 hata (editör; ayrıca geçici varyantla telefon, telefon+live, editör+BuildScript hepsi 0 hata);
+  `build_android.ps1 -DryRun` 17 TAMAM / 0 HATA; ProjectSettings'e sızdırılmış bayrak denemesi HATA verdi; eski AAB 1.0.1-5 "işaretsiz" tanındı.
+  Unity'de açılmadı, AAB derlenmedi, telefonda denenmedi (banner boşluğu ve logcat cihazda bakılacak; PC'de banner görünmez).
+- ⚠ Play'deki kod 5 GERÇEK reklam istiyor: Umut ve testçiler reklama dokunmasın.
+- Sırada: Umut değişiklikleri onaylar → commit → AAB 1.0.1 **kod 6 test-ads** (`-VersionCode 6 -LastCode 5`) → kapalı teste. Umut: manuel liste A (ret e-postası!).
+  Not: Unity açılınca `Wordys.Core.csproj` yeni dosyayı listeler (eski csproj ile editör derlemesi "AdServingMode yok" der, gerçek hata değil).
 
 ## 4 Ara (7) · Altın dengesi giderlere de uygulandı + bağımsız inceleme (Umut onayladı, main'de)
 - Ek tahmin 150, Seri Kalkanı 150, arşiv günü 60. Tema satın alma / deneme sonu / kalkan / arşiv / ek tahmin: altın yetmeyince "Mağazaya git". Nasıl oynanır'da artan ipucu fiyatı.

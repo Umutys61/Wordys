@@ -31,6 +31,13 @@ public class HomeScreen : ScreenBase
     private float nextRefresh;
     private bool bannerPending;
 
+    /// <summary>
+    /// Empty strip (canvas units, about 18 dp on a 1080 px wide phone) kept free of anything tappable below the
+    /// banner (bottom tabs) and above it (home cards). AdMob names closeness to buttons and navigation as a main
+    /// cause of accidental ad clicks and asks for a non-clickable buffer; it gives no exact size.
+    /// </summary>
+    private const float BannerGap = 48;
+
     private static SaveData Data => SaveStore.Instance.Data;
 
     // Hub card colours (fixed, like the settings and achievement badges): each card is recognisable.
@@ -80,7 +87,7 @@ public class HomeScreen : ScreenBase
         weeklyCard = WeeklyQuestCard.Create(stack, QuestColor, OpenWeeklyQuests);
 
         var ad = UIKit.Rect(content, "AdArea");
-        UIKit.Bottom(ad, 0, 0, UIKit.Margin, UIKit.Margin);
+        UIKit.Bottom(ad, 0, BannerGap, UIKit.Margin, UIKit.Margin);
         adArea = ad;
         adArea.gameObject.SetActive(false);
     }
@@ -368,7 +375,8 @@ public class HomeScreen : ScreenBase
         if (adArea.rect.height != height)
         {
             adArea.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
-            UIKit.Stretch(homeStack, bottom: show ? height + 10 : 0);
+            // Cards end a full gap above the banner; the banner sits a full gap above the bottom tabs.
+            UIKit.Stretch(homeStack, bottom: show ? BannerGap + height + BannerGap : 0);
         }
         adArea.gameObject.SetActive(show);
         Services.Ads.SetBanner(request, show ? ScreenRect(adArea) : default);

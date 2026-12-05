@@ -6,7 +6,12 @@ the random password). KEEP THAT FOLDER SAFE AND BACKED UP - it never goes into g
 With Play App Signing, Google keeps the real app signing key; this upload key can be reset
 through Play Console support if it is lost.
 
-Usage:  powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.0 -VersionCode 1 -LastCode 0
+Usage:  powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -VersionName 1.0.0 -VersionCode 1 -LastCode 0 [-Ads test|live]
+-Ads test (default): the AAB shows only Google's test ads -> Builds/Wordys-<V>-<C>-test-ads.aab. Use it for
+  internal and closed testing: testers (and you) can tap ads without risking the AdMob account.
+-Ads live: real ads -> Builds/Wordys-<V>-<C>-live-ads.aab. ONLY for the production track. Play promotes the same
+  bundle between tracks, so a test-ads bundle promoted to production would earn nothing: build a new live one.
+Check any AAB afterwards with: python tools\check_aab_ads.py <file.aab>
 Python 3.11+ must be available as python on PATH for the release checks.
 Use -DryRun to check the release settings without launching Unity.
 Use -SkipCheck only for emergency builds.
@@ -16,6 +21,7 @@ param(
     [Parameter(Mandatory = $true)][string]$VersionName,
     [Parameter(Mandatory = $true)][int]$VersionCode,
     [Parameter(Mandatory = $true)][int]$LastCode,
+    [ValidateSet("test", "live")][string]$Ads = "test",
     [switch]$SkipCheck,
     [switch]$DryRun,
     [string]$UnityPath = "C:\Program Files\Unity\Hub\Editor\6000.3.8f1\Editor\Unity.exe"
@@ -27,7 +33,13 @@ if ($LastCode -lt 0 -or $VersionCode -le $LastCode) {
 }
 
 $project = Split-Path -Parent $PSScriptRoot
-$relativeBundle = "Builds/Wordys-$VersionName-$VersionCode.aab"
+$relativeBundle = "Builds/Wordys-$VersionName-$VersionCode-$Ads-ads.aab"
+if ($Ads -eq "live") {
+    Write-Host "GERÇEK REKLAM: bu AAB yalnızca ÜRETİM (production) kanalına yüklenmeli. Kapalı/dahili test için -Ads test." -ForegroundColor Yellow
+}
+else {
+    Write-Host "TEST REKLAMI: bu AAB yalnızca Google test reklamları gösterir (kapalı/dahili test). Üretime çıkarken -Ads live ile yeni AAB derle." -ForegroundColor Cyan
+}
 
 if ($SkipCheck) {
     Write-Host "UYARI: Yayın denetimi atlandı. -SkipCheck yalnızca acil durumlar içindir." -ForegroundColor Yellow
@@ -56,7 +68,7 @@ sys.argv = [script, *args]
 raise SystemExit(check_release.main())
 '@
     $checker = Join-Path $PSScriptRoot "check_release.py"
-    $checkRelease | & python -X utf8 -B - $checker $VersionName $VersionCode --last-code $LastCode
+    $checkRelease | & python -X utf8 -B - $checker $VersionName $VersionCode --last-code $LastCode --ads $Ads
     if ($LASTEXITCODE -ne 0) {
         throw "Yayın denetimi başarısız (çıkış kodu $LASTEXITCODE)."
     }
@@ -104,7 +116,7 @@ New-Item -ItemType Directory -Force $builds | Out-Null
 # Paths contain spaces: quote them, Start-Process joins arguments with plain spaces.
 $unityArgs = @("-batchmode", "-nographics", "-quit", "-projectPath", "`"$project`"", "-buildTarget", "Android",
     "-executeMethod", "Wordys.EditorTools.BuildScript.BuildAndroid",
-    "-versionName", "`"$VersionName`"", "-versionCode", $VersionCode, "-logFile", "`"$log`"")
+    "-versionName", "`"$VersionName`"", "-versionCode", $VersionCode, "-ads", $Ads, "-logFile", "`"$log`"")
 $p = Start-Process -FilePath $UnityPath -ArgumentList $unityArgs -Wait -PassThru -WindowStyle Hidden
 if ($p.ExitCode -ne 0) {
     Select-String -Path $log -Pattern "BUILD FAILED|error CS|Exception" | Select-Object -First 20 | ForEach-Object {
@@ -126,6 +138,12 @@ if (-not (Test-Path -LiteralPath $releaseLog)) {
     @("# Wordys Android yayınları", "", "| Tarih | Sürüm | Kod | Git commit |", "| --- | --- | ---: | --- |") |
         Set-Content -Encoding utf8 -LiteralPath $releaseLog
 }
+# Read the mode back from the bundle itself: the file name could be renamed, the compiled marker cannot.
+& python -X utf8 -B (Join-Path $PSScriptRoot "check_aab_ads.py") $bundle.FullName --expect $Ads
+if ($LASTEXITCODE -ne 0) {
+    throw "AAB içindeki reklam modu beklenen '$Ads' değil: $relativeBundle yüklenmemeli."
+}
+$adsLabel = if ($Ads -eq "live") { "gerçek reklam" } else { "test reklamı" }
 $date = Get-Date -Format "yyyy-MM-dd"
-Add-Content -Encoding utf8 -LiteralPath $releaseLog -Value "| $date | $VersionName | $VersionCode | $commit |"
-Write-Host "AAB: $VersionName ($VersionCode) · $($bundle.Length) bayt · $relativeBundle"
+Add-Content -Encoding utf8 -LiteralPath $releaseLog -Value "| $date | $VersionName ($adsLabel) | $VersionCode | $commit |"
+Write-Host "AAB: $VersionName ($VersionCode) · $adsLabel · $($bundle.Length) bayt · $relativeBundle"

@@ -12,7 +12,9 @@ namespace Wordys.EditorTools
     /// <summary>
     /// Android release build, callable from the menu or from the command line:
     /// Unity -batchmode -quit -buildTarget Android -executeMethod Wordys.EditorTools.BuildScript.BuildAndroid
-    ///       -versionName 1.0.0 -versionCode 1
+    ///       -versionName 1.0.0 -versionCode 1 [-ads test|live]
+    /// -ads defaults to test: the AAB asks only for Google's test ads (closed/internal test). Only "-ads live"
+    /// (production) compiles WORDYS_LIVE_ADS in, and only for that one build: it is never saved in the project.
     /// Signing comes from environment variables (never from the repo):
     /// WORDYS_KEYSTORE, WORDYS_KEYSTORE_PASS, WORDYS_KEY_ALIAS, WORDYS_KEY_PASS.
     /// </summary>
@@ -21,6 +23,8 @@ namespace Wordys.EditorTools
         public const string PackageName = "com.umutys.wordys";
         private const string IconPath = "Assets/Textures/AppIcon.png";
         private static readonly string[] AndroidDefines = { "WORDYS_ADMOB", "WORDYS_IAP" };
+        /// <summary>Real ad units (AdsConfig/AdUnitPolicy). Passed per build, never stored in ProjectSettings.</summary>
+        public const string LiveAdsDefine = "WORDYS_LIVE_ADS";
 
         [MenuItem("Wordys/Apply Android Player Settings")]
         public static void ApplyPlayerSettings()
@@ -48,8 +52,10 @@ namespace Wordys.EditorTools
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.SplashScreen.showUnityLogo = false;
 
+            // A stored WORDYS_LIVE_ADS would turn every later build (closed test too) into a real-ads build.
             var defines = PlayerSettings.GetScriptingDefineSymbols(android)
                 .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                .Where(d => d != LiveAdsDefine)
                 .Union(AndroidDefines)
                 .ToArray();
             PlayerSettings.SetScriptingDefineSymbols(android, string.Join(";", defines));
@@ -95,6 +101,13 @@ namespace Wordys.EditorTools
             {
                 string versionName = Arg("-versionName") ?? PlayerSettings.bundleVersion;
                 int versionCode = int.TryParse(Arg("-versionCode"), out int code) ? code : PlayerSettings.Android.bundleVersionCode;
+                string ads = (Arg("-ads") ?? "test").Trim().ToLowerInvariant();
+                if (ads != "test" && ads != "live")
+                {
+                    Fail($"-ads must be test or live, not '{ads}'.");
+                    return;
+                }
+                bool liveAds = ads == "live";
 
                 ApplyPlayerSettings();
                 PlayerSettings.bundleVersion = versionName;
@@ -113,7 +126,13 @@ namespace Wordys.EditorTools
 
                 var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
                 Directory.CreateDirectory("Builds");
-                string output = $"Builds/Wordys-{versionName}-{versionCode}.aab";
+                // The name says which ads are inside, so a test-ads bundle is not mistaken for the production one.
+                string output = liveAds
+                    ? $"Builds/Wordys-{versionName}-{versionCode}-live-ads.aab"
+                    : $"Builds/Wordys-{versionName}-{versionCode}-test-ads.aab";
+                Debug.Log(liveAds
+                    ? "Ads: LIVE build (real AdMob units) - production track only."
+                    : "Ads: TEST build (Google test units) - for internal/closed testing.");
 
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
@@ -121,6 +140,7 @@ namespace Wordys.EditorTools
                     locationPathName = output,
                     target = BuildTarget.Android,
                     targetGroup = BuildTargetGroup.Android,
+                    extraScriptingDefines = liveAds ? new[] { LiveAdsDefine } : Array.Empty<string>(),
                     options = BuildOptions.None
                 });
 

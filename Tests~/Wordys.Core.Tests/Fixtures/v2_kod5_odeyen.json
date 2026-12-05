@@ -1,0 +1,289 @@
+{
+  "Version": 2,
+  "Coins": 4321,
+  "HintTokens": 6,
+  "AdsRemoved": true,
+  "DeliveredPurchases": [
+    "fixture-order-001"
+  ],
+  "FirstLaunchUnixSeconds": 0,
+  "StarterPackDelivered": true,
+  "StarterOfferShown": true,
+  "Journeys": {
+    "tr": {
+      "Level": 40,
+      "HighestLevel": 76,
+      "UsedWords": {
+        "5": [
+          "KAVUN",
+          "KEDER"
+        ]
+      },
+      "CurrentWord": "KAYIK",
+      "CurrentGuesses": [
+        "KAYIT"
+      ],
+      "Hints": {
+        "Used": true,
+        "RevealedColumns": [
+          0
+        ],
+        "EliminatedLetters": "QWX"
+      },
+      "ExtraGuessUsed": true,
+      "CelebratedLength": 0,
+      "Played": 84,
+      "Wins": 75,
+      "Streak": 4,
+      "BestStreak": 11,
+      "GuessDistribution": [
+        1,
+        7,
+        26,
+        22,
+        12,
+        5,
+        2
+      ]
+    }
+  },
+  "FreePlay": {
+    "tr": {
+      "5": {
+        "CurrentWord": "SEPET",
+        "CurrentGuesses": [
+          "SEFER"
+        ],
+        "Hints": {
+          "Used": false,
+          "RevealedColumns": [],
+          "EliminatedLetters": ""
+        },
+        "Played": 12,
+        "Wins": 8,
+        "Streak": 3,
+        "BestStreak": 5,
+        "GuessDistribution": [
+          0,
+          1,
+          3,
+          3,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "Daily": {
+    "tr": {
+      "LastPlayedDay": 324,
+      "LastWord": "KALEM",
+      "LastWon": true,
+      "LastGuesses": [
+        "KAVUN",
+        "KALEM"
+      ],
+      "InProgressDay": -2147483648,
+      "InProgressWord": null,
+      "InProgressGuesses": [],
+      "Hints": {
+        "Used": false,
+        "RevealedColumns": [],
+        "EliminatedLetters": ""
+      },
+      "Archive": {
+        "315": {
+          "Word": "KAVUN",
+          "Guesses": [
+            "KALEM",
+            "KAYIK"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": false
+        },
+        "316": {
+          "Word": "SEPET",
+          "Guesses": [
+            "SEFER",
+            "SEPET"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": true
+        },
+        "318": {
+          "Word": "PAMUK",
+          "Guesses": [
+            "PAMUK"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": true
+        },
+        "320": {
+          "Word": "SEPET",
+          "Guesses": [
+            "SEPET"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": true
+        },
+        "323": {
+          "Word": "KEDER",
+          "Guesses": [
+            "KENAR"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": null
+        },
+        "324": {
+          "Word": "KALEM",
+          "Guesses": [
+            "KAVUN",
+            "KALEM"
+          ],
+          "Hints": {
+            "Used": false,
+            "RevealedColumns": [],
+            "EliminatedLetters": ""
+          },
+          "Won": true
+        }
+      },
+      "Shields": 1,
+      "ShieldAdDay": -2147483648,
+      "StreakBridgedTo": -2147483648,
+      "ShieldsJustUsed": 0,
+      "ArchiveFreeDay": -2147483648,
+      "Played": 12,
+      "Wins": 10,
+      "Streak": 9,
+      "BestStreak": 9,
+      "GuessDistribution": [
+        0,
+        3,
+        4,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "Login": {
+    "CurrentStreak": 3,
+    "BestStreak": 3,
+    "LastClaimDate": "2026-11-21",
+    "LastClaimedDay": 3
+  },
+  "Ads": {
+    "LevelsSinceInterstitial": 2,
+    "LastRewardedUnixSeconds": 0,
+    "FreeHintAdsDate": null,
+    "FreeHintAdsToday": 0
+  },
+  "WordChain": {
+    "LastMode": 0,
+    "VersusWins": 0,
+    "VersusLosses": 0,
+    "CompletedChains": 0,
+    "LongestPlayerChain": 0,
+    "DailyDay": null,
+    "RewardDay": null,
+    "DailyScore": 0,
+    "DailyLength": 0,
+    "CoinsEarnedToday": 0,
+    "DailyFinished": false,
+    "Records": {}
+  },
+  "Themes": {
+    "Owned": [
+      "klasik",
+      "gece",
+      "orman",
+      "neon",
+      "cini"
+    ],
+    "Selected": "neon",
+    "Trials": {}
+  },
+  "Settings": {
+    "Language": 1,
+    "Sound": true,
+    "Music": false,
+    "Haptics": true,
+    "ShowTileMarkers": true,
+    "Notifications": true,
+    "FrameRate": 30,
+    "TutorialSeen": true
+  },
+  "Achievements": {
+    "WordsFound": 93,
+    "SolvedInOne": 1,
+    "SolvedInTwo": 11,
+    "HardLevelsWon": 7,
+    "NoHintWins": 67,
+    "ClutchWins": 0,
+    "SharpStreak": 0,
+    "BestSharpStreak": 0,
+    "NonFreePlayLongWins": 0,
+    "WeeklyChests": 0,
+    "NoYellowWin": false,
+    "NightWin": false,
+    "EarlyWin": false,
+    "LuckyHardWin": false,
+    "Seeded": true,
+    "Claimed": [
+      "first_word",
+      "words_10",
+      "streak_5",
+      "chapter_1",
+      "daily_1"
+    ],
+    "Announced": [
+      "first_word",
+      "words_10",
+      "streak_5",
+      "chapter_1",
+      "daily_1"
+    ]
+  },
+  "Quests": {
+    "Week": 0,
+    "Entries": [],
+    "PlayedDays": 0,
+    "ChestClaimed": false
+  },
+  "FoundWords": {
+    "tr": [
+      "SEPET",
+      "PAMUK",
+      "KALEM"
+    ]
+  },
+  "FoundWordsSeeded": true,
+  "Onboarding": {
+    "LanguageChosen": true,
+    "GuideDone": true,
+    "WelcomeGiven": true,
+    "WordChainSeen": false
+  },
+  "WeeklyClimbs": {}
+}
