@@ -1,0 +1,23 @@
+{
+  "WinBase": 5,
+  "WinPerUnusedRow": 1,
+  "HardMultiplier": 2,
+  "FreePlayWin": 2,
+  "DailyWordWin": 25,
+  "LoginRewards": [10, 15, 20, 25, 30, 40],
+  "WelcomeBonus": 50,
+  "HintRevealCost": 120,
+  "HintEliminateCost": 80,
+  "ExtraGuessCost": 150,
+  "ArchiveDayCost": 60,
+  "StreakShieldCost": 150,
+  "MaxStreakShields": 2,
+  "StarterPackCoins": 800,
+  "StarterPackTheme": "gece",
+  "StarterPackHours": 72,
+  "StarterPackPopupLevel": 5,
+  "MaxFreeHintAdsPerDay": 5,
+  "InterstitialMinLevel": 15,
+  "InterstitialEvery": 4,
+  "InterstitialRewardedCooldownSeconds": 120
+}

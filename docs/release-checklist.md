@@ -4,10 +4,10 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
 ☐ = sen (hesap/tıklama işi), ✅ = kodda hazır.
 
 ## Yayından ve HER SÜRÜM YÜKLEMESİNDEN önce unutma (4 Ara 2026 ekonomi + tema değişikliği)
-- [ ] Firebase Remote Config `economy` parametresi boş ya da yeni rakamlarla uyumlu (eski değer yeni dengeyi ezer).
-- [ ] **Yayını engeller** (yapılmazsa oyuncu "8000 altın" yazan üründen 3500 alır): Play Console ürün ad/açıklamaları: altın paketleri 400 / 1200 / 3500, başlangıç paketi 800 altın (`docs/store/iap-products.md`). Yeni sürümle birlikte.
-- [ ] Altın paketi ürün görselleri (`docs/store/final/iap/coins_*.png`) yeni miktarlarla hazırlanır; Umut onayı.
-- [ ] Mağaza açıklaması (13 tema, `docs/store/listing.md`) ve ekran görüntüleri (Klasik Aydınlık, 13 tema yazısı) yenilenir; Umut onayı.
+- [ ] Firebase Remote Config `economy` parametresi **boş** (Umut kararı 5 Ara; eski değer yeni dengeyi ezer).
+- [ ] **Yayını engeller** (5 Ara kararı, `docs/store/iap-products.md` tablosu): Play Console'da YENİ ürünler `coins_400` / `coins_1200` / `coins_3500` / `starter_pack_v2` oluşturulup etkinleştirilir. Bu yapılmazsa kod 6 mağazasında paketler "fiyat yok" görünür. Eski `coins_1000` / `coins_3000` / `coins_8000` / `starter_pack` **etkin kalır, metinleri değişmez**; kod 6 onları gizler ve geç gelen kod 5 siparişlerini vaat edilen miktarla (1000 / 3000 / 8000, 2000) teslim eder.
+- [ ] Yeni ürünlerin görselleri (`coins_400` / `coins_1200` / `coins_3500` / `starter_pack_v2`) hazırlanır, Umut onayı. Eski ürün görselleri değişmez.
+- [ ] Mağaza açıklaması (`docs/store/listing.md`, 13 tema + Klasik Aydınlık; metin Umut onaylı 5 Ara) Play'e girilir. Ekran görüntüleri (Klasik Aydınlık, 13 tema yazısı) yenilenir; Umut onayı.
 - [ ] İpucu düğmesindeki yeni fiyat (120 / 240 / 480) telefonda gözle kontrol edilir.
 - [ ] Telefonda: altın yetmiyor penceresinde reklam ve mağaza düğmeleri; yeni kurulumda açık modda Klasik Aydınlık; Büyük klavye.
 
@@ -31,9 +31,11 @@ Sıra spec §14.1'e göre: önce **dahili test** (boru hattı), sonra **kapalı 
   - `remove_ads` — Reklamları Kaldır / Remove Ads — temel fiyat ≈ 2,99 USD
   - `theme_neon` — Neon Teması / Neon Theme — temel fiyat ≈ 1,99 USD
   - `theme_cini` — Çini Teması / Iznik Tile Theme — temel fiyat ≈ 1,99 USD
-  - `starter_pack` — Başlangıç Paketi / Starter Pack — temel fiyat ≈ 2,99 USD (tek seferlik: Reklamsız + 800 altın (4 Ara 2026; Play metni güncellenecek) +
-    Yıldızlı Gece teması; oyunda yalnızca ilk 72 saat görünür). Kod 1.0 Sprint 1'de eklenecek.
+  - `starter_pack` — Başlangıç Paketi / Starter Pack — temel fiyat ≈ 2,99 USD (tek seferlik: Reklamsız + 2000 altın + Yıldızlı Gece teması;
+    kod 1–5'te satıldı). 5 Ara: kod 6'dan itibaren satışta `starter_pack_v2` (800 altın), bu eski ürün yalnızca geç teslimat için durur.
   - Altın paketleri (**tüketilebilir / consumable** olarak oluştur): `coins_1000` ≈ 0,99 USD · `coins_3000` ≈ 2,49 USD · `coins_8000` ≈ 4,99 USD
+    (kod 1–5, 1000 / 3000 / 8000 altın). 5 Ara: kod 6'dan itibaren satışta `coins_400` / `coins_1200` / `coins_3500` aynı fiyatlarla.
+  - ☐ Kod 6'dan önce yeni 4 ürün: `docs/store/iap-products.md` tablosu.
   - Ülke fiyatlarını **elle** düşür (Türkiye ve düşük alım gücü olan ülkeler); otomatik kura bırakma.
     Türkiye başlangıç önerisi (30 Kas 2026, veriyle sonra ayarlanacak): `remove_ads` 79,99 TL · `starter_pack` 79,99 TL ·
     `theme_neon` / `theme_cini` 49,99 TL · `coins_1000` 24,99 TL · `coins_3000` 59,99 TL · `coins_8000` 119,99 TL.

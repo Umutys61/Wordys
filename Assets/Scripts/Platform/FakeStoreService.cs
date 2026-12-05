@@ -13,9 +13,10 @@ public class FakeStoreService : IStoreService
         { Wordys.Core.Entitlements.StarterPack, "₺79,99 (test)" },
         { "theme_neon", "₺49,99 (test)" },
         { "theme_cini", "₺49,99 (test)" },
-        { "coins_1000", "₺24,99 (test)" },
-        { "coins_3000", "₺59,99 (test)" },
-        { "coins_8000", "₺119,99 (test)" },
+        { "theme_kalp", "₺49,99 (test)" },
+        { "coins_400", "₺24,99 (test)" },
+        { "coins_1200", "₺59,99 (test)" },
+        { "coins_3500", "₺119,99 (test)" },
     };
 
     private readonly bool unavailable;

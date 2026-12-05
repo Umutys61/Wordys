@@ -22,7 +22,7 @@ NELER VAR?
 • Günün Kelimesi: herkes için aynı kelime. Sonucunu arkadaşlarınla paylaş!
 • Oyun Modları: açtığın kelime uzunluklarında sınırsız Serbest Oyun ve son harften devam ettiğin Kelime Zinciri.
 • İki ipucu: harf göster veya yanlış harfleri ele.
-• 13 tema: Klasik'ten parlayan Neon'a, Çini'den Uzay'a. Oyunun görünümünü sen seç.
+• 13 tema: Klasik ve ücretsiz Klasik Aydınlık'tan parlayan Neon'a, Çini'den Uzay'a. Telefonun açık moddaysa oyun ilk açılışta Klasik Aydınlık ile başlar. Görünümü istediğin zaman değiştir.
 • Haftalık görevler: her hafta yeni görevler ve hafta sandığı.
 • Sözlüğüm: bulduğun kelimeler anlamlarıyla birlikte kendi sözlüğünde.
 • Türkçe ve İngilizce: her dilin kendi yolculuğu.
@@ -49,7 +49,7 @@ WHAT'S INSIDE
 • Daily Word: the same word for everyone. Share your result with friends!
 • Game Modes: unlimited Free Play in the word lengths you have unlocked, and Word Chain, where each word starts with the last letter of the one before.
 • Two hints: reveal a letter or eliminate wrong letters.
-• 13 themes: from Classic to glowing Neon, from Iznik Tile to Space. Pick your own look.
+• 13 themes: from Classic and the free Classic Light to glowing Neon, from Iznik Tile to Space. If your phone is in light mode, the game starts in Classic Light. Change the look anytime.
 • Weekly quests: new goals every week and a weekly chest.
 • My words: every word you find, with its meaning, in your own dictionary.
 • English and Turkish: each language has its own journey.

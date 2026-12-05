@@ -6,15 +6,19 @@ using UnityEngine.Purchasing;
 using Store = UnityEngine.Purchasing.StoreController;
 
 /// <summary>
-/// Unity IAP 5 behind IStoreService (spec §7.5). Non-consumables: remove_ads, theme_neon, theme_cini;
-/// consumables: the coin packs (CoinPacks), which are never re-granted by a restore.
+/// Unity IAP 5 behind IStoreService (spec §7.5). Non-consumables: remove_ads, the starter packs, the premium themes;
+/// consumables: the coin packs (CoinPacks), which are never re-granted by a restore. Legacy products (sold up to
+/// code 5) stay registered so that their late orders are still delivered, with the contents they were sold with.
 /// Connect → fetch products → fetch purchases (old purchases become entitlements again).
 /// A pending order and its delivery key are saved together before confirmation.
 /// </summary>
 public class UnityStoreService : IStoreService
 {
     private static readonly string[] ProductIds =
-        { Wordys.Core.Entitlements.RemoveAds, Wordys.Core.Entitlements.StarterPack, "theme_neon", "theme_cini", "theme_kalp" };
+    {
+        Wordys.Core.Entitlements.RemoveAds, Wordys.Core.Entitlements.StarterPack, Wordys.Core.Entitlements.LegacyStarterPack,
+        "theme_neon", "theme_cini", "theme_kalp"
+    };
     private const float ReconnectSeconds = 30f;
 
     private Store controller;
@@ -124,7 +128,7 @@ public class UnityStoreService : IStoreService
         var definitions = new List<ProductDefinition>();
         foreach (var id in ProductIds)
             definitions.Add(new ProductDefinition(id, ProductType.NonConsumable));
-        foreach (var pack in Wordys.Core.CoinPacks.All)
+        foreach (var pack in Wordys.Core.CoinPacks.Registered)
             definitions.Add(new ProductDefinition(pack.ProductId, ProductType.Consumable));
         controller.FetchProducts(definitions);
     }
@@ -137,7 +141,13 @@ public class UnityStoreService : IStoreService
         return product != null && product.availableToPurchase ? product.metadata.localizedPriceString : null;
     }
 
-    public bool IsAwaitingApproval(string productId) => awaitingApproval.Contains(productId);
+    /// <summary>
+    /// The new starter pack also counts as waiting while a legacy starter pack order waits for its payment:
+    /// otherwise the player could pay for the same bundle (no ads + theme) twice.
+    /// </summary>
+    public bool IsAwaitingApproval(string productId) =>
+        awaitingApproval.Contains(productId) ||
+        (productId == Wordys.Core.Entitlements.StarterPack && awaitingApproval.Contains(Wordys.Core.Entitlements.LegacyStarterPack));
 
     public void Buy(string productId, Action<PurchaseResult> onDone)
     {

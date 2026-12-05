@@ -7,7 +7,23 @@ _Son güncelleme: 2026-12-05_
 
 **İşe dönünce önce `docs/PROJE-PLANI.md`yi oku (sprintler, kim ne yapıyor, görev kartları `docs/gorevler/`). Eski inceleme: `docs/YOL-HARITASI.md`.**
 
-## 5 Ara · AdMob hesabı 2. kez reddedildi → denetim + test reklamı modu (COMMIT'SİZ, Umut'un onayı bekleniyor)
+## 5 Ara (2) · IAP uyumluluğu: eski ürün kimlikleri eski miktarla, yeni miktarlar yeni kimlikle (Umut onayladı, main'de, push'landı)
+- Önceki adım `8f16a17` (test reklamı modu + kod 5 kayıt uyumluluk testi `CodeFiveSaveKeepsEveryStoredValue`, fikstür `v2_kod5_odeyen.json`; testler kalıcı).
+  Kod 6 AAB derlemesi başlatılmıştı, IAP şartı gelince DURDURULDU: AAB yok, release-log değişmedi. `ProjectSettings.asset`'teki kod 6 / preloadedAssets farkı o derlemeden kaldı, commit'e girmedi.
+- Risk: kod 6 aynı kimliklerle daha az veriyordu (`coins_1000/3000/8000` → 400/1200/3500, `starter_pack` 2000 → 800). Kod 5'te ödenip kod 6'da teslim edilen sipariş eksik alırdı.
+- Umut'un kararları (5 Ara): yeni kimlikler; eski kimlikler eski miktarla; başlangıç paketi geri yüklemede altın vermesin; Remote Config `economy` BOŞ; mağaza açıklaması onaylı.
+- Yapılan (ekonomi değerleri DEĞİŞMEDİ):
+  - `CoinPacks.All` = `coins_400` / `coins_1200` / `coins_3500` (mağazada). `CoinPacks.Legacy` = `coins_1000/3000/8000` → 1000/3000/8000 (gizli, mağazaya kayıtlı, asla silinmez).
+  - `Entitlements.StarterPack` = `starter_pack_v2` (800, `EconomyConfig`). `LegacyStarterPack` = `starter_pack` (2000 + gece, sabit).
+  - Altın yalnızca işlem kimliğiyle gelen gerçek satın almada, işlem başına bir kez. Geri yükleme yalnızca reklamsız + tema verir. Eski paket ödeme beklerken yeni paket "bekliyor" görünür.
+  - Sunucusuz sınırlar `docs/store/iap-products.md` › "Çift ödülün sunucusuz sınırları": kesin garanti YOK. Açıklar: kayıt + onay arası silinme penceresi, elle düzenlenen kayıt.
+  - Testler: `IapCompatibilityTests` (+22) + `EconomyFeaturesTests` başlangıç testi güncellendi. Mutasyonlar yakalandı (eski miktar, eski başlangıç ekonomiye bağlı, geri yüklemede altın, kayıt başına tek altın).
+  - Belgeler: `docs/store/iap-products.md` (Play tablosu, metinler, kurallar), `docs/store/remote-config-economy.json` (yedek, kullanılmıyor), `listing.md` (Klasik Aydınlık), `release-checklist.md`.
+- Doğrulama: 471/471 test. Derleme kontrolü telefon / telefon+live / editör 0 hata. 9 kod 5 kaydı yeni Core ile: değişen değer yalnız beklenen tema (yeni kayıtta açık tema). Unity'de açılmadı, telefonda satın alma denenmedi.
+- Sırada: **Umut Play Console'da `coins_400` / `coins_1200` / `coins_3500` / `starter_pack_v2`'yi oluşturur, eski 4 ürüne dokunmaz, "hazır" der.** Ancak ondan sonra AAB 1.0.1 kod 6 test-ads (`-VersionCode 6 -LastCode 5 -Ads test`).
+  Telefonda: yeni paket fiyatları görünüyor mu, lisans testçisiyle bir altın paketi + başlangıç paketi satın alma, "geri yükle" altın vermiyor mu.
+
+## 5 Ara · AdMob hesabı 2. kez reddedildi → denetim + test reklamı modu (`8f16a17`'de commit'lendi)
 - Umut: "Hesabınız onaylanmadı. AdMob program politikalarının şartlarını karşılayın." (2. ret). Denetim: ret sebebi koddan bilinemez,
   AdMob'un "Your application status" e-postasında / Politika Merkezi'nde. Kodda ihlal bulunmadı. Uygulama onayı ise kapalı testte zaten bloke
   (Google: herkese açık olmayan Play uygulaması bağlanamaz). Ayrıntı: `docs/compliance-audit.md` §11.

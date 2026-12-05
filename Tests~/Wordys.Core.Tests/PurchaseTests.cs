@@ -24,7 +24,7 @@ namespace Wordys.Core.Tests
         {
             var data = new SaveData { Coins = 40 };
             var catalog = Shipped();
-            var products = new[] { "coins_1000", "coins_1000", "theme_neon", Entitlements.RemoveAds };
+            var products = new[] { "coins_400", "coins_400", "theme_neon", Entitlements.RemoveAds };
             const string transaction = "order-to-deliver";
 
             Assert.That(Entitlements.Deliver(data, catalog, products, transaction, () => false, out _), Is.False);
@@ -52,7 +52,7 @@ namespace Wordys.Core.Tests
         public void Deliver_RestoreDoesNotCreditConsumables()
         {
             var data = new SaveData();
-            var products = new[] { "coins_1000", Entitlements.RemoveAds };
+            var products = new[] { "coins_400", Entitlements.RemoveAds };
             Assert.That(Entitlements.Deliver(data, Shipped(), products, null, () => true, out _), Is.True);
             Assert.That(data.Coins, Is.Zero);
             Assert.That(data.AdsRemoved, Is.True);

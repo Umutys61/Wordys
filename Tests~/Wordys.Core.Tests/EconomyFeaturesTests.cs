@@ -173,13 +173,18 @@ namespace Wordys.Core.Tests
         public void StarterPack_GivesItsContents_CoinsOnlyOnce()
         {
             var d = new SaveData { Coins = 10 };
-            Assert.That(Entitlements.Apply(d, null, Entitlements.StarterPack), Is.True);
+            var pack = new[] { Entitlements.StarterPack };
+            Assert.That(Entitlements.Deliver(d, null, pack, "order-1", () => true, out bool changed), Is.True);
+            Assert.That(changed, Is.True);
             Assert.That(d.AdsRemoved, Is.True);
             Assert.That(d.Themes.Owned, Does.Contain(C.StarterPackTheme));
             Assert.That(d.Coins, Is.EqualTo(10 + C.StarterPackCoins));
 
-            // A restore delivers it again: nothing new.
-            Assert.That(Entitlements.Apply(d, null, Entitlements.StarterPack), Is.False);
+            // A restore and the same order again: nothing new.
+            Assert.That(Entitlements.Deliver(d, null, pack, null, () => true, out changed), Is.True);
+            Assert.That(changed, Is.False);
+            Assert.That(Entitlements.Deliver(d, null, pack, "order-1", () => true, out changed), Is.True);
+            Assert.That(changed, Is.False);
             Assert.That(d.Coins, Is.EqualTo(10 + C.StarterPackCoins));
         }
 
