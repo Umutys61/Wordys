@@ -5,110 +5,200 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wordys – Gizlilik Politikası / Privacy Policy</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #1d1d1f; background: #fafafa; }
-  h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
-  h2 { margin-top: 2.2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
-  h3 { margin-top: 1.4rem; }
-  .muted { color: #666; font-size: 0.95rem; }
-  nav a { margin-right: 1rem; }
-  a { color: #2f6f2a; }
+  :root { --ink:#1b1f24; --muted:#5c6670; --line:#e2e6ea; --brand:#2f6f2a; --brand-soft:#eaf4e8; --bg:#f5f7f6; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; margin: 0; color: var(--ink); background: var(--bg); line-height: 1.7; font-size: 16px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 72px; }
+  .top { background: var(--brand); color: #fff; padding: 36px 20px 28px; }
+  .top .in { max-width: 820px; margin: 0 auto; }
+  .top h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: .3px; }
+  .top p { margin: 0; opacity: .9; }
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 5; }
+  nav .in { max-width: 820px; margin: 0 auto; padding: 10px 20px; }
+  nav a { display: inline-block; margin-right: 8px; padding: 5px 14px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); text-decoration: none; font-weight: 600; font-size: .92rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 28px 26px; margin-top: 24px; }
+  h2 { margin: 22px 0 6px; font-size: 1.5rem; color: var(--brand); }
+  h3 { margin: 26px 0 6px; font-size: 1.08rem; padding-top: 14px; border-top: 1px solid var(--line); }
+  h2 + p + h3, h2 + h3 { border-top: 0; }
+  p, li { max-width: 70ch; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  a { color: var(--brand); }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: 1rem 0; display: block; overflow-x: auto; }
+  th { background: var(--brand-soft); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  mark.n { background: #fff3b0; font-size: .75rem; padding: 0 4px; border-radius: 3px; }
+  .draft { background: #ffe9e9; border: 2px solid #c33; border-radius: 8px; padding: 12px 16px; margin: 20px 0 0; font-weight: 600; }
+  @media (max-width: 600px) { section { padding: 4px 16px 20px; } .top h1 { font-size: 1.6rem; } }
 </style>
 </head>
 <body>
-<h1>Wordys</h1>
-<p class="muted">Son güncelleme / Last updated: 2026-12-05</p>
-<nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
-
+<div class="top"><div class="in"><h1>Wordys</h1><p>Gizlilik Politikası · Privacy Policy</p></div></div>
+<nav><div class="in"><a href="#tr">Türkçe</a><a href="#en">English</a></div></nav>
+<div class="wrap">
 <section id="tr">
 <h2>Gizlilik Politikası</h2>
-<p>Bu politika, Android için kelime tahmin oyunu <strong>Wordys</strong>'in ("Uygulama") hangi bilgileri nasıl işlediğini açıklar.</p>
-
-<h3>Geliştiricinin topladığı bilgiler</h3>
-<p>Wordys'in bir hesap sistemi yoktur ve geliştirici <strong>hiçbir kişisel veri toplamaz</strong>. Oyun ilerlemeniz (seviye, altın, istatistikler, ayarlar, temalar) yalnızca cihazınızda saklanır ve bize gönderilmez (aşağıda anlatılan Google Play Games sıralama skorları dışında). Uygulamayı kaldırdığınızda bu veriler de silinir. Yalnızca adsız kullanım istatistikleri aşağıda açıklandığı gibi Firebase'e gönderilir.</p>
-
-<h3>Kullanım istatistikleri (Google Analytics for Firebase)</h3>
-<p>Oyunu iyileştirmek için uygulama, Google Analytics for Firebase ile adsız oyun olayları gönderir: örneğin hangi seviyenin kaç tahminde çözüldüğü, Günün Kelimesi sonucu, ipucu ve ödüllü reklam kullanımı. Firebase bu olaylarla birlikte rastgele bir uygulama örneği kimliği, cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve IP adresinden çıkarılan ülke gibi bilgileri işler. Adınız, e-postanız veya yazdığınız kelimeler gönderilmez. Bu veriler reklam kişiselleştirmesi için kullanılmaz (reklam depolama, reklam kullanıcı verisi ve kişiselleştirme izinleri her zaman kapalıdır). Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de uygulama örneği kimliği yalnızca rıza formunda cihazda bilgi saklamaya izin verdiyseniz kullanılır; aksi hâlde Firebase kimliksiz çalışır. Tercihinizi Ayarlar &gt; "Gizlilik seçenekleri"nden değiştirebilirsiniz. Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik</a>.</p>
-
-<h3>Çökme raporları (Firebase Crashlytics) ve uzaktan ayarlar (Firebase Remote Config)</h3>
-<p>Uygulama çöktüğünde Firebase Crashlytics çökmenin teknik dökümünü (hata izi, cihaz modeli, işletim sistemi ve uygulama sürümü, rastgele bir yükleme kimliği) hatayı düzeltebilmemiz için gönderir. Oyun içeriğiniz veya kişisel verileriniz gönderilmez. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de çökme raporu yalnızca rıza formunda cihazda bilgi saklamaya izin verdiyseniz gönderilir. Firebase Remote Config ise ödül miktarı ve reklam sıklığı gibi oyun ayarlarını yeni sürüm çıkarmadan güncellememizi sağlar; bunun için Firebase'ten ayarlar indirilir.</p>
-
-<h3>Reklamlar (Google AdMob)</h3>
-<p>Uygulama, ücretsiz kalabilmek için Google AdMob reklamları gösterir. AdMob; reklam kimliği, cihaz bilgileri, IP adresinden çıkarılan yaklaşık konum, reklam etkileşimleri ve tanılama verileri gibi bilgileri reklam sunmak, ölçmek ve dolandırıcılığı önlemek amacıyla toplayabilir ve işleyebilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki kullanıcılara Google'ın rıza formu gösterilir; tercihlerinizi Ayarlar &gt; "Gizlilik seçenekleri" bölümünden istediğiniz zaman değiştirebilirsiniz. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google iş ortağı sitelerinde verilerin kullanımı</a>, <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
-<p>Android ayarlarından reklam kimliğinizi sıfırlayabilir veya silebilirsiniz.</p>
-
-<h3>Sıralama tabloları (Google Play Games)</h3>
-<p>Cihazınızda Google Play Games hesabınız açıksa Uygulama açılışta bu hesapla giriş yapabilir; değilse yalnızca "Sıralama" düğmesine bastığınızda giriş istenir. Giriş yaptığınızda Yolculuk'ta ulaştığınız en yüksek seviye ve o hafta atladığınız seviye sayısı Google'a gönderilir ve Play Games oyuncu adınızla birlikte, Play Games gizlilik ayarlarınıza göre diğer oyunculara görünebilir. Geliştirici e-posta adresinizi görmez. Giriş yapmadan da oyunun tamamını oynayabilirsiniz. Skorlarınızı ve hesabınızı Play Games ayarlarından yönetebilir veya silebilirsiniz.</p>
-
-<h3>Uygulama içi satın almalar (Google Play)</h3>
-<p>"Reklamları Kaldır", tema ve altın paketi satın almaları Google Play Faturalandırma üzerinden yapılır. Ödeme bilgileriniz Google tarafından işlenir; geliştirici kart veya ödeme bilgilerinizi görmez. Uygulama yalnızca hangi ürünlere sahip olduğunuzu Google Play'den öğrenir.</p>
-
-<h3>Bildirimler</h3>
-<p>İzin verirseniz Uygulama, Günün Kelimesi ve seri hatırlatmaları için <strong>cihazınızda planlanan yerel bildirimler</strong> gösterir. Bunlar bir sunucudan gönderilmez ve hiçbir veri cihazınızdan çıkmaz. Ayarlar &gt; "Bildirimler" anahtarından veya Android ayarlarından kapatabilirsiniz.</p>
-
-<h3>Değerlendirme ve kelime bildirimi</h3>
-<p>Uygulama zaman zaman Google Play'in uygulama içi değerlendirme penceresini açabilir; puan ve yorumunuz doğrudan Google Play'e iletilir. "Kelimeyi Bildir" seçeneği yalnızca kendi e-posta uygulamanızda bir taslak açar; siz göndermedikçe hiçbir şey iletilmez. Gönderirseniz e-posta adresiniz ve mesajınız yalnızca bildirimi yanıtlamak için kullanılır.</p>
-
-<h3>Çocuklar</h3>
-<p>Wordys 13 yaş altındaki çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
-
-<h3>Saklama süreleri</h3>
-<p>Oyun verileri yalnızca cihazınızda, uygulama yüklü kaldığı sürece saklanır; uygulama kaldırılınca silinir. Geliştiricinin elinde sizinle ilgili bir kayıt bulunmaz. Google'ın reklam ve ödeme verilerini ne kadar sakladığı Google Gizlilik Politikası'nda açıklanır.</p>
-
-<h3 id="kvkk">KVKK Aydınlatma Metni</h3>
-<p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında:</p>
+<p><strong>Yürürlük tarihi:</strong> 19 Aralık 2026</p>
+<p>Bu politika, Android için kelime tahmin oyunu Wordys'in ("Uygulama") hangi bilgileri hangi amaçla işlediğini açıklar.</p>
+<h3>1. Veri sorumlusu ve iletişim</h3>
+<p>Veri sorumlusu: <strong>Umut Yeşilyurt</strong> (gerçek kişi; mağazada geliştirici adı "umutys").</p>
+<p>E-posta: <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a></p>
+<h3>2. Kısaca</h3>
 <ul>
-  <li><strong>Veri sorumlusu:</strong> Wordys geliştiricisi (gerçek kişi) — iletişim: <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>.</li>
-  <li><strong>İşlenen veriler ve amaç:</strong> Geliştirici kişisel veri toplamaz. Oyunu iyileştirmek için Google Analytics for Firebase; uygulama örneği kimliği, cihaz/uygulama sürümü bilgisi ve ülke ile birlikte adsız oyun olaylarını işler. Reklam gösterimi için Google AdMob; reklam kimliği, cihaz bilgisi, IP adresi ve reklam etkileşimi verilerini reklam sunma, ölçme ve dolandırıcılığı önleme amacıyla işler. Satın almalarda ödeme verilerini Google Play işler. Google Play Games girişi yapılırsa oyuncu kimliği ve sıralama skorları, sıralama tablolarını göstermek amacıyla Google tarafından işlenir.</li>
-  <li><strong>Hukuki sebep:</strong> Sözleşmenin ifası (satın alınan ürünün sağlanması) ve meşru menfaat (ücretsiz oyunun reklamla finanse edilmesi); gerektiğinde açık rıza.</li>
-  <li><strong>Aktarım:</strong> Bu veriler, sunucuları yurt dışında (ağırlıklı olarak ABD ve AB) bulunan Google LLC / Google Ireland Ltd. tarafından işlenir; yani yurt dışına aktarılır.</li>
-  <li><strong>Toplama yöntemi:</strong> Uygulamaya gömülü Google SDK'ları aracılığıyla, elektronik ortamda otomatik olarak.</li>
-  <li><strong>Haklarınız (KVKK m. 11):</strong> Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme ve itiraz etme haklarınızı yukarıdaki e-posta ile kullanabilirsiniz. Google'ın işlediği veriler için Google'ın gizlilik araçlarını da kullanabilirsiniz. Reklam kimliğini Android ayarlarından sıfırlayarak/silerek kişiselleştirilmiş reklamı durdurabilirsiniz.</li>
+<li>Wordys kendi hesabını açtırmaz.</li>
+<li>Google Analytics ile kullanım istatistikleri ve Firebase Crashlytics ile hata raporları <strong>yalnızca siz izin verirseniz</strong> gönderilir. İki izin ayrıdır; ikisi de başlangıçta kapalıdır.</li>
+<li>İzin vermemeniz oyunun özelliklerini, ödülleri veya satın almalarınızı etkilemez.</li>
+<li>Bazı teknik iletişimler bu iki izne <strong>bağlı değildir</strong>: oyun ayarlarının indirilmesi (§4), reklamlar (§6), satın alma (§7) ve Google Play Games (§8).</li>
 </ul>
-
-<h3>Değişiklikler ve iletişim</h3>
-<p>Bu politika güncellenirse yeni sürüm bu sayfada yayınlanır. Sorularınız için: <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a></p>
+<h3>3. Veri kategorileri</h3>
+<table><thead><tr><th>Kategori</th><th>Hizmet</th><th>Amaç</th><th>İzne bağlı mı</th><th>Saklama</th></tr></thead><tbody>
+<tr><td>Oyun olayları, uygulama örneği kimliği, cihaz/sürüm, yaklaşık bölge</td><td>Google Analytics for Firebase</td><td>Analiz</td><td>Evet</td><td>2 ay</td></tr>
+<tr><td>Çökme dökümleri, Crashlytics ve Firebase kurulum kimlikleri</td><td>Firebase Crashlytics</td><td>Hata giderme</td><td>Evet</td><td>90 gün</td></tr>
+<tr><td>Firebase kurulum kimliği ve belirteci, bölge/dil, platform, uygulama ve SDK sürümü</td><td>Firebase Remote Config / Installations</td><td>Oyun ayarları</td><td>Hayır</td><td>Silme API'siyle silinene kadar; sonrasında 180 güne kadar</td></tr>
+<tr><td>IP adresi, reklam etkileşimleri, tanılama, reklam kimliği, uygulama kümesi kimliği</td><td>Google AdMob</td><td>Reklam, ölçüm, sahteciliği önleme</td><td>Reklam rızası (§6)</td><td>Google'ın kuralları</td></tr>
+<tr><td>Satın alma olayları (ürün, ödeme/teslim/hata bilgisi; mevcutsa işlem kimliği ve makbuz verisi), cihaz ve yazılım bilgisi, kurulum/oturum tanımlayıcıları, uygulama sürümü</td><td>Unity Technologies (satın alma bileşeni)</td><td>Satın alma bileşeninin işletimi ve analizi</td><td>Hayır; yalnız satın alma işlemi sırasında</td><td>Unity'nin kuralları</td></tr>
+<tr><td>Ödeme ve ürün sahipliği</td><td>Google Play Faturalandırma</td><td>Satın alınanı vermek</td><td>Satın alırsanız</td><td>Google Play'de</td></tr>
+<tr><td>Oyuncu kimliği, adı, skorlar, başarımlar</td><td>Google Play Games</td><td>Sıralama ve başarımlar</td><td>Play Games'e giriş yaptıysanız</td><td>Google hesabınızda</td></tr>
+<tr><td>İlerleme, ayarlar, sözlük</td><td>Cihazınız (açıksa Android yedeği)</td><td>Oyunun çalışması</td><td>—</td><td>Siz silene kadar</td></tr>
+</tbody></table>
+<h3>4. İzne bağlı olmayan teknik iletişim</h3>
+<p>Uygulama, güncelleme politikası gibi ayarları <strong>Firebase Remote Config</strong> ile indirir. Bu istek için rastgele bir <strong>Firebase kurulum kimliği</strong> oluşturulur; kimlik doğrulama belirteci, cihazın bölge ve dil ayarı, saat dilimi, Android API düzeyi, uygulama kimliği ve paket adı, uygulama sürümü ve derleme numarası, SDK sürümü ve uygulama doğrulama bilgileri Google'a gider. SDK'nın erişebildiği Analytics kullanıcı özellikleri ve ilk açılış zamanı da isteğe eklenebilir. Bu kimlik cihazınızın donanım kimliği değildir.</p>
+<h3>5. İsteğe bağlı veriler (yalnızca izninizle)</h3>
+<h3>5.1 Kullanım istatistikleri — Google Analytics for Firebase</h3>
+<p>Oyun olayları (ör. bir seviyenin kaç tahminde çözüldüğü, ipucu ve mağaza kullanımı, satın alınan ürünün kodu), rastgele bir uygulama örneği kimliği, cihaz modeli, işletim sistemi ve uygulama sürümü ve IP adresinden tahmin edilen yaklaşık bölge gönderilebilir veya Firebase tarafından işlenebilir. Yazdığınız kelimeler, adınız ve e-postanız gönderilmez. Analytics'in reklam depolama, reklam verisi ve reklam kişiselleştirme izinleri ile reklam kimliği toplaması kapalıdır.</p>
+<p>Wordys'in izin vermeden önceki oyun olayları saklanmaz ve sonradan gönderilmez.</p>
+<p><strong>Saklama:</strong> kullanıcı ve olay düzeyindeki veriler 2 ay; yeni etkinlik bu süreyi sıfırlamaz. Kişiyle ilişkilendirilmeyen toplulaştırılmış raporlar bu süreden etkilenmez.</p>
+<h3>5.2 Teknik hata raporları — Firebase Crashlytics</h3>
+<p>Çökme ve hata dökümü, uygulamanın o anki teknik durumu, cihaz modeli, işletim sistemi ve uygulama sürümü ve rastgele kimlikler gönderilir. İzin verdikten sonraki <strong>uygulama açılışında</strong> başlar; izniniz yokken otomatik rapor gönderimi kapalıdır; SDK bu sırada raporları cihazda geçici olarak saklayabilir. Sonraki açılışta Wordys, otomatik gönderimi açmadan önce bekleyen raporlar için silme isteği verir. İzni kapatırsanız yeni rapor gönderimi durdurulur; kapatma en geç bir sonraki açılışta tamamlanır. Saklama: 90 gün.</p>
+<h3>5.3 İzni verme ve geri alma</h3>
+<p>Yaş aralığınızı 13 veya üzeri seçtiğinizde ve bu politika sürümü için geçerli bir tercihiniz yoksa iki izin ayrı ayrı sorulur (mevcut oyunculara güncellemeden sonra bir kez). Yaş aralığı bilinmiyorsa veya 13 yaş altındaysa izinler açılamaz. İstediğiniz zaman <strong>Ayarlar › Gizlilik tercihleri</strong> ekranından her izni ayrı ayrı açıp kapatabilirsiniz. Geri alma, daha önce gönderilmiş verileri <strong>silmez</strong>. Tercihleriniz Android yedeğinden geri gelmez; yeniden kurulumda tekrar sorulur.</p>
+<h3>6. Reklamlar — Google AdMob</h3>
+<p>Uygulama ücretsiz kalabilmek için reklam gösterir. Google Mobile Ads SDK; IP adresi (yaklaşık konum çıkarımında kullanılabilir), reklam ve uygulama etkileşimleri, tanılama verileri (çökme günlükleri dâhil), reklam kimliği ve uygulama kümesi kimliğini reklam sunma, ölçme, analiz ve sahteciliği önleme amacıyla toplar ve paylaşır. Google'ın reklam izin bileşeni reklam talebinden önce izin durumunu sorgular; Google gerekli gördüğünde (özellikle Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de) izin formu gösterilir. Google gizlilik seçenekleri gerektiriyorsa bunlar <strong>Ayarlar › Gizlilik seçenekleri</strong>nde görünür. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz. "Reklamları Kaldır" satın alımı banner ve geçiş reklamlarını kaldırır; isteğe bağlı ödüllü reklamlar kalır ve reklam bileşeni çalışmaya devam eder.</p>
+<h3>7. Satın almalar</h3>
+<p>Ödemeyi Google Play işler; geliştirici kart bilgilerinizi görmez. Uygulama hangi ürünlere sahip olduğunuzu öğrenir ve bir satın almanın iki kez teslim edilmesini önlemek için oyun kaydında işlem kimliğinden türetilen bir özet saklar.</p>
+<p>Satın alma bileşeni (Unity In-App Purchasing), bir satın alma başlattığınızda, tamamladığınızda veya işlem başarısız olduğunda ayrı olaylar oluşturur ve <strong>Unity Technologies</strong>'e gönderir. Başlangıç olayı ürün bilgisini, başarısızlık olayı ürünü ve hata nedenini ile ayrıntısını içerebilir; ödeme ve teslim olayları mevcutsa işlem kimliğini ve Google Play makbuz verisini içerebilir. Bunlarla birlikte ürün ve fiyat, cihaz ve yazılım bilgileri, uygulama/paket bilgileri, kurulum ve oturum tanımlayıcıları ve zaman bilgileri gönderilebilir. Bekleyen bir satın almanın geri alınması da olay oluşturabilir. Bu, §5'teki izinlerden bağımsızdır. Satın alma bileşeni oyun açılışında değil, <strong>mağazayı veya temalar ekranını açtığınızda, mağaza fiyatı gösteren bir teklif penceresi (başlangıç paketi, denenen temayı tutma) ekrana geldiğinde, satın aldığınızda veya satın alımları geri yüklediğinizde</strong> (ya da yarım kalmış bir satın alımın tamamlanması gerektiğinde) başlatılır. Bu başlatma yaş aralığınızdan da bağımsızdır.</p>
+<h3>8. Google Play Games</h3>
+<p>Uygulama Play Games'i yalnız yaş cevabınız 13 ve üzeriyse başlatır ve ona veri gönderir; yaş bilinmiyorsa veya 13 altındaysa göndermez. Google'ın Play Games bileşeninin kendi başına yaptıkları (ör. otomatik giriş) bundan ayrıdır.</p>
+<p>Cihazınızda Play Games hesabınız varsa Uygulama açılışta bu hesapla sessizce giriş yapabilir; yoksa yalnız sıralama ekranlarını açtığınızda giriş istenir. Cihazda ilerlemeniz varsa ilk hesap bağlama size sorulur; onaylamadan skor gönderilmez.</p>
+<p>Gönderilenler: Türkçe ve İngilizce için ayrı sıralamalar (en yüksek seviye, haftalık seviye, günlük seri, kelime zinciri süreli/sonsuz/günlük puanları, karşılaşma galibiyetleri, toplam kelime) ve başarımlar. Bunlar Play Games ayarlarınıza göre başka oyunculara görünebilir. Play Games bileşeni ayrıca kendi tanılama ve analiz verilerini toplar. Giriş yapmadan oyunun tamamı oynanabilir. Verilerinizi Play Games profilinizden veya Google Hesabınızdan silebilirsiniz.</p>
+<h3>9. Cihazınızdaki veriler ve Android yedeği</h3>
+<p>İlerleme, altın, istatistikler, ayarlar, temalar ve Sözlüğüm cihazınızda tutulur. Android otomatik yedekleme açıksa yalnızca iki kayıt dosyası (save.json ve save.json.bak) Google hesabınızın yedeğine alınabilir ve yeniden kurulumda geri gelebilir; bunlar ilerleme ve oyun ayarlarının yanında satın alma teslim kayıtlarını ve özetlenmiş Play Games hesap bağlantısı gibi eşitleme kayıtlarını da içerebilir; gizlilik tercihleriniz, yaş aralığınız ve Firebase/reklam gibi bileşenlerin kimlikleri yedeklenmez, geri yüklemede yeniden sorulur. Eski bir yedek geri yüklenirse o günkü ilerlemeniz geri gelir. Yedeği Android ayarlarından yönetebilirsiniz. Uygulamayı kaldırmak yedekteki kopyayı silmez.</p>
+<h3>10. Bildirim, değerlendirme, kelime bildirimi, paylaşım</h3>
+<p>Bildirimler cihazınızda planlanır. Değerlendirme ve mağazadaki güncelleme sorgusu Google Play üzerinden çalışır; Wordys ayrıca güncelleme politikası ayarlarını Firebase Remote Config'den alır. "İletişim" kendi e-posta uygulamanızda bir taslak açar. "Kelimeyi Bildir", reddedilen kelimeyi, oyun dilini ve uygulama sürümünü düzenleyebileceğiniz bir e-posta taslağına ekler veya seçerseniz raporu panoya kopyalar. Siz göndermedikçe hiçbir şey iletilmez; gönderirseniz adresiniz ve mesajınız yanıtlamak için kullanılır. Paylaşım, sizin seçtiğiniz uygulama üzerinden yapılır.</p>
+<h3>11. Hukuki sebepler</h3>
+<table><thead><tr><th>İşleme</th><th>Dayanak</th></tr></thead><tbody>
+<tr><td>Kullanım istatistikleri, hata raporları</td><td>Açık rıza (KVKK m.5/1; GDPR m.6/1-a)</td></tr>
+<tr><td>Oyun ayarlarının indirilmesi, güvenlik</td><td>Meşru menfaat (KVKK m.5/2-f; GDPR m.6/1-f)</td></tr>
+<tr><td>Satın alınanın teslimi, Play Games</td><td>Sözleşmenin ifası (KVKK m.5/2-c; GDPR m.6/1-b)</td></tr>
+<tr><td>Kişiselleştirilmiş reklam</td><td>Rıza</td></tr>
+<tr><td>Kişiselleştirilmemiş reklam, ölçüm, sahteciliği önleme</td><td>Meşru menfaat (KVKK m.5/2-f; GDPR m.6/1-f); AEA/BK/CH'de ve gereken yerlerde rıza</td></tr>
+<tr><td>Satın alma bileşeninin Unity'ye gönderimi</td><td>Sözleşmenin ifası ve meşru menfaat (KVKK m.5/2-c, f; GDPR m.6/1-b, f)</td></tr>
+<tr><td>Taleplerinizin yanıtlanması</td><td>Hukuki yükümlülük</td></tr>
+</tbody></table>
+<h3>12. Yurt dışına aktarım</h3>
+<p>Veriler Google LLC / Google Ireland Ltd. ve Unity Technologies tarafından yurt dışındaki sunucularda (ABD, AB ve bu şirketlerin tesis bulunan diğer ülkeler) işlenebilir. Firebase hizmetlerinde Google veri işleyen olarak hareket eder. Aktarımın dayanağı: <strong>Avrupa Komisyonu'nun standart sözleşme maddeleri gibi uygun güvenceler ve bu şirketlerin sözleşmesel güvenceleri; Türkiye'den yapılan aktarımlarda KVKK m.9'daki aktarım kuralları</strong>.</p>
+<h3>13. Haklarınız ve silme talebi</h3>
+<p>Bulunduğunuz yere göre (ör. KVKK m.11, GDPR) verilerinize erişme, düzeltme, silme, işlemeye itiraz etme, taşınabilirlik ve rızanızı geri alma haklarınız vardır. <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a> adresine yazın. Talepler en kısa sürede ve yasal süresi içinde (KVKK: en geç 30 gün) yanıtlanır.</p>
+<p>Wordys'te hesap sistemi yoktur; kimlik belgesi istemeyiz. Uygulama analiz ve kurulum kimliklerinizi size göstermediği için (silme akışında Analytics uygulama örneği kimliği okunabilirse onu talep e-postasına eklemeyi seçebilirsiniz) Google'daki kayıtlarınızı sizinle <strong>eşleştiremeyebiliriz</strong>; bu durumda bunu açıkça bildiririz ve yapabileceklerinizi anlatırız (reklam kimliğini silmek, izinleri kapatmak, uygulama verisini ve Android yedeğini silmek, Google ve Play Games araçları). Yasal saklama zorunluluğu olan kayıtlar (ör. Google Play ödeme kayıtları) silinemeyebilir.</p>
+<p>Yanıtımız yeterli değilse Kişisel Verileri Koruma Kurulu'na veya ülkenizdeki veri koruma otoritesine başvurabilirsiniz.</p>
+<h3>14. Çocuklar ve 18 yaş altı</h3>
+<p>Wordys <strong>13 yaş ve üzeri</strong> içindir; 13 yaş altındaki çocuklara yönelik değildir. Uygulama yalnızca <strong>yaş aralığınızı</strong> sorar (13 yaşından küçük / 13–17 / 18 ve üzeri); doğum tarihi istemez. Cevabınız cihazınızda saklanır, Wordys'in istatistik olaylarına eklenmez ve yedeğe girmez; 13–17 aralığında Google'ın reklam ve reklam izin bileşenlerine "rıza yaşı altı" işareti iletilir; yeniden kurulumda veya yedekten geri yüklemede yeniden sorulur. Yaş aralığı seçilene kadar ve 13 yaşından küçükler için kullanım istatistikleri, hata raporları, reklamlar ve Google Play Games girişi kapalı kalır; oyun çevrimdışı çalışmaya devam eder. Yaş aralığını yalnızca daha küçük bir aralığa değiştirebilirsiniz. 18 yaşından küçükseniz, bulunduğunuz yerde gerekiyorsa uygulamayı ve izin seçeneklerini ebeveyninizin veya vasinizin bilgisi ve onayıyla kullanın. 13 yaş altı bir çocuğa ait veri işlendiğini düşünüyorsanız bize yazın.</p>
+<h3>14a. Güvenlik, platformlar, değişiklikler</h3>
+<p>Bileşenler veriyi genellikle şifreli bağlantıyla (TLS/HTTPS) gönderir; hiçbir yöntem mutlak güvenlik sağlamaz.</p>
+<p>Bu politika <strong>Android</strong> sürümü içindir. Yayınlanmış bir iOS sürümü yoktur; yayınlanmadan önce politika güncellenir.</p>
+<p>Politika değişirse aynı adreste yeni tarihle yayınlanır; izin amaçları değişirse izniniz yeniden sorulur.</p>
+<h3>Ek bilgiler</h3>
+<ul>
+<li><strong>Verilerin silinmesi:</strong> Ayarlar › Gizlilik › "Kişisel verilerimi sil": analiz ve çökme toplama durdurulur, cihazdaki analiz verisi sıfırlanır, gönderilmemiş çökme raporları ve Firebase kurulum kimliği silinmeye çalışılır, izinler geri alınır. Sunucudaki verilerin silinmesi için "Veri talebi oluştur" bir e-posta taslağı açar (umutys.games@gmail.com); taslak uygulama sürümü, paket adı ve platformu içerebilir. Çökme raporları için silme isteği verilir ve otomatik gönderimi kapatma isteği uygulanır; ekran bu isteklerin verildiğini gösterir, dosyaların fiilen silindiğini veya başlamış bir aktarımın durduğunu doğrulamaz. Açık hata veren adım başarısız gösterilir.</li>
+<li><strong>Silinmeyenler:</strong> oyun ilerlemesi, satın almalar, ayarlar, Google Play/Play Games hesabı verileri (bunlar için Google hesap ayarları).</li>
+<li><strong>Yedekleme:</strong> Android yedeklemesi yalnız iki kayıt dosyasını kapsar (ilerleme, ayarlar, satın alma teslim ve Play Games eşitleme kayıtları); reklam/analiz/çökme kimlikleri ve gizlilik kayıtları yedeklenmez. Geri yüklemede izin yeniden sorulur. Her cihazda çalışacağı garanti edilmez.</li>
+<li><strong>Reklam yaş güvenliği:</strong> yalnızca yaş aralığı sorulur; yaş bilinmeden ve 13 yaş altında reklam SDK'sı başlatılmaz; içerik derecesi en çok "T"; reklamlar kişiselleştirilmemiş istenir; 13–17 için "rıza yaşı altı" işareti kullanılır; AEA/BK/CH'de Google izin formu gösterilebilir.</li>
+<li><strong>Satın alma:</strong> Unity IAP satın alma olaylarını (izninizden bağımsız) Unity'ye gönderebilir (bu iletişimin kapatma seçeneği yoktur).</li>
+<li><strong>Saklama:</strong> Analytics olay ve kullanıcı verisi 2 ay.</li>
+<li><strong>Haklar ve izin geri çekme:</strong> ayarlardan her zaman; talep taslağı türleri erişim, silme, düzeltme ve diğer; Analytics ve Crashlytics izinlerini Ayarlar › Gizlilik tercihleri'nden geri alabilirsiniz.</li>
+</ul>
 </section>
-
 <section id="en">
 <h2>Privacy Policy</h2>
-<p>This policy explains what information <strong>Wordys</strong>, a word-guessing game for Android (the "App"), handles and how.</p>
-
-<h3>Information the developer collects</h3>
-<p>Wordys has no account system and the developer <strong>does not collect any personal data</strong>. Your game progress (level, coins, statistics, settings, themes) is stored only on your device and is never sent to us (apart from the Google Play Games leaderboard scores described below). Uninstalling the App deletes it. Only anonymous usage statistics are sent to Firebase, as described below.</p>
-
-<h3>Usage statistics (Google Analytics for Firebase)</h3>
-<p>To improve the game, the App sends anonymous gameplay events to Google Analytics for Firebase, for example how many guesses a level took, the Daily Word result, and hint and rewarded-ad use. Along with these events Firebase processes a random app instance ID, device model, OS version, app version and the country derived from the IP address. Your name, email or the words you type are not sent. This data is not used to personalise ads (ad storage, ad user data and ad personalisation consent are always off). In the European Economic Area, the United Kingdom and Switzerland the app instance ID is only used if you allowed storing information on your device in the consent form; otherwise Firebase works without identifiers. You can change this in Settings &gt; "Privacy options". Details: <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
-
-<h3>Crash reports (Firebase Crashlytics) and remote settings (Firebase Remote Config)</h3>
-<p>When the App crashes, Firebase Crashlytics sends the technical details of the crash (stack trace, device model, OS and app version, a random installation ID) so we can fix it. Your game content and personal data are not sent. In the European Economic Area, the United Kingdom and Switzerland crash reports are only sent if you allowed storing information on your device in the consent form. Firebase Remote Config lets us adjust game settings such as reward amounts and ad frequency without releasing an update; the App downloads these settings from Firebase.</p>
-
-<h3>Advertising (Google AdMob)</h3>
-<p>The App shows Google AdMob ads to stay free. AdMob may collect and process information such as the advertising ID, device information, approximate location derived from the IP address, ad interactions and diagnostics in order to serve and measure ads and to prevent fraud. Users in the European Economic Area, the United Kingdom and Switzerland are shown Google's consent form; you can change your choices at any time in Settings &gt; "Privacy options". Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>, <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<p>You can reset or delete your advertising ID in Android settings.</p>
-
-<h3>Leaderboards (Google Play Games)</h3>
-<p>If you are signed in to Google Play Games on your device, the App may sign in with that account on launch; otherwise you are only asked when you tap "Leaderboards". While signed in, the highest Journey level you reached and the number of levels you climbed that week are sent to Google and may be shown to other players with your Play Games player name, according to your Play Games privacy settings. The developer does not see your email address. The whole game can be played without signing in. You can manage or delete your scores and profile in Play Games settings.</p>
-
-<h3>In-app purchases (Google Play)</h3>
-<p>"Remove Ads", theme and coin pack purchases are made through Google Play Billing. Payment details are processed by Google; the developer never sees your card or payment information. The App only learns from Google Play which products you own.</p>
-
-<h3>Notifications</h3>
-<p>If you allow it, the App shows <strong>local notifications scheduled on your device</strong> to remind you of the Daily Word and your streak. They are not sent from a server and no data leaves your device. You can turn them off with the Settings &gt; "Notifications" switch or in Android settings.</p>
-
-<h3>Reviews and word reports</h3>
-<p>The App may occasionally open Google Play's in-app review sheet; your rating and review go directly to Google Play. "Report Word" only opens a draft in your own email app; nothing is sent unless you send it. If you do, your email address and message are used only to answer the report.</p>
-
-<h3>Children</h3>
-<p>Wordys is not directed at children under 13 and does not knowingly collect data from children.</p>
-
-<h3>Retention and international transfers</h3>
-<p>Game data stays on your device for as long as the App is installed and is deleted when you uninstall it; the developer holds no records about you. Advertising and payment data are processed by Google LLC / Google Ireland Ltd. on servers outside your country (mainly in the US and EU) and kept as described in the Google Privacy Policy.</p>
-
-<h3>Your rights</h3>
-<p>Depending on where you live (e.g. GDPR in the EU/UK, KVKK in Türkiye) you may have the right to access, correct, delete or object to the processing of your data. Contact the developer at the address below; for data processed by Google, use Google's privacy tools.</p>
-
-<h3>Changes and contact</h3>
-<p>If this policy changes, the new version is published on this page. Questions: <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a></p>
+<p><strong>Effective date:</strong> 19 December 2026</p>
+<p>This policy explains what information Wordys, a word-guessing game for Android (the "App"), processes and why.</p>
+<h3>1. Controller and contact</h3>
+<p>Controller: <strong>Umut Yeşilyurt</strong> (an individual; developer name on the store: "umutys").</p>
+<p>E-mail: <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a></p>
+<h3>2. In short</h3>
+<ul>
+<li>Wordys does not make you create its own account.</li>
+<li>Usage statistics (Google Analytics) and error reports (Firebase Crashlytics) are sent <strong>only if you allow them</strong>. They are two separate permissions, both off to begin with.</li>
+<li>Saying no affects no feature, reward or purchase.</li>
+<li>Some technical communication does <strong>not</strong> depend on these two permissions: downloading game settings (§4), ads (§6), purchases (§7) and Google Play Games (§8).</li>
+</ul>
+<h3>3. Data categories</h3>
+<table><thead><tr><th>Category</th><th>Service</th><th>Purpose</th><th>Needs permission</th><th>Retention</th></tr></thead><tbody>
+<tr><td>Gameplay events, app instance ID, device/version, approximate region</td><td>Google Analytics for Firebase</td><td>Analytics</td><td>Yes</td><td>2 months</td></tr>
+<tr><td>Crash traces, Crashlytics and Firebase installation IDs</td><td>Firebase Crashlytics</td><td>Fixing errors</td><td>Yes</td><td>90 days</td></tr>
+<tr><td>Firebase installation ID and token, region/language, platform, app and SDK version</td><td>Firebase Remote Config / Installations</td><td>Game settings</td><td>No</td><td>Until deleted through the deletion API; then up to 180 days</td></tr>
+<tr><td>IP address, ad interactions, diagnostics, advertising ID, app set ID</td><td>Google AdMob</td><td>Ads, measurement, fraud prevention</td><td>Ad consent (§6)</td><td>Google's rules</td></tr>
+<tr><td>Purchase events (product, payment/delivery/failure details; transaction ID and receipt data where available), device and software information, installation/session identifiers, app version</td><td>Unity Technologies (purchasing component)</td><td>Operating and analysing the purchasing component</td><td>No; only during a purchase</td><td>Unity's rules</td></tr>
+<tr><td>Payment and product ownership</td><td>Google Play Billing</td><td>Delivering purchases</td><td>Only if you buy</td><td>At Google Play</td></tr>
+<tr><td>Player ID, name, scores, achievements</td><td>Google Play Games</td><td>Leaderboards and achievements</td><td>If signed in to Play Games</td><td>In your Google account</td></tr>
+<tr><td>Progress, settings, word collection</td><td>Your device (and Android backup if on)</td><td>Running the game</td><td>—</td><td>Until you delete it</td></tr>
+</tbody></table>
+<h3>4. Technical communication that does not depend on the permissions</h3>
+<p>The App downloads settings such as the update policy through <strong>Firebase Remote Config</strong>. For this a random <strong>Firebase installation ID</strong> is created, and an authentication token, the device region and language setting, time zone, Android API level, app ID and package name, app version and build number, SDK version and app-verification information are sent to Google. Analytics user properties and the first-open time may also be added if the SDK can reach them. The ID is not a hardware identifier.</p>
+<h3>5. Optional data (only with your permission)</h3>
+<h3>5.1 Usage statistics — Google Analytics for Firebase</h3>
+<p>Gameplay events (for example how many guesses a level took, hint and shop use, the code of a purchased product), a random app instance ID, device model, OS and app version and an approximate region estimated from the IP address. The words you type, your name and your e-mail are not sent. Analytics ad storage, ad user data, ad personalisation and advertising-ID collection are switched off.</p>
+<p>Wordys's game events from before you allow are not kept or sent later.</p>
+<p><strong>Retention:</strong> user-level and event-level data 2 months; new activity does not restart the period. Aggregated reports that are not linked to a person are not affected.</p>
+<h3>5.2 Technical error reports — Firebase Crashlytics</h3>
+<p>Crash and error traces, the App's technical state, device model, OS and app version and random identifiers. It starts at the <strong>next launch</strong> after you allow it; without your permission automatic report sending is off, and the SDK may keep reports on the device temporarily. At that next launch the App asks Crashlytics to delete pending reports before it turns automatic sending on. When you switch it off, no new reports are sent; switching off completes at the next launch at the latest. Retention: 90 days.</p>
+<h3>5.3 Giving and withdrawing permission</h3>
+<p>Once you choose an age range of 13 or over, and if you have no valid choice for this version of the policy, the two permissions are asked separately (existing players once, after the update). If your age range is unknown or under 13 the permissions cannot be switched on. At any time you can switch each permission separately in <strong>Settings › Privacy choices</strong>. Withdrawing <strong>does not delete</strong> data already sent. Your choices are not restored from an Android backup; you are asked again after reinstalling.</p>
+<h3>6. Advertising — Google AdMob</h3>
+<p>The App shows ads to stay free. The Google Mobile Ads SDK collects and shares the IP address (which may be used to estimate general location), ad and app interactions, diagnostics (including crash logs), the advertising ID and the app set ID to serve and measure ads, for analytics and to prevent fraud. Google's consent component checks the consent status before an ad request; Google shows its consent form when it requires one (in particular in the EEA, the United Kingdom and Switzerland). If Google requires privacy options, they appear in <strong>Settings › Privacy options</strong>. You can reset or delete your advertising ID in Android settings. Buying "Remove Ads" removes banners and interstitials; optional rewarded ads remain and the ad component keeps running.</p>
+<h3>7. Purchases</h3>
+<p>Google Play processes payments; the developer never sees your card details. The App learns which products you own and keeps a digest derived from the transaction ID in the game save so that a purchase cannot be delivered twice.</p>
+<p>When you start, complete or fail a purchase, the purchasing component (Unity In-App Purchasing) creates separate events and sends them to <strong>Unity Technologies</strong>. A start event may contain product information, a failure event the product and the reason and details of the error; payment and delivery events may contain the transaction ID and Google Play receipt data where available. Product and price, device and software information, app/package information, installation and session identifiers and times may be sent with them. Recovering a pending purchase can also create events. This is independent of the permissions in §5. The purchasing component is started not at app launch but <strong>when you open the shop or themes screen, when an offer with a store price appears (starter pack, keeping a tried theme), when you buy, or when you restore purchases</strong> (or when an unfinished purchase has to be completed).</p>
+<h3>8. Google Play Games</h3>
+<p>The App starts Play Games and sends data to it only when your age answer is 13 or over; while the age is unknown, or under 13, it does not. What Google's Play Games component does on its own (for example automatic sign-in) is separate from this.</p>
+<p>If your device has a Play Games account, the App may sign in quietly at launch; otherwise you are asked only when you open the ranking screens. If there is progress on the device, linking it to an account is asked first; no score is sent without your agreement.</p>
+<p>Sent: separate Turkish and English rankings (highest level, weekly levels, daily streak, word-chain timed/endless/daily scores, versus wins, total words) and achievements. Other players may see them according to your Play Games settings. The Play Games component also collects its own diagnostics and analytics. The whole game works without signing in. You can delete your data from your Play Games profile or Google Account.</p>
+<h3>9. Data on your device and Android backup</h3>
+<p>Progress, coins, statistics, settings, themes and your word collection are kept on your device. If Android's automatic backup is on, only two save files (save.json and save.json.bak) may be included in your Google account backup and may return after reinstalling; besides progress and game settings they may contain purchase-delivery records and sync records such as a hashed Play Games account link; your privacy choices, age range and the identifiers of Firebase, advertising and other components are not backed up and are asked again after a restore. If an old backup is restored, your progress from that day returns. Manage the backup in Android settings. Uninstalling does not delete the backup copy.</p>
+<h3>10. Notifications, reviews, word reports, sharing</h3>
+<p>Notifications are scheduled on your device. The review sheet and the store update query run through Google Play; Wordys also fetches its update-policy settings from Firebase Remote Config. "Contact" opens a draft in your own e-mail app. "Report Word" adds the rejected word, the game language and the app version to an editable e-mail draft or, if you choose, copies the report to the clipboard. Nothing is sent unless you send it; if you do, your address and message are used to answer you. Sharing happens through the app you choose.</p>
+<h3>11. Legal bases</h3>
+<table><thead><tr><th>Processing</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Usage statistics, error reports</td><td>Consent (GDPR art. 6(1)(a); KVKK art. 5/1)</td></tr>
+<tr><td>Downloading game settings, security</td><td>Legitimate interests (GDPR art. 6(1)(f); KVKK art. 5/2-f)</td></tr>
+<tr><td>Delivering purchases, Play Games</td><td>Performance of a contract (GDPR art. 6(1)(b); KVKK art. 5/2-c)</td></tr>
+<tr><td>Personalised advertising</td><td>Consent</td></tr>
+<tr><td>Non-personalised advertising, measurement, fraud prevention</td><td>Legitimate interests (GDPR art. 6(1)(f); KVKK art. 5/2-f); consent in the EEA/UK/CH and where required</td></tr>
+<tr><td>Purchasing component's transmission to Unity</td><td>Performance of a contract and legitimate interests (GDPR art. 6(1)(b), (f); KVKK art. 5/2-c, f)</td></tr>
+<tr><td>Answering your requests</td><td>Legal obligation</td></tr>
+</tbody></table>
+<h3>12. International transfers</h3>
+<p>Data may be processed by Google LLC / Google Ireland Ltd. and Unity Technologies on servers outside your country (United States, EU and other countries where they maintain facilities). For the Firebase services Google acts as a processor. Transfer basis: <strong>appropriate safeguards such as the European Commission's Standard Contractual Clauses and these companies' contractual safeguards; for transfers from Türkiye, the transfer rules of KVKK art. 9</strong>.</p>
+<h3>13. Your rights and deletion requests</h3>
+<p>Depending on where you live (for example GDPR, KVKK) you may access, correct, delete, object to processing, receive your data and withdraw consent. Write to <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>. Requests are answered as soon as possible and within the legal period (KVKK: at most 30 days; GDPR: one month).</p>
+<p>Wordys has no account system and we do not ask for identity documents. Because the App does not show you its analytics and installation identifiers (if the Analytics app-instance ID can be read during the deletion flow you may choose to add it to the request e-mail), we <strong>may not be able to match</strong> records held at Google to you; if so we will say so and explain what you can do (delete the advertising ID, switch permissions off, clear app data and the Android backup, use Google and Play Games tools). Records that must be kept by law (for example Google Play payment records) may not be deletable.</p>
+<p>If our answer does not satisfy you, you may complain to the Turkish Personal Data Protection Board or your local data protection authority.</p>
+<h3>14. Children and users under 18</h3>
+<p>Wordys is for people aged <strong>13 and over</strong>; it is not directed at children under 13. The App asks only for your <strong>age range</strong> (under 13 / 13–17 / 18 and over); it does not ask for a date of birth. Your answer is kept on your device, is not added to Wordys's analytics events and is not included in backups; for 13–17 an "under the age of consent" label is passed to Google's ad and consent components and is asked again after a reinstall or a restore. Until an age range is chosen, and for players under 13, usage statistics, error reports, ads and Google Play Games sign-in stay off; the game keeps working offline. You can only change the range to a younger one. If you are under 18, use the App and its permission choices with the knowledge and consent of a parent or guardian where that is required. If you believe data of a child under 13 has been processed, write to us.</p>
+<h3>14a. Security, platforms, changes</h3>
+<p>The components generally send data over encrypted connections (TLS/HTTPS); no method is absolutely secure.</p>
+<p>This policy covers the <strong>Android</strong> version. There is no published iOS version; the policy will be updated before one is released.</p>
+<p>A changed policy is published at the same address with a new date; if the purposes of a permission change, you are asked again.</p>
+<h3>Additional information</h3>
+<ul>
+<li><strong>Deleting data:</strong> Settings › Privacy › "Delete my personal data" stops analytics and crash collection, resets on-device analytics data, tries to delete unsent crash reports and the Firebase installation ID, and withdraws consents. For server-side data, "Create data request" opens an e-mail draft (umutys.games@gmail.com); the draft may contain the app version, package name and platform. For crash reports a delete request is made and a request to switch off automatic sending is applied; the screen shows that the requests were made, it does not confirm that files were deleted or that a transfer already under way has stopped. A step that reports an error is shown as failed.</li>
+<li><strong>Not deleted:</strong> game progress, purchases, settings, Google Play / Play Games account data (use your Google account settings).</li>
+<li><strong>Backup:</strong> Android backup covers only two save files (progress, settings, purchase-delivery and Play Games sync records); advertising/analytics/crash identifiers and privacy records are not backed up. Consent is asked again after a restore. Not guaranteed on every device.</li>
+<li><strong>Ad age safety:</strong> only an age range is asked; the ad SDK is not started before an answer or for under 13; ad content rating is capped at "T"; ads are requested non-personalized; the "under the age of consent" label is used for 13–17; Google's consent form may appear in the EEA/UK/CH.</li>
+<li><strong>Purchases:</strong> Unity IAP may send purchase events to Unity regardless of your analytics choice (this communication has no off-switch).</li>
+<li><strong>Retention:</strong> analytics event and user data 2 months.</li>
+<li><strong>Rights and withdrawal:</strong> anytime in Settings; request-draft types are access, deletion, correction and other; you can withdraw the Analytics and Crashlytics permissions in Settings › Privacy choices.</li>
+</ul>
 </section>
+</div>
 </body>
 </html>
