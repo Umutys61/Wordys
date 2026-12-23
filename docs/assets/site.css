@@ -6,11 +6,11 @@
 
 :root{
   color-scheme:light;
-  --bg:#E5F1EA; --surface:#FFFFFF; --sunk:#D2E6DA; --text:#0E2219; --text2:#3A5246;
-  --accent:#0D8355; --accent-text:#FFFFFF; --line:#B3CEC0;
-  --ok:#35C185; --ok-ink:#0A1F15; --near:#F7AE2E; --near-ink:#0A1F15; --off:#C2CEC8; --off-ink:#0A1F15;
-  --empty:#FFFFFF; --empty-line:#B3CEC0; --filled-line:#6F8C7E; --tile-text:#0A1F15;
-  --frame:#17171D; --key:#FFFFFF; --key-ink:#14291F; --key-line:#BFD6CA; --radius:22%;
+  --bg:#FFFFFF; --surface:#EEF2F5; --sunk:#DDE4E9; --text:#15222E; --text2:#4C5B67;
+  --accent:#0E6E55; --accent-text:#FFFFFF; --line:#C9D1D7;
+  --ok:#46B08A; --ok-ink:#0B1720; --near:#F2A93B; --near-ink:#0B1720; --off:#C5CDD3; --off-ink:#0B1720;
+  --empty:#FFFFFF; --empty-line:#C9D1D7; --filled-line:#7C8A95; --tile-text:#0B1720;
+  --frame:#17171D; --key:#E9EEF1; --key-ink:#15222E; --key-line:#CBD4DB; --radius:22%;
   --display:"Baloo 2","Trebuchet MS",sans-serif;
   --body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;
 }

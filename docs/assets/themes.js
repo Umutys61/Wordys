@@ -4,20 +4,20 @@ var WORDYS_THEMES = [
   "id": "klasik_aydinlik",
   "tr": "Klasik Aydınlık",
   "en": "Classic Light",
-  "bg": "#E5F1EA",
+  "bg": "#FFFFFF",
   "r": 0.22,
   "c": {
-   "bg": "#E5F1EA",
-   "text": "#0E2219",
-   "text2": "#3A5246",
-   "accent": "#0D8355",
-   "ok": "#35C185",
-   "near": "#F7AE2E",
-   "off": "#C2CEC8",
+   "bg": "#FFFFFF",
+   "text": "#15222E",
+   "text2": "#4C5B67",
+   "accent": "#0E6E55",
+   "ok": "#46B08A",
+   "near": "#F2A93B",
+   "off": "#C5CDD3",
    "empty": "#FFFFFF",
-   "line": "#B3CEC0",
-   "line2": "#6F8C7E",
-   "key": "#FFFFFF"
+   "line": "#C9D1D7",
+   "line2": "#7C8A95",
+   "key": "#E9EEF1"
   }
  },
  {
