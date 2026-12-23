@@ -3,29 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wordys</title>
-<meta name="description" content="Wordys – Türkçe ve İngilizce kelime tahmin oyunu / Turkish and English word guessing game.">
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; line-height: 1.6; color: #1d1d1f; background: #fafafa; }
-  h1 { font-size: 2.2rem; margin-bottom: 0.2rem; }
-  .tiles { display: flex; gap: 6px; margin: 8px 0 24px; }
-  .tiles span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; font-weight: 700; font-size: 1.3rem; color: #fff; }
-  .g { background: #2f8f4e; } .y { background: #c9a227; } .n { background: #6b6b70; }
-  .muted { color: #666; font-size: 0.95rem; }
-  ul { padding-left: 1.2rem; }
-  a { color: #2f6f2a; }
-</style>
+<title>Wordys – Kelime Oyunu</title>
+<meta name="description" content="Wordys, Android için Türkçe ve İngilizce kelime oyunu. Gizli kelimeyi altı tahminde bul. A Turkish and English word game for Android.">
+<meta name="theme-color" content="#E5F1EA" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#09090C" media="(prefers-color-scheme:dark)">
+<link rel="canonical" href="https://umutys61.github.io/Wordys/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wordys – Kelime Oyunu">
+<meta property="og:description" content="Wordys, Android için Türkçe ve İngilizce kelime oyunu. Gizli kelimeyi altı tahminde bul. A Turkish and English word game for Android.">
+<meta property="og:url" content="https://umutys61.github.io/Wordys/">
+<meta property="og:image" content="https://umutys61.github.io/Wordys/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){var m=/^#(tr|en)(-|$)/.exec(location.hash),l=m?m[1]:(/^tr/i.test(navigator.language)?'tr':'en');d.className='js l-'+l;d.lang=l})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<h1>Wordys</h1>
-<div class="tiles" aria-hidden="true"><span class="g">W</span><span class="y">O</span><span class="n">R</span><span class="g">D</span><span class="y">S</span></div>
-
-<p>Wordys, Android için Türkçe ve İngilizce kelime tahmin oyunudur. Altı denemede gizli kelimeyi bul, her gün Günün Kelimesi'ni çöz, serini koru.</p>
-<p class="muted">Wordys is a Turkish and English word guessing game for Android. Find the hidden word in six tries, solve the Word of the Day and keep your streak going.</p>
-
-<ul>
-  <li><a href="privacy/">Gizlilik Politikası / Privacy Policy</a></li>
-  <li><a href="terms/">Kullanım Koşulları / Terms of Service</a></li>
-</ul>
+<body data-title-tr="Wordys – Kelime Oyunu" data-title-en="Wordys – Word Game">
+<a class="skip" href="#main"><span class="ui" data-lang="tr" lang="tr">İçeriğe geç</span><span class="ui" data-lang="en" lang="en">Skip to content</span></a>
+<div class="stage">
+<header class="wrap bar">
+<a class="brand" href="./" data-keep><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#0C1F1B" d="M0 0h512v512H0z"/><path fill="#BDE4CB" d="M69 138h75l36 132-47 104z"/><path fill="#19A06D" d="M133 374l86-191 35 87-46 104z"/><path fill="#79D0AA" d="M219 183h75l35 87-31 104z"/><path fill="#1BB27A" d="M298 374l59-198h75l-60 198z"/><path fill="#F09A12" d="M368 138h75l-11 38h-75z"/></svg><span>Wordys</span></a>
+<nav aria-label="Wordys"><a href="privacy/" data-keep><span class="ui" data-lang="tr" lang="tr">Gizlilik</span><span class="ui" data-lang="en" lang="en">Privacy</span></a><a href="terms/" data-keep><span class="ui" data-lang="tr" lang="tr">Kullanım koşulları</span><span class="ui" data-lang="en" lang="en">Terms</span></a></nav>
+<div class="lang" role="group" aria-label="Dil / Language"><button type="button" value="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" value="en" lang="en" aria-label="English">EN</button></div>
+</header>
+<main id="main" class="wrap">
+<div class="hero">
+<div>
+<h1><span class="ui" data-lang="tr" lang="tr">Gizli kelimeyi bul</span><span class="ui" data-lang="en" lang="en">Find the hidden word</span></h1>
+<p class="lede"><span class="ui" data-lang="tr" lang="tr">Wordys, renklerle ipucu veren bir kelime oyunu. İlk tahmin bizden, kalan beşi senin.</span><span class="ui" data-lang="en" lang="en">Wordys is a word game that gives you clues in colour. The first guess is on us. The other five are yours.</span></p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.umutys.wordys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg><span class="ui" data-lang="tr" lang="tr">Google Play’den indir</span><span class="ui" data-lang="en" lang="en">Get it on Google Play</span></a>
+</div>
+<section class="play" aria-label="Wordys">
+<div class="board"></div>
+<p class="status"><span role="status"></span><button type="button" hidden></button></p>
+<div class="keys"></div>
+</section>
+</div>
+<fieldset class="themes"><legend><span class="ui" data-lang="tr" lang="tr">Tema:</span><span class="ui" data-lang="en" lang="en">Theme:</span> <b class="theme-name"></b></legend>
+<div class="swatches"></div>
+<p><span class="ui" data-lang="tr" lang="tr">Oyunda 13 tema var. İkisi baştan açık, diğerlerini oynadıkça ya da mağazadan açarsın.</span><span class="ui" data-lang="en" lang="en">The game has 13 themes. Two are open from the start; unlock the rest by playing or in the shop.</span></p>
+</fieldset>
+</main>
+</div>
+<div class="below">
+<section class="wrap read">
+<div><div class="row" data-lang="tr" role="img" aria-label="LİMAN: L ve M yeri başka, A doğru yerde, İ ve N kelimede yok"><span class="tile near">L<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i></span><span class="tile off">İ<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></span><span class="tile near">M<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i></span><span class="tile ok">A<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i></span><span class="tile off">N<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></span></div><div class="row" data-lang="en" role="img" aria-label="SHORE: S, H and O wrong spot, E right spot, R not in the word"><span class="tile near">S<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i></span><span class="tile near">H<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i></span><span class="tile near">O<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i></span><span class="tile off">R<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i></span><span class="tile ok">E<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i></span></div></div>
+<div><h2><span class="ui" data-lang="tr" lang="tr">Renkler ne söylüyor?</span><span class="ui" data-lang="en" lang="en">What the colours tell you</span></h2>
+<ul data-lang="tr" lang="tr"><li><b class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></b><span><strong>A</strong> doğru yerde.</span></li><li><b class="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></b><span><strong>L</strong> ve <strong>M</strong> kelimede var, yerleri başka.</span></li><li><b class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></b><span><strong>İ</strong> ve <strong>N</strong> kelimede yok.</span></li></ul><ul data-lang="en" lang="en"><li><b class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></b><span><strong>E</strong> is in the right spot.</span></li><li><b class="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></b><span><strong>S</strong>, <strong>H</strong> and <strong>O</strong> are in the word, in other spots.</span></li><li><b class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></b><span><strong>R</strong> is not in the word.</span></li></ul></div>
+</section>
+<section class="wrap shots">
+<h2><span class="ui" data-lang="tr" lang="tr">Bir kelimeden fazlası</span><span class="ui" data-lang="en" lang="en">More than one word</span></h2>
+<ul><li><div data-lang="tr" lang="tr"><img src="assets/img/home-tr.webp" width="600" height="1200" loading="lazy" alt="Oyunun ana sayfası"><h3>Her gün herkese aynı kelime</h3><p>Günün Kelimesi’ni çöz, serini koru, sonucunu arkadaşlarınla karşılaştır.</p></div><div data-lang="en" lang="en"><img src="assets/img/home-en.webp" width="600" height="1200" loading="lazy" alt="The game’s home screen"><h3>One daily word for everyone</h3><p>Solve the Daily Word, keep your streak and compare results with friends.</p></div></li><li><div data-lang="tr" lang="tr"><img src="assets/img/journey-tr.webp" width="600" height="1200" loading="lazy" alt="Bölüm sandığı açılıyor"><h3>Binlerce seviyelik yolculuk</h3><p>Kelimeler 4 harften 7 harfe uzar. Her 25 seviyede bir bölüm sandığı açılır.</p></div><div data-lang="en" lang="en"><img src="assets/img/journey-en.webp" width="600" height="1200" loading="lazy" alt="A chapter chest opening"><h3>Thousands of levels</h3><p>Words grow from 4 to 7 letters, and a chest opens every 25 levels.</p></div></li><li><div data-lang="tr" lang="tr"><img src="assets/img/challenge-tr.webp" width="600" height="1200" loading="lazy" alt="Meydan okuma kodu ekranı"><h3>Arkadaşına meydan oku</h3><p>Aynı kelimeyi kodla gönder. Kim daha az tahminde bulacak?</p></div><div data-lang="en" lang="en"><img src="assets/img/challenge-en.webp" width="600" height="1200" loading="lazy" alt="The challenge code screen"><h3>Challenge a friend</h3><p>Send the same word as a code and see who needs fewer guesses.</p></div></li><li><div data-lang="tr" lang="tr"><img src="assets/img/meaning-tr.webp" width="600" height="1200" loading="lazy" alt="Kazanma ekranında kelimenin anlamı"><h3>Bulduğun kelimeler senin</h3><p>Her kelime anlamıyla birlikte Sözlüğüm’e eklenir.</p></div><div data-lang="en" lang="en"><img src="assets/img/meaning-en.webp" width="600" height="1200" loading="lazy" alt="The word’s meaning on the win screen"><h3>Keep the words you find</h3><p>Each one is saved to My words with its meaning.</p></div></li></ul>
+</section>
+</div>
+<section class="end"><div class="wrap">
+<div><h2><span class="ui" data-lang="tr" lang="tr">Kelime seni bekliyor</span><span class="ui" data-lang="en" lang="en">Your word is waiting</span></h2>
+<p><span class="ui" data-lang="tr" lang="tr">Ücretsiz oynanır, hesap istemez, internet yokken de çalışır. Reklam ve isteğe bağlı satın alma içerir.</span><span class="ui" data-lang="en" lang="en">Free to play, no account needed, and it works offline. Contains ads and optional purchases.</span></p></div>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.umutys.wordys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg><span class="ui" data-lang="tr" lang="tr">Google Play’den indir</span><span class="ui" data-lang="en" lang="en">Get it on Google Play</span></a>
+</div></section>
+<footer><div class="wrap"><span class="who">© 2026 umutys</span><a href="privacy/" data-keep><span class="ui" data-lang="tr" lang="tr">Gizlilik Politikası</span><span class="ui" data-lang="en" lang="en">Privacy Policy</span></a><a href="terms/" data-keep><span class="ui" data-lang="tr" lang="tr">Kullanım Koşulları</span><span class="ui" data-lang="en" lang="en">Terms of Service</span></a><a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/themes.js"></script>
+<script src="assets/game.js"></script>
 </body>
 </html>
